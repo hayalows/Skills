@@ -15,6 +15,8 @@ Harry Dry's [conversational guide](https://marketingexamples.com/copywriting/con
 Read each sentence as if speaking to the actual reader. Use a shared invitation only when it helps. If a real example is useful, often its detail can follow directly from the preceding thought. Do not replace every invitation with a new stock phrase, cycle synonyms or force questions. Preserve familiar language if it carries meaning. Different topics can legitimately need similar wording.
 
 ## Review multiple pieces together
+
+For the same brief repeated many times, use the claim-level ledger and scope limits in [living-thought.md](living-thought.md). Shared facts can remain; avoid interchangeable claims disguised by new openings.
 When asked for a set, make a temporary private note of each piece's main idea, opening, development, evidence/example (if needed) and ending. Compare comparable registers, not a formal letter with a personal essay. Notice when the same rhetorical sequence repeats across pieces, especially an opening followed by a shared example in the second paragraph and a predictable qualification or lesson at the end. Read the actual paragraphs and ask whether the common move is necessary; revise the weaker pieces by reconsidering the idea's development, not by merely switching phrases. If only one piece is requested, compare against earlier relevant drafts only when they are already available or explicitly supplied; otherwise review that draft alone. Do not claim access to an unseen writing history. Do not store private drafts in this public repository.
 
 Optional advisory batch review:

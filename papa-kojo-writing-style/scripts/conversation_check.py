@@ -1,17 +1,21 @@
 #!/usr/bin/env python3
-"""Advisory review of example framing in Original v3.0.4."""
+"""Advisory review of example framing in Original v3.0.7-rc.5."""
 import argparse
 import json
 import re
 import sys
 from adaptive_readability import sentences
 
-VERSION = '1.0.0'
+VERSION = '1.1.0'
 REGISTERS = ('chat', 'comment', 'message', 'post', 'longform', 'formal')
 PATTERNS = {
-    'detached_take': r'^take\s+(?:the case of\b|(?:a|an|the)\s+[^.!?]{1,65}\b(?:that|who|which|with|for example)\b)',
-    'detached_say': r'^say\s+(?:i|you|we|someone|somebody|a person|a friend|a shop|a company)\b',
-    'formal_setup': r'^(?:consider|imagine)\s+(?:a|an|the)\s+(?:scenario|hypothetical|situation|example|case)\b',
+    # These are review cues, not bans. Scope is personal essays and posts.
+    'detached_take': r'^take\s+(?:the case of\b|(?:a|an|the)\s+[^.!?]{1,65}\b(?:that|who|which|with|for example)\b|(?:a|an)\s+(?:small\s+)?(?:shop|business|company|farmer|customer|student|person)\b)',
+    'detached_say': r'^say\s+(?:that|i|you|we|someone|somebody|a|an|the|there)\b',
+    'detached_suppose': r'^suppose(?:\s|[,;:])',
+    'formal_setup': r'^(?:consider|imagine|picture)\s+(?:that|i|you|we|someone|somebody|there|a|an|the|your|our)\b',
+    'detached_think': r'^think\s+of\s+(?:a|an|the|someone|your|our|it)\b',
+    'detached_assume': r'^assume\s+(?:that|i|you|we|someone|there|a|an|the)\b',
 }
 INVITE = re.compile(r"^(?:so[, ]+)?(?:let us|let['’]s)\b", re.I)
 
@@ -19,8 +23,9 @@ INVITE = re.compile(r"^(?:so[, ]+)?(?:let us|let['’]s)\b", re.I)
 def prose(text):
     # Remove common literal spans, not the surrounding original prose.
     text = re.sub(r'(?ms)^\s*```[^\n]*\n.*?^\s*```[^\n]*', '\n', text)
-    text = re.sub(r'(?m)^\s*>[^\n]*', '', text)
+    text = re.sub(r'(?m)^[ \t]*(?:>|#{1,6}[ \t])[^\n]*', '\n', text)
     text = re.sub(r'`[^`\n]+`|“[^”\n]+”|"[^"\n]+"', ' ', text)
+    text = re.sub(r'(?<!\w)‘[^’\n]+’', ' ', text)
     return text
 
 
@@ -34,10 +39,10 @@ def review(text, register='longform'):
     if register in ('longform', 'post'):
         invitations = []
         for i, s in enumerate(ss):
-            opening = re.sub(r'^(?:so[, ]+)', '', s.strip(), flags=re.I)
+            opening = re.sub(r'^(?:(?:so|now|then|well)[, ]+)', '', s.strip(), flags=re.I)
             for kind, pattern in PATTERNS.items():
                 if re.match(pattern, opening, re.I):
-                    add(kind, i, 'Review if this is an illustrative setup. Connect it to the thought, use a shared example if natural, or keep a real instruction.')
+                    add(kind, i, 'Review this example setup even if it occurs only once. Start with the situation or continue the actual thought if that reads naturally. Keep a genuine instruction, formal assumption, or necessary imagined scene. Do not substitute another stock opener.')
                     break
             if INVITE.match(s.strip()):
                 if invitations and i-invitations[-1] <= 4:

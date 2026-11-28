@@ -22,6 +22,12 @@ The examples below are invented calibration cases, not new autobiographical clai
 
 These are possible moves, not substitutions. A real instruction such as "Take your ID to the bank" needs no invitation. In formal writing, "consider" may be appropriate. Do not alter exact quotes. Preserve the user’s own strong lines.
 
+## Approved correction (28 November 2026, rc.5)
+
+The author rejected the detached opening “Suppose a shirt costs GH₵200...” even though it appeared just once. He explicitly preferred the alternative that starts with a person walking into a shop, spending GH₵120 out of GH₵200, and then examines whether any money was saved in light of why the person went there. This is style approval of a hypothetical illustration, not evidence of an event or a reusable opening. The useful move is to let the situation carry the thought, rather than announce an exercise to the reader. A direct statement, a conditional that belongs to the argument, or a scene already implicit in the topic may work. Do not start every piece with “You can...”, “If...”, “Imagine...”, or any other substitute.
+
+In personal essays and explanatory posts, inspect even a single detached illustrative opener such as “Suppose”, “Take”, “Say”, “Consider”, “Imagine”, “Picture”, “Think of”, or “Assume”. This includes openings after a transition or in a later paragraph. If the line merely sets up an illustration, try letting the actual situation appear directly; read the join with the preceding and following thought. Keep the numbers, conditions and hypothetical status exact. The reader should never mistake an invented example for the author's lived experience. An imagined scene can be useful and a genuine instruction can be natural; mathematical assumptions, quotations and formal proofs have their own conventions. Never change a correct technical assumption or ban a word in every register. A good piece need not have an example at all.
+
 ## Python review
 
 Run after drafting and after readability revisions in the actual register:
@@ -33,7 +39,7 @@ python3 scripts/readability_review.py --profile longform < draft.txt
 python3 tests/test_conversation_check.py
 ```
 
-The conversation checker is deliberately narrow: it reviews likely detached illustrative openings in longform and posts, nearby repetitions of invitations, and runs of three questions. Common quoted and code spans are excluded. Sentence positions refer to the remaining prose. It does not parse full syntax, detect all variants, know whether a question is sincere, or distinguish every real instruction from an example. Other registers receive no automatic flags. A gate exit of 2 means review, not failure. Keep a necessary phrase after checking its purpose. If tools are unavailable, review manually. Do not chase a zero score.
+The conversation checker is deliberately narrow: it reviews likely detached illustrative openings in longform and posts, including a single “Suppose” and related setup cues, nearby repetitions of invitations, and runs of three questions. Common quoted and code spans are excluded. Sentence positions refer to the remaining prose. It does not parse full syntax, detect all variants, know whether a question is sincere, or distinguish every real instruction from an example. Other registers receive no automatic flags. A gate exit of 2 means review, not failure. Keep a necessary phrase after checking its purpose. If tools are unavailable, review manually. Do not chase a zero score.
 
 ## Evaluate
 

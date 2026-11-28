@@ -59,3 +59,8 @@ The user identified cross-essay repetition of previously approved conversational
 ## Original maintenance update (3.0.6)
 
 The user preferred an intellectual-curiosity opening connecting map building with a deeper question. He asked for interesting beginnings, substantive middles, natural endings and a focused question when his essential personal perspective is missing. Add a single integrated craft guide and an optional opening/closing overlap diagnostic. Ogilvy, Dry, Koe and Hormozi inform craft, not personal voice. No autonomous learning or promise of infinite uniqueness. Existing scoring engines and 3.0.5 batch review are frozen. Paired development examples are not independent preference evidence.
+
+
+## 4.0.0 — Living Thought (28 November 2026)
+
+Author-approved stable default promoted from 3.0.7-rc.5. Preserves the 3.0.6 foundation and adds first-principles reasoning, thought-specific depth, genuine variation, and single detached-example review. Earlier versions are retained in Git history and their existing archives. See [release notes](../RELEASE-4.0.0.md). Independent blind comparison and the full 10,000-response benchmark remain outstanding.

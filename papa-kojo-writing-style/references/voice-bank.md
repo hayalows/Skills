@@ -49,6 +49,7 @@ On 24 November 2026 he preferred the revised reflective essay about dawn over it
 
 | Date | Correction | Scope |
 | --- | --- | --- |
+| 28 Nov 2026 | Rejected a single detached “Suppose” example opening; preferred an illustration that begins with a concrete situation and develops the question from what happens there. | Reflective and explanatory writing; style preference, not autobiography, a mandatory phrase, or a blanket ban on formal assumptions |
 | 24 Nov 2026 | Preferred opening B in the opening research exercise: a concrete building task leading to a deeper subject worth learning about. Wants earned reader interest through the whole piece and a focused question when essential personal perspective is unknown. | Opening preference and personal-context workflow; not a required phrase or approval of all personal claims |
 | 24 Nov 2026 | Noticed that batches can repeatedly use approved shared-example phrases and similar structures. Wants each piece shaped by its actual subject, with natural variation rather than a new template. Preserve his voice and avoid compulsory examples. | Comparable essays and other batches; no ban on a useful phrase |
 | 24 Nov 2026 | Approved the overall style of the 3.0.3 reflective essay On Staying Curious, with a correction to detached example introductions. Prefers a shared invitation such as "let us" or a natural conditional when explaining a thought to one person; avoid making either a compulsory phrase. | Reflective and explanatory prose; approved style, not evidence of lived events |

@@ -30,7 +30,7 @@ Run `npm test` for every check and `npm run build` for the public directory and 
 - `luna-astra-behavior/`
 - `lunour-brand-strategy/`
 - `lunour-naming/`
-- `papa-kojo-writing-style/`
+- `papa-kojo-writing-style/` — **Living Thought 4.0.0** (current stable writing skill). [Release notes](papa-kojo-writing-style/RELEASE-4.0.0.md).
 - `master-craft/`
 - `personal-craft/`
 - `premium-editorial-report-pdf/`
