@@ -29,9 +29,18 @@ For an execution request, perform the authorized improved task and verify the re
 
 At completion, check whether the expert move, primary evidence, chosen method and independent success criterion actually influenced the work. Report material findings, evidence and unresolved gaps, not a ritual four-part report. Stop when the scoped outcome is supported. If the gate would not change the approach, do not manufacture extra work.
 
+## Challenge the ceiling: radical improvement
+
+For substantial optimization, persistent failures, high-leverage architectural decisions, or an explicit request to push the target much harder, consider the [radical improvement mode](references/radical-improvement.md), adapted from [Be Delusional](https://github.com/DannyMac180/skills/blob/ab09f6af925c2105bfbe54fe652f61a933e316e8/be-delusional/SKILL.md). Run it after depth-before-execution, not instead of that gate.
+
+Name the measured or apparent ceiling. Explore an order-of-magnitude improvement, radical subtraction, checks across a recurring failure class, or proof and counterexamples, without enlarging the user's objective. Identify hard invariants, an objective proof bar and an honest floor before treating an extreme target as achievable. Compare radical alternatives against the smallest coherent solution. Treat stretch targets as hypotheses, not promises; favor verified gains over unsupported claims.
+
+Activate selectively and skip routine work. Prompt-only requests stop at the rewritten brief. Audit-only requests remain read-only; execution stays within authorization. The verification and execution-control rules remain binding. Do not introduce compulsory extra work, unrelated features, new spending or permission to publish.
+
 ## Load only what the task needs
 
 - For any execution: follow this core workflow.
+- When challenging a substantial improvement ceiling: read [Radical improvement](references/radical-improvement.md).
 - For interfaces, visual artifacts, or design critique: read [Design craft](references/design-craft.md).
 - Before implementing or verifying behavior: read [Verification](references/verification.md). Its testing rules are binding user preferences.
 - For delegation, difficult diagnosis, security, cloud resources, or costly decisions: read [Execution and control](references/execution-control.md).
