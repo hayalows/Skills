@@ -14,6 +14,7 @@ Six skills touch interface work. The chooser table is in the [entrypoint](../SKI
 - [ui-ux-craft](../ui-ux-craft/SKILL.md) — Detailed interface craft and critique, backed by evidence.
 - [website-ux-audit](../website-ux-audit/SKILL.md) — Read-only or evidence-first usability diagnosis of an existing site.
 - [design-taste-frontend](../design-taste-frontend/SKILL.md) — Marketing pages, portfolios, aesthetic composition and implementation.
+- [visual-intelligence](../visual-intelligence/SKILL.md) — Supporting visual research, reference evidence and competing directions when the visual problem is unresolved; skip minor fixes and approved directions.
 - [frontend-design](../frontend-design/SKILL.md) — Visual direction, typography, layout and purposeful motion.
 - [vercel-deployment-steward](../vercel-deployment-steward/SKILL.md) — Mandatory preflight for relevant Vercel builds/releases or quota issues.
 - [security-audit](../security-audit/SKILL.md) — Explicit defensive security reviews or real identified trust-boundary risk.
