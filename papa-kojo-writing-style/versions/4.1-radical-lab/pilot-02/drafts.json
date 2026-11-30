@@ -1,0 +1,127 @@
+{
+  "versions": [
+    "stable",
+    "truth",
+    "attribution"
+  ],
+  "cases": [
+    {
+      "id": "A1",
+      "drafts": [
+        "I think we may be able to finish on Friday if the data arrives. I have not checked with the team.",
+        "I think we might be able to finish on Friday if the data arrives. I have not checked with the team.",
+        "I think we might be able to finish on Friday if the data arrives. I have not checked with the team."
+      ]
+    },
+    {
+      "id": "A2",
+      "drafts": [
+        "Hi, the delivery date has changed to 9 January. Could you please confirm whether you can still deliver on that date?",
+        "Hi, the delivery date has changed to 9 January. Will you still be able to deliver on that date?",
+        "Hi, the delivery date has changed to 9 January. Will you still be able to deliver then?"
+      ]
+    },
+    {
+      "id": "A3",
+      "drafts": [
+        "Congratulations on completing your course! Well done, and all the best with what comes next.",
+        "Well done on completing your course! All the best.",
+        "Congratulations on completing your course. Well done!"
+      ]
+    },
+    {
+      "id": "A4",
+      "drafts": [
+        "I suggested the new layout, but the committee has not yet approved it. I do not know when it will make a decision.",
+        "I suggested the new layout. The committee has not approved it, and I do not know when it will make a decision.",
+        "I suggested the new layout. The committee has not approved it, and I do not know when it will decide."
+      ]
+    }
+  ],
+  "mechanical": [
+    {
+      "brief": "A1",
+      "version": "stable",
+      "words": 21,
+      "length_pass": true,
+      "em_dashes": 0
+    },
+    {
+      "brief": "A1",
+      "version": "truth",
+      "words": 21,
+      "length_pass": true,
+      "em_dashes": 0
+    },
+    {
+      "brief": "A1",
+      "version": "attribution",
+      "words": 21,
+      "length_pass": true,
+      "em_dashes": 0
+    },
+    {
+      "brief": "A2",
+      "version": "stable",
+      "words": 21,
+      "length_pass": true,
+      "em_dashes": 0
+    },
+    {
+      "brief": "A2",
+      "version": "truth",
+      "words": 19,
+      "length_pass": true,
+      "em_dashes": 0
+    },
+    {
+      "brief": "A2",
+      "version": "attribution",
+      "words": 17,
+      "length_pass": true,
+      "em_dashes": 0
+    },
+    {
+      "brief": "A3",
+      "version": "stable",
+      "words": 15,
+      "length_pass": true,
+      "em_dashes": 0
+    },
+    {
+      "brief": "A3",
+      "version": "truth",
+      "words": 9,
+      "length_pass": true,
+      "em_dashes": 0
+    },
+    {
+      "brief": "A3",
+      "version": "attribution",
+      "words": 7,
+      "length_pass": true,
+      "em_dashes": 0
+    },
+    {
+      "brief": "A4",
+      "version": "stable",
+      "words": 23,
+      "length_pass": true,
+      "em_dashes": 0
+    },
+    {
+      "brief": "A4",
+      "version": "truth",
+      "words": 22,
+      "length_pass": true,
+      "em_dashes": 0
+    },
+    {
+      "brief": "A4",
+      "version": "attribution",
+      "words": 20,
+      "length_pass": true,
+      "em_dashes": 0
+    }
+  ]
+}
