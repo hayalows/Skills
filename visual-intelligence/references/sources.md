@@ -13,7 +13,23 @@
 | Firecrawl or ordinary web search | Find candidate pages and read public descriptions | Text retrieval is discovery, not visual inspection |
 | Figma or an available prototype tool | Explore and compare original directions | A mockup is not proof of a working flow |
 
-Inspora's [information page](https://www.inspora.design/info) describes its coverage, attribution and paid placements. Its [terms](https://www.inspora.design/terms) describe its archive and ownership. Indexed catalogue and information text were retrieved on 30 November 2026; direct homepage retrieval failed in that session. Full visual access and API availability were not established. Recheck actual access per task. Distinguish sponsored entries from editorial selections. Follow the original-source link when available.
+Inspora's [information page](https://www.inspora.design/info) describes its coverage, attribution and paid placements. Its [terms](https://www.inspora.design/terms) describe its archive and ownership. Ordinary web retrieval was inconsistent on 30 November 2026, but the visual access route below was tested successfully on the same date. No public API was established.
+
+## Inspora visual access: tested route
+
+1. Open the public website catalogue with Firecrawl using normal access (rendered HTML, optionally markdown). A fresh fetch returned HTTP 200 and 55 titled reference cards. Use only a small relevant sample. The catalogue markdown may show the small project icon rather than the actual website preview; do not treat its image list as design screenshots.
+2. Match project title, creator and public detail path in the rendered card. At the time of testing these appeared as data-feed-post-title, data-feed-creator-name and data-feed-post-pathname. Use the discovered path, not a guessed slug. A normal browser can also open the card.
+3. Open the selected public detail page. Find its own displayed video poster or reference image, not an unrelated thumbnail elsewhere in the feed. Check that the title and media label match the requested work. If the poster is absent, capture the rendered public page instead.
+4. Use a permitted image-capable browser or image-reading tool to inspect the actual public poster pixels. Desktop Commander's read_file with isUrl=true successfully returned a viewable WebP image from a published poster URL. Read only selected public references. Do not download recordings marked nodownload, enumerate storage, bypass access restrictions, or retain media in the project repository.
+5. Record the archive detail URL and creator, what is visible, which part is a hypothesis, and a transferable principle. A poster is one static frame, not proof of animation, responsiveness, accessibility or usability. Follow the original creator link for deeper inspection where available. Recheck this procedure when the site's markup changes.
+
+### Verified static reference smoke test (30 November 2026)
+
+- [Cassette](https://www.inspora.design/websites?website=cassette), Highly Necessary: inspected the actual poster showing enormous yellow lettering on a nearly black canvas and small city labels along the top. Principle: a strong typographic signature with restrained supporting information. Do not copy its wordmark or palette.
+- [Superlist](https://www.inspora.design/websites?website=superlist), Unseen Studio: inspected the poster showing white centered headline text, a vivid red field, dark physical office objects and a compact top navigation. Principle: subject-specific objects can express identity; do not import a marketing hero into an everyday task screen.
+- [Grids](https://www.inspora.design/websites?website=frids), obys: inspected the poster showing a monochrome composition, visible grid rules, small navigation and controls, large cropped typography and a tilted square. Principle: visible alignment and a clear structural system can carry visual identity. Avoid cropped text where information must be readable.
+
+All three were actual visually inspected static poster frames, not operated original sites or watched motion recordings. The route used normal public access; Firecrawl returned a screenshot link but screenshot pixels could not be inspected through the ordinary web tool. Do not store connector account IDs, signed screenshot URLs or copyrighted media. If tools are unavailable, fall back to normal browser or supplied images, then explicitly report any remaining visual gap. Recheck actual access per task. Distinguish sponsored entries from editorial selections. Follow the original-source link when available.
 
 ## Access ladder
 
