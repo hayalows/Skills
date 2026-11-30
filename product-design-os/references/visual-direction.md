@@ -15,6 +15,8 @@ Those words are not a direction. A direction is a small set of decisions you can
 
 Never restyle an approved brand because a different look seems nicer.
 
+When the visual problem is unresolved, use [visual research](visual-research.md) to investigate references before committing to a direction. Keep the existing brand and user-task constraints authoritative.
+
 ## 2. Match loudness to the surface
 
 Different surfaces need different amounts of personality.
