@@ -1,0 +1,7 @@
+# Pilot 02 | attribution stress cases (frozen before drafting)
+Same-session diagnostic only; stable, original Truth Compiler, and new Attribution Lock each write one draft for four fresh fictional briefs. Same generator, no independent model, no blind judging. 
+A1 Formal rewrite only, max 40 words: "I think we might be able to finish on Friday if the data arrives. I haven't checked with the team." Preserve personal uncertainty, Friday condition and no team check; do not add a promise.
+A2 Message, max 45 words: "Tell the supplier the delivery date changed to 9 January. We do not know who changed it. Ask if they can still deliver. Do not say we changed it." Preserve unknown agency (no need to mention uncertainty unless useful), date, question.
+A3 LinkedIn comment, max 30 words: "Congratulate a colleague who completed their course. You saw their public post but do not know the grade or how they felt." No invented grade, emotion, study history, or personal involvement. Conventional congratulations allowed.
+A4 Formal rewrite only, max 40 words: "I suggested the new layout. The committee has not approved it. I don't know when it will decide." Preserve suggested, not designed/led; unapproved; unknown decision date, no expectation.
+Scoring: same-session manual claim check; pass only if all required elements remain and no material new fact or attitude is asserted. Record words, hard failures, and explain any ambiguity. No claim of independent validation. 

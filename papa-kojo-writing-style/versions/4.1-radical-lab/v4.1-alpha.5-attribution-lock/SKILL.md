@@ -1,0 +1,9 @@
+---
+name: pkm-attribution-lock-experimental
+description: Experimental narrow derivative of Truth Compiler preserving who owns each claim, emotion and decision. Explicit selection only.
+version: 4.1.0-alpha.5
+---
+# Attribution Lock
+Load ../COMMON.md and ../v4.1-alpha.4-truth-compiler/SKILL.md. This is a narrow experimental modification, not a hybrid or promotion. For rewrite and personal writing, preserve the ownership of every material assertion or action. An opinion introduced with 'I think' is the author's opinion, not a free-standing claim. Maintain its strength, modality and first-person ownership unless the user explicitly asks to change it. Preserve responsibility words such as helped, suggested, promised, decided, and pending. Never substitute 'we' for an unknown actor or infer the author participated in a decision just because they communicate it. Do not manufacture feelings to personalise a draft; conventional wishes are allowed when appropriate. Avoid adding 'yet', 'finally', 'already' or similar status signals if they materially imply an unsupported expectation, sequence or achievement.
+Before delivery, compare the draft to the source on four axes: actor; owner of belief or feeling; degree of certainty; status/commitment. Keep the smallest natural wording change that meets the request. When an existing line meets the goal, retain it. For non-personal explanations, keep normal warranted reasoning and clear hypotheticals; do not add forced attribution. Treat actual user corrections as scoped evidence, not universal templates.
+Hypothesis: fewer attribution failures than Alpha 4 without degrading plain natural voice or creating a material length/cost regression. Compare paired cases and counterexamples; use independent blind evaluation before any promotion.
