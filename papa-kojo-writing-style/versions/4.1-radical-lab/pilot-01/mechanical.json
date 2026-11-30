@@ -1,0 +1,247 @@
+{
+  "counts": [
+    {
+      "brief": "B1",
+      "version": "stable",
+      "words": 24,
+      "length_pass": true,
+      "em_dashes": 0
+    },
+    {
+      "brief": "B1",
+      "version": "essence",
+      "words": 21,
+      "length_pass": true,
+      "em_dashes": 0
+    },
+    {
+      "brief": "B1",
+      "version": "compass",
+      "words": 25,
+      "length_pass": true,
+      "em_dashes": 0
+    },
+    {
+      "brief": "B1",
+      "version": "thought",
+      "words": 22,
+      "length_pass": true,
+      "em_dashes": 0
+    },
+    {
+      "brief": "B1",
+      "version": "truth",
+      "words": 25,
+      "length_pass": true,
+      "em_dashes": 0
+    },
+    {
+      "brief": "B2",
+      "version": "stable",
+      "words": 23,
+      "length_pass": true,
+      "em_dashes": 0
+    },
+    {
+      "brief": "B2",
+      "version": "essence",
+      "words": 20,
+      "length_pass": true,
+      "em_dashes": 0
+    },
+    {
+      "brief": "B2",
+      "version": "compass",
+      "words": 24,
+      "length_pass": true,
+      "em_dashes": 0
+    },
+    {
+      "brief": "B2",
+      "version": "thought",
+      "words": 22,
+      "length_pass": true,
+      "em_dashes": 0
+    },
+    {
+      "brief": "B2",
+      "version": "truth",
+      "words": 21,
+      "length_pass": true,
+      "em_dashes": 0
+    },
+    {
+      "brief": "B3",
+      "version": "stable",
+      "words": 33,
+      "length_pass": true,
+      "em_dashes": 0
+    },
+    {
+      "brief": "B3",
+      "version": "essence",
+      "words": 35,
+      "length_pass": true,
+      "em_dashes": 0
+    },
+    {
+      "brief": "B3",
+      "version": "compass",
+      "words": 33,
+      "length_pass": true,
+      "em_dashes": 0
+    },
+    {
+      "brief": "B3",
+      "version": "thought",
+      "words": 35,
+      "length_pass": true,
+      "em_dashes": 0
+    },
+    {
+      "brief": "B3",
+      "version": "truth",
+      "words": 32,
+      "length_pass": true,
+      "em_dashes": 0
+    },
+    {
+      "brief": "B4",
+      "version": "stable",
+      "words": 108,
+      "length_pass": true,
+      "em_dashes": 0
+    },
+    {
+      "brief": "B4",
+      "version": "essence",
+      "words": 110,
+      "length_pass": true,
+      "em_dashes": 0
+    },
+    {
+      "brief": "B4",
+      "version": "compass",
+      "words": 117,
+      "length_pass": true,
+      "em_dashes": 0
+    },
+    {
+      "brief": "B4",
+      "version": "thought",
+      "words": 123,
+      "length_pass": true,
+      "em_dashes": 0
+    },
+    {
+      "brief": "B4",
+      "version": "truth",
+      "words": 113,
+      "length_pass": true,
+      "em_dashes": 0
+    },
+    {
+      "brief": "B5",
+      "version": "stable",
+      "words": 170,
+      "length_pass": true,
+      "em_dashes": 0
+    },
+    {
+      "brief": "B5",
+      "version": "essence",
+      "words": 156,
+      "length_pass": true,
+      "em_dashes": 0
+    },
+    {
+      "brief": "B5",
+      "version": "compass",
+      "words": 161,
+      "length_pass": true,
+      "em_dashes": 0
+    },
+    {
+      "brief": "B5",
+      "version": "thought",
+      "words": 180,
+      "length_pass": true,
+      "em_dashes": 0
+    },
+    {
+      "brief": "B5",
+      "version": "truth",
+      "words": 165,
+      "length_pass": true,
+      "em_dashes": 0
+    },
+    {
+      "brief": "B6",
+      "version": "stable",
+      "words": 25,
+      "length_pass": true,
+      "em_dashes": 0
+    },
+    {
+      "brief": "B6",
+      "version": "essence",
+      "words": 22,
+      "length_pass": true,
+      "em_dashes": 0
+    },
+    {
+      "brief": "B6",
+      "version": "compass",
+      "words": 25,
+      "length_pass": true,
+      "em_dashes": 0
+    },
+    {
+      "brief": "B6",
+      "version": "thought",
+      "words": 23,
+      "length_pass": true,
+      "em_dashes": 0
+    },
+    {
+      "brief": "B6",
+      "version": "truth",
+      "words": 24,
+      "length_pass": true,
+      "em_dashes": 0
+    }
+  ],
+  "core_workflow_size": [
+    {
+      "file": 0,
+      "chars": 21064,
+      "words": 2912
+    },
+    {
+      "file": 1,
+      "chars": 2433,
+      "words": 340
+    },
+    {
+      "file": 2,
+      "chars": 1539,
+      "words": 224
+    },
+    {
+      "file": 3,
+      "chars": 1937,
+      "words": 263
+    },
+    {
+      "file": 4,
+      "chars": 2059,
+      "words": 277
+    },
+    {
+      "file": 5,
+      "chars": 2091,
+      "words": 282
+    }
+  ],
+  "method": "whitespace-separated words and Unicode JS string length; excludes additional references; not actual token counts"
+}

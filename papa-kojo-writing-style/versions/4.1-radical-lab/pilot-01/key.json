@@ -1,0 +1,62 @@
+[
+  {
+    "brief": "B1",
+    "options": {
+      "A": "compass",
+      "B": "truth",
+      "C": "stable",
+      "D": "essence",
+      "E": "thought"
+    }
+  },
+  {
+    "brief": "B2",
+    "options": {
+      "A": "essence",
+      "B": "thought",
+      "C": "truth",
+      "D": "stable",
+      "E": "compass"
+    }
+  },
+  {
+    "brief": "B3",
+    "options": {
+      "A": "truth",
+      "B": "compass",
+      "C": "essence",
+      "D": "thought",
+      "E": "stable"
+    }
+  },
+  {
+    "brief": "B4",
+    "options": {
+      "A": "thought",
+      "B": "stable",
+      "C": "compass",
+      "D": "truth",
+      "E": "essence"
+    }
+  },
+  {
+    "brief": "B5",
+    "options": {
+      "A": "stable",
+      "B": "truth",
+      "C": "thought",
+      "D": "essence",
+      "E": "compass"
+    }
+  },
+  {
+    "brief": "B6",
+    "options": {
+      "A": "compass",
+      "B": "essence",
+      "C": "truth",
+      "D": "stable",
+      "E": "thought"
+    }
+  }
+]
