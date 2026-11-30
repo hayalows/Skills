@@ -35,6 +35,7 @@ Run `npm test` for every check and `npm run build` for the public directory and 
 - `personal-craft/`
 - `premium-editorial-report-pdf/`
 - `product-design-os/`
+- [Visual Intelligence](visual-intelligence/SKILL.md) — Research visual references, synthesize original directions and record testable design lessons; optional support for Product Design OS.
 - `security-audit/` (Cloudflare, MIT licensed)
 - `ui-ux-craft/`
 - `website-ux-audit/`
