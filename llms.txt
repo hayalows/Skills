@@ -42,6 +42,7 @@ Read a skill entrypoint first, then only the references it points to for the tas
 - [thoughtful-cold-email](https://raw.githubusercontent.com/hayalows/Skills/main/thoughtful-cold-email/SKILL.md): Research, plan, write, critique, personalize, and improve honest cold emails and outreach sequences for sales, freelance services, partnerships, jobs, media, research, introductions, and other goals.
 - [ui-ux-craft](https://raw.githubusercontent.com/hayalows/Skills/main/ui-ux-craft/SKILL.md): Evidence-weighted UI and UX craft for designing, reviewing, or rebuilding digital products.
 - [vercel-deployment-steward](https://raw.githubusercontent.com/hayalows/Skills/main/vercel-deployment-steward/SKILL.md): Use before releasing, pushing, previewing, or debugging Vercel projects.
+- [visual-intelligence](https://raw.githubusercontent.com/hayalows/Skills/main/visual-intelligence/SKILL.md): Research and synthesize traceable visual references into original, task-specific creative directions; optional support for Product Design OS.
 - [website-ux-audit](https://raw.githubusercontent.com/hayalows/Skills/main/website-ux-audit/SKILL.md): Audit a live website, prototype, or code-backed web experience for task success, clarity, accessibility, responsive behaviour, performance, trust, and end-to-end user flow.
 
 ## Optional
