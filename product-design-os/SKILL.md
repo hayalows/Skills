@@ -98,6 +98,8 @@ Reference: `references/interface-craft.md` for layout, grids, spacing, type, col
 
 Skip this step when a brand or design system already exists: use it.
 
+When a meaningful visual question remains unresolved, use `references/visual-research.md` before setting the six dials. It includes Inspora, original-source inspection, permitted fallbacks and evidence boundaries. For substantial research, the optional Visual Intelligence skill can supply a source ledger and competing directions without replacing this skill's usability and verification gates.
+
 Otherwise decide on purpose, in this order: how loud the surface should be (a tool used for hours is quiet, a landing page can be loud), what belongs to the subject's own world, three words for the feeling, and one signature element. Then set six dials: type voice, colour, density, shape, imagery and motion. Record them as tokens. Start from `assets/tokens.css` and change the values.
 
 Check the direction against one question: would this exact look have come out for a different product? If yes, it is a default, not a choice.
