@@ -1,0 +1,4 @@
+interface:
+  display_name: "Form & Signal"
+  short_description: "Poster art direction and a 100-layout atlas"
+  default_prompt: "Use $form-and-signal to explore three poster concepts, render the strongest one, and explain the design choices."

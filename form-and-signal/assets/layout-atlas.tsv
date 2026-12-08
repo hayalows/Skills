@@ -1,0 +1,101 @@
+family	name	boxes	use	watch
+Axis	Quiet stack	H:14,17,72,17;I:33,39,34,24;S:20,68,60,8;A:34,83,32,7	A single announcement with a calm, stable rhythm.	Center optical mass and compare the enclosed spaces on both sides.
+Axis	Icon over title	I:29,13,42,41;H:10,60,80,14;S:23,77,54,7;A:35,88,30,5	A clear object can introduce a subject before words.	An ambiguous symbol needs an earlier category cue.
+Axis	Title as pediment	H:8,10,84,14;I:14,29,72,45;S:14,78,45,7;A:63,78,23,7	Give a strong title authority above a wide illustration.	The header should read as one unit across its width.
+Axis	Equatorial band	I:27,13,46,27;H:3,44,94,15;S:22,67,56,8;A:33,83,34,7	Let a single horizontal phrase bisect a tall field.	Keep the lower half visually connected to the band.
+Axis	Stacked concentric	I:14,14,72,58;P:22,22,56,42;H:30,39,40,12;S:17,78,66,7;A:35,89,30,5	A repeated shape can gather attention toward a core.	Keep the central words out of patterned edges.
+Axis	Monumental word	H:8,24,84,43;S:22,15,56,6;P:24,72,52,7;A:34,85,32,7	One short word can carry the premise at street or feed scale.	Long words may need a different silhouette.
+Axis	Bottom-lit center	I:19,12,62,51;H:9,63,82,18;A:31,86,38,7	A top visual leads into a large title near the base.	Check cropping from below on every destination.
+Axis	Top and tail	H:12,10,76,17;I:44,38,12,19;S:15,74,70,8;A:29,85,42,8	Use the empty middle as a deliberate pause.	The small motif must earn the pause.
+Axis	Double axis	I:15,18,25,33;I:60,18,25,33;H:14,57,72,14;A:32,83,36,7	Two equally weighted subjects share one message.	Similar images can accidentally suggest a before-and-after.
+Axis	Label inside a field	I:6,8,88,81;H:29,30,42,15;S:27,51,46,8;A:31,68,38,7	A plain central panel sits inside a textured field.	Measure legibility on the actual panel background.
+Offset	Left editorial spine	H:9,17,56,25;I:51,32,43,43;P:9,57,30,13;A:9,81,37,8	Lead with copy while an image carries right-hand weight.	Protect the spine when the title wraps.
+Offset	Right anchor	I:5,15,54,60;H:61,39,30,18;S:61,61,29,9;A:61,79,30,7	Give image-first context with a right-hand reading rail.	Keep copy short and left-align it within the rail.
+Offset	Upper corner onset	H:8,10,60,16;I:39,36,54,41;S:8,62,26,13;A:8,83,36,8	Let a headline begin early and a later image answer it.	Check that the middle gap feels intentional at feed size.
+Offset	Lower corner weight	I:55,10,37,28;H:8,48,72,22;S:10,75,46,8;A:10,87,39,7	Reserve the upper area for a clue and land the full message low.	A wide crop can remove the intended payoff.
+Offset	Margin interruption	I:0,11,56,76;H:43,25,49,18;S:57,52,34,11;A:57,77,33,8	An off-frame object gives scale while the title crosses inward.	Keep recognisable object features inside the cut.
+Offset	Floating caption	I:17,11,72,62;S:8,51,26,12;H:20,77,66,10;A:20,90,34,5	A margin note adds a useful detail to a dominant image.	A caption stranded in space can lose its referent.
+Offset	Staggered triplet	H:9,12,73,16;I:20,34,69,35;A:34,77,54,9	Three masses step across a tall area with a single reading direction.	Too many sublines erase the step pattern.
+Offset	Tall sidebar	I:7,11,55,77;H:66,16,25,26;P:66,55,26,12;A:66,77,26,10	Give a narrow column to details alongside a strong tall image.	Break long place names before reducing type.
+Offset	Two alignment rails	H:13,15,73,17;I:29,38,63,36;S:13,77,39,8;A:58,77,28,8	Use two steady axes to support an asymmetrical mass.	A third near-alignment makes the rails look accidental.
+Offset	Quiet witness	I:64,38,21,17;H:10,24,51,22;P:10,55,62,10;A:10,76,39,7	A small object provides credible evidence beside generous copy.	Scale the witness for recognition at thumbnail size.
+Image	Full-bleed subject	I:0,0,100,100;H:8,12,78,19;S:8,73,56,8;A:8,87,36,7	A hero photo has clean space ready for type.	Measure text over the image at each affected position.
+Image	Window in paper	I:10,23,80,45;H:10,8,81,12;S:10,72,79,9;A:10,87,31,7	A frame gives the photo a clean edge and copy an independent ground.	A weak crop will read like a template.
+Image	Overscale close-up	I:0,16,84,70;H:49,8,46,19;S:67,64,26,13;A:67,87,26,7	Make one useful product detail disproportionately large.	Keep enough cues to identify the product.
+Image	Portrait and kicker	I:23,9,57,63;H:6,61,87,18;S:10,83,49,7;A:64,83,27,7	Let a face establish the subject and a broad title name the event.	Keep letters and face features from colliding.
+Image	Small figure, big setting	I:0,12,100,58;P:66,39,13,22;H:8,73,78,12;A:8,89,37,5	Scale a figure against a setting to convey distance or stakes.	The viewer should still find the figure quickly.
+Image	Cutout on flat ink	I:17,19,71,55;H:10,8,80,17;S:10,78,75,7;A:10,88,33,6	A clean silhouette gives a product or person one decisive shape.	Inspect hairs, fingers, and other demanding mask edges.
+Image	Bookended photo	I:0,26,100,42;H:8,9,83,14;P:8,73,46,12;A:61,77,31,8	Use an edge-to-edge image between a headline and supporting matter.	Check that the bookends read as a single story.
+Image	Image strip	I:0,36,100,25;H:8,12,83,18;S:9,66,72,12;A:9,87,33,6	A narrow crop can show a panoramic clue or material texture.	Keep distinctive details out of the strip’s clipping edge.
+Image	Subject in a portal	I:26,18,62,56;H:7,9,70,19;S:9,79,61,8;A:62,89,30,5	The image’s edge can echo a concept such as entry or focus.	Use a meaningful outline and avoid decorative masks by default.
+Image	Horizontal triptych	I:7,31,27,37;I:37,31,27,37;I:67,31,26,37;H:8,10,83,14;A:8,83,40,8	Show three views with a shared frame, background or subject.	Preserve differences in subject even at small size.
+Relation	62/38 side split	I:0,0,62,100;H:66,18,29,25;S:66,52,28,11;A:66,79,28,9	Let an image fill the larger field while copy sits beside it.	Compare 60/40, 62/38 and reversed weight with real copy.
+Relation	Two equal halves	I:0,12,50,59;P:50,12,50,59;H:9,74,82,12;A:32,90,36,6	Support an honest visual comparison with aligned subjects.	Avoid implying equality of scale if crops use different magnification.
+Relation	Horizon split	I:0,0,100,56;H:9,61,82,14;S:9,78,52,8;A:66,78,26,8	Give the message its own horizontal field.	Place the division with content, then test alternate heights.
+Relation	Offset diptych	I:8,19,39,52;P:52,29,39,39;H:8,76,83,10;A:8,90,34,6	Let two related images show an inference without a rigid seam.	Use overlap or shared colour only when the pairing needs help.
+Relation	Intersecting fields	I:5,15,56,55;P:39,35,55,44;H:8,7,84,12;A:57,84,32,8	Show category overlap, collaboration or a crossing.	Keep both sets legible in the shared zone.
+Relation	Tall versus wide	I:8,18,34,60;P:48,30,44,28;H:48,65,44,13;A:48,85,44,7	Pair a full subject view with one close detail.	Signal they are the same object if the crops obscure that.
+Relation	Shared horizon	I:7,23,37,44;P:55,34,38,33;H:8,72,83,12;A:60,89,32,6	Balance different shapes by aligning their bases.	Calibrate apparent weight separately from physical area.
+Relation	Two mirrored cues	I:10,23,27,43;P:63,23,27,43;H:29,36,42,17;A:31,86,38,7	Place two cues in dialogue around a key phrase.	Center text can become unreadable if both cues converge too tightly.
+Relation	Before over after	I:9,17,63,25;P:27,48,63,25;H:9,6,82,9;A:52,85,38,8	Represent an ordered change on a narrow canvas.	Identify the states explicitly and match object scale.
+Relation	Translation seam	I:0,0,100,45;H:9,47,82,15;P:8,65,82,12;A:8,86,32,7	Use the seam to move between visual analogy and literal explanation.	The relationship should survive if the image is unfamiliar.
+Depth	Foreground cutout	I:17,16,73,60;H:7,26,85,27;S:10,85,80,7	An overlap can imply size and depth with few elements.	Protect distinctive letterforms behind the cutout.
+Depth	Headline through object	I:18,14,64,65;H:6,41,88,17;A:25,86,50,7	Use one transparent, knocked-out or occluded word as a device.	Test the exact letter that the object covers.
+Depth	Paper insertion	I:9,12,75,70;P:31,42,60,40;H:36,48,49,17;A:36,72,35,6	A label can share a physical metaphor with the subject.	Use an inset only if it changes how the image is read.
+Depth	Shadow as direction	I:8,21,42,39;P:42,42,42,31;H:10,8,78,13;A:56,85,34,7	An illustrated shadow can guide attention and imply light or time.	Let the shadow lead toward real content.
+Depth	Peel reveal	I:0,7,100,82;P:57,35,38,27;H:53,41,36,12;A:9,88,36,7	Reveal a second material or message beneath the first.	Make the reveal readable without relying on a novelty transition.
+Depth	Three-plane collage	I:0,13,96,64;P:10,27,46,41;I:49,42,47,35;H:7,7,79,17;A:7,87,33,7	Three layers create one scene with clear foreground and background.	Save the highest scale or contrast for the layer with the idea.
+Depth	Occluded repeat	H:8,12,85,19;S:8,34,84,18;S:8,55,84,18;I:39,31,52,50;A:8,87,35,6	Repetition preserves meaning while one version is disrupted.	Include at least one complete readable instance.
+Depth	Object crossing frame	I:19,18,66,63;P:5,28,90,47;H:9,8,79,13;A:62,87,30,7	Break a border where the subject appears to come forward.	A broken edge should follow the object’s shape.
+Depth	Inset magnification	I:8,15,63,66;P:59,49,34,28;H:9,5,79,10;A:9,88,43,6	Highlight information hidden at normal image scale.	Make the inset’s point of origin unambiguous.
+Depth	One interrupted baseline	H:6,30,88,23;I:42,24,19,55;S:8,68,27,13;A:64,78,27,8	A single visual can alter one word in a very plain field.	The altered word should read aloud without coaching.
+Motion	Rising diagonal	H:8,56,46,19;I:44,24,49,36;P:72,10,20,13;A:8,83,39,7	Angle the masses for lift, acceleration or escalation.	Keep metadata horizontal when fast retrieval matters.
+Motion	Falling diagonal	H:10,10,59,16;I:28,30,57,35;P:64,68,28,11;A:64,85,28,7	Connect a cause at top left with its consequence down right.	Use one slant family to avoid arbitrary rotation.
+Motion	Radial burst	I:8,10,84,74;H:26,28,48,20;P:61,57,24,14;A:12,86,34,7	Use outward lines when expansion or impact is the idea.	Leave a quiet route to the small copy.
+Motion	Inward funnel	I:4,16,92,43;H:23,57,54,18;A:35,85,30,7	Narrow a large field toward a message or single choice.	Avoid pointing some lines away from the thing that matters.
+Motion	Wave across columns	H:8,10,78,15;I:0,30,34,29;I:33,43,34,29;I:66,28,34,29;A:8,86,37,7	A recurring shape gives a musical or cyclical brief its own rhythm.	Use a stable edge for details so wave motion stays legible.
+Motion	Zigzag sequence	H:8,8,82,14;P:9,29,39,15;P:52,47,39,15;P:9,65,39,15;A:52,85,39,7	Use alternating tiles for steps only when order is explicit.	Add short step labels when direction can be misunderstood.
+Motion	Spiral of scale	I:11,16,35,38;P:49,23,29,25;P:55,53,23,18;H:13,60,41,16;A:13,84,39,7	Repeated items of decreasing scale suggest depth or progression.	Avoid implying the golden ratio by visual resemblance alone.
+Motion	Echo trail	I:20,18,55,35;P:28,30,55,35;P:37,42,55,35;H:8,5,80,12;A:8,87,34,7	Introduce time, motion or multiplicity with successive echoes.	Give one clear outline priority over the ghosts.
+Motion	Parallel slats	H:8,8,86,18;I:5,33,20,39;I:28,29,20,39;I:51,33,20,39;I:74,29,20,39;A:8,86,39,7	Set a fast cadence from parallel narrow modules.	Check that the rhythm survives compression.
+Motion	Converging edges	I:0,13,41,58;P:65,25,35,52;H:24,43,53,17;A:31,88,38,6	Borrow perspective to aim attention across a wide gap.	Keep strong diagonals clear of letters at their meeting point.
+Type	Headline as image	H:7,18,86,62;S:8,8,66,6;A:8,87,35,7	Shape the title itself around the concept.	A copy substitution should preserve the concept or trigger a redesign.
+Type	Dense wood-type field	H:8,12,80,24;S:10,39,83,12;S:7,54,85,16;I:59,37,33,41;A:10,86,80,7	Mix widths and scales to make a live or street-level voice.	Find one point of entry before adding more widths.
+Type	Two-register typography	H:10,14,81,39;S:10,60,42,9;P:10,72,57,9;A:71,77,20,11	Separate expression from reading through two type behaviours.	Check that support can carry specifics without display effects.
+Type	Single-word refrain	H:8,11,83,17;H:8,29,83,17;H:8,47,83,17;P:12,71,75,9;A:12,87,33,6	Echo a short word whose meaning grows with repetition.	Keep the persuasion line visually different from the refrain.
+Type	Opener and punch line	H:8,12,78,12;I:43,29,44,30;H:10,62,81,18;A:10,87,40,7	Stage a turn with a first line and a delayed second line.	A very large punch line can spoil the intended order.
+Type	Typeset interruption	H:8,15,85,18;P:17,40,51,16;H:8,60,85,18;A:8,87,37,7	Put one marked aside or factual interruption inside a recurring line.	The interruption should change the meaning enough to warrant the gap.
+Type	Column of short words	H:9,14,43,61;I:58,23,34,46;A:11,86,76,7	Fit a short list through vertical rhythm and two stable edges.	A tall stack can feel like a list even when copy is a sentence.
+Type	Baseline ladder	H:7,17,70,15;H:17,34,75,15;H:27,51,66,15;S:38,70,53,8;A:8,88,35,6	Indent successive lines to imply climbing, intensifying or stepping.	Keep the line order evident under an alternate crop.
+Type	Quiet type-only	H:11,17,77,21;P:11,47,66,14;S:11,67,57,10;A:11,86,42,7	A strong claim and careful spacing can carry a poster without art.	Remove the styling and check if the message still holds.
+Type	Figure inside a letter	H:8,13,84,60;I:41,29,37,31;S:9,77,82,7;A:9,89,37,6	Use a large counter or aperture as image space.	Keep enough of the glyph edge to read the word.
+Grid	Two-by-two	H:7,8,85,14;P:8,28,39,22;P:53,28,39,22;P:8,54,39,22;P:53,54,39,22;A:8,87,35,6	Four equally important items fit one scan pattern.	Equal tiles imply equal importance.
+Grid	Hero plus three chips	I:7,21,86,32;H:7,7,85,11;P:7,59,26,19;P:37,59,26,19;P:67,59,26,19;A:7,87,38,6	An overview can be supported by three concrete pieces.	Keep chips shorter than the hero’s argument.
+Grid	Filmic contact sheet	H:7,9,86,13;I:7,28,40,19;I:53,28,40,19;I:7,51,40,19;I:53,51,40,19;A:53,86,39,8	A repeated image size evokes a sequence or screening series.	Align labels with actual images.
+Grid	Index and item	H:7,9,85,12;S:7,26,19,51;I:32,26,60,44;A:32,84,46,8	A slim index or schedule can guide a single detailed visual.	Make index entries large enough to read at intended size.
+Grid	Dominant spanning tile	H:7,8,85,12;I:7,25,54,51;P:65,25,28,23;P:65,52,28,24;A:7,85,39,7	Show primary and secondary evidence side by side in different areas.	A supporting tile should never draw more attention than the main one.
+Grid	Staggered masonry	H:8,7,83,13;I:8,25,39,32;P:52,25,40,19;P:52,48,40,30;P:8,61,39,17;A:8,87,35,7	Asymmetric tiles keep asset ratios without arbitrary crops.	Preserve a clear order with repeatable column widths.
+Grid	Calendar ladder	H:8,7,83,13;P:8,25,19,16;S:31,25,62,16;P:8,45,19,16;S:31,45,62,16;P:8,65,19,16;S:31,65,62,16;A:8,87,35,7	A short schedule reads through pairs of aligned time and event.	Check numbers and times are distinguishable without colour.
+Grid	Horizontal ledger	H:7,8,86,14;P:7,28,86,11;P:7,42,86,11;P:7,56,86,11;S:7,69,62,8;A:60,85,32,8	Repeat rows for comparable offers or evidence.	Include buying terms where they belong on each row.
+Grid	One missing module	H:7,8,85,14;I:7,27,24,22;I:38,27,24,22;I:69,27,24,22;I:7,53,24,22;P:69,53,24,22;A:7,87,39,7	Use a gap to make absence the idea within a familiar repeat.	An unexplained vacant cell may look like a missing asset.
+Grid	Modular mosaic	H:7,7,86,12;I:7,25,57,49;P:68,25,25,14;P:68,43,25,14;P:68,61,25,13;S:7,78,48,8;A:59,86,33,7	A consistent unit holds dissimilar media and text lengths.	Keep one gutter width unless a group separation needs a different one.
+Proof	One decisive number	H:8,10,83,15;P:8,30,84,30;S:8,66,77,11;A:8,87,37,6	A measured number can carry a specific advertised claim.	Show the unit, denominator or time period beside the number.
+Proof	Fact as title	H:8,13,84,27;I:36,43,55,28;P:8,47,23,15;A:8,85,40,7	Lead with the best verifiable fact and support it with a concrete visual.	If the fact is unfamiliar, translate what it means.
+Proof	Demonstration panel	H:9,9,83,15;I:8,30,83,39;P:9,73,83,8;A:9,88,40,6	A photograph or diagram demonstrates the mechanism.	Keep the evidence near its label.
+Proof	Feature callouts	H:8,7,83,13;I:25,24,52,46;P:4,36,22,11;P:75,55,22,10;A:10,87,50,6	Explain a few material details around a product.	Use precise leader endpoints and plain labels.
+Proof	Offer and terms	H:8,9,78,14;P:8,33,84,23;S:8,62,81,16;A:61,84,31,8	Place price or access condition next to the benefits.	Keep critical terms readable in the exported artwork.
+Proof	Quotation with attribution	H:9,23,81,31;P:9,60,58,11;I:72,58,19,17;A:9,86,37,7	An attributed quote can support a publication or exhibition.	Check permission, accuracy and context before using it.
+Proof	Map and arrival	H:7,9,85,14;I:7,29,84,40;P:7,73,51,10;A:66,85,27,8	A location-led notice can explain where to enter.	Use a written address or other accessible alternative.
+Proof	Artifact plus label	I:22,12,56,51;H:8,68,84,12;P:8,84,50,9;A:65,85,28,8	An object carries proof and a short label makes it interpretable.	Keep identification where the gaze lands after the artifact.
+Proof	Receipt layout	H:10,10,80,16;P:12,31,76,35;S:12,71,53,9;A:12,86,41,7	A receipt-like list can give costs, ingredients or tangible details.	Keep numbers straightforward and terms beside totals.
+Proof	Chart with finding	H:8,9,84,18;I:8,31,84,43;P:8,77,54,10;A:68,88,24,6	A small chart can back a single visual assertion.	Preserve axes and units and label the source.
+Series	Fixed anchor, changing hero	H:8,8,85,16;I:12,30,77,43;A:8,86,42,8	Build recognition by holding a title position and changing the image.	Stress-test the least cooperative hero asset.
+Series	Fixed strip, rotating cast	I:0,0,100,72;S:0,73,100,27;H:7,77,64,12;A:74,84,20,9	A rotating person or product fits one recurring information strip.	Keep room for the longest subject name.
+Series	Phase sequence	H:8,9,84,15;P:8,33,24,30;P:38,33,24,30;P:68,33,24,30;A:8,86,39,7	Use three stages inside one panel or as a shared sequence across frames.	Every frame needs its identity and context if viewed alone.
+Series	Change one colour	I:12,22,77,50;H:8,8,84,13;S:8,77,63,8;A:8,88,40,6	Colour can distinguish an edition while one arrangement repeats.	Include an edition name for people who cannot distinguish the hues.
+Series	One label per variant	I:8,12,84,56;H:9,72,59,13;P:74,71,18,16;A:9,89,40,6	A consistent secondary mark identifies a programme, issue or flavour.	Keep the label visible when an item is shared on its own.
+Series	Reflow rail	H:8,10,84,16;I:31,29,61,44;S:8,30,18,40;A:8,83,40,8	A stable information rail can move below the hero on narrower crops.	Reflow type and image independently.
+Series	Anchor by subtraction	I:7,17,86,58;P:8,49,20,15;H:8,8,62,12;A:8,85,40,7	Use a recurring blank or missing part as the series signature.	Place enough sensory or factual context in each issue to explain the gap.
+Series	Portable corner mark	P:79,8,13,11;H:8,19,69,16;I:8,38,84,36;A:8,87,46,7	A small brand signature leaves room for variable stories.	Verify the mark’s silhouette at actual display size.
+Series	Shared cutline	H:8,10,84,15;I:0,29,100,44;P:12,68,76,11;A:12,87,33,7	A common crop or overlap rule holds disparate photos together.	Reposition the rule when a strict cut hides intent.
+Series	Paired cover and detail	I:7,20,51,54;H:8,8,83,11;P:65,20,27,40;S:65,63,27,11;A:65,83,27,9	Plan a cover and follow-up as related yet independently readable frames.	The first frame should carry a useful idea on its own.
