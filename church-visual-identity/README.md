@@ -1,0 +1,7 @@
+# Church Visual Identity Skill v1.0
+
+Install by placing the folder `church-visual-identity` in your agent's skill directory, if your agent supports SKILL.md folders. Or attach the ZIP / SKILL.md to an assistant and ask it to apply the skill and read its references. This package is an independent, nonofficial reference for local Church communications. It has not been reviewed or endorsed by the Church.
+
+Start with SKILL.md. The asset registry links public resources and records inaccessible controlled assets; it does not contain the protected masters or fonts. See example and test cases. `python scripts/make_poster.py --help` generates a simple editable typographic starter without institutional trademarks. It is not an official Church poster. It demonstrates one local draft workflow and is not a substitute for a designer's judgment.
+
+Research notes: GVSG v1.1 was retrieved as 113 pages of text using the secondary Firecrawl connection. The public current guide sections and January 2026 local-leader guide were reviewed; the latter's selected pages were visually inspected. GVSG screenshot service failed and the passalong binary downloads could not be verified. The specific original brand-guide announcement letter was not located. Exact palette CMYK/HEX values were not verified; only source chart links are indexed. No private asset portal was accessed. No asset ownership or Church approval is implied. The editable SVG example is included; regenerate a PNG locally with an SVG renderer (for example, Inkscape).

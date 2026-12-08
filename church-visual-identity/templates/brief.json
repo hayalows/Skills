@@ -1,0 +1,15 @@
+{
+  "authority": "local-unit-draft",
+  "organizer": null,
+  "audience": "members and neighbors",
+  "objective": "",
+  "gospel_message": "",
+  "action": "",
+  "campaign": {"name": "", "year": null, "region": "", "verified_source": ""},
+  "language": "en-GH",
+  "event": {"title": "", "date": null, "time": null, "venue": null, "contact": null, "qr_url": null},
+  "format": {"width":1080, "height":1350, "channel":"instagram"},
+  "assets": [],
+  "approval": {"owner": null, "status": "draft"},
+  "deliverables": ["editable-source", "preview", "caption", "alt-text", "asset-manifest"]
+}
