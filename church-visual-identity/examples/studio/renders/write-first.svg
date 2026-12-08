@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" role="img" aria-labelledby="design-title design-desc">
+  <title id="design-title">Write first.</title>
+  <desc id="design-desc">A paper envelope has a stitched seam. Send a short kind note when you are ready to reconnect. Independent design study.</desc>
+  <rect width="1080" height="1350" fill="#763B35" />
+  <rect x="0" y="0" width="1080" height="720" fill="#E8DDC9" id="paper-field" />
+  <defs>
+    <clipPath id="illustration--frame" clipPathUnits="userSpaceOnUse">
+      <rect x="193" y="118" width="694" height="451" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#illustration--frame)">
+    <svg viewBox="0 0 530 345" x="193" y="118" width="694" height="451" id="illustration" preserveAspectRatio="xMidYMid meet" overflow="hidden">
+      <path d="M64 15 526 61 494 341 25 291Z" fill="#A54B35" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M47 0 511 47 472 320 9 269Z" fill="#EACF99" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M47 0 278 181 511 47M9 269 163 148M472 320 351 173" fill="none" stroke="#956C44" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M303 26 284 57 307 97 282 121 302 158 282 190 302 225 283 250 298 300" fill="none" stroke="#65352B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M279 53l25 8m-17 28 21 8m-33 28 16 4m-6 28 25 8m-34 24 19 7m-2 25 15 6m-39 24 25 7" fill="none" stroke="#B85B43" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+      <g opacity="0.22">
+        <path d="M242 137h3M270 179h1M195 5h2M247 140h3M414 235h3M442 116h3M0 74h2M188 83h2M463 107h1M295 102h1M262 172h3M207 44h1M470 31h3M260 114h1M216 227h1M338 216h1M276 160h3M285 83h3M453 26h3M87 259h1M205 214h3M305 240h2M311 196h3M15 42h1M499 133h2M481 185h3M197 158h1M129 120h2M186 190h3M293 256h1M14 195h2M16 13h1M345 218h1M198 104h3M52 112h1M39 140h1M221 141h2M176 26h3M235 188h1M173 144h2M243 246h1M489 85h2M473 186h1M96 112h3M3 137h2M91 123h1M256 20h1M316 59h2M279 257h1M12 165h3M425 143h3M60 117h3M257 244h2M321 181h2M350 227h3M83 229h2M315 23h2M168 263h3M356 227h3M405 109h3M145 130h1M349 1h3M13 67h3M453 136h2M70 123h1M222 241h1M286 132h1M213 220h3M47 207h1M297 177h2M326 197h3M82 8h3M363 79h1M408 19h1M466 212h3M102 194h1M363 180h1M159 138h3M351 251h3M312 63h1M273 201h3M125 36h2M182 165h1M350 170h1M351 46h3M159 159h3M92 223h2M90 15h1M249 227h2M91 29h3M304 174h2M122 167h1M483 114h1M493 184h2M143 103h3M221 151h1M264 75h3M462 170h1M256 237h2M310 256h3M127 235h2M402 25h1M208 202h3M344 225h3M26 54h3M292 159h2M390 8h2M396 255h2M323 157h1M69 244h1M410 68h2M253 23h2M411 186h2M209 144h2M416 164h1M64 132h3M16 193h2M217 134h2M208 194h2M196 204h1M86 105h2M56 137h3M454 27h3M447 183h3M468 156h1M439 159h1M383 12h3M157 21h1M414 87h1M83 100h3M414 151h1M94 159h3M441 11h3M466 52h2M350 255h3M102 229h1M270 3h3M64 201h3M249 150h2M182 198h2M457 264h1M366 142h1M473 79h2M387 187h3M52 218h3M207 191h1M429 66h2M31 118h1M216 43h1M428 4h1M15 57h3M350 14h3M116 243h3M105 235h2M216 161h1M200 44h3M310 172h1M407 185h1M152 62h2M307 69h3M142 6h1M117 63h2M223 174h2M387 162h2M304 195h2M175 99h3M325 185h1M118 174h2M136 64h3M341 225h3M142 129h2M214 52h1M377 252h1M185 79h3M317 141h2M171 158h2M181 169h3M306 235h1M88 204h1M481 165h3M187 179h1M151 172h2M336 203h1M264 168h3M275 37h3M269 51h2M83 248h1M344 159h1M406 224h1M144 34h3M119 96h1M140 62h3M108 93h2M380 158h2M67 247h2M225 238h2M184 139h3M462 100h1M302 248h3M337 173h2M204 156h1M12 38h3M404 149h2M344 148h2M77 215h3M160 91h2M216 211h1M72 25h2M59 157h1M81 107h1M398 194h3M251 157h3M47 98h1M429 116h2M440 131h3M420 187h1M64 106h3M55 122h2M17 227h1M250 94h3M429 29h2M154 11h2M196 183h2M43 39h3M471 232h3M403 204h3M4 258h2M212 72h1M171 37h3M347 141h2M112 153h2M143 263h3M201 41h3M346 23h2M332 186h3M146 177h1M334 63h1M58 72h1M308 76h1M402 257h3" fill="none" stroke="#B19863" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+    </svg>
+  </g>
+  <text id="headline" x="540" y="929" font-family="Nimbus Roman, Liberation Serif, serif" font-size="139" fill="#FFF0D2" font-weight="400" font-style="normal" letter-spacing="0" text-anchor="middle" font-kerning="normal">
+    <tspan x="540" y="929">Write first.</tspan>
+  </text>
+  <text id="prompt" x="540" y="1032" font-family="Nimbus Sans, Liberation Sans, sans-serif" font-size="43" fill="#FFF0D2" font-weight="400" font-style="normal" letter-spacing="0" text-anchor="middle" font-kerning="normal">
+    <tspan x="540" y="1032">Ready to reconnect?</tspan>
+    <tspan x="540" y="1082">Start with a kind note.</tspan>
+  </text>
+  <text id="campaign" x="540" y="1196" font-family="Nimbus Roman, Liberation Serif, serif" font-size="41" fill="#F3D9C1" font-weight="400" font-style="normal" letter-spacing="0" text-anchor="middle" font-kerning="normal">
+    <tspan x="540" y="1196">Share Christ’s peace this Christmas</tspan>
+  </text>
+  <text id="status" x="540" y="1264" font-family="Nimbus Sans, Liberation Sans, sans-serif" font-size="31" fill="#F3D9C1" font-weight="400" font-style="normal" letter-spacing="0" text-anchor="middle" font-kerning="normal">
+    <tspan x="540" y="1264">Independent design study</tspan>
+  </text>
+</svg>

@@ -38,3 +38,5 @@ Full Church name: The Church of Jesus Christ of Latter-day Saints. Subsequent re
 - Permission requests: https://permissions.churchofjesuschrist.org/
 - Asset access: https://guide.churchofjesuschrist.org/section-4-visual-design-collection?articleNum=5&lang=eng
 - VIO contact: vio@ChurchofJesusChrist.org; PSDAssetManagementTeam@groups.ChurchofJesusChrist.org for authorized producers with access issues.
+
+The published [limited alignment guidance](https://assets.churchofjesuschrist.org/43/5a/435ac2e5d58d11edb54deeeeac1e896964070240/pd80015563_000_ics_limited_alignment_guide_interactive.pdf#page=3) lists the light graphic alongside the symbol and wordmark. Apply current, scope-specific direction from the Visual Identity Office to uses of these assets. A local art study may use independently drawn geometry, as in the studio.

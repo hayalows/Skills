@@ -1,0 +1,742 @@
+[
+  {
+    "id": "LIA-01",
+    "frame": [
+      745,
+      968
+    ],
+    "reference_boxes_xyxy_px": {
+      "headline": [
+        43,
+        69,
+        317,
+        158
+      ],
+      "art": [
+        0,
+        223,
+        745,
+        968
+      ],
+      "secondary": [
+        409,
+        60,
+        637,
+        205
+      ]
+    },
+    "runs": {
+      "baseline": {
+        "boxes_xyxy_px": {
+          "headline": [
+            67,
+            87,
+            678,
+            252
+          ],
+          "art": [
+            67,
+            310,
+            678,
+            736
+          ],
+          "secondary": [
+            67,
+            774,
+            641,
+            871
+          ]
+        },
+        "average_box_iou": 0.211,
+        "mean_edge_error_px": 223.0,
+        "pixels": {
+          "size": [
+            745,
+            968
+          ],
+          "mean_rgb_distance": 90.663,
+          "rms_rgb_distance": 123.714
+        },
+        "palette": [
+          {
+            "hex": "#FFFFFF",
+            "area": 0.4907
+          },
+          {
+            "hex": "#4E5661",
+            "area": 0.4135
+          },
+          {
+            "hex": "#42413B",
+            "area": 0.0751
+          },
+          {
+            "hex": "#F6F6F6",
+            "area": 0.0207
+          }
+        ]
+      },
+      "fitted": {
+        "boxes_xyxy_px": {
+          "headline": [
+            45,
+            68,
+            320,
+            155
+          ],
+          "art": [
+            0,
+            223,
+            745,
+            968
+          ],
+          "secondary": [
+            410,
+            58,
+            641,
+            203
+          ]
+        },
+        "average_box_iou": 0.964,
+        "mean_edge_error_px": 1.5,
+        "pixels": {
+          "size": [
+            745,
+            968
+          ],
+          "mean_rgb_distance": 39.886,
+          "rms_rgb_distance": 58.419
+        },
+        "palette": [
+          {
+            "hex": "#414C5A",
+            "area": 0.7639
+          },
+          {
+            "hex": "#EDECEB",
+            "area": 0.1886
+          },
+          {
+            "hex": "#4C4C4C",
+            "area": 0.0259
+          },
+          {
+            "hex": "#3D3D39",
+            "area": 0.0216
+          }
+        ]
+      }
+    },
+    "reference_palette": [
+      {
+        "hex": "#344755",
+        "area": 0.3169
+      },
+      {
+        "hex": "#707779",
+        "area": 0.243
+      },
+      {
+        "hex": "#1C242C",
+        "area": 0.2216
+      },
+      {
+        "hex": "#F0F0EB",
+        "area": 0.2186
+      }
+    ],
+    "notes": "Cover masthead approximated from visible ink. Art box from PDF image dimensions. Right column from cover-line span union."
+  },
+  {
+    "id": "LIA-05",
+    "frame": [
+      745,
+      968
+    ],
+    "reference_boxes_xyxy_px": {
+      "headline": [
+        463,
+        305,
+        675,
+        505
+      ],
+      "art": [
+        0,
+        124,
+        383,
+        897
+      ],
+      "secondary": [
+        470,
+        510,
+        620,
+        793
+      ]
+    },
+    "runs": {
+      "baseline": {
+        "boxes_xyxy_px": {
+          "headline": [
+            67,
+            87,
+            678,
+            252
+          ],
+          "art": [
+            67,
+            310,
+            678,
+            736
+          ],
+          "secondary": [
+            67,
+            774,
+            641,
+            871
+          ]
+        },
+        "average_box_iou": 0.116,
+        "mean_edge_error_px": 195.42,
+        "pixels": {
+          "size": [
+            745,
+            968
+          ],
+          "mean_rgb_distance": 87.91,
+          "rms_rgb_distance": 119.179
+        },
+        "palette": [
+          {
+            "hex": "#FFFFFF",
+            "area": 0.4929
+          },
+          {
+            "hex": "#37281E",
+            "area": 0.3621
+          },
+          {
+            "hex": "#FAF9F8",
+            "area": 0.0971
+          },
+          {
+            "hex": "#725D4E",
+            "area": 0.0478
+          }
+        ]
+      },
+      "fitted": {
+        "boxes_xyxy_px": {
+          "headline": [
+            462,
+            310,
+            678,
+            503
+          ],
+          "art": [
+            0,
+            126,
+            380,
+            900
+          ],
+          "secondary": [
+            469,
+            513,
+            618,
+            794
+          ]
+        },
+        "average_box_iou": 0.967,
+        "mean_edge_error_px": 2.17,
+        "pixels": {
+          "size": [
+            745,
+            968
+          ],
+          "mean_rgb_distance": 37.795,
+          "rms_rgb_distance": 63.445
+        },
+        "palette": [
+          {
+            "hex": "#523828",
+            "area": 0.4099
+          },
+          {
+            "hex": "#A94324",
+            "area": 0.3567
+          },
+          {
+            "hex": "#EAE1DD",
+            "area": 0.2296
+          },
+          {
+            "hex": "#352920",
+            "area": 0.0038
+          }
+        ]
+      }
+    },
+    "reference_palette": [
+      {
+        "hex": "#B55125",
+        "area": 0.42
+      },
+      {
+        "hex": "#FFFFFF",
+        "area": 0.2188
+      },
+      {
+        "hex": "#503018",
+        "area": 0.2004
+      },
+      {
+        "hex": "#D8B187",
+        "area": 0.1608
+      }
+    ],
+    "notes": "Title is four 34 pt Zoram Condensed Bold lines, 36 pt baseline steps. Secondary is seven 13.5 pt italic lines, 34 pt steps. The box union includes type metrics beyond ink."
+  },
+  {
+    "id": "LIA-14",
+    "frame": [
+      745,
+      968
+    ],
+    "reference_boxes_xyxy_px": {
+      "headline": [
+        50,
+        624,
+        602,
+        689
+      ],
+      "art": [
+        300,
+        0,
+        745,
+        578
+      ],
+      "secondary": [
+        50,
+        689,
+        460,
+        717
+      ]
+    },
+    "runs": {
+      "baseline": {
+        "boxes_xyxy_px": {
+          "headline": [
+            67,
+            87,
+            678,
+            252
+          ],
+          "art": [
+            67,
+            310,
+            678,
+            736
+          ],
+          "secondary": [
+            67,
+            774,
+            641,
+            871
+          ]
+        },
+        "average_box_iou": 0.081,
+        "mean_edge_error_px": 189.33,
+        "pixels": {
+          "size": [
+            745,
+            968
+          ],
+          "mean_rgb_distance": 80.015,
+          "rms_rgb_distance": 106.359
+        },
+        "palette": [
+          {
+            "hex": "#FFFFFF",
+            "area": 0.4907
+          },
+          {
+            "hex": "#9E6B61",
+            "area": 0.4177
+          },
+          {
+            "hex": "#A14434",
+            "area": 0.0741
+          },
+          {
+            "hex": "#F8F6F5",
+            "area": 0.0175
+          }
+        ]
+      },
+      "fitted": {
+        "boxes_xyxy_px": {
+          "headline": [
+            52,
+            620,
+            603,
+            687
+          ],
+          "art": [
+            298,
+            0,
+            745,
+            581
+          ],
+          "secondary": [
+            52,
+            687,
+            462,
+            716
+          ]
+        },
+        "average_box_iou": 0.93,
+        "mean_edge_error_px": 1.75,
+        "pixels": {
+          "size": [
+            745,
+            968
+          ],
+          "mean_rgb_distance": 28.17,
+          "rms_rgb_distance": 52.463
+        },
+        "palette": [
+          {
+            "hex": "#9D655A",
+            "area": 0.3746
+          },
+          {
+            "hex": "#FFFFFF",
+            "area": 0.3518
+          },
+          {
+            "hex": "#AB2822",
+            "area": 0.2688
+          },
+          {
+            "hex": "#BAA8A3",
+            "area": 0.0048
+          }
+        ]
+      }
+    },
+    "reference_palette": [
+      {
+        "hex": "#FFFFFF",
+        "area": 0.3928
+      },
+      {
+        "hex": "#B72920",
+        "area": 0.2545
+      },
+      {
+        "hex": "#9C6B71",
+        "area": 0.2339
+      },
+      {
+        "hex": "#D0AEA4",
+        "area": 0.1187
+      }
+    ],
+    "notes": "Title span 34 pt Zoram Bold, standfirst 13.5 pt McKay italic. Title and art span geometry survives reproductions without copying imagery."
+  },
+  {
+    "id": "YTH-01",
+    "frame": [
+      745,
+      968
+    ],
+    "reference_boxes_xyxy_px": {
+      "headline": [
+        0,
+        64,
+        745,
+        270
+      ],
+      "art": [
+        0,
+        128,
+        745,
+        898
+      ],
+      "secondary": [
+        61,
+        476,
+        269,
+        700
+      ]
+    },
+    "runs": {
+      "baseline": {
+        "boxes_xyxy_px": {
+          "headline": [
+            67,
+            87,
+            678,
+            252
+          ],
+          "art": [
+            67,
+            310,
+            678,
+            736
+          ],
+          "secondary": [
+            67,
+            774,
+            641,
+            871
+          ]
+        },
+        "average_box_iou": 0.37,
+        "mean_edge_error_px": 125.0,
+        "pixels": {
+          "size": [
+            745,
+            968
+          ],
+          "mean_rgb_distance": 54.831,
+          "rms_rgb_distance": 77.255
+        },
+        "palette": [
+          {
+            "hex": "#FFFFFF",
+            "area": 0.491
+          },
+          {
+            "hex": "#81A6A4",
+            "area": 0.3698
+          },
+          {
+            "hex": "#FAF9F4",
+            "area": 0.0958
+          },
+          {
+            "hex": "#7E7B7A",
+            "area": 0.0434
+          }
+        ]
+      },
+      "fitted": {
+        "boxes_xyxy_px": {
+          "headline": [
+            0,
+            68,
+            745,
+            271
+          ],
+          "art": [
+            0,
+            126,
+            745,
+            900
+          ],
+          "secondary": [
+            60,
+            474,
+            268,
+            697
+          ]
+        },
+        "average_box_iou": 0.98,
+        "mean_edge_error_px": 1.33,
+        "pixels": {
+          "size": [
+            745,
+            968
+          ],
+          "mean_rgb_distance": 41.506,
+          "rms_rgb_distance": 60.599
+        },
+        "palette": [
+          {
+            "hex": "#6697AA",
+            "area": 0.6603
+          },
+          {
+            "hex": "#F0EEC6",
+            "area": 0.2762
+          },
+          {
+            "hex": "#758187",
+            "area": 0.0413
+          },
+          {
+            "hex": "#6597AB",
+            "area": 0.0222
+          }
+        ]
+      }
+    },
+    "reference_palette": [
+      {
+        "hex": "#99A1B1",
+        "area": 0.3041
+      },
+      {
+        "hex": "#BBC3C2",
+        "area": 0.2572
+      },
+      {
+        "hex": "#F7F8D2",
+        "area": 0.2566
+      },
+      {
+        "hex": "#806E76",
+        "area": 0.1821
+      }
+    ],
+    "notes": "Oversize masthead estimated visually. Main cover line has mixed condensed sans and slab strokes. Several images overlap the base photography; only the base frame is compared."
+  },
+  {
+    "id": "YTH-19",
+    "frame": [
+      745,
+      968
+    ],
+    "reference_boxes_xyxy_px": {
+      "headline": [
+        53,
+        23,
+        716,
+        444
+      ],
+      "art": [
+        0,
+        0,
+        273,
+        968
+      ],
+      "secondary": [
+        276,
+        507,
+        696,
+        862
+      ]
+    },
+    "runs": {
+      "baseline": {
+        "boxes_xyxy_px": {
+          "headline": [
+            67,
+            87,
+            678,
+            252
+          ],
+          "art": [
+            67,
+            310,
+            678,
+            736
+          ],
+          "secondary": [
+            67,
+            774,
+            641,
+            871
+          ]
+        },
+        "average_box_iou": 0.249,
+        "mean_edge_error_px": 155.17,
+        "pixels": {
+          "size": [
+            745,
+            968
+          ],
+          "mean_rgb_distance": 71.878,
+          "rms_rgb_distance": 99.229
+        },
+        "palette": [
+          {
+            "hex": "#A0B9CC",
+            "area": 0.4908
+          },
+          {
+            "hex": "#614736",
+            "area": 0.3715
+          },
+          {
+            "hex": "#221F1C",
+            "area": 0.0776
+          },
+          {
+            "hex": "#9DB2C3",
+            "area": 0.0601
+          }
+        ]
+      },
+      "fitted": {
+        "boxes_xyxy_px": {
+          "headline": [
+            52,
+            19,
+            715,
+            445
+          ],
+          "art": [
+            0,
+            0,
+            276,
+            968
+          ],
+          "secondary": [
+            276,
+            503,
+            693,
+            862
+          ]
+        },
+        "average_box_iou": 0.985,
+        "mean_edge_error_px": 1.42,
+        "pixels": {
+          "size": [
+            745,
+            968
+          ],
+          "mean_rgb_distance": 74.043,
+          "rms_rgb_distance": 100.769
+        },
+        "palette": [
+          {
+            "hex": "#A0B9CC",
+            "area": 0.3724
+          },
+          {
+            "hex": "#5B3D29",
+            "area": 0.2949
+          },
+          {
+            "hex": "#1F1D1B",
+            "area": 0.2093
+          },
+          {
+            "hex": "#8A8482",
+            "area": 0.1234
+          }
+        ]
+      }
+    },
+    "reference_palette": [
+      {
+        "hex": "#A4C0D2",
+        "area": 0.7419
+      },
+      {
+        "hex": "#584F4C",
+        "area": 0.1936
+      },
+      {
+        "hex": "#C4D3D2",
+        "area": 0.049
+      },
+      {
+        "hex": "#A3C0D3",
+        "area": 0.0155
+      }
+    ],
+    "notes": "Title is three 100 pt lines on 90 pt intervals and partly occluded. Art box is the union of two overlapping transparent image containers, not visible subject area."
+  }
+]

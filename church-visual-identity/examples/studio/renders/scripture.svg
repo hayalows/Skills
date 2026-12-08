@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080" role="img" aria-labelledby="design-title design-desc">
+  <title id="design-title">Blessed are the peacemakers</title>
+  <desc id="design-desc">Matthew 5:9 appears alongside an illustration of paths curving through a field. Independent design study.</desc>
+  <rect width="1080" height="1080" fill="#E9E2CB" />
+  <defs>
+    <clipPath id="illustration--frame" clipPathUnits="userSpaceOnUse">
+      <rect x="417" y="500" width="663" height="431" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#illustration--frame)">
+    <svg viewBox="0 0 662 430" x="417" y="500" width="663" height="431" id="illustration" preserveAspectRatio="xMidYMid meet" overflow="hidden">
+      <path d="M0 358Q91 225 185 265T374 161Q446 50 541 80T662 2" fill="none" stroke="#B39F67" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M0 387Q94 303 176 303T365 225Q416 135 518 127T662 39" fill="none" stroke="#8A8A69" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M0 423Q81 352 158 347T316 292Q424 175 503 170T662 102" fill="none" stroke="#5C6D62" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <ellipse cx="547" cy="72" rx="32" ry="32" fill="#78877A" />
+    </svg>
+  </g>
+  <text id="headline" x="82" y="263" font-family="Nimbus Roman, Liberation Serif, serif" font-size="104" fill="#283F38" font-weight="400" font-style="normal" letter-spacing="0" text-anchor="start" font-kerning="normal">
+    <tspan x="82" y="263">Blessed are</tspan>
+    <tspan x="82" y="363">the peacemakers:</tspan>
+  </text>
+  <text id="quotation-ending" x="87" y="475" font-family="Nimbus Roman, Liberation Serif, serif" font-size="56" fill="#283F38" font-weight="400" font-style="normal" letter-spacing="0" text-anchor="start" font-kerning="normal">
+    <tspan x="87" y="475">for they shall be called</tspan>
+    <tspan x="87" y="540">the children of God.</tspan>
+  </text>
+  <text id="prompt" x="88" y="696" font-family="Nimbus Sans, Liberation Sans, sans-serif" font-size="33" fill="#384E43" font-weight="400" font-style="normal" letter-spacing="0" text-anchor="start" font-kerning="normal">
+    <tspan x="88" y="696">Matthew 5:9 · King James Version</tspan>
+  </text>
+  <text id="status" x="89" y="1018" font-family="Nimbus Sans, Liberation Sans, sans-serif" font-size="27" fill="#384E43" font-weight="400" font-style="normal" letter-spacing="0" text-anchor="start" font-kerning="normal">
+    <tspan x="89" y="1018">Independent design study</tspan>
+  </text>
+</svg>

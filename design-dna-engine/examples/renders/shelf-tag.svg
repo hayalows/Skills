@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="900" viewBox="0 0 540 900" role="img" aria-labelledby="design-title design-desc">
+  <title id="design-title">Counterform fictional tool library</title>
+  <desc id="design-desc">Two offset joinery rails accompany messages for a fictional shared tool library.</desc>
+  <rect width="540" height="900" fill="#544AAC" />
+  <text id="maker" x="48" y="95" font-family="Nimbus Sans, Liberation Sans, sans-serif" font-size="36" fill="#F2EEDB" font-weight="700" font-style="normal" letter-spacing="0" text-anchor="start" font-kerning="normal">
+    <tspan x="48" y="95">COUNTERFORM</tspan>
+  </text>
+  <defs>
+    <clipPath id="joint--frame" clipPathUnits="userSpaceOnUse">
+      <rect x="94" y="126" width="412" height="412" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#joint--frame)">
+    <svg viewBox="0 0 600 600" x="94" y="126" width="412" height="412" id="joint" preserveAspectRatio="xMidYMid meet" overflow="hidden">
+      <g transform="rotate(180 300 300)" fill="#F2EEDB">
+        <path d="M60 65H540V215H350V292H251V215H60Z" />
+        <path d="M60 385H171V308H270V385H540V535H60Z" />
+      </g>
+    </svg>
+  </g>
+  <text id="headline" x="45" y="624" font-family="Nimbus Sans, Liberation Sans, sans-serif" font-size="84" fill="#F2EEDB" font-weight="700" font-style="normal" letter-spacing="0" text-anchor="start" font-kerning="normal">
+    <tspan x="45" y="624">Return</tspan>
+    <tspan x="45" y="702">tools here.</tspan>
+  </text>
+  <text id="explanation" x="47" y="827" font-family="Nimbus Sans, Liberation Sans, sans-serif" font-size="34" fill="#F2EEDB" font-weight="400" font-style="normal" letter-spacing="0" text-anchor="start" font-kerning="normal">
+    <tspan x="47" y="827">Clean and dry, please.</tspan>
+  </text>
+</svg>

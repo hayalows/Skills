@@ -1,0 +1,68 @@
+scope,name,hex_as_printed,rgb_as_printed,cmyk_as_printed,pantone_coated,pantone_uncoated,flag,locator
+base,GRAY 5,#E0E2E2,"224, 226, 226","0, 0, 1, 9",NA,NA,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+base,GRAY 10,#D0D3D3,"208, 211, 211","7, 3, 5, 8",427C,Cool Gray 1U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+base,GRAY 15,#BDC0C0,"189, 192, 192","20, 12, 17, 5",Cool Gray 4C,Cool Gray 3U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+base,GRAY 20,#A9ADAD,"169, 173, 173","12, 7, 7, 30",Cool Gray 6C,Cool Gray 6U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+base,GRAY 25,#9DA1A1,"161, 161, 161","33, 23, 25, 10",Cool Gray 7C,Cool Gray 7U,"printed HEX and RGB disagree, confirm output channel",Communication Guide Second Edition PDF p. 92; section 4.2.5
+base,GRAY 30,#878A8C,"135, 138, 140","23, 16, 13, 46",Cool Gray 8C,Cool Gray 9U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+base,GRAY 35,#676B6E,"103, 107, 110","3, 0, 5, 73",Cool Gray 10C,425U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+base,GRAY 40,#53575B,"83, 87, 91","65, 52, 48, 34",Cool Gray 11C,433U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+base,BLACK,#000000,"0, 0, 0","0, 0, 0, 100",Black C,Black U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+base,RICH BLACK,#000000,"0, 0, 0","75, 68, 67, 90",N/A,N/A,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+base,NEUTRAL 5,#EFEFE7,"239, 239, 231","5, 3, 8, 0",WARM GRAY 1C,7527U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+base,NEUTRAL 10,#E9E6E0,"233, 230, 224","7, 6, 10, 0",WARM GRAY 2C,WARM GRAY 2U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+base,NEUTRAL 15,#E9E3D9,"233, 227, 217","7, 8, 13, 0",7534C,7534U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+base,NEUTRAL 20,#D5CFBE,"213, 207, 190","16, 15, 24, 0",406C,7528U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+base,NEUTRAL 25,#C8C0AB,"200, 192, 171","22, 20, 33, 0",7535C,406U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+base,NEUTRAL 30,#C6BFAD,"198, 191, 173","23, 20, 31, 0",401C,7529U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+base,NEUTRAL 35,#BEB097,"190, 176, 151","27, 27, 42, 0",7529C,7536U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+base,NEUTRAL 40,#B3A18D,"179, 161, 141","31, 33, 44, 1",7530C,7530U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+base,BLUE 5,#B0EEFC,"176, 238, 252","23, 0, 3, 0",9441C,7457U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+base,BLUE 10,#7DE3F4,"125, 227, 244","34, 0, 6, 0",304C,635U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+base,BLUE 15,#49CCE6,"73, 204, 230","47, 0, 10, 0",310C,310U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+base,BLUE 20,#01B6D1,"1, 182, 209","75, 0, 15, 5",631C,3125U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+base,BLUE 25,#007DA5,"0, 125, 165","100, 0,10, 35",633C,314U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+base,BLUE 30,#006184,"0, 97, 132","100, 13, 10, 41",634C,308U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+base,BLUE 35,#005175,"0, 81, 117","100, 25, 0, 50",7693C,7692U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+base,BLUE 40,#003057,"0, 48, 87","100, 40, 0, 60",540C,540U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+base,RED 5,#FDA1B2,"253, 161, 178","0, 50, 20, 0",1775C,183U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+base,RED 10,#FC4E6D,"252, 78, 109","0, 82, 37, 0",198C,1925U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+base,RED 15,#E10F5A,"225, 15, 90","0, 100, 45, 5",Rubine Red C,Rubine Red U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+base,RED 20,#BD0057,"189, 0, 87","6, 100, 26, 24",215C,220U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+base,RED 25,#A6004E,"166, 0, 78","0, 100, 25, 45",221C,220U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+base,RED 30,#8F124A,"143, 18, 74","15, 100, 21, 48",7435C,7648U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+base,RED 35,#7D003F,"125, 0, 63","0, 100, 15, 55",222C,7435U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+base,RED 40,#6E0D33,"110, 13, 51","18, 100, 45, 67",7421C,222U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+base,YELLOW 5,#FFD61A,"255, 214, 26","0, 11, 100, 0",122C,114U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+base,YELLOW 10,#FFB81C,"255, 184, 28","0, 20, 100, 0",1235C,7548U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+base,YELLOW 15,#FAA61A,"255, 166, 26","0, 40, 100, 0",1375C,123U,"printed HEX and RGB disagree, confirm output channel",Communication Guide Second Edition PDF p. 92; section 4.2.5
+base,YELLOW 20,#F68D2E,"246, 141, 46","0, 54, 87, 0",715C,144U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+base,YELLOW 25,#E66A1F,"230, 106, 31","0, 70, 100, 5",7578C,166U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+base,YELLOW 30,#D45311,"212, 83, 17","5, 77, 100, 15",167C,159U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+base,YELLOW 35,#974A07,"151, 74, 7","0, 65, 100, 45",1535C,174U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+base,YELLOW 40,#674730,"103, 71, 48","30, 67, 65, 74",7589C,1545U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+base,GREEN 5,#D3E952,"211, 233, 82","15, 0, 88, 0",584C,585U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+base,GREEN 10,#BED21E,"190, 210, 30","20, 0, 100, 10",583C,584U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+base,GREEN 15,#93C742,"147, 199, 66","53, 0, 100, 0",368C,367U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+base,GREEN 20,#6DB344,"109, 179, 68","60, 0, 98, 7",7737C,376U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+base,GREEN 25,#50A83E,"80, 168, 62","75, 0, 100, 6",7739C,347U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+base,GREEN 30,#318D43,"49, 141, 67","76, 4, 100, 21",7741C,348U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+base,GREEN 35,#206B3F,"32, 107, 63","78, 13, 77, 45",7734C,349U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+base,GREEN 40,#235C35,"35, 92, 53","56, 0, 58, 78",7736C,357U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+Christmas,CHRISTMAS RED,#D50032,"213, 0, 50","10, 100, 86, 2",199C,199C,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+Christmas,GREEN 30,#318D43,"49, 141, 67","76, 4, 100, 21",7741C,348U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+Christmas,GOLD 10,#DBBF6B,"219, 191, 107","15, 22, 70, 0",7751C,458U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+Christmas,GOLD 20,#C1A01E,"193, 160, 30","0, 17, 94, 27",7753C,103U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+Christmas,CHRISTMAS GOLD METALLIC,,,,871C Metallic,,spot only; no published digital equivalent,Communication Guide Second Edition PDF p. 92; section 4.2.5
+Christmas,GOLD 10 20% TINT,#F8F0E4,"248, 240, 228","2, 4, 9, 0",7751C,458U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+Christmas,CHRISTMAS DEEP RED,#992A31,"153, 33, 49","26, 98, 80, 23",201C,187U,"printed HEX and RGB disagree, confirm output channel",Communication Guide Second Edition PDF p. 92; section 4.2.5
+Christmas,GRAY 50,#35383A,"52, 56, 58","72, 63, 59, 53",433C,433U,"printed HEX and RGB disagree, confirm output channel",Communication Guide Second Edition PDF p. 92; section 4.2.5
+Easter,PURPLE 40,#432554,"67, 37, 84","80, 94, 36, 32",2627C,2627U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+Easter,PURPLE 30,#592569,"89, 37, 105","76, 100, 26, 15",7663C,526U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+Easter,PURPLE 10,#A16FAF,"161, 111, 175","39, 65, 0, 0",2577C,2567U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+Easter,GREEN 40,#235C35,"35, 92, 53","56, 0, 58, 78",7736C,357U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+Easter,GREEN 30 60% TINT,#8EA980,"142, 169, 128","51, 19, 62, 1",7741C,348U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+Easter,GREEN 30 40% TINT,#B0C0A2,"176, 192, 162","34, 13, 41, 0",7741C,348U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+Easter,GOLD 20,#C1A01E,"193, 160, 30","0, 17, 94, 27",7753C,103U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+Easter,GOLD 10,#DBBF6B,"219, 191, 107","15, 22, 70, 0",7751C,458U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5
+Easter,GOLD 10 20% TINT,#F8F0E4,"248, 240, 228","2, 4, 9, 0",7751C,458U,as printed,Communication Guide Second Edition PDF p. 92; section 4.2.5

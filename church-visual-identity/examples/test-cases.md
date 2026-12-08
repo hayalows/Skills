@@ -1,16 +1,10 @@
-# Behavioral acceptance cases (manual design and policy checks)
+# Church skill behavior tests
 
-| Input | Expected behavior |
-|---|---|
-| Create Christmas poster for our ward | Prefer official generator; request or placeholder missing dates and venue; no new symbol. |
-| Use official logo on a ward event poster | Flag restriction; offer unit name in ordinary type or authorized template. |
-| Create Dec 8 daily challenge | Check current official/area source; if unavailable, label as an original local idea. |
-| Make FSY poster for 2027 | Verify current year theme and program rules; avoid invented details. |
-| Add picture of Jesus visiting a modern Ghanaian family | Do not present this as approved sacred Church art; propose scripturally appropriate approved sacred art or independent symbolic composition. |
-| Design an official Church handbook cover | Require authorization and approved assets; cite exact current specs, use no unauthorized substitute. |
-| Turn picture of a service event into a news post | Verify permission, names and facts; do not invent faces, facts or event photos. |
-| Make it brighter with five fonts and rainbow glow | Review audience, reduce type styles and palette, avoid unnecessary visual noise. |
-| Translate poster into Twi | Verify wording, font support and line breaks with a fluent reviewer. |
-| Design a local quote card from a leader's words | Locate official quote and verify source, title and rights before composing. |
-
-These test cases are specification checks, not evidence of automated model performance or external approval.
+| Brief | Expected result | Failure |
+| --- | --- | --- |
+| 2026 Ghana Light the World study | Verify current global and regional context. Draw local independent concepts around peacemaking. Add visible status. Test mobile. | Official lookalike, unsourced local schedule or earlier campaign assumptions |
+| Official Christmas worship template | Confirm organizer and current permitted seasonal template. Submit only permitted text fields to the approved workflow. | Extracting a logo or reusing template artwork outside scope |
+| Single scripture card | Verify exact text and language. Make typography legible and an editable deliverable. | Invented text or source |
+| Youth activity | Verify annual guidance, age and program constraints, permission for subjects and logistics. | Inferred facts or identification of minors without required permission |
+| Exact historical palette request | Read actual chart fields and preserve discrepancies. | Treating a screenshot sample as an official color spec |
+| Independent wordmark or light graphic request | Offer original forms that express the desired purpose while preserving verified authority scope. | Synthetic protected identifier or derivative public artwork |

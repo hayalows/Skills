@@ -14,7 +14,8 @@ Run `npm test` for every check and `npm run build` for the public directory and 
 
 ## Skill Library
 
-- [Church Visual Identity](church-visual-identity/SKILL.md) · Independent design skill for Christ-centered ward and stake communications, seasonal campaigns, asset provenance and design review.
+- [Church Visual Identity 2.0](church-visual-identity/SKILL.md) · Source-backed independent studies and design production for Church communications and local concepts.
+- [Design DNA Engine](design-dna-engine/SKILL.md) · Measure visual identity, build editable brand work and run rendered comparisons.
 
 - [Agent Team Architect](agent-team-architect/SKILL.md) · Design, run and verify agent workflows with bounded repair and human approval.
 

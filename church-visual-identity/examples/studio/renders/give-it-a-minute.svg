@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" role="img" aria-labelledby="design-title design-desc">
+  <title id="design-title">Give it a minute.</title>
+  <desc id="design-desc">An illustrated phone shows an exchange. Pause before replying to a difficult group chat message. Independent design study.</desc>
+  <rect width="1080" height="1350" fill="#143654" />
+  <text id="headline-one" x="78" y="168" font-family="Nimbus Roman, Liberation Serif, serif" font-size="119" fill="#F0F0DE" font-weight="400" font-style="normal" letter-spacing="0" text-anchor="start" font-kerning="normal">
+    <tspan x="78" y="168">Give it a</tspan>
+  </text>
+  <text id="headline-two" x="79" y="272" font-family="Nimbus Roman, Liberation Serif, serif" font-size="137" fill="#F0F0DE" font-weight="400" font-style="italic" letter-spacing="0" text-anchor="start" font-kerning="normal">
+    <tspan x="79" y="272">minute.</tspan>
+  </text>
+  <defs>
+    <clipPath id="illustration--frame" clipPathUnits="userSpaceOnUse">
+      <rect x="253" y="306" width="734" height="665" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#illustration--frame)">
+    <svg viewBox="0 0 740 670" x="253" y="306" width="734" height="665" id="illustration" preserveAspectRatio="xMidYMid meet" overflow="hidden">
+      <path d="M369 555Q455 566 505 525L660 267Q691 227 736 247L740 669H425Z" fill="#1D4160" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+      <ellipse cx="467" cy="515" rx="224" ry="95" fill="#102D48" />
+      <g transform="translate(185 65) rotate(-13 205 272)">
+        <rect x="46" y="24" width="318" height="542" rx="43" fill="#0C2B4C" />
+        <rect x="62" y="43" width="287" height="499" rx="30" fill="#A2C5DE" />
+        <rect x="76" y="56" width="258" height="461" rx="19" fill="#E7EEF2" />
+        <rect x="159" y="68" width="90" height="8" rx="4" fill="#62859F" />
+        <path d="M94 138Q94 116 118 116H248Q274 116 274 140V176Q274 201 250 201H137L105 225V201Q94 197 94 181Z" fill="#427CA5" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M127 151h112M127 172h78" fill="none" stroke="#E1EAF1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M310 257Q310 233 286 233H149Q125 233 125 257V293Q125 317 149 317H268L299 341V317Q310 314 310 295Z" fill="#8EB4A6" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M153 269h125M174 289h104" fill="none" stroke="#304D46" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+        <rect x="92" y="422" width="221" height="61" rx="17" fill="#BBD1DB" />
+        <path d="M115 446h110m-110 13h75" fill="none" stroke="#6B8999" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        <ellipse cx="276" cy="452" rx="18" ry="18" fill="#E0AB56" />
+        <path d="M272 445v14m8-14v14" fill="none" stroke="#172F4B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g transform="translate(150 62)">
+        <path d="M740 599 550 589Q510 581 494 542L460 463Q451 436 470 428 489 422 504 452L545 511 621 477 740 494Z" fill="#99654A" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M610 582 648 480 740 494V600Z" fill="#46685D" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M464 449q6-12 18-6l9 12" fill="none" stroke="#CF9D73" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+    </svg>
+  </g>
+  <text id="prompt" x="78" y="1066" font-family="Nimbus Sans, Liberation Sans, sans-serif" font-size="40" fill="#EFF3EA" font-weight="400" font-style="normal" letter-spacing="0" text-anchor="start" font-kerning="normal">
+    <tspan x="78" y="1066">Pause before you reply</tspan>
+    <tspan x="78" y="1114">in a tense family group chat.</tspan>
+  </text>
+  <text id="campaign" x="79" y="1203" font-family="Nimbus Sans, Liberation Sans, sans-serif" font-size="41" fill="#E5CB8F" font-weight="400" font-style="normal" letter-spacing="0" text-anchor="start" font-kerning="normal">
+    <tspan x="79" y="1203">Share Christ’s peace this Christmas</tspan>
+  </text>
+  <text id="status" x="79" y="1271" font-family="Nimbus Sans, Liberation Sans, sans-serif" font-size="31" fill="#D0DADE" font-weight="400" font-style="normal" letter-spacing="0" text-anchor="start" font-kerning="normal">
+    <tspan x="79" y="1271">Independent design study</tspan>
+  </text>
+</svg>
