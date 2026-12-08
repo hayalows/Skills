@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" role="img" aria-labelledby="design-title design-desc">
+  <title id="design-title">Bring someone with you.</title>
+  <desc id="design-desc">Two sets of shoe prints follow a curving path. A fictional youth activity invitation. Independent design study.</desc>
+  <rect width="1080" height="1350" fill="#F2DBA2" />
+  <defs>
+    <clipPath id="illustration--frame" clipPathUnits="userSpaceOnUse">
+      <rect x="281" y="0" width="799" height="799" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#illustration--frame)">
+    <svg viewBox="0 0 760 760" x="281" y="0" width="799" height="799" id="illustration" preserveAspectRatio="xMidYMid meet" overflow="hidden">
+      <rect x="0" y="0" width="760" height="760" rx="0" fill="#E6B079" />
+      <path d="M0 627Q120 468 134 317T460 0H691Q379 205 361 405T270 760H0Z" fill="#F0D684" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M274 760Q345 548 365 460T598 270L760 233V498Q556 433 508 584L461 760Z" fill="#D7795F" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+      <g transform="translate(189 616) rotate(-24)">
+        <path d="M-19 37Q-27 4-20-22-17-48 5-48 24-47 24-26L17 29Q13 50-2 52-15 52-19 37Z" fill="#293D49" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M-12-20h28m-30 16h25m-26 17h23m-23 16h20" fill="none" stroke="#B6B299" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g transform="translate(240 512) rotate(-10)">
+        <path d="M-19 37Q-27 4-20-22-17-48 5-48 24-47 24-26L17 29Q13 50-2 52-15 52-19 37Z" fill="#293D49" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M-12-20h28m-30 16h25m-26 17h23m-23 16h20" fill="none" stroke="#B6B299" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g transform="translate(242 400) rotate(12)">
+        <path d="M-19 37Q-27 4-20-22-17-48 5-48 24-47 24-26L17 29Q13 50-2 52-15 52-19 37Z" fill="#293D49" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M-12-20h28m-30 16h25m-26 17h23m-23 16h20" fill="none" stroke="#B6B299" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g transform="translate(320 278) rotate(33)">
+        <path d="M-19 37Q-27 4-20-22-17-48 5-48 24-47 24-26L17 29Q13 50-2 52-15 52-19 37Z" fill="#293D49" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M-12-20h28m-30 16h25m-26 17h23m-23 16h20" fill="none" stroke="#B6B299" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g transform="translate(433 173) rotate(54)">
+        <path d="M-19 37Q-27 4-20-22-17-48 5-48 24-47 24-26L17 29Q13 50-2 52-15 52-19 37Z" fill="#293D49" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M-12-20h28m-30 16h25m-26 17h23m-23 16h20" fill="none" stroke="#B6B299" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g transform="translate(291 643) rotate(-24)">
+        <path d="M-19 37Q-27 4-20-22-17-48 5-48 24-47 24-26L17 29Q13 50-2 52-15 52-19 37Z" fill="#293D49" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M-12-20h28m-30 16h25m-26 17h23m-23 16h20" fill="none" stroke="#B6B299" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g transform="translate(321 540) rotate(-10)">
+        <path d="M-19 37Q-27 4-20-22-17-48 5-48 24-47 24-26L17 29Q13 50-2 52-15 52-19 37Z" fill="#293D49" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M-12-20h28m-30 16h25m-26 17h23m-23 16h20" fill="none" stroke="#B6B299" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g transform="translate(328 434) rotate(12)">
+        <path d="M-19 37Q-27 4-20-22-17-48 5-48 24-47 24-26L17 29Q13 50-2 52-15 52-19 37Z" fill="#293D49" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M-12-20h28m-30 16h25m-26 17h23m-23 16h20" fill="none" stroke="#B6B299" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g transform="translate(412 327) rotate(42)">
+        <path d="M-19 37Q-27 4-20-22-17-48 5-48 24-47 24-26L17 29Q13 50-2 52-15 52-19 37Z" fill="#293D49" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M-12-20h28m-30 16h25m-26 17h23m-23 16h20" fill="none" stroke="#B6B299" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g transform="translate(527 264) rotate(56)">
+        <path d="M-19 37Q-27 4-20-22-17-48 5-48 24-47 24-26L17 29Q13 50-2 52-15 52-19 37Z" fill="#293D49" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M-12-20h28m-30 16h25m-26 17h23m-23 16h20" fill="none" stroke="#B6B299" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g opacity="0.23">
+        <path d="M508 470h1M131 387h1M50 665h1M193 178h2M84 55h2M157 361h2M574 207h2M641 724h1M456 170h1M31 20h2M357 395h3M740 190h3M324 488h2M610 329h2M235 139h3M417 643h3M567 190h3M130 12h2M452 193h3M457 635h1M672 125h2M605 572h2M150 216h2M262 100h2M77 162h1M630 422h3M614 70h1M257 477h2M327 686h3M422 509h1M582 348h3M594 254h3M593 657h2M613 22h3M445 458h3M404 753h3M106 52h2M114 604h3M474 166h1M491 273h2M720 78h3M404 689h1M444 630h1M602 711h2M388 65h2M386 323h2M169 231h1M38 643h1M523 661h3M519 731h1M261 48h2M446 118h3M62 602h3M240 621h2M427 663h1M66 562h2M561 291h2M219 516h1M252 731h2M438 549h1M110 345h3M233 362h3M455 455h3M739 373h1M731 161h3M592 691h3M371 585h3M496 446h2M289 474h1M367 617h1M296 552h1M256 674h1M154 468h2M241 423h2M56 671h3M69 211h2M281 328h1M544 20h3M603 147h3M199 172h2M69 431h1M454 301h3M550 29h1M627 203h2M53 467h1M320 50h1M24 687h1M15 357h1M652 708h3M394 289h2M571 509h2M592 347h2M712 542h3M714 692h1M203 673h3M564 416h2M33 514h2M470 429h2M264 482h3M358 52h3M50 273h3M234 635h2M257 610h2M204 8h2M4 216h2M97 711h2M752 187h1M481 512h1M669 513h1M515 240h3M673 684h3M738 189h3M117 100h2M100 716h3M199 521h2M565 498h3M81 728h2M655 335h2M297 595h3M277 589h3M426 71h3M318 22h1M615 269h3M620 692h2M474 591h1M230 695h2M86 274h1M629 252h2M116 520h1M678 613h3M554 414h3M747 71h1M40 95h1M153 34h3M295 576h3M236 495h1M2 607h2M527 613h3M522 214h1M75 516h2M241 396h2M105 73h2M677 701h2M639 269h3M515 89h2M530 383h3M313 334h3M22 740h3M733 208h1M409 512h2M737 113h1M78 600h2M494 551h3M307 573h1M636 563h3M286 332h3M367 379h3M310 203h2M426 733h2M281 236h2M450 83h3M618 570h2M292 389h3M166 272h3M204 738h2M503 200h3M554 117h2M33 616h3M112 395h2M118 341h2M749 500h2M22 718h3M127 487h2M163 386h1M667 510h1M217 311h2M130 118h1M425 721h3M524 28h3M114 217h1M277 707h3M3 246h1M523 321h3M370 726h2M414 703h3M364 210h2M164 514h3M655 481h3M640 324h1M168 502h2M350 438h1M649 137h3M720 568h1M519 225h2M719 574h3M52 223h1M664 486h3M199 683h3M526 443h1M675 462h2M690 718h3M21 4h2M591 354h2M522 441h3M241 598h3M734 618h1M544 574h2M469 38h2M2 256h3M307 628h2M700 647h1M601 170h3M108 59h3M537 327h3M506 583h1M568 452h1M41 390h3M480 29h3M739 459h1M750 520h3M511 523h3M337 100h3M299 677h2M691 756h1M338 303h1M131 741h3M728 123h2M727 507h1M502 300h3M239 248h1M169 694h3M60 614h1M649 429h3M95 200h3M545 115h3M377 447h3M694 477h1M715 477h1M298 246h2M458 311h2M345 535h1M331 573h3M545 70h2M450 736h1M648 383h1M34 705h1M204 150h1M582 569h2M88 330h2M344 179h2M189 592h3M386 231h2M427 712h2M324 117h2M472 229h3M475 80h2M328 357h1M199 284h2M191 371h1M93 210h1M530 642h1M414 102h2M702 384h3M354 232h3M685 92h3M313 558h1M281 443h3M641 428h1M488 279h3M540 443h1M684 486h3M205 413h3M550 158h2M559 40h3M513 514h2M279 51h2M735 291h1M157 525h3M141 605h3M724 334h1M751 20h3M269 294h3M58 419h3M600 640h1M37 318h2M660 691h1M341 200h2M578 757h1M563 528h2M268 628h2M549 673h2M131 608h2M326 540h2M471 141h2M409 619h1M78 556h1M607 606h1M314 633h1M249 530h1M754 578h3M38 547h2M284 732h3M498 707h2M47 433h2M453 131h2M747 236h1M200 620h2M565 650h1M283 419h2M628 553h2M264 443h3M172 337h2M377 515h2M468 400h2M230 577h1M585 718h1M525 334h3M658 51h3M607 658h2M603 481h1M42 51h1M116 330h2M123 361h3M696 587h1M754 658h3M713 465h3M238 290h1M237 715h1M47 565h2M60 83h3M516 392h2M109 511h2M148 325h2M366 438h2M279 142h2M327 416h3M704 738h3M422 539h2M516 112h3M315 351h3M286 723h2M128 222h1M415 217h2M625 42h1M336 266h3M549 279h1M455 624h2M396 453h3M556 493h3M338 630h1M493 122h3M719 368h2M427 42h1M638 360h2M368 255h1M471 566h2M197 718h1M87 712h3M272 63h1M605 483h3M116 224h1M721 94h3M411 358h2M660 121h3M460 228h1M31 150h1M481 376h1M664 97h3M753 695h1M264 384h2M154 218h1M629 305h2M335 542h2M479 52h3M451 325h2M108 213h3M138 136h1M445 54h2M22 267h3M478 687h2M632 415h2M44 752h3M128 624h2M561 516h1M485 530h3M718 452h1M281 647h2M634 31h3M747 752h2M1 692h3M302 486h2M598 734h1M223 124h3M576 366h2M12 526h1M218 322h2M571 352h1M742 252h1M31 80h3M86 344h3M172 701h3M314 392h1M596 74h1M95 540h3M157 22h1M187 175h3M593 728h1M105 537h2M162 326h2M536 13h1M348 5h3M467 549h1M256 70h3M143 515h2M458 578h1M495 84h3M426 580h1M68 226h1M421 526h3M12 4h2M40 71h3M450 510h1M259 115h1M691 254h2M49 644h3M170 357h1M290 465h1M28 255h1M346 411h1M556 759h1M45 143h1M528 710h1M707 644h1M340 135h2M270 87h2M328 329h2M748 49h3M410 397h2M629 74h3M434 562h1M274 132h3M512 105h3M76 237h3M141 495h3M738 726h3M710 417h2M11 396h3M96 171h3M379 121h3M135 653h2M11 145h2M496 698h2M293 610h2M266 233h1M739 189h2M531 384h1M480 509h1M365 253h1M331 227h2M621 749h1M469 375h3M465 610h2M10 315h2M729 510h2M478 69h3M431 429h2M288 221h3M516 341h1M677 83h2M74 118h1M202 463h1M745 340h2M567 121h1M674 620h2M65 390h3M487 64h3M69 638h1M140 626h3M109 598h2M129 618h3M564 743h2M147 640h1M14 689h2M575 522h1M11 130h2M415 697h3M498 447h1M472 50h2M98 230h2M86 711h3M508 394h1M526 494h3M747 690h3M633 676h3M301 175h2M304 218h1M490 75h2M516 20h1M147 66h1M605 79h2M741 379h2M44 657h3M740 133h3M661 511h2M456 519h2M160 425h3M310 314h1M564 489h1M405 13h3M507 398h3M346 182h2M480 644h2M116 415h3M730 430h2M133 184h2M197 748h1M604 502h2M405 163h1M364 53h1M314 327h3M534 754h2M694 322h2M189 375h1M465 85h3M634 184h1M233 696h1M294 81h2M185 473h2M417 227h3M441 27h3M736 439h2M603 749h1M368 558h1M316 219h1M730 689h3M704 355h2M229 262h3M497 668h2M327 167h2M680 174h1M325 439h3M22 132h1M571 128h1M44 378h2M450 62h1M166 723h2M347 345h1M528 659h3M749 636h3M288 743h1" fill="none" stroke="#7B4536" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+    </svg>
+  </g>
+  <rect x="0" y="735" width="1080" height="615" fill="#263948" id="copy-field" />
+  <text id="headline" x="74" y="868" font-family="Nimbus Sans, Liberation Sans, sans-serif" font-size="102" fill="#FFF0CF" font-weight="700" font-style="normal" letter-spacing="0" text-anchor="start" font-kerning="normal">
+    <tspan x="74" y="868">Bring someone</tspan>
+    <tspan x="74" y="965">with you.</tspan>
+  </text>
+  <text id="prompt" x="76" y="1090" font-family="Nimbus Sans, Liberation Sans, sans-serif" font-size="38" fill="#FFF0CF" font-weight="400" font-style="normal" letter-spacing="0" text-anchor="start" font-kerning="normal">
+    <tspan x="76" y="1090">Youth activity · Details to be confirmed</tspan>
+  </text>
+  <text id="status" x="76" y="1275" font-family="Nimbus Sans, Liberation Sans, sans-serif" font-size="27" fill="#F2DBA2" font-weight="400" font-style="normal" letter-spacing="0" text-anchor="start" font-kerning="normal">
+    <tspan x="76" y="1275">Independent design study</tspan>
+  </text>
+</svg>

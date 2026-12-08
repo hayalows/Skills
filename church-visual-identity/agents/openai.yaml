@@ -1,0 +1,4 @@
+interface:
+  display_name: "Church Visual Identity 2.0"
+  short_description: "Design source-backed Christ-centered communications"
+  default_prompt: "Use $church-visual-identity to create editable concepts for this audience, grounded in current guidance and reviewed at phone size."

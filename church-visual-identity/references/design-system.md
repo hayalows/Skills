@@ -1,36 +1,40 @@
-# Design system and craft
+# Visual design specifications
 
-## Meaning before form
-The visual idea of light informs the official system. Favor illumination, openness and genuine human connection. Choose the audience's needs over visual spectacle. Use current eight communication attributes as a critique lens: welcoming, compassionate, global, straightforward, honest and true, hopeful, humble, inspiring. A piece may emphasize one or several; do not force all eight into the copy.
+## Type and hierarchy
 
-## Type
-Official families: McKay Pro (serif) and Zoram (sans); Zoram replaced Helam. Formal messages tend toward McKay; relaxed communication can use Zoram more strongly. Use fewer styles, distinct hierarchy, and modest tracking. For local drafts without licensed access, use a clearly labeled nonofficial fallback, e.g. Georgia or Noto Serif and Arial or Noto Sans, with font coverage checked for the target language. No bundled fonts. Do not use font fallbacks for authorized production without direction. Use normal casing for readability; preserve official names and capitalization. For a 1080×1350 design, a useful starting hierarchy is 80–120 px headline, 36–48 px supporting text, 27–36 px metadata, 60–90 px margins. These are independent production defaults, not Church specifications.
+The public [Church Communication Guide 4.2.4](https://guide.churchofjesuschrist.org/4-2-4-typography?lang=eng) identifies serif McKay Pro and sans Zoram. The shown specimens include McKay Pro Italic and Zoram Book and Semibold. Zoram superseded Helam in the institutional guide. Current live web CSS declares Ensign:Sans and Ensign:Serif, with platform fallbacks. Publication font metadata from March 2025 and December 2026 shows specific fonts in individual editorial products, including Helam and Dots in youth print. These are scoped implementations. They do not grant permission to use those fonts outside those products.
+
+| Context | Recurring design choice | Adjustment |
+| --- | --- | --- |
+| Sacred or formal | Serif title or formal quote, generous type area, quiet metadata. A formal address may use heavy sans as in LIA-05. | Pair long lines with a clear field. Put practical details outside sacred imagery. |
+| Regional public invitation | Familiar phrasing, enough scale for the main ask, details in a clear reading group. | Give a focal gesture room and supply a cue for a first-time visitor. |
+| Youth and FSY | Strong short lines, pronounced changes of size or weight, distinctive tight crop or editorial device. | Keep logistics on a stable axis. Aim visual action at a real activity or an actual idea. |
+| Community and news | Heading and caption separate from real events. Candid photos may do the narrative work. | Keep the image unobstructed at phone size and confirm the reporter’s facts. |
+
+Check actual line breaks, kerning of visible pairs, tracking at the output size, unobstructed ascenders/descenders and separation between main and supporting messages. Measure optical edges on hard left aligns and remove isolated trailing words. Verify local-language glyphs, punctuation, accents and capitalization. In an independent 1080 px social draft, start near 80–150 px for headlines, 36–48 px for a short action and 25–32 px for secondary labels. Crop and actual proof decide whether these fit. No evidence establishes those numbers as institutional requirements.
+
+## Composition measurements
+
+The [print and digital grid guidance](https://guide.churchofjesuschrist.org/4-2-8-grid?lang=eng) divides trimmed print width and height into ten parts and permits half units. Digital examples use responsive grids, typically 12 columns with four on small phones. The December 2026 publication has repeats and exceptions outside a rigid single grid.
+
+| Reference | Measured value | Reading implication |
+| --- | --- | --- |
+| LIA-01 | Full-bleed art starts at 23.0% of trim height and fills 77.0% | A protected title area keeps texture outside cover lines |
+| LIA-05 | Main painting takes 51.4% of width; title left at 62.1%; 34 pt type with 36 pt baseline step | The text occupies its own plane with a 10.7%-width gap from art edge |
+| LIA-14 | Hero begins at 40.3% of trim width and ends at 59.7% of trim height; heading starts 6.7% from left | The title can govern the complete spread without overlaying the painting |
+| YTH-19 | Display type 100 pt, 16.8% of width, with 90 pt baseline steps; body axis at 37.1% | Overscale can fit youth editorial when title and body work on different axes |
+| Guide 4.2.7 live HTML | 1363×936 viewport, 672 px column; H1 42 px / 50.4 px at 700, H2 32 px / 38.4 px at 300, body 16 px / 22.4 px at 400 | Web typography makes headings and paragraphs clear independently of imagery |
+
+Use [the benchmark breakdown](../benchmarks/README.md) and visual corpus for exceptions, measured ink or span distinctions and page locators. Responsive graphics need channel-specific crops. Reserve negative space by deciding which focal subject needs room to face or move in, then set one deliberate alignment for the supporting information.
 
 ## Color
-Current Section 4.2.5 includes a proposed expanded print palette v4.0 (CMYK), neutral, Christmas and Easter palette charts. Use actual swatch data from authorized source before specifying print or exact institutional values. The public chart files indexed below are low-resolution references; do not guess CMYK from a thumbnail. Use calibrated conversion/profile for print. Warm hues and light tonal steps create inviting compositions; deeper muted hues support reverence. Pick one dominant hue and a neutral, plus one limited accent when warranted. No indiscriminate rainbow gradients. For a local original draft only, these independent starting palettes may be used (NOT official tokens): quiet Christmas #F8F2E7, #253F35, #AC8052; evening service #213845, #FCF7ED, #A9BFC3; uplifting youth #F3F5EB, #1E5060, #D9A74D; formal #FAF7F2, #283739, #72624B. Check contrast with actual text and background.
 
-## Grid and rhythm
-Historical GVSG print grid: divide trim width and height into ten equal parts; half units are allowed. Digital products use a responsive 12-column approach (four columns on small phones), mobile-first. For static social media, use an intentional grid and align edges; choose one headline alignment, an obvious focal point and restrained supporting information. Give sacred art room to breathe. Avoid leaving a small block of text floating in arbitrary space; build relationships through scale and proximity.
+Use the [Section 4.2.5 chart](https://guide.churchofjesuschrist.org/4-2-5-colors?lang=eng), which labels an expanded print palette as proposed in its chart header. [Palette data](palette.csv) records field values printed in the Second Edition copy, including the seasonal rows and CMYK, RGB, HEX and coated/uncoated Pantone. Treat the chart header and the current release status separately. Confirm approved channel, print vendor and campaign before using values in institutional output. Printed HEX and RGB fields disagree on a handful of swatches. Preserve both as printed and verify intended channel values. For example Christmas Red agrees at #D50032 and RGB 213, 0, 50, while Christmas Deep Red is flagged in the table. Never equate a metallic spot with a screen color.
 
-## Official light graphic (authorized only)
-The technical system uses a rectangle and three triangles, a common origin, transparent tonal transitions, and consistent proportions. The approved master is preferable. For authorized producers, use official 4.2.7 and historic GVSG pp. 87–96 for precise layer geometry, gradient stops and placement diagrams; scale uniformly with all four shapes recognizable; avoid faces; header/footer height at most four grid units. White or one approved hue plus white is the usual treatment; avoid multicolor treatment, distortion and decorative repetition. For local personal work, use natural light or an independent composition rather than imitating institutional trade dress. Never treat this explanation as permission to reproduce the protected master.
+Choose dominant field, legible ink and restrained accent. Formal guide examples tend toward deep rich tones and fewer simultaneous accents. Youth editorial can use a strong chromatic field behind a clear subsection. Use a distinct color at an actual change of meaning. Estimate proportions with cluster areas from rendered copies. A charcoal field with a small yellow accent can express light without a glowing effect. A screen palette estimate is separate from a reference swatch. For web accessibility aim for WCAG 4.5:1 body and 3:1 large text as applicable. Check raster backings under actual letters. Verify foreground in grayscale and test print conversion with the target ICC profile.
 
-## Photography and illustration
-Authentic human interactions matter more than staged perfection. Select real action and relevant surroundings, with consent, appropriate context, and honest edits. Capture ordinary Ghanaian life when relevant, not generic stereotypes: actual people helping neighbors, a family preparing a meal, community service, quiet friendship. Avoid manipulative retouching and fictional events. For sacred art, use approved historically and scripturally appropriate classical work; avoid fictional modern scenes of the Savior, non-Church actors as Christ, and sensational religious art. Use a coherent illustration language for a series. An independent original illustration can use a simple star, a candle, abstract warmth or a quiet architectural detail without implying official authorship.
+## Image and graphic choices
 
-## Formality spectrum (design guidance, not rigid categories)
-- Sacred/authoritative: substantial whitespace, composed typography, careful source attribution, deep colors, restrained image and editorial order. Scripture quotation must be checked against official text and translation.
-- Pastoral or congregational: gentle invitation, candid everyday image, approachable hierarchy, quieter warm colors, clear practical details.
-- Youth/activities: energetic scale and crop, bright colors in controlled use, legible type, accurate logistics; respect program-specific guidance and avoid turning activities into nightclub or sales promotions.
-- Community/social: concise, understandable to neighbors of any faith, concrete invitation, simple social caption and meaningful alt text.
+Use [4.2.6 imagery guidance](https://guide.churchofjesuschrist.org/4-2-6-imagery?lang=eng) and the current rights scope. Prefer lived, consented actions. Frame gestures and surroundings at the scale needed for the story. Let context and subject depth keep candid images specific. Use current authorized portraits for official portraits. Choose approved sacred art when needed and verify the specific use and credit. Keep sacred settings, protected ordinances and private or young subjects within applicable rules. For fictional illustration, record the source and avoid an implied real event. For illustration style, either use a coherent repeatable technique or assign a distinct function to deliberate shifts.
 
-## Design direction examples (independent)
-A. Editorial quiet: cream field, large serif headline, 1 focal image, aligned metadata below. B. Documentary human: full/partial bleed real photograph and clean separate copy panel, no heavy filter. C. Symbolic illustration: contemporary restrained line or paper-cut motif, generous type, consistent palette. Choose according to subject rather than running all work through a single template.
-
-## Reference links
-- Historic GVSG: https://www.churchofjesuschrist.org/bc/content/ldsorg/style/GVSG_Complete.pdf (print grid pp. 71–72, typography p. 73, colors p. 74, imagery pp. 75–82, light graphic pp. 83–96, intentional design pp. 100–109; printed page numbering)
-- Typography: https://guide.churchofjesuschrist.org/4-2-4-typography?lang=eng
-- Color charts: https://guide.churchofjesuschrist.org/4-2-5-colors?lang=eng
-- Imagery: https://guide.churchofjesuschrist.org/4-2-6-imagery?lang=eng
-- Light: https://guide.churchofjesuschrist.org/4-2-7-visual-inspiration-light?lang=eng
-- Intentional design: https://guide.churchofjesuschrist.org/section-4-visual-design-collection?articleNum=3&lang=eng
+Use [light graphic analysis](light-graphic.md) for the protected device. Local studies can express similar themes using completely original visual forms.

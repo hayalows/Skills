@@ -53,7 +53,7 @@ jobs:
           test -f dist/bundles/master-craft.md
           test -f dist/bundles/product-design-os.md
           test -f dist/bundles/product-design-os-full.md
-          node -e "const s=require('./dist/skill-index.json'); if(s.length !== 18) process.exit(1);"
+          node -e "const slugs = require('./dist/skill-index.json').map(({slug}) => slug); if (new Set(slugs).size !== slugs.length || !['church-visual-identity', 'design-dna-engine'].every(slug => slugs.includes(slug))) process.exit(1);"
       - name: Validate Master Craft files and skill routing index
         run: |
           node --check master-craft/scripts/inventory.mjs

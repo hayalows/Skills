@@ -16,6 +16,8 @@ const catalog = {
   "model-assurance": { category: "Reports & Research", label: "Model Assurance" },
   "website-ux-audit": { category: "Product & UX", label: "Website UX Audit" },
   "ui-ux-craft": { category: "Product & UX", label: "UI/UX Craft" },
+  "church-visual-identity": { category: "Brand", label: "Church Visual Identity 2.0" },
+  "design-dna-engine": { category: "Brand", label: "Design DNA Engine" },
   "design-taste-frontend": { category: "Design & Frontend", featured: true, label: "Design Taste: Frontend" },
   "frontend-design": { category: "Design & Frontend", label: "Frontend Design" },
   "papa-kojo-writing-style": { category: "Writing", featured: true, label: "Papa Kojo Writing Style" },

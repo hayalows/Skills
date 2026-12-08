@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1350" height="1080" viewBox="0 0 1350 1080" role="img" aria-labelledby="design-title design-desc">
+  <title id="design-title">You’re welcome here.</title>
+  <desc id="design-desc">Sunlight falls through a set of meeting-room windows. Sample Sunday worship invitation with details to be confirmed. Independent design study.</desc>
+  <rect width="1350" height="1080" fill="#EBE2CB" />
+  <defs>
+    <clipPath id="illustration--frame" clipPathUnits="userSpaceOnUse">
+      <rect x="790" y="138" width="560" height="805" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#illustration--frame)">
+    <svg viewBox="0 0 580 670" x="790" y="138" width="560" height="805" id="illustration" preserveAspectRatio="xMidYMid slice" overflow="hidden">
+      <rect x="0" y="0" width="580" height="670" rx="0" fill="#DDAE76" />
+      <path d="M0 496H580V670H0Z" fill="#BA9066" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M45 494V95H553V494Z" fill="#E6C596" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M61 95H544M45 132H553" fill="none" stroke="#B98857" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M105 183h350v219H105Z" fill="#765438" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M122 201h139v181H122ZM280 201h157v181H280Z" fill="#F1D49C" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M122 201l86 0-86 140ZM280 201h112L280 365Z" fill="#F9E8B9" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M105 276H453M179 184v219m160-214v211" fill="none" stroke="#8A653F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M173 498 397 498 456 670 94 670Z" fill="#EACA8F" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M0 498H169m230 0h181M0 555H138m283 0h159M0 616H113m324 0h143" fill="none" stroke="#886C53" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M31 479Q74 350 107 459M463 471q55-67 82-19" fill="none" stroke="#6A795B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+      <g opacity="0.3">
+        <path d="M76 118h2M478 425h2M439 499h3M284 208h3M40 181h2M35 161h2M185 125h3M97 502h2M250 410h3M13 407h3M539 164h1M379 531h1M454 238h3M398 41h2M163 445h3M2 609h2M357 241h1M139 619h1M168 622h1M449 79h2M25 264h3M510 136h3M194 543h3M22 651h3M437 306h3M123 392h1M298 448h2M241 7h1M514 465h2M251 321h1M493 311h2M513 396h3M532 368h1M102 277h1M515 252h2M126 142h3M298 292h3M247 550h1M457 614h3M17 659h2M523 637h2M59 230h1M155 458h1M471 514h2M153 114h3M352 639h3M64 637h2M61 362h3M203 112h1M491 102h1M567 32h2M295 373h3M315 30h3M124 462h2M338 315h2M317 562h3M243 406h1M181 325h3M13 1h3M160 536h1M356 320h3M118 598h2M69 512h1M63 408h3M58 430h1M468 345h2M487 206h3M339 357h2M223 637h1M536 345h3M469 347h3M183 102h2M37 3h3M160 225h2M417 169h3M550 146h3M539 443h2M553 236h2M357 582h3M549 267h3M153 312h2M566 372h2M54 444h1M24 453h3M92 632h2M388 299h1M34 14h3M399 596h2M401 602h3M271 352h2M321 547h3M279 427h3M560 415h1M64 558h1M375 216h1M570 34h2M53 465h3M51 580h2M149 1h2M532 301h2M105 17h3M266 278h1M51 302h3M463 123h2M337 231h3M522 316h3M136 574h1M393 509h1M7 97h2M148 37h1M0 318h3M161 201h3M404 110h1M140 434h2M199 215h2M50 2h3M468 195h1M207 658h2M19 14h3M538 81h3M112 4h3M489 106h3M118 373h3M1 79h2M146 286h2M44 155h3M449 571h3M530 640h1M85 363h1M370 439h1M151 601h1M95 185h2M286 511h1M162 466h3M222 298h2M296 269h3M472 528h2M425 547h3M49 80h3M61 427h3M271 660h3M133 435h3M91 363h3M100 597h2M242 120h3M467 13h3M576 214h2M134 320h3M219 287h1M138 243h2M152 627h1M346 186h1M11 217h1M123 331h2M396 202h1M316 122h2M27 133h2M179 341h2M513 555h3M485 510h3M356 170h2M487 228h2M74 664h3M206 169h2M539 259h3M109 16h1M439 77h1M542 321h1M226 11h1M106 655h2M401 323h3M393 382h3M164 436h1M332 40h2M335 64h2M382 431h3M318 278h3M70 327h2M97 42h1M496 55h1M455 47h2M323 426h1M245 138h1M493 373h2M330 259h1M484 279h2M368 45h1M340 521h3M114 552h3M320 404h1M352 220h2M290 351h2M283 427h2M174 266h1M19 334h1M196 527h2M107 478h3M350 533h1M523 92h3M349 265h2M60 23h3M209 315h3M377 428h3M416 121h1M373 312h1M349 282h3M465 559h1M387 668h2M517 42h1M209 644h1M350 643h1M578 480h2M506 387h1M126 29h3M230 557h1M434 414h3M28 574h3M43 215h2M321 484h1M113 337h2M554 206h2M48 97h1M172 498h2M421 81h2M435 522h2M148 575h3M360 143h1M209 640h3M116 237h2M170 396h1M546 8h2M468 212h2M102 280h3M98 457h2M288 454h2M13 649h3M498 247h3M510 152h2M346 657h1M519 107h3M21 212h1M402 470h3M34 5h3M98 380h1M245 576h2M34 597h2M545 299h1M46 665h1M455 221h2M239 436h1M438 243h3M242 333h2M39 591h3M304 459h3M525 634h3M40 425h1M242 554h3M29 131h1M184 280h1M559 212h2M281 447h1M5 271h3M362 440h2M239 237h2M449 583h3M549 350h3M345 214h3M223 469h3M377 263h2M316 271h3M287 349h3M113 564h2M239 324h1M28 520h2M235 571h1M358 439h3M190 134h1M352 546h3M573 140h3M355 425h2M473 583h1M172 377h1M454 192h2M457 207h3M454 624h2M566 412h3M379 242h1M374 501h3M269 437h1M81 111h2M9 620h3M479 452h3M491 403h3M252 202h1M512 640h2M328 74h2M20 5h2M12 148h1M176 351h2M239 469h3M137 312h2M515 402h2M112 489h2M332 559h1M245 477h1M566 618h2M32 324h1M471 219h1M321 660h3M5 393h2M496 296h1M281 142h1M149 354h1M32 216h2M357 480h2M191 395h3M291 206h3M497 487h1M212 251h1M434 121h3M493 630h1M175 11h2M337 655h3M144 449h1M55 562h1M393 505h2M346 514h3M520 97h2M454 668h3M515 378h2M167 258h3M59 613h3M133 370h2M129 311h3M212 363h2M165 336h3M172 19h3M549 497h2M424 260h3M33 389h3M560 395h1M440 433h3M77 4h1M264 431h1M335 117h1M82 495h2M495 126h2M193 655h1M68 315h1M493 526h1M13 258h2M244 343h2M244 187h3M151 486h3M163 384h1M42 629h2M480 73h3M93 161h2M50 220h1M363 404h2M545 206h3M288 114h3M368 537h2M500 411h3M500 28h3M79 399h1M208 121h1M4 529h2M120 130h1M288 652h2M269 455h3M457 143h1M39 452h3M512 75h1M10 331h1M383 453h2M543 306h2M93 168h1M63 575h2M413 96h2M535 480h3M147 575h3M340 210h2M157 138h2M199 340h2M545 638h1M82 411h2M549 368h2M525 632h1M348 163h2M507 184h3M524 497h1M485 323h2M435 613h2M436 503h3M248 303h2M468 669h2M281 87h1M393 445h3M379 452h2" fill="none" stroke="#664C3A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+    </svg>
+  </g>
+  <text id="headline" x="77" y="341" font-family="Nimbus Roman, Liberation Serif, serif" font-size="112" fill="#273C34" font-weight="400" font-style="normal" letter-spacing="0" text-anchor="start" font-kerning="normal">
+    <tspan x="77" y="341">You’re</tspan>
+    <tspan x="77" y="445">welcome here.</tspan>
+  </text>
+  <text id="prompt" x="83" y="648" font-family="Nimbus Sans, Liberation Sans, sans-serif" font-size="40" fill="#30463C" font-weight="400" font-style="normal" letter-spacing="0" text-anchor="start" font-kerning="normal">
+    <tspan x="83" y="648">Come worship with us on Sunday.</tspan>
+    <tspan x="83" y="703">Time and address to be confirmed.</tspan>
+  </text>
+  <text id="status" x="84" y="987" font-family="Nimbus Sans, Liberation Sans, sans-serif" font-size="27" fill="#3F4C3F" font-weight="400" font-style="normal" letter-spacing="0" text-anchor="start" font-kerning="normal">
+    <tspan x="84" y="987">Independent design study</tspan>
+  </text>
+</svg>

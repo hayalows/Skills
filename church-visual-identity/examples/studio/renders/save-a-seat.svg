@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" role="img" aria-labelledby="design-title design-desc">
+  <title id="design-title">Save a seat.</title>
+  <desc id="design-desc">Two painted wooden stools sit on a courtyard floor. Save a seat for someone at Christmas lunch. Independent design study.</desc>
+  <rect width="1080" height="1350" fill="#EBDFC1" />
+  <text id="headline" x="82" y="217" font-family="Nimbus Roman, Liberation Serif, serif" font-size="151" fill="#233C30" font-weight="400" font-style="normal" letter-spacing="0" text-anchor="start" font-kerning="normal">
+    <tspan x="82" y="217">Save a seat.</tspan>
+  </text>
+  <text id="prompt" x="86" y="287" font-family="Nimbus Sans, Liberation Sans, sans-serif" font-size="41" fill="#304A3E" font-weight="400" font-style="normal" letter-spacing="0" text-anchor="start" font-kerning="normal">
+    <tspan x="86" y="287">Invite someone to your Christmas lunch.</tspan>
+  </text>
+  <defs>
+    <clipPath id="illustration--frame" clipPathUnits="userSpaceOnUse">
+      <rect x="76" y="373" width="928" height="679" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#illustration--frame)">
+    <svg viewBox="0 0 930 680" x="76" y="373" width="928" height="679" id="illustration" preserveAspectRatio="xMidYMid meet" overflow="hidden">
+      <rect x="0" y="0" width="930" height="680" rx="0" fill="#AF9A70" />
+      <path d="M0 523 584 285 930 374V680H0Z" fill="#BAA57A" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M0 640 930 241M0 555 930 156M190 680 930 357" fill="none" stroke="#9C8860" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M0 0H241L0 166ZM0 207 297 0H401L0 287Z" fill="#CFBC8D" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M662 0H930V448H749Q691 434 675 378L604 140Q585 65 662 0Z" fill="#5E4837" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M688 0H930V414H761Q722 411 707 366L637 113Q624 40 688 0Z" fill="#A7744C" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+      <ellipse cx="829" cy="212" rx="76" ry="68" fill="#E5D9AE" />
+      <ellipse cx="829" cy="212" rx="58" ry="51" fill="#C9BD93" />
+      <path d="M751 290l96 14 23 77-95-12Z" fill="#6C8A76" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M768 310l71 12m-66 11 69 11m-66 11 65 11" fill="none" stroke="#8FA58B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      <g opacity="0.33">
+        <path d="M637 261h3M367 667h3M29 476h1M664 53h1M115 380h2M889 252h2M556 104h3M255 13h3M221 417h2M186 398h1M780 73h1M632 632h2M129 135h1M892 5h1M792 220h1M893 170h2M321 203h3M897 640h1M186 201h2M305 22h2M424 169h1M270 66h2M308 617h3M3 610h3M724 346h1M317 363h2M492 323h1M492 483h3M180 58h2M23 366h2M18 562h2M374 385h3M861 9h2M47 185h3M201 121h1M839 473h2M524 363h3M256 473h1M603 376h2M37 443h1M213 348h3M625 371h1M348 282h3M558 94h2M702 324h2M181 80h3M152 316h2M165 49h1M615 546h2M32 243h3M608 352h2M466 666h2M149 57h3M33 505h2M858 212h1M749 577h1M645 423h1M172 444h2M152 60h2M301 144h2M635 173h3M464 499h3M747 325h2M280 298h2M413 150h1M386 544h1M642 511h2M184 91h2M278 527h3M888 514h2M64 364h3M601 679h1M777 313h2M572 287h2M271 300h2M665 182h3M872 11h2M560 256h2M687 280h2M295 512h3M689 365h2M280 659h2M755 418h2M863 176h3M460 373h2M530 145h3M170 203h2M874 488h2M708 80h3M686 426h1M631 594h3M681 430h2M638 566h3M277 28h1M163 600h2M639 665h1M224 184h3M735 42h2M231 169h1M913 136h1M324 185h2M198 561h1M425 476h2M389 678h3M73 604h1M243 382h1M358 415h2M876 419h1M705 560h2M36 563h3M308 97h2M558 524h2M594 300h2M838 132h2M419 577h3M551 378h2M145 160h3M391 577h2M203 136h3M93 359h3M0 391h1M333 579h3M552 144h2M644 577h2M439 442h1M505 298h2M725 388h2M875 162h3M608 266h3M308 508h2M425 20h2M314 503h2M146 488h1M124 675h3M454 251h2M40 139h2M13 491h3M573 280h1M485 37h1M501 274h1M738 292h2M504 622h2M530 660h3M901 121h1M778 129h2M289 546h3M344 628h2M748 542h1M475 358h2M698 604h1M37 2h2M566 466h3M110 558h1M14 439h2M609 589h3M725 647h3M493 394h2M401 201h2M476 67h2M856 3h3M797 443h3M293 663h2M318 146h1M489 562h2M338 550h1M435 599h3M831 49h1M750 235h2M839 87h1M679 26h2M739 439h1M414 498h1M126 125h1M629 661h1M729 137h2M722 448h1M187 625h1M423 165h1M637 218h1M568 110h3M388 73h2M58 584h3M121 408h3M137 10h2M93 322h3M614 501h2M361 671h2M57 141h3M301 154h3M646 517h2M568 563h3M225 269h1M564 241h2M852 290h3M136 240h2M464 398h1M134 19h3M349 87h3M683 36h1M884 127h3M608 464h1M399 473h2M331 110h3M30 555h3M393 54h1M439 228h3M118 85h3M503 216h1M718 639h2M362 240h2M341 628h3M357 395h2M139 366h3M303 646h2M872 370h3M37 606h3M220 184h2M64 99h1M33 190h1M200 40h2M910 492h3M778 356h1M437 481h2M911 634h2M331 476h2M102 196h1M669 162h1M383 394h2M155 565h2M112 284h1M768 293h3M240 33h2M917 32h2M770 377h2M60 22h3M467 483h1M120 332h2M464 245h3M167 34h1M731 25h3M236 672h1M632 410h3M372 319h1M479 370h2M68 479h1M794 246h1M688 213h1M661 623h2M743 277h1M473 62h2M797 420h1M46 34h3M855 531h3M358 96h3M72 242h2M94 482h1M699 249h3M51 509h2M800 61h1M261 417h2M313 655h1M896 38h1M183 520h3M412 192h3M239 86h2M809 110h1M554 165h3M77 219h3M17 451h3M366 498h2M585 385h3M640 135h3M12 314h3M459 229h3M118 142h2M494 89h2M839 412h2M135 132h3M83 482h1M713 86h2M590 251h2M62 504h3M254 49h3M204 292h2M906 100h1M430 321h2M770 569h1M917 292h3M777 134h3M28 452h1M836 671h1M745 48h3M437 274h1M831 391h3M133 328h1M313 173h1M268 509h3M330 292h1M65 555h3M570 28h1M124 51h1M846 365h2M880 264h3M17 236h3M439 128h2M206 338h2M12 167h3M634 167h3M97 274h3M620 175h3M726 147h2M783 444h2M121 341h2M456 233h2M610 444h1M452 49h3M164 545h2M503 610h1M106 129h2M701 53h1M1 33h3M241 493h3M902 362h2M475 220h1M283 205h2M575 528h2M782 247h2M360 254h3M860 63h3M506 410h2M146 146h1M501 390h1M96 173h2M101 288h1M815 331h2M699 481h3M638 93h1M385 10h1M524 619h3M635 189h2M22 324h3M27 624h2M525 392h3M487 558h3M707 408h2M806 593h3M570 62h3M150 426h2M607 20h3M788 534h1M290 293h1M27 89h2M625 594h3M423 314h1M281 240h1M38 90h3M307 359h3M820 620h3M575 213h2M529 94h1M244 350h3M433 402h1M687 399h2M182 668h3M921 212h3M628 329h2M331 111h3M910 566h3M732 382h1M908 102h1M300 312h2M816 637h1M918 171h1M647 422h1M230 671h1M583 579h3M850 655h3M745 416h2M236 435h2M541 610h1M309 428h2M86 619h2M191 431h1M152 118h2M576 568h3M576 188h2M194 333h3M104 661h3M338 78h1M496 141h3M74 326h1M870 479h3M393 234h3M630 488h1M1 198h3M160 114h1M343 155h2M630 107h3M776 451h3M330 187h3M915 562h3M640 105h2M105 66h1M211 331h2M177 469h3M760 85h1M412 556h2M384 5h1M611 383h1M700 3h2M390 350h3M73 502h3M729 303h1M119 490h2M768 200h2M391 145h2M927 510h3M713 90h3M112 303h2M345 64h3M442 51h1M430 243h2M682 75h1M277 98h3M489 442h1M554 395h1M94 463h2M132 85h1M837 144h2M830 16h1M256 575h2M392 529h1M54 223h1M822 453h1M483 531h1M285 612h3M481 520h1M54 163h2M789 512h2M880 607h3M660 633h3M601 36h1M24 431h3M423 442h2M15 170h2M151 310h1M432 78h2M221 403h2M195 277h1M481 372h2M2 648h1M787 173h2M78 75h3M390 36h2M906 153h1M663 18h3M848 505h2M613 469h1M479 242h1M373 633h1" fill="none" stroke="#776746" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g transform="translate(474 90) rotate(13 175 170) scale(.75)">
+        <ellipse cx="178" cy="305" rx="166" ry="45" fill="#827454" />
+        <path d="M43 151 52 279 77 290 93 172M252 170 267 290 297 280 306 149" fill="#2C4236" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M77 208 280 205 273 220 81 227Z" fill="#263C33" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M26 99 268 78 325 132 67 158Z" fill="#BDCF9C" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M67 158 325 132 323 154 66 183 27 127 26 99Z" fill="#597950" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M48 119 273 98M63 138 296 114" fill="none" stroke="#799364" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M124 106l32-4m-29 25 19-2m65-20 25-3m-19 26 28-2" fill="none" stroke="#E2E4BF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g transform="translate(172 248) rotate(-11 175 170) scale(1.12)">
+        <ellipse cx="178" cy="305" rx="166" ry="45" fill="#827454" />
+        <path d="M43 151 52 279 77 290 93 172M252 170 267 290 297 280 306 149" fill="#2C4236" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M77 208 280 205 273 220 81 227Z" fill="#263C33" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M26 99 268 78 325 132 67 158Z" fill="#BDCF9C" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M67 158 325 132 323 154 66 183 27 127 26 99Z" fill="#597950" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M48 119 273 98M63 138 296 114" fill="none" stroke="#799364" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M124 106l32-4m-29 25 19-2m65-20 25-3m-19 26 28-2" fill="none" stroke="#E2E4BF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <path d="M377 570C429 594 508 590 568 560" fill="none" stroke="#E7D5A8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </g>
+  <text id="campaign" x="81" y="1161" font-family="Nimbus Roman, Liberation Serif, serif" font-size="41" fill="#233C30" font-weight="400" font-style="italic" letter-spacing="0" text-anchor="start" font-kerning="normal">
+    <tspan x="81" y="1161">Share Christ’s peace this Christmas</tspan>
+  </text>
+  <text id="status" x="82" y="1264" font-family="Nimbus Sans, Liberation Sans, sans-serif" font-size="31" fill="#4A5847" font-weight="400" font-style="normal" letter-spacing="0" text-anchor="start" font-kerning="normal">
+    <tspan x="82" y="1264">Independent design study</tspan>
+  </text>
+</svg>

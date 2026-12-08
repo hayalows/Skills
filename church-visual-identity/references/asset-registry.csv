@@ -1,10 +1,10 @@
 asset,kind,access_status,allowed_or_intended_use,source_url
-Global Visual Style Guide v1.1,PDF,Firecrawl text retrieved 113 pages,Reference official production rules,https://www.churchofjesuschrist.org/bc/content/ldsorg/style/GVSG_Complete.pdf
+Global Visual Style Guide v1.1,PDF,113 PDF pages rendered and reviewed,Reference official production rules,https://www.churchofjesuschrist.org/bc/content/ldsorg/style/GVSG_Complete.pdf
 Local Leaders Condensed Communication Guide 2026,PDF,public verified,Local communication guidance,https://assets.churchofjesuschrist.org/sd/82/sd82xf3es5e00squ7vb5xu1cgpv76cxsy8rq6yh1/local_leaders_condensed_communication_guide.pdf
-Palette main v4,chart,public thumbnail only,Reference check high-resolution official swatches,https://www.churchofjesuschrist.org/imgs/ff56f1cfb56011ee852aeeeeac1e6ebeddef6bf0/full/!100%2C/0/default
-Palette neutral,chart,public thumbnail only,Reference,https://www.churchofjesuschrist.org/imgs/ff01099eb56011ee875beeeeac1e291ed9254e62/full/!100%2C/0/default
-Palette Christmas,chart,public thumbnail only,Reference,https://www.churchofjesuschrist.org/imgs/fedcb8bcb56011eeba84eeeeac1e814f88c87ac2/full/!100%2C/0/default
-Palette Easter,chart,public thumbnail link,Reference,https://www.churchofjesuschrist.org/imgs/fe90bb9fb56011ee84f4eeeeac1e525690eed259/full/!100%2C/0/default
+Palette main v4,chart,public chart and PDF swatches reviewed,See palette.csv for published values,https://www.churchofjesuschrist.org/imgs/ff56f1cfb56011ee852aeeeeac1e6ebeddef6bf0/full/!100%2C/0/default
+Palette neutral,chart,public chart and PDF swatches reviewed,See palette.csv,https://www.churchofjesuschrist.org/imgs/ff01099eb56011ee875beeeeac1e291ed9254e62/full/!100%2C/0/default
+Palette Christmas,chart,public chart and PDF swatches reviewed,See palette.csv,https://www.churchofjesuschrist.org/imgs/fedcb8bcb56011eeba84eeeeac1e814f88c87ac2/full/!100%2C/0/default
+Palette Easter,chart,public chart and PDF swatches reviewed,See palette.csv,https://www.churchofjesuschrist.org/imgs/fe90bb9fb56011ee84f4eeeeac1e525690eed259/full/!100%2C/0/default
 Christmas invitation generator,tool,public page verified,Customize approved invitation fields,https://www.churchofjesuschrist.org/tools/seasonal-resources/christmas-invitation
 Christmas banner generator,tool,public page verified,Customize approved banner fields,https://www.churchofjesuschrist.org/tools/seasonal-resources/christmas-banner?lang=eng
 Passalong Star,PDF,linked by official page bytes not verified,Use distributed card as supplied,https://assets.churchofjesuschrist.org/oq/46/oq46kr26n1zu09c0xrba7z3sa0p2htfxas1c89s5/light_the_world_pass_along_card.pdf

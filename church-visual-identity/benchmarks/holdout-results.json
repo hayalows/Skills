@@ -1,0 +1,44 @@
+{
+  "cases": {
+    "H01": {
+      "focal": true,
+      "align": true,
+      "image_area": true,
+      "light_graphic": true
+    },
+    "H02": {
+      "focal": false,
+      "align": false,
+      "image_area": true,
+      "light_graphic": true
+    },
+    "H03": {
+      "focal": false,
+      "align": true,
+      "image_area": true,
+      "light_graphic": true
+    },
+    "H04": {
+      "focal": true,
+      "align": true,
+      "image_area": true,
+      "light_graphic": true
+    },
+    "H05": {
+      "focal": true,
+      "align": true,
+      "image_area": true,
+      "light_graphic": true
+    }
+  },
+  "matches_by_field": {
+    "focal": 3,
+    "align": 4,
+    "image_area": 5,
+    "light_graphic": 5
+  },
+  "matches": 17,
+  "total": 20,
+  "post_hoc_modal_matches": 14,
+  "prediction_sha256": "bf2a14d0516e1903ad5fbb42d7856cfbfa7ec8f558717ae2beb96482fba041fe"
+}

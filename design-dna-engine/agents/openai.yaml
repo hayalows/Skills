@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design DNA Engine"
+  short_description: "Study and build recognizable visual systems"
+  default_prompt: "Use $design-dna-engine to learn this identity from the supplied references and create an editable composition with a rendered critique."

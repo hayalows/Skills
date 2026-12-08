@@ -1,0 +1,7 @@
+[
+  {"id":"H01","focal":"image","align":"centered","image_area":"high","light_graphic":false,"evidence":"Rendered May 2025 cover; writing portrait and overscale masthead centered, 80% base image box."},
+  {"id":"H02","focal":"balanced","align":"left","image_area":"medium","light_graphic":false,"evidence":"1280×900. Left heading and video painting share emphasis, event information at right. Painting occupies about 37% of the main content frame."},
+  {"id":"H03","focal":"image","align":"left","image_area":"medium","light_graphic":false,"evidence":"1280×900. Broad red frame of multilingual invitation mockups precedes form; preview near a third of the main column area."},
+  {"id":"H04","focal":"image","align":"centered","image_area":"medium","light_graphic":false,"evidence":"1280×900. Large dark seasonal artwork beneath centered serif title and share strip; just under 65% of the main column below area chrome."},
+  {"id":"H05","focal":"type","align":"left","image_area":"low","light_graphic":false,"evidence":"1280×900. Table of contents and left-aligned title above small thumbnails with short text in the signed-out reader."}
+]

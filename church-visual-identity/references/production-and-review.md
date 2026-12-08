@@ -1,38 +1,16 @@
 # Production and review
 
-## Suggested deliverables (independent working sizes, not official standards)
-| Channel | Canvas | Notes |
-|---|---|---|
-| Instagram portrait | 1080×1350 | keep primary copy inside safe margins; preview in feed |
-| Instagram square | 1080×1080 | recompose, do not just crop portrait |
-| Story/status | 1080×1920 | reserve top/bottom for interface overlays; validate actual platform |
-| Social landscape / slide | 1920×1080 | keep content well inside edges, test projection |
-| Print flyer | A4 or A5 | confirm printer dimensions, 3 mm bleed if requested, CMYK profile and 300 ppi |
-| Outdoor banner | Official generator dimensions | check local signage policy, distance, mounting and size limit |
+Start with the [brief](../templates/brief.json). Capture version, intended reader, verification owner, rights, action and necessary format. Follow the [independent rendered critique](../../design-dna-engine/references/critic.md) and the authority conditions in this skill. Use the sibling engine or a format-specific editor.
 
-For print, verify trim, bleed, fonts embedded or permitted outlining, image quality, color profile and proof. For social, export PNG/JPEG in sRGB; inspect thumbnail, 100% and on mobile. Maintain editable source, image rights record and text version. Do not bundle licensed fonts. QR must link to actual authorized event page, have quiet zone, and be scanned from final artwork at intended size. If a public account is being made, verify current local online resources policy and moderation owner.
+| Channel | Reference canvas | First check |
+| --- | --- | --- |
+| Portrait feed | 1080 × 1350 | Read at 390 px and thumbnail. Keep action and independent status visible in context. |
+| Square | 1080 × 1080 | Recompose and recheck line and subject crop. |
+| Story or status | 1080 × 1920 | Account for real platform controls at both ends. |
+| Landscape | 1920 × 1080 or channel target | Verify projection distance or share preview. |
+| Print | Approved trim or vendor size | Proof trim, bleed, font permissions, medium, light and CMYK/spot values. |
+| Meetinghouse banner | Current seasonal or area guide | Approval, dimensions, mounting and distance verification. |
 
-## Human taste review
-Ask what a real person first sees at two seconds; what they remember after ten seconds; what action is obvious. A design fails if the visual effect is louder than the message. Remove unnecessary labels, hashtags, ornaments and excess font styles. Let the artwork and typography cooperate. Check baseline, kerning, optical alignment, headline line breaks, correct spacing around punctuation, contrast and image crop. Use a deliberate negative space arrangement. No fake seals, artificial glamour, empty slogans, generic church stock imagery, crowded collage, excessive gradients or gratuitous gold effects.
+Maintain SVG, Figma, layered photo or appropriate native source. Export an sRGB proof for screen. For a QR use the verified organizer's destination and scan the actual export at final size. Include plain copy and descriptive alt text as applicable. Verify scripture, date, time, place, name, asset-specific rights, representative authority, privacy, print proof and current campaign scope. Claim approval only from the approving reviewer.
 
-## Hard gates (any failure blocks ready-for-review status)
-- Authority confirmed or correctly labeled local/personal draft; no unauthorized identifiers or mimicry.
-- Every factual claim, date, scripture/quote and organizer verified or clearly placeholder.
-- All assets have verified permission for intended use; no fabricated documentary content; no privacy violation.
-- Current campaign year and locality verified; no fake official challenge or endorsement.
-- Readable in intended channel; sufficient text contrast (WCAG 4.5:1 normal and 3:1 large as independent accessibility targets), no clipping, appropriate alt text.
-- Final human approval is required before describing as approved or publishing.
-
-## Scored rubric (internal, not Church accreditation)
-Score 0–5 per criterion; target 32/40 or higher and no score below 3. If below, revise; never substitute score for approval.
-1. Christ-centered purpose and accurate message.
-2. Audience empathy and accessibility.
-3. Intentional formality and cultural relevance.
-4. Hierarchy and clarity of action.
-5. Typography and layout craft.
-6. Color, imagery and visual restraint.
-7. Format readiness and adaptation quality.
-8. Rights, provenance and truthfulness.
-
-## Handoff
-Return file list, source URLs, asset manifest, copy and alt, scope and approvals outstanding. State which official values and files could not be accessed. Do not send or publish. Preserve original campaign materials and use only within scope.
+The [proof script](../../design-dna-engine/scripts/proof.py) makes full-size, phone, thumbnail and simulated feed views. Run the declared backing and text bounds checks, then inspect the composite because the script cannot infer all occupied photo or art regions. Compare draft and final at the same sizes. Identify one substantive revision and give practical reasons.
