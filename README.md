@@ -14,6 +14,8 @@ Run `npm test` for every check and `npm run build` for the public directory and 
 
 ## Skill Library
 
+- [Graphic Design Taste](graphic-design-taste/SKILL.md) · Design and critique social media graphics, posters, flyers and brand identity visuals using evidence-backed composition, typography, color and visual perception.
+
 - [Church Visual Identity](church-visual-identity/SKILL.md) · Independent design skill for Christ-centered ward and stake communications, seasonal campaigns, asset provenance and design review.
 
 - [Agent Team Architect](agent-team-architect/SKILL.md) · Design, run and verify agent workflows with bounded repair and human approval.
