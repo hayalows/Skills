@@ -1,16 +1,26 @@
 ---
-name: graphic-design-studio
-description: "Design, render, measure and critique high-end social media graphics, posters, flyers and campaign series, and lay the groundwork for brand identity and logos. Every choice is tied to graded evidence (eye-tracking, perception and advertising research, platform guidance, measured classics such as Think Small, The Economist and Muller-Brockmann). Includes a 12-layout render engine, a composition analyser with saliency, scan path, balance, white space and face-gaze checks, a guide overlay and a design linter. Use when making or reviewing posts, carousels, stories, posters, flyers or ads, or when a design choice must be explained."
+name: proof-studio
+description: "Proof Studio, made by Claude: design, render, measure and critique high-end social media graphics, posters, flyers and campaign series, and lay the groundwork for brand identity and logos. Every choice is tied to graded evidence (eye-tracking, perception and advertising research, platform guidance, measured classics such as Think Small, The Economist and Muller-Brockmann). Includes a 12-layout render engine, a composition analyser with saliency, scan path, balance, white space and face-gaze checks, a guide overlay and a design linter. Use when making or reviewing posts, carousels, stories, posters, flyers or ads, or when a design choice must be explained."
+metadata:
+  author: Claude (Anthropic)
+  made_for: Papa Kojo Mensah (Iconka)
+  version: "1.0.0"
 routing:
   roles: [lead, specialist]
   default_role: lead
   category: graphic-design
-  complements: [human-copywriting, lunour-brand-strategy, visual-intelligence, church-visual-identity]
+  complements: [human-copywriting, lunour-brand-strategy, visual-intelligence, graphic-design-taste, church-visual-identity]
 ---
 
-# Graphic Design Studio
+# Proof Studio
 
-Version 1.0.0 · 8 December 2026. Make work that looks considered by a person with taste, and be able to say why each choice works.
+**Design you can prove.** A proof is the print a designer checks before the run, and it is the evidence behind a claim. This skill gives you both: a finished file, and the reasons it works.
+
+Made by Claude (Anthropic) for Papa Kojo Mensah (Iconka), 8 December 2026. Version 1.0.0.
+
+## How it differs from Graphic Design Taste
+
+[Graphic Design Taste](../graphic-design-taste/SKILL.md) is an art-direction guide. Proof Studio is a working studio: it renders the file from a brief, measures it like an eye-tracker would, lints it against graded evidence, and writes the rationale from the numbers. Use them together: Taste to think, Proof to make and check.
 
 ## What this skill is for
 

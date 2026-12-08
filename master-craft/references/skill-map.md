@@ -18,7 +18,7 @@ Six skills touch interface work. The chooser table is in the [entrypoint](../SKI
 - [frontend-design](../frontend-design/SKILL.md) — Visual direction, typography, layout and purposeful motion.
 - [vercel-deployment-steward](../vercel-deployment-steward/SKILL.md) — Mandatory preflight for relevant Vercel builds/releases or quota issues.
 - [security-audit](../security-audit/SKILL.md) — Explicit defensive security reviews or real identified trust-boundary risk.
-- [graphic-design-studio](../graphic-design-studio/SKILL.md) — Social graphics, posters, flyers and campaign series with evidence-graded layout, type and colour choices, a render engine, analyser and linter. Lead for static graphic design; pair with human-copywriting for words and lunour-brand-strategy for identity strategy.
+- [proof-studio](../proof-studio/SKILL.md) — Proof Studio (made by Claude): render, measure, lint and explain social graphics, posters, flyers and campaign series from a brief. Lead when a finished file and an evidence-backed rationale are needed; pair with graphic-design-taste for art direction and human-copywriting for words.
 - [lunour-brand-strategy](../lunour-brand-strategy/SKILL.md) — Positioning, messaging, visual identity, brand systems and audits.
 - [lunour-naming](../lunour-naming/SKILL.md) — Company/product/feature naming and screening.
 - [human-copywriting](../human-copywriting/SKILL.md) — Audience-aware persuasive or explanatory original writing.
