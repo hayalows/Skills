@@ -1,0 +1,10 @@
+{
+  "protocol": "Predict from channel and brief after seeing development references, before opening these five visuals. Score first viewport main content, excluding global header and alert. Use one best guess per field. Classify 0–29% image area as low, 30–64% as medium, 65–100% as high. A hero image is artwork, photography or illustration. Count a visible institutional light motif in main content only. Focal classes are type, image, balanced and controls. Focal alignment is left, centered or right. Image and type estimates are judgments from registered screenshot regions, with rounded bounding areas.",
+  "cases": [
+    {"id":"H01","title":"May 2025 For the Strength of Youth conference cover","channel":"Youth magazine cover","locator":"https://assets.churchofjesuschrist.org/gw/yo/gwyoqckzl1hqvjm38szhz9e4nhajj7b1sfpoajf7/2025_05_may_for_the_strength_of_youth_magazine.pdf#page=1","focal":"image","align":"centered","image_area":"high","light_graphic":false},
+    {"id":"H02","title":"First Presidency Christmas devotional","channel":"Global sacred event landing page","locator":"https://www.churchofjesuschrist.org/events/2026-first-presidencys-christmas-devotional?lang=eng","focal":"image","align":"centered","image_area":"medium","light_graphic":false},
+    {"id":"H03","title":"Christmas invitation generator","channel":"Local worship resource and editing tool","locator":"https://www.churchofjesuschrist.org/tools/seasonal-resources/christmas-invitation?lang=eng","focal":"controls","align":"left","image_area":"medium","light_graphic":false},
+    {"id":"H04","title":"Africa West Light the World calendar","channel":"Regional seasonal landing page","locator":"https://africawest.churchofjesuschrist.org/light-the-world-calendar?lang=eng-afw","focal":"image","align":"centered","image_area":"medium","light_graphic":false},
+    {"id":"H05","title":"2026 Come, Follow Me Old Testament manual","channel":"Study manual index","locator":"https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-old-testament-2026?lang=eng","focal":"type","align":"left","image_area":"low","light_graphic":false}
+  ]
+}
