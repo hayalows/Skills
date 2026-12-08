@@ -1,0 +1,27 @@
+{
+  "layout": "split",
+  "format": "square",
+  "palette": "clay-sky",
+  "type": "grotesk",
+  "image": {
+    "src": "../images/rooftop-profile-left.jpg",
+    "focus": [
+      0.5,
+      0.35
+    ]
+  },
+  "options": {
+    "image_side": "right",
+    "image_share": 0.46
+  },
+  "content": {
+    "kicker": "Evening session",
+    "headline": "Breathe before you build",
+    "details": [
+      "Every Wednesday, 6:30 pm",
+      "Rooftop, Osu"
+    ],
+    "cta": "Join free",
+    "brand": "Still Studio"
+  }
+}

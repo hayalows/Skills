@@ -1,0 +1,20 @@
+{
+  "layout": "centered-icon",
+  "format": "ig-portrait",
+  "palette": "forest-cream",
+  "type": "editorial",
+  "options": {
+    "symbol": "arch"
+  },
+  "content": {
+    "kicker": "A quiet evening",
+    "headline": "Come as you are",
+    "sub": "Music, candles and a short word on hope.",
+    "details": [
+      "Sunday 21 December",
+      "7 pm"
+    ],
+    "cta": "All are welcome",
+    "brand": "Asokwa Chapel Choir"
+  }
+}

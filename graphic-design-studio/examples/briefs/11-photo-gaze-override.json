@@ -1,0 +1,17 @@
+{
+  "layout": "photo-gaze",
+  "format": "story",
+  "palette": "forest-cream",
+  "type": "modern-serif",
+  "image": {
+    "src": "../images/smile-looking-right.jpg",
+    "gaze": "right"
+  },
+  "content": {
+    "kicker": "Member story",
+    "headline": "She paid off her stall loan in 9 months",
+    "sub": "Ama tracked one number every Friday. Here is the number.",
+    "cta": "Tap the link to read",
+    "brand": "Hayalows"
+  }
+}

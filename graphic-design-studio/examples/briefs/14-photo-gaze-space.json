@@ -1,0 +1,14 @@
+{
+  "layout": "photo-gaze",
+  "format": "ig-portrait",
+  "palette": "cobalt-sun",
+  "type": "grotesk",
+  "image": {"src": "../images/rooftop-profile-left.jpg"},
+  "content": {
+    "kicker": "Evening breathwork",
+    "headline": "Leave the day on the roof",
+    "sub": "Thirty minutes of guided breathing above the city. Wednesdays at 6:30 pm.",
+    "cta": "Reserve a mat: 024 000 0000",
+    "brand": "STILL STUDIO"
+  }
+}
