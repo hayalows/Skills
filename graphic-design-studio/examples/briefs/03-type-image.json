@@ -1,0 +1,20 @@
+{
+  "layout": "type-image",
+  "format": "ig-portrait",
+  "palette": "night-lime",
+  "type": "loud",
+  "options": {
+    "word_colour": "#C8F031",
+    "info_colour": "#F4F4F0"
+  },
+  "content": {
+    "headline": "AFRO|BEAT",
+    "kicker": "Friday Live",
+    "sub": "Vol. 07",
+    "details": [
+      "24 Jan",
+      "Accra"
+    ],
+    "cta": "Tickets: link in bio"
+  }
+}

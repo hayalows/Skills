@@ -1,0 +1,17 @@
+{
+  "layout": "mosaic",
+  "format": "ig-portrait",
+  "palette": "kumasi-market",
+  "type": "poster-wide",
+  "content": {
+    "headline": "PLAY",
+    "kicker": "Kids Art Day",
+    "sub": "Paint, clay, stories",
+    "details": [
+      "Sun 14 June",
+      "10 am to 2 pm"
+    ],
+    "cta": "Free for under 12s",
+    "brand": "Lab Kumasi"
+  }
+}

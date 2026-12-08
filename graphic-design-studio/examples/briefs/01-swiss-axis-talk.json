@@ -1,0 +1,25 @@
+{
+  "layout": "swiss-axis",
+  "format": "ig-portrait",
+  "palette": "midnight-signal",
+  "type": "swiss",
+  "content": {
+    "kicker": "Kumasi Design Week",
+    "sub": "A public talk",
+    "headline": "Plainly",
+    "details": [
+      "Thursday 12 March 2027",
+      "6 pm, KNUST Great Hall",
+      "Free entry"
+    ],
+    "cta": "Reserve a seat: kdw.gh",
+    "brand": "KDW 27"
+  },
+  "formats": [
+    "ig-portrait",
+    "story",
+    "square",
+    "linkedin",
+    "a3"
+  ]
+}

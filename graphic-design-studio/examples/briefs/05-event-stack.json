@@ -1,0 +1,23 @@
+{
+  "layout": "event-stack",
+  "format": "flyer-a5",
+  "palette": "kumasi-market",
+  "type": "display-serif",
+  "options": {
+    "symbol": "sun",
+    "cta_ink": "#1A1714"
+  },
+  "content": {
+    "kicker": "Community Workshop",
+    "headline": "Bookkeeping for|market traders",
+    "sub": "Two hours. One notebook. A system you will still use in June.",
+    "details": [
+      "Date: Saturday 6 February",
+      "Time: 9:00 to 11:00 am",
+      "Place: Adum Community Centre, Kumasi",
+      "Cost: Free, with tea"
+    ],
+    "cta": "Call 024 000 0000 to book",
+    "brand": "Hayalows Ventures"
+  }
+}

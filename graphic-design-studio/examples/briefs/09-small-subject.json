@@ -1,0 +1,25 @@
+{
+  "layout": "small-subject",
+  "format": "ig-portrait",
+  "palette": {
+    "ground": "#FFFFFF",
+    "ink": "#111111",
+    "accent": "#E4572E",
+    "muted": "#777777"
+  },
+  "type": "grotesk",
+  "options": {
+    "symbol": "notebook",
+    "field_colour": "#E9E7E2",
+    "subject_size": 0.13,
+    "subject_x": 0.26,
+    "subject_y": 0.27
+  },
+  "content": {
+    "headline": "Start small.",
+    "body": "You do not need a big system. You need one notebook and one number you check every Friday.",
+    "sub": "Most traders we meet track sales but not cost. That one gap hides most of the profit.",
+    "cta": "Get the one-number notebook: hayalows.com",
+    "brand": "Hayalows"
+  }
+}

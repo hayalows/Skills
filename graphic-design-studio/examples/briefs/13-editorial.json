@@ -1,0 +1,21 @@
+{
+  "layout": "editorial",
+  "format": "a4",
+  "palette": "paper-ink",
+  "type": "classic",
+  "image": {
+    "src": "../images/market-direct-gaze.jpg",
+    "focus": [
+      0.5,
+      0.3
+    ]
+  },
+  "content": {
+    "caption": "Abena runs two fruit stalls at Kejetia. She now closes her books every Friday at 4 pm.",
+    "headline": "\"I sold more watermelons than ever last year. I also had less money than ever. Here is what I found.\"",
+    "sub": "A plain guide to the one number most market traders never see.",
+    "body": "Most traders count sales. Few count cost. The gap between the two is where profit hides, and where it leaks. Abena wrote down every cedi she spent for four weeks: transport, porters, the boy who guards the stall at night, the fruit that went soft. The total surprised her. Her best-selling fruit was losing money on Mondays, because Monday stock came from a farther farm. She changed suppliers for Mondays only. Nothing else changed. Her weekly profit rose by about a fifth. This guide shows the four-week method, step by step, with the page she used. It needs a notebook and a pen. It takes ten minutes a day. You do not need to be good at maths. You need to be honest for a month.",
+    "cta": "Get the free four-week page: hayalows.com/notebook",
+    "brand": "Hayalows"
+  }
+}

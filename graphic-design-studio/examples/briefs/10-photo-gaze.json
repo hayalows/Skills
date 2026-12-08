@@ -1,0 +1,28 @@
+{
+  "layout": "photo-gaze",
+  "format": "ig-portrait",
+  "palette": "midnight-signal",
+  "type": "editorial",
+  "image": {
+    "src": "../images/studio-profile-left.jpg"
+  },
+  "content": {
+    "kicker": "New in Kumasi",
+    "headline": "Skin first. Make-up second.",
+    "sub": "A 30-minute skin consult before any product. Free this month.",
+    "cta": "Book on WhatsApp 024 000 0000",
+    "brand": "OSEI SKIN STUDIO"
+  },
+  "formats": [
+    "ig-portrait",
+    "square",
+    "story"
+  ],
+  "options_by_format": {
+    "story": {
+      "image": {
+        "flip": true
+      }
+    }
+  }
+}

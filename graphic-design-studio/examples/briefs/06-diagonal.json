@@ -1,0 +1,20 @@
+{
+  "layout": "diagonal",
+  "format": "square",
+  "palette": "cobalt-sun",
+  "type": "loud",
+  "options": {
+    "band_ink": "#1E3CB8"
+  },
+  "content": {
+    "kicker": "New season",
+    "headline": "Launch day",
+    "sub": "Doors open at noon. First 50 get a free tote.",
+    "details": [
+      "Sat 3 May",
+      "Osu, Accra"
+    ],
+    "cta": "Set a reminder",
+    "brand": "MAKA"
+  }
+}
