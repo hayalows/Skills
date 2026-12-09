@@ -33,6 +33,9 @@ class TestDelivery(unittest.TestCase):
             p=Path(t);Image.new("RGB",(10,10),"white").save(p/"x.png")
             s={"requiredVisuals":["x"],"visuals":{"x":"x.png"},"pages":[{"blocks":[{"type":"text","rect":[0,0,100,100],"text":"Hello"}]}]}
             with self.assertRaises(ValueError):book(p,s,p/"noimage")
+            s["pages"][0]["blocks"][0]["text"]="a very long line of text "*100
+            with self.assertRaises(ValueError):book(p,s,p/"overflow")
+            s["pages"][0]["blocks"][0]["text"]="Hello"
             s["pages"][0]["blocks"].append({"type":"image","id":"x","rect":[0,0,100,100]})
             with self.assertRaises(ValueError):book(p,s,p/"overlap")
 if __name__=="__main__":unittest.main()

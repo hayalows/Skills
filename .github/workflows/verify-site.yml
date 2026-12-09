@@ -71,7 +71,7 @@ jobs:
           node creative-studio/tests/e2e.mjs
           node creative-studio/tests/v11-e2e.mjs
           node creative-studio/tests/v12-e2e.mjs
-          node --test creative-studio/tests/dna.test.mjs creative-studio/tests/scene.test.mjs creative-studio/tests/v3.test.mjs
+          node --test creative-studio/tests/dna.test.mjs creative-studio/tests/scene.test.mjs creative-studio/tests/v3.test.mjs creative-studio/tests/shot.test.mjs
       - name: Set up native creative fixture dependencies
         run: python3 -m pip install fonttools brotli pillow numpy playwright opencv-python-headless cairosvg pymupdf
       - name: Execute native creative fixture

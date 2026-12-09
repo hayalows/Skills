@@ -73,7 +73,11 @@ def book(root,spec,out):
     seen=set();records=[];doc=fitz.open()
     try:
         for i,p in enumerate(pages):
-            page=doc.new_page(width=w,height=h);boxes=[];rec={"page":i+1,"visuals":[],"text":[]}
+            page=doc.new_page(width=w,height=h);boxes=[]
+            bg=p.get("background",[1,1,1])
+            if not isinstance(bg,list) or len(bg)!=3 or any(not isinstance(x,(int,float)) or not 0<=x<=1 for x in bg):raise ValueError("Invalid page background")
+            page.draw_rect(page.rect,color=None,fill=bg,overlay=False)
+            rec={"page":i+1,"visuals":[],"text":[]}
             for b in p["blocks"]:
                 r=rect(b["rect"],w,h)
                 if any((r & other).get_area()>1 for other in boxes) and not b.get("intentionalOverlap"):raise ValueError("Unapproved overlap on page "+str(i+1))
@@ -87,10 +91,15 @@ def book(root,spec,out):
                     txt=b["text"];size=b.get("size",16)
                     if not isinstance(txt,str) or not txt.strip() or len(txt)>4000 or not 8<=size<=100:raise ValueError("Invalid text block")
                     font=b.get("font","helv")
-                    if font not in ["helv","hebo","tiro","tibo"]:raise ValueError("Use supported built-in font or external professional renderer")
+                    fontfile=None
+                    if b.get("fontFile"):
+                        font_data=read(root,b["fontFile"]);fontfile=str((Path(root)/b["fontFile"]).resolve())
+                        if Path(fontfile).suffix.lower() not in [".ttf",".otf"]:raise ValueError("Use explicit authorized TTF or OTF")
+                        font="Studio"+sha(font_data)[:12]
+                    elif font not in ["helv","hebo","tiro","tibo"]:raise ValueError("Use supported built-in font or explicit authorized font file")
                     color=b.get("color",[0,0,0])
                     if len(color)!=3 or any(not isinstance(x,(int,float)) or not 0<=x<=1 for x in color):raise ValueError("Invalid text colour")
-                    if page.insert_textbox(r,txt,fontsize=size,fontname=font,color=color)<0:raise ValueError("Text overflow page "+str(i+1))
+                    if page.insert_textbox(r,txt,fontsize=size,fontname=font,fontfile=fontfile,color=color)<0:raise ValueError("Text overflow page "+str(i+1))
                     rec["text"].append(txt)
                 else:raise ValueError("Unknown block type")
             records.append(rec)
@@ -110,6 +119,9 @@ def gate(out,review):
     if report["status"]!="technical-pass" or sha(pdf)!=report["pdfSha256"]:raise ValueError("PDF changed or invalid receipt")
     if review.get("pdfSha256")!=report["pdfSha256"]:raise ValueError("Stale or missing review")
     expected=set(range(1,len(report["pages"])+1));inspected=review.get("pages",[])
+    with fitz.open(stream=pdf,filetype="pdf") as doc:
+        if len(doc)!=len(expected):raise ValueError("PDF page count differs from receipt")
+    if len(inspected)!=len(expected):raise ValueError("Require exactly one review record per page")
     if set(x["page"] for x in inspected if x.get("status")=="pass" and isinstance(x.get("observation"),str) and len(x["observation"].strip())>=12)!=expected:raise ValueError("Every page requires actual visual review")
     if review.get("reviewer") not in ["self","independent"]:raise ValueError("Identify review kind")
     return {"status":"book-delivery-checks-passed","pdfSha256":report["pdfSha256"],"pages":len(expected),"reviewKindClaimed":review["reviewer"],"limitations":["Review observations are host-supplied, not independently authenticated; separate identity assets and commercial approval remain project-specific."]}
