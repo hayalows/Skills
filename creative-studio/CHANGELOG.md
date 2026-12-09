@@ -1,5 +1,8 @@
 # Creative Studio versions
 
+## 1.2.0
+After v1.1 GitHub Actions passed 36 + 27 CLI checks and the 22 existing Identity Studio tests, inspection identified sample-specific hard-coded copy and incomplete native tool handoff. Added a second-brief regression, actual canonical text roles in art, spelling/layer validation, structural JSON schema, explicit Proof accent role and a native Goldweight/Proof controlled smoke pipeline. No creative score implied. Native dependency verification is separate from the no-dependency CLI suite.
+
 ## 1.1.0
 The v1 implementation revealed several boundary weaknesses by inspection: duplicate IDs, missing normal-text accent role, unverified protected assets, trusting stage-reported evidence, and a prepared-but-not-executed identity handoff. Added fail-closed validation, trusted stage verifier callback, explicit legacy compatibility, semantic token aliases, native Identity Studio execution, original craft prototype outputs, real Agent Team Architect review, Master Craft routing, catalogue registration and CLI regression scenarios. The native Goldweight/Proof rendering and independent creative competition remain pending. No claim of 100x improvement.
 

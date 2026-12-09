@@ -35,6 +35,14 @@ function validateBrand(b){
  if(!b.pairings.some(p=>p.fg===b.roles.onAccent&&p.bg===b.roles.accent&&p.kind==="normal"))throw Error("Declare normal text on accent role");
  if(b.status==="approved"||(b.protectedAssets||[]).length)throw Error("Approved or protected asset build requires verified baseline adapter; use audit or a new proposal instead");
  if(b.craft){if(!Array.isArray(b.craft.wordmark?.glyphs)||!b.craft.wordmark.glyphs.length||b.craft.wordmark.glyphs.some(g=>!Number.isFinite(g.advance)||g.advance<=0||g.advance>150||typeof g.d!=="string"||g.d.length>4000||!/^M[0-9eE+.,\sMLHVCSQTAZmlhvcsqtaz-]+$/.test(g.d)))throw Error("Invalid authored glyph geometry");if(b.craft.carton&&["width","height","depth","glue","bleed"].some(k=>!Number.isFinite(b.craft.carton[k])||b.craft.carton[k]<=0||b.craft.carton[k]>1000))throw Error("Invalid conceptual carton dimensions");}
+ if(b.craft){
+ const glyphs=b.craft.wordmark.glyphs;
+ if(glyphs.map(g=>g.letter).join("").toUpperCase()!==b.name.replace(/\s+/g,"").toUpperCase())throw Error("Wordmark spelling must match name");
+ const layers=b.craft.illustration?.layers;
+ if(!Array.isArray(layers)||!layers.length||layers.some(l=>!validId(l.id)||!["ground","ink","accent"].includes(l.role)||!Array.isArray(l.shapes))||new Set(layers.map(l=>l.id)).size!==layers.length)throw Error("Invalid or duplicate illustration layer");
+ const a=b.craft.artDirection;
+ if(!a||!Array.isArray(a.headlineLines)||a.headlineLines.length<1||a.headlineLines.length>3||a.headlineLines.some(x=>typeof x!=="string"||!x.trim()||x.length>22)||["descriptor","symbolTitle","worldHeadline","signature","action"].some(k=>typeof a[k]!=="string"||!a[k].trim()||a[k].length>110))throw Error("Invalid authored art direction or headline lines");
+ }
  return b;
 }
 
@@ -43,7 +51,7 @@ function auditBrand(b){validateBrand(b);const pairings=b.pairings.map(p=>{const 
 function adapters(b){validateBrand(b);const p=b.palette,r=b.roles,verified=b.competitors.filter(c=>c.status!=="synthetic");
  const identity={name:b.name,idea:b.idea,palette:p,pairings:b.pairings,competitors:b.competitors.map(({source,role,hex,status})=>({source,role,hex,status})),concepts:b.concepts};
  const goldweight={name:b.name,status:b.status,date:b.date||"not recorded",markets:b.markets||[],sentence:b.idea,facts:b.facts.map(f=>({fact:f.fact,source:f.source})),directions:b.directions||[],direction_reason:b.directionReason||"",symbol:b.symbol||{},logos:b.logos||{},ink:p[r.ink],paper:p[r.paper],accent:p[r.accent],colours:b.colours||[],colour_reason:b.colourReason||"",type:b.type||{},type_reason:b.typeReason||"",voice:b.voice||{},world:b.world||{},applications:b.goldweightApplications||[],cultural:b.cultural||{motifs_used:[]},market:{competitors:verified.map(c=>({name:c.source,hex:[c.hex]}))},tests:{blind:{status:"not-run"},...(b.goldweightTests||{})}};
- const proof=(b.applications||[]).filter(a=>a.layout&&a.format&&a.content).map(a=>({layout:a.layout,format:a.format,palette:{ground:p[r.paper],ink:p[r.ink],accent:p[r.accent],muted:p[r.ink]},type:a.proofType||"editorial",content:a.content,goal:a.goal||"inform"}));
+ const proof=(b.applications||[]).filter(a=>a.layout&&a.format&&a.content).map(a=>({layout:a.layout,format:a.format,palette:{ground:p[r.paper],ink:p[r.ink],accent:p[a.proofAccentRole]||p[r.accent],muted:p[r.ink]},type:a.proofType||"editorial",content:a.content,goal:a.goal||"inform"}));
  const tokens=Object.fromEntries(Object.entries(p).map(([k,v])=>[k,{$type:"color",$value:{colorSpace:"srgb",components:rgb(v),alpha:1,hex:v}}]));
  return {identity,goldweight,proof,tokens:{color:tokens,semantic:Object.fromEntries(Object.entries(r).map(([k,v])=>[k,{$type:"color",$value:"{color."+v+"}"}]))},compatibility:{goldweightAccent:r.onAccent===r.ink&&contrast(p[r.ink],p[r.accent])>=4.5,proofFontPresetNeedsInspection:true}};
 }

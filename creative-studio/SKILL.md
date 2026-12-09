@@ -2,7 +2,7 @@
 name: creative-studio
 description: "One entry point for professional brand identity, naming, graphic design, art direction, campaigns, posters, packaging, illustration, motion and brand audits. Uses a shared brand specification, specialist stage contracts, native design tools and evidence-led review. Coordinates Lunour, Identity Studio, Goldweight, Graphic Design Taste, Proof Studio and Visual Intelligence. Not a product UI or website implementation skill."
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   author: Hayalows / OpenAI
 routing:
   roles: [lead, specialist]
@@ -38,3 +38,6 @@ The canonical brand JSON holds evidence, assumptions, approved assets, semantic 
 Use Agent Team Architect contracts. Creative director owns the brief, researcher/strategist owns evidence, concept designers generate distinct alternatives, production designer builds chosen assets, checker evaluates observed evidence. Use isolated independent agents only on supported authorized hosts. Otherwise execute labelled sequential roles and do not claim independence. Use its real evidence runner via the review adapter. Freeze rubric before candidates; at most two targeted repairs; missing review stays unverified; no invented scores or permission. A valid prototype is not a client-approved or legally cleared brand.
 
 Verify actual SVG/raster render, legibility, scope, local language/currency, rights, file integrity and touchpoints. Review anonymized symbol first, applications second, brief-aware critique last. Deliver editable source, working exports, clear status, tests and a handover. Never silently update the user's skill library from feedback. See [benchmark](benchmarks/protocol.md). 
+
+## Native production fixture
+Run `node creative-studio/scripts/native-smoke.mjs new-output-dir` in a full trusted checkout with Python, fonttools, pillow, numpy, Playwright, Chromium and OpenCV available. This executes native Goldweight glyph/stress/checker/book and Proof Studio compose/lint/analyse on the Relay benchmark. It is an explicitly scoped integration fixture, not general automatic access to arbitrary client fonts or files. Inspect its receipts and real renders. If unavailable, mark native work not run; never substitute a synthetic receipt. For other briefs, use the prepared adapter files, read their compatibility warnings, and execute native tools with validated paths and actual art direction. Use the shared spec and original references, not the sample's styling as a universal template.

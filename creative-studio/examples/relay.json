@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "name": "Relay",
   "status": "fictional",
-  "idea": "A bicycle mechanic comes to the rider, getting the journey moving again.",
+  "idea": "A mobile bicycle mechanic comes to the rider, so a broken bicycle need not end the day.",
   "date": "2026-12-09",
   "markets": [
     "ghana"
@@ -232,11 +232,18 @@
     {
       "layout": "swiss-axis",
       "format": "ig-portrait",
-      "proofType": "swiss",
+      "proofType": "grotesk",
+      "proofAccentRole": "cobalt",
       "content": {
         "headline": "Back on the road.",
         "kicker": "Relay",
-        "cta": "Book a repair [CONTACT]"
+        "sub": "Mobile bicycle repair",
+        "details": [
+          "Kumasi",
+          "Book a repair by WhatsApp"
+        ],
+        "cta": "[CONTACT]",
+        "brand": "RELAY"
       },
       "goal": "action"
     }
@@ -387,7 +394,95 @@
       "signature": "A diagonal splice joins interrupted horizontal lanes.",
       "headline": "BACK ON THE ROAD.",
       "action": "Book a repair [CONTACT]",
-      "notes": "Fictional concept. No invented prices or performance claims."
+      "notes": "Fictional concept. No invented prices or performance claims.",
+      "headlineLines": [
+        "BACK ON",
+        "THE ROAD."
+      ],
+      "descriptor": "Mobile bicycle repair / Kumasi",
+      "symbolTitle": "The road splice",
+      "worldHeadline": "ONE REPAIR. ONE CONTINUOUS ROAD."
     }
+  },
+  "colours": [
+    {
+      "name": "Road ink",
+      "hex": "#192534",
+      "ratio": 40,
+      "role": "Primary text and surface"
+    },
+    {
+      "name": "Workshop paper",
+      "hex": "#F8F4E9",
+      "ratio": 35,
+      "role": "Reading ground"
+    },
+    {
+      "name": "Service signal",
+      "hex": "#D8EE52",
+      "ratio": 20,
+      "role": "Service action and visibility"
+    },
+    {
+      "name": "Route cobalt",
+      "hex": "#3449AA",
+      "ratio": 5,
+      "role": "Secondary accent"
+    }
+  ],
+  "symbol": {
+    "meaning": "The missing road segment reconnects.",
+    "story": "Two interrupted road lanes are joined by a repair stroke.",
+    "kind": "abstract",
+    "enclosure": "none",
+    "min_size": "Test at 16, 24 and 32 pixels before approval.",
+    "clear_space": "At least the stroke width on all sides."
+  },
+  "voice": {
+    "is": [
+      "Direct",
+      "Practical",
+      "Neighbourly"
+    ],
+    "is_not": [
+      "Technical jargon",
+      "Invented speed promises"
+    ],
+    "lines": [
+      "Back on the road.",
+      "Book a repair [CONTACT]."
+    ]
+  },
+  "world": {
+    "idea": "A diagonal repair stroke reconnects interrupted lanes.",
+    "motifs": [],
+    "rules": [
+      "Use the splice at a deliberate point of interruption.",
+      "Keep contact and service legible.",
+      "Use the signal colour as a locator, not as small text."
+    ]
+  },
+  "goldweightApplications": [
+    {
+      "kind": "poster",
+      "kicker": "Mobile bicycle repair",
+      "headline": "Back on the road.",
+      "detail": "Kumasi / [CONTACT]"
+    },
+    {
+      "kind": "story",
+      "kicker": "Relay",
+      "headline": "Book a repair",
+      "detail": "[CONTACT]"
+    },
+    {
+      "kind": "whatsapp"
+    }
+  ],
+  "colourReason": "Provisional palette; no actual competitor colour samples in this synthetic fixture.",
+  "typeReason": "Inter for legible running text; the wordmark uses independently drawn outlines. Check real glyphs.",
+  "nativeType": {
+    "display": "Inter",
+    "body": "Inter"
   }
 }
