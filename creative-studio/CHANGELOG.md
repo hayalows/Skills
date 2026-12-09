@@ -1,5 +1,8 @@
 # Creative Studio versions
 
+## 1.2.1 candidate repair
+The first v1.2 CI run stopped at the older Proof palette assertion. The new application intentionally selects the approved cobalt token; retain the default lime check and add the explicit override check. Reject unknown role references. Raster inspection of the original Relay mark revealed unwanted even-odd cutouts; preserve the rejected version in the concept lab and simplify the chosen silhouette. Independent perception review remains pending.
+
 ## 1.2.0
 After v1.1 GitHub Actions passed 36 + 27 CLI checks and the 22 existing Identity Studio tests, inspection identified sample-specific hard-coded copy and incomplete native tool handoff. Added a second-brief regression, actual canonical text roles in art, spelling/layer validation, structural JSON schema, explicit Proof accent role and a native Goldweight/Proof controlled smoke pipeline. No creative score implied. Native dependency verification is separate from the no-dependency CLI suite.
 

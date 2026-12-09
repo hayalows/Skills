@@ -35,6 +35,7 @@ function validateBrand(b){
  if(!b.pairings.some(p=>p.fg===b.roles.onAccent&&p.bg===b.roles.accent&&p.kind==="normal"))throw Error("Declare normal text on accent role");
  if(b.status==="approved"||(b.protectedAssets||[]).length)throw Error("Approved or protected asset build requires verified baseline adapter; use audit or a new proposal instead");
  if(b.craft){if(!Array.isArray(b.craft.wordmark?.glyphs)||!b.craft.wordmark.glyphs.length||b.craft.wordmark.glyphs.some(g=>!Number.isFinite(g.advance)||g.advance<=0||g.advance>150||typeof g.d!=="string"||g.d.length>4000||!/^M[0-9eE+.,\sMLHVCSQTAZmlhvcsqtaz-]+$/.test(g.d)))throw Error("Invalid authored glyph geometry");if(b.craft.carton&&["width","height","depth","glue","bleed"].some(k=>!Number.isFinite(b.craft.carton[k])||b.craft.carton[k]<=0||b.craft.carton[k]>1000))throw Error("Invalid conceptual carton dimensions");}
+ if((b.applications||[]).some(a=>a.proofAccentRole!==undefined&&!Object.hasOwn(b.palette,a.proofAccentRole)))throw Error("Invalid application accent role");
  if(b.craft){
  const glyphs=b.craft.wordmark.glyphs;
  if(glyphs.map(g=>g.letter).join("").toUpperCase()!==b.name.replace(/\s+/g,"").toUpperCase())throw Error("Wordmark spelling must match name");

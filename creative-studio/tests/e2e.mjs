@@ -19,7 +19,8 @@ try{
  }
  const out=join(tmp,"out"),res=run("prepare",fixture,out);check(res.status===0,"prepare actual adapter files");
  const read=n=>JSON.parse(readFileSync(join(out,n),"utf8"));
- check(read("audit.json").pass,"declared text roles pass");check(read("identity.json").name==="Relay","identity name");check(read("goldweight.json").market.competitors.length===0,"synthetic competitor excluded");check(read("proof-0.json").palette.accent==="#D8EE52","proof palette");check(read("tokens.json").color.signal.$type==="color","typed colour token");
+ check(read("audit.json").pass,"declared text roles pass");check(read("identity.json").name==="Relay","identity name");check(read("goldweight.json").market.competitors.length===0,"synthetic competitor excluded");check(read("proof-0.json").palette.accent==="#3449AA","explicit application accent role");
+ const defaultBrand=JSON.parse(readFileSync(fixture,"utf8"));delete defaultBrand.applications[0].proofAccentRole;const dp=join(tmp,"default-brand.json"),doDir=join(tmp,"default-out");writeFileSync(dp,JSON.stringify(defaultBrand));check(run("prepare",dp,doDir).status===0,"default accent prepare");check(JSON.parse(readFileSync(join(doDir,"proof-0.json"),"utf8")).palette.accent==="#D8EE52","default proof palette preserved");check(read("tokens.json").color.signal.$type==="color","typed colour token");
  const lab=spawnSync(process.execPath,[join(root,"../identity-studio/scripts/studio.mjs"),"build",join(out,"identity.json"),join(tmp,"lab")],{encoding:"utf8"});check(lab.status===0,"real Identity Studio CLI handoff");
  check(JSON.parse(readFileSync(join(tmp,"lab","audit.json"),"utf8")).pairings.every(p=>p.pass),"native engine contrast");
  console.log(count+" CLI checks passed");

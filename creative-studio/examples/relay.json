@@ -54,11 +54,11 @@
     {
       "id": "relay",
       "mechanism": "splice",
-      "rationale": "The missing segment reconnects the road.",
+      "rationale": "Two opposing road segments with complementary diagonal ends. Simplified after raster review to remove tiny overlap artifacts.",
       "shapes": [
         {
           "type": "path",
-          "d": "M8 14H67L51 30H8Z M8 70H49L33 86H8Z M49 70H92V86H33Z M49 30H92V14H65Z M70 31L83 44L42 85L29 72Z M17 51L58 10L71 23L30 64Z"
+          "d": "M8 16H92V32H55L38 49H16L33 32H8Z M92 84H8V68H45L62 51H84L67 68H92Z"
         }
       ]
     },
@@ -216,6 +216,17 @@
           "d": "M8 12H55Q90 12 90 43Q90 64 69 71L90 88H63L34 66H27V88H8Z M27 30V48H55Q70 48 70 39Q70 30 55 30Z"
         }
       ]
+    },
+    {
+      "id": "splice-initial",
+      "mechanism": "overlapping initial splice",
+      "rationale": "Rejected after actual raster inspection: even-odd overlaps created small unwanted cutouts.",
+      "shapes": [
+        {
+          "type": "path",
+          "d": "M8 14H67L51 30H8Z M8 70H49L33 86H8Z M49 70H92V86H33Z M49 30H92V14H65Z M70 31L83 44L42 85L29 72Z M17 51L58 10L71 23L30 64Z"
+        }
+      ]
     }
   ],
   "selected": "relay",
@@ -266,7 +277,7 @@
       "chosen": false
     }
   ],
-  "directionReason": "Road splice makes the act of repair visual without relying on a spanner or wheel cliché.",
+  "directionReason": "Road splice conveys repair through an interrupted lane. The first overlapped construction was rejected after raster inspection; the revised two-part silhouette has no tiny accidental cutouts.",
   "craft": {
     "wordmark": {
       "height": 100,
