@@ -1,0 +1,119 @@
+{
+ "items": [
+  {
+   "level": "PASS",
+   "area": "idea",
+   "message": "sentence is 13 words (aim for 25 or fewer)"
+  },
+  {
+   "level": "PASS",
+   "area": "idea",
+   "message": "6 sourced facts behind the sentence"
+  },
+  {
+   "level": "PASS",
+   "area": "symbol",
+   "message": "meaning is 11 words: \"One f stepped out of line: the friend who steps up.\""
+  },
+  {
+   "level": "PASS",
+   "area": "symbol",
+   "message": "4 logo files present"
+  },
+  {
+   "level": "PASS",
+   "area": "routes",
+   "message": "3 directions considered"
+  },
+  {
+   "level": "PASS",
+   "area": "colour",
+   "message": "colour ratios add to 100%"
+  },
+  {
+   "level": "PASS",
+   "area": "colour",
+   "message": "ink on paper 16.81:1 (7 ideal, 4.5 minimum)"
+  },
+  {
+   "level": "PASS",
+   "area": "colour",
+   "message": "ink on accent 5.16:1 (4.5 for body text)"
+  },
+  {
+   "level": "PASS",
+   "area": "colour",
+   "message": "accent on paper 3.25:1: large type only (24 px and up)"
+  },
+  {
+   "level": "PASS",
+   "area": "colour",
+   "message": "accent #FF1A9D is distinct from 16 competitors (nearest Absa Bank Ghana, deltaE_OK 0.108)"
+  },
+  {
+   "level": "PASS",
+   "area": "defaults",
+   "message": "clear of the artisan default (has: cream ground)"
+  },
+  {
+   "level": "PASS",
+   "area": "defaults",
+   "message": "clear of the startup default"
+  },
+  {
+   "level": "PASS",
+   "area": "defaults",
+   "message": "clear of the monogram default"
+  },
+  {
+   "level": "PASS",
+   "area": "defaults",
+   "message": "clear of the luxury default (has: black ground)"
+  },
+  {
+   "level": "PASS",
+   "area": "defaults",
+   "message": "clear of the generic-afro default"
+  },
+  {
+   "level": "PASS",
+   "area": "type",
+   "message": "display (Anton) sets every ghana letter and sign checked"
+  },
+  {
+   "level": "WARN",
+   "area": "type",
+   "message": "accent (Instrument Serif) lacks Cedi and naira signs: ₵₦; Akan (Twi, Fante): ƐɛƆɔ; Ga: ƐɛƆɔ; Ewe: ƉɖƐɛƑƒƔɣƆɔƲʋ; Dagbani: ƐɛƔɣƆɔƷʒ; Hausa (Boko): ƁɓƊɗƘƙƳƴʼ. Fallback for local-language copy: Noto Serif Italic for any Twi, Ga or Ewe line"
+  },
+  {
+   "level": "WARN",
+   "area": "type",
+   "message": "body (Space Grotesk) lacks Akan (Twi, Fante): ƐɛƆɔ; Ga: ƐɛƆɔ; Ewe: ƉɖƐɛƑƔɣƆɔƲʋ; Dagbani: ƐɛƔɣƆɔƷʒ; Hausa (Boko): ƁɓƊɗƘƙƳƴ. Fallback for local-language copy: Inter (bundled) for Twi, Ga and Ewe copy"
+  },
+  {
+   "level": "PASS",
+   "area": "culture",
+   "message": "no traditional motif used (No traditional motif used. The brand speaks through the owner's logo and courtroom language, so no folklore permission is needed.)"
+  },
+  {
+   "level": "PASS",
+   "area": "tests",
+   "message": "stress sheet present"
+  },
+  {
+   "level": "WARN",
+   "area": "tests",
+   "message": "blind test not run yet. Show the board to a fresh reader (see references/blind-test.md)."
+  },
+  {
+   "level": "PASS",
+   "area": "voice",
+   "message": "voice set: 3 traits, 3 boundaries"
+  }
+ ],
+ "counts": {
+  "PASS": 19,
+  "WARN": 3,
+  "FAIL": 0
+ }
+}

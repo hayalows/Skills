@@ -1,0 +1,20 @@
+{
+  "name": "QuickPay Agents",
+  "markets": ["ghana"],
+  "sentence": "Cash out at the shop that never closes before ten at night in Madina.",
+  "facts": [{"fact": "Open until 10 pm daily.", "source": "owner"}, {"fact": "Located in Madina, Accra.", "source": "owner"}],
+  "directions": [{"name": "A", "idea": "a", "chosen": true}, {"name": "B", "idea": "b"}, {"name": "C", "idea": "c"}],
+  "symbol": {"meaning": "A clock hand stopped at ten.", "kind": "pictorial"},
+  "logos": {},
+  "ink": "#141414", "paper": "#FFFFFF", "accent": "#FFCC08",
+  "colours": [
+    {"name": "White", "hex": "#FFFFFF", "ratio": 60, "role": "ground"},
+    {"name": "Ink", "hex": "#141414", "ratio": 25, "role": "text"},
+    {"name": "Yellow", "hex": "#FFCC08", "ratio": 15, "role": "accent"}
+  ],
+  "type": {"display": {"family": "Inter", "file": "../../assets/fonts/Inter-Variable.ttf", "classification": "sans"}},
+  "world": {"motifs": []},
+  "cultural": {"motifs_used": []},
+  "market": {"competitors": [{"name": "MTN Ghana", "hex": ["#FFCB05"]}]},
+  "voice": {"is": ["fast"], "is_not": ["slow"]}
+}

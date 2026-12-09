@@ -1,0 +1,1158 @@
+{
+ "measured": "2026-12-09",
+ "method": "scripts/glyph_check.py character-map check on full font files from github.com/google/fonts (ofl/), sets: ghana, nigeria, wolof. A pass means every listed character is in the font's cmap; it does not judge drawing quality.",
+ "fonts": [
+  {
+   "family": "Anton",
+   "file": "Anton-Regular.ttf",
+   "sets": {
+    "currency-west-africa": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "akan-twi-fante": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "ga": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "ewe": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "dagbani": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "hausa": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "yoruba": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "igbo": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "wolof": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    }
+   }
+  },
+  {
+   "family": "Archivo SemiBold",
+   "file": "Archivo[wdth,wght].ttf",
+   "sets": {
+    "currency-west-africa": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "akan-twi-fante": {
+     "ok": false,
+     "missing": "ƐɛƆɔ",
+     "missing_combining": []
+    },
+    "ga": {
+     "ok": false,
+     "missing": "ƐɛƆɔ",
+     "missing_combining": []
+    },
+    "ewe": {
+     "ok": false,
+     "missing": "ƉɖƐɛƑƔɣƆɔƲʋ",
+     "missing_combining": []
+    },
+    "dagbani": {
+     "ok": false,
+     "missing": "ƐɛƔɣƆɔƷʒ",
+     "missing_combining": []
+    },
+    "hausa": {
+     "ok": false,
+     "missing": "ƁɓƊɗƘƙƳƴ",
+     "missing_combining": []
+    },
+    "yoruba": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "igbo": {
+     "ok": false,
+     "missing": "Ṅṅ",
+     "missing_combining": []
+    },
+    "wolof": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    }
+   }
+  },
+  {
+   "family": "Bebas Neue",
+   "file": "BebasNeue-Regular.ttf",
+   "sets": {
+    "currency-west-africa": {
+     "ok": false,
+     "missing": "₵₦",
+     "missing_combining": []
+    },
+    "akan-twi-fante": {
+     "ok": false,
+     "missing": "ƐɛƆɔ",
+     "missing_combining": []
+    },
+    "ga": {
+     "ok": false,
+     "missing": "ƐɛƆɔ",
+     "missing_combining": []
+    },
+    "ewe": {
+     "ok": false,
+     "missing": "ƉɖƐɛƑƔɣƆɔƲʋ",
+     "missing_combining": []
+    },
+    "dagbani": {
+     "ok": false,
+     "missing": "ƐɛƔɣƆɔƷʒ",
+     "missing_combining": []
+    },
+    "hausa": {
+     "ok": false,
+     "missing": "ƁɓƊɗƘƙƳƴ",
+     "missing_combining": []
+    },
+    "yoruba": {
+     "ok": false,
+     "missing": "ẸẹỌọṢṣ",
+     "missing_combining": [
+      "U+0323"
+     ]
+    },
+    "igbo": {
+     "ok": false,
+     "missing": "ỊịỌọỤụṄṅ",
+     "missing_combining": []
+    },
+    "wolof": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    }
+   }
+  },
+  {
+   "family": "Bricolage Grotesque 96pt ExtraBold",
+   "file": "BricolageGrotesque[opsz,wdth,wght].ttf",
+   "sets": {
+    "currency-west-africa": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "akan-twi-fante": {
+     "ok": false,
+     "missing": "ƐɛƆɔ",
+     "missing_combining": []
+    },
+    "ga": {
+     "ok": false,
+     "missing": "ƐɛƆɔ",
+     "missing_combining": []
+    },
+    "ewe": {
+     "ok": false,
+     "missing": "ƉɖƐɛƑƒƔɣƆɔƲʋ",
+     "missing_combining": []
+    },
+    "dagbani": {
+     "ok": false,
+     "missing": "ƐɛƔɣƆɔƷʒ",
+     "missing_combining": []
+    },
+    "hausa": {
+     "ok": false,
+     "missing": "ƁɓƊɗƘƙƳƴʼ",
+     "missing_combining": []
+    },
+    "yoruba": {
+     "ok": false,
+     "missing": "Ṣṣ",
+     "missing_combining": []
+    },
+    "igbo": {
+     "ok": false,
+     "missing": "Ṅṅ",
+     "missing_combining": []
+    },
+    "wolof": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    }
+   }
+  },
+  {
+   "family": "DM Sans 9pt",
+   "file": "DMSans[opsz,wght].ttf",
+   "sets": {
+    "currency-west-africa": {
+     "ok": false,
+     "missing": "₵₦",
+     "missing_combining": []
+    },
+    "akan-twi-fante": {
+     "ok": false,
+     "missing": "ƐɛƆɔ",
+     "missing_combining": []
+    },
+    "ga": {
+     "ok": false,
+     "missing": "ƐɛƆɔ",
+     "missing_combining": []
+    },
+    "ewe": {
+     "ok": false,
+     "missing": "ƉɖƐɛƑƔɣƆɔƲʋ",
+     "missing_combining": []
+    },
+    "dagbani": {
+     "ok": false,
+     "missing": "ƐɛƔɣƆɔƷʒ",
+     "missing_combining": []
+    },
+    "hausa": {
+     "ok": false,
+     "missing": "ƁɓƊɗƘƙƳƴʼ",
+     "missing_combining": []
+    },
+    "yoruba": {
+     "ok": false,
+     "missing": "ẸẹỌọṢṣ",
+     "missing_combining": [
+      "U+0323"
+     ]
+    },
+    "igbo": {
+     "ok": false,
+     "missing": "ỊịỌọỤụṄṅ",
+     "missing_combining": []
+    },
+    "wolof": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    }
+   }
+  },
+  {
+   "family": "Fraunces",
+   "file": "Fraunces[SOFT,WONK,opsz,wght].ttf",
+   "sets": {
+    "currency-west-africa": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "akan-twi-fante": {
+     "ok": false,
+     "missing": "ƐɛƆɔ",
+     "missing_combining": []
+    },
+    "ga": {
+     "ok": false,
+     "missing": "ƐɛƆɔ",
+     "missing_combining": []
+    },
+    "ewe": {
+     "ok": false,
+     "missing": "ƉɖƐɛƑƔɣƆɔƲʋ",
+     "missing_combining": []
+    },
+    "dagbani": {
+     "ok": false,
+     "missing": "ƐɛƔɣƆɔƷʒ",
+     "missing_combining": []
+    },
+    "hausa": {
+     "ok": false,
+     "missing": "ƁɓƊɗƘƙƳƴ",
+     "missing_combining": []
+    },
+    "yoruba": {
+     "ok": false,
+     "missing": "",
+     "missing_combining": [
+      "U+0323"
+     ]
+    },
+    "igbo": {
+     "ok": false,
+     "missing": "Ṅṅ",
+     "missing_combining": []
+    },
+    "wolof": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    }
+   }
+  },
+  {
+   "family": "IBM Plex Sans",
+   "file": "IBMPlexSans[wdth,wght].ttf",
+   "sets": {
+    "currency-west-africa": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "akan-twi-fante": {
+     "ok": false,
+     "missing": "ƐɛƆɔ",
+     "missing_combining": []
+    },
+    "ga": {
+     "ok": false,
+     "missing": "ƐɛƆɔ",
+     "missing_combining": []
+    },
+    "ewe": {
+     "ok": false,
+     "missing": "ƉɖƐɛƑƔɣƆɔƲʋ",
+     "missing_combining": []
+    },
+    "dagbani": {
+     "ok": false,
+     "missing": "ƐɛƔɣƆɔƷʒ",
+     "missing_combining": []
+    },
+    "hausa": {
+     "ok": false,
+     "missing": "ƁɓƊɗƘƙƳƴ",
+     "missing_combining": []
+    },
+    "yoruba": {
+     "ok": false,
+     "missing": "Ṣṣ",
+     "missing_combining": []
+    },
+    "igbo": {
+     "ok": false,
+     "missing": "Ṅṅ",
+     "missing_combining": []
+    },
+    "wolof": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    }
+   }
+  },
+  {
+   "family": "Instrument Serif",
+   "file": "InstrumentSerif-Regular.ttf",
+   "sets": {
+    "currency-west-africa": {
+     "ok": false,
+     "missing": "₵₦",
+     "missing_combining": []
+    },
+    "akan-twi-fante": {
+     "ok": false,
+     "missing": "ƐɛƆɔ",
+     "missing_combining": []
+    },
+    "ga": {
+     "ok": false,
+     "missing": "ƐɛƆɔ",
+     "missing_combining": []
+    },
+    "ewe": {
+     "ok": false,
+     "missing": "ƉɖƐɛƑƒƔɣƆɔƲʋ",
+     "missing_combining": []
+    },
+    "dagbani": {
+     "ok": false,
+     "missing": "ƐɛƔɣƆɔƷʒ",
+     "missing_combining": []
+    },
+    "hausa": {
+     "ok": false,
+     "missing": "ƁɓƊɗƘƙƳƴʼ",
+     "missing_combining": []
+    },
+    "yoruba": {
+     "ok": false,
+     "missing": "ẸẹỌọṢṣ",
+     "missing_combining": [
+      "U+0323"
+     ]
+    },
+    "igbo": {
+     "ok": false,
+     "missing": "ỊịỌọỤụṄṅ",
+     "missing_combining": []
+    },
+    "wolof": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    }
+   }
+  },
+  {
+   "family": "Inter",
+   "file": "Inter[opsz,wght].ttf",
+   "sets": {
+    "currency-west-africa": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "akan-twi-fante": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "ga": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "ewe": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "dagbani": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "hausa": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "yoruba": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "igbo": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "wolof": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    }
+   }
+  },
+  {
+   "family": "Libre Franklin Thin",
+   "file": "LibreFranklin[wght].ttf",
+   "sets": {
+    "currency-west-africa": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "akan-twi-fante": {
+     "ok": false,
+     "missing": "ƐɛƆɔ",
+     "missing_combining": []
+    },
+    "ga": {
+     "ok": false,
+     "missing": "ƐɛƆɔ",
+     "missing_combining": []
+    },
+    "ewe": {
+     "ok": false,
+     "missing": "ƉɖƐɛƑƔɣƆɔƲʋ",
+     "missing_combining": []
+    },
+    "dagbani": {
+     "ok": false,
+     "missing": "ƐɛƔɣƆɔƷʒ",
+     "missing_combining": []
+    },
+    "hausa": {
+     "ok": false,
+     "missing": "ƁɓƊɗƘƙƳƴ",
+     "missing_combining": []
+    },
+    "yoruba": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "igbo": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "wolof": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    }
+   }
+  },
+  {
+   "family": "Manrope ExtraLight",
+   "file": "Manrope[wght].ttf",
+   "sets": {
+    "currency-west-africa": {
+     "ok": false,
+     "missing": "₵₦",
+     "missing_combining": []
+    },
+    "akan-twi-fante": {
+     "ok": false,
+     "missing": "ƐɛƆɔ",
+     "missing_combining": []
+    },
+    "ga": {
+     "ok": false,
+     "missing": "ƐɛƆɔ",
+     "missing_combining": []
+    },
+    "ewe": {
+     "ok": false,
+     "missing": "ƉɖƐɛƑƔɣƆɔƲʋ",
+     "missing_combining": [
+      "U+0300",
+      "U+0301",
+      "U+0303"
+     ]
+    },
+    "dagbani": {
+     "ok": false,
+     "missing": "ƐɛƔɣƆɔƷʒ",
+     "missing_combining": []
+    },
+    "hausa": {
+     "ok": false,
+     "missing": "ƁɓƊɗƘƙƳƴʼ",
+     "missing_combining": []
+    },
+    "yoruba": {
+     "ok": false,
+     "missing": "Ṣṣ",
+     "missing_combining": [
+      "U+0300",
+      "U+0301",
+      "U+0323"
+     ]
+    },
+    "igbo": {
+     "ok": false,
+     "missing": "Ṅṅ",
+     "missing_combining": []
+    },
+    "wolof": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    }
+   }
+  },
+  {
+   "family": "Montserrat Thin",
+   "file": "Montserrat[wght].ttf",
+   "sets": {
+    "currency-west-africa": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "akan-twi-fante": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "ga": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "ewe": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "dagbani": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "hausa": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "yoruba": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "igbo": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "wolof": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    }
+   }
+  },
+  {
+   "family": "Noto Sans",
+   "file": "NotoSans[wdth,wght].ttf",
+   "sets": {
+    "currency-west-africa": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "akan-twi-fante": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "ga": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "ewe": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "dagbani": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "hausa": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "yoruba": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "igbo": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "wolof": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    }
+   }
+  },
+  {
+   "family": "Noto Serif",
+   "file": "NotoSerif[wdth,wght].ttf",
+   "sets": {
+    "currency-west-africa": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "akan-twi-fante": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "ga": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "ewe": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "dagbani": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "hausa": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "yoruba": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "igbo": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "wolof": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    }
+   }
+  },
+  {
+   "family": "Outfit Thin",
+   "file": "Outfit[wght].ttf",
+   "sets": {
+    "currency-west-africa": {
+     "ok": false,
+     "missing": "₵₦",
+     "missing_combining": []
+    },
+    "akan-twi-fante": {
+     "ok": false,
+     "missing": "ƐɛƆɔ",
+     "missing_combining": []
+    },
+    "ga": {
+     "ok": false,
+     "missing": "ƐɛƆɔ",
+     "missing_combining": []
+    },
+    "ewe": {
+     "ok": false,
+     "missing": "ƉɖƐɛƑƒƔɣƆɔƲʋ",
+     "missing_combining": []
+    },
+    "dagbani": {
+     "ok": false,
+     "missing": "ƐɛƔɣƆɔƷʒ",
+     "missing_combining": []
+    },
+    "hausa": {
+     "ok": false,
+     "missing": "ƁɓƊɗƘƙƳƴ",
+     "missing_combining": []
+    },
+    "yoruba": {
+     "ok": false,
+     "missing": "ẸẹỌọṢṣ",
+     "missing_combining": [
+      "U+0323"
+     ]
+    },
+    "igbo": {
+     "ok": false,
+     "missing": "ỊịỌọỤụṄṅ",
+     "missing_combining": []
+    },
+    "wolof": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    }
+   }
+  },
+  {
+   "family": "Playfair Display",
+   "file": "PlayfairDisplay[wght].ttf",
+   "sets": {
+    "currency-west-africa": {
+     "ok": false,
+     "missing": "₵₦",
+     "missing_combining": []
+    },
+    "akan-twi-fante": {
+     "ok": false,
+     "missing": "ƐɛƆɔ",
+     "missing_combining": []
+    },
+    "ga": {
+     "ok": false,
+     "missing": "ƐɛƆɔ",
+     "missing_combining": []
+    },
+    "ewe": {
+     "ok": false,
+     "missing": "ƉɖƐɛƑƔɣƆɔƲʋ",
+     "missing_combining": []
+    },
+    "dagbani": {
+     "ok": false,
+     "missing": "ƐɛƔɣƆɔ",
+     "missing_combining": []
+    },
+    "hausa": {
+     "ok": false,
+     "missing": "ƁɓƊɗƘƙƳƴ",
+     "missing_combining": []
+    },
+    "yoruba": {
+     "ok": false,
+     "missing": "Ṣṣ",
+     "missing_combining": []
+    },
+    "igbo": {
+     "ok": false,
+     "missing": "Ṅṅ",
+     "missing_combining": []
+    },
+    "wolof": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    }
+   }
+  },
+  {
+   "family": "Plus Jakarta Sans",
+   "file": "PlusJakartaSans[wght].ttf",
+   "sets": {
+    "currency-west-africa": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "akan-twi-fante": {
+     "ok": false,
+     "missing": "ƐɛƆɔ",
+     "missing_combining": []
+    },
+    "ga": {
+     "ok": false,
+     "missing": "ƐɛƆɔ",
+     "missing_combining": []
+    },
+    "ewe": {
+     "ok": false,
+     "missing": "ƉɖƐɛƑƔɣƆɔƲʋ",
+     "missing_combining": []
+    },
+    "dagbani": {
+     "ok": false,
+     "missing": "ƐɛƔɣƆɔƷʒ",
+     "missing_combining": []
+    },
+    "hausa": {
+     "ok": false,
+     "missing": "ƁɓƊɗƘƙƳƴʼ",
+     "missing_combining": []
+    },
+    "yoruba": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "igbo": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "wolof": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    }
+   }
+  },
+  {
+   "family": "Poppins",
+   "file": "Poppins-Regular.ttf",
+   "sets": {
+    "currency-west-africa": {
+     "ok": false,
+     "missing": "₵₦",
+     "missing_combining": []
+    },
+    "akan-twi-fante": {
+     "ok": false,
+     "missing": "ƐɛƆɔ",
+     "missing_combining": []
+    },
+    "ga": {
+     "ok": false,
+     "missing": "ƐɛƆɔŊŋ",
+     "missing_combining": []
+    },
+    "ewe": {
+     "ok": false,
+     "missing": "ƉɖƐɛƑƔɣŊŋƆɔƲʋ",
+     "missing_combining": [
+      "U+0300",
+      "U+0301",
+      "U+0303"
+     ]
+    },
+    "dagbani": {
+     "ok": false,
+     "missing": "ƐɛƔɣŊŋƆɔƷʒ",
+     "missing_combining": []
+    },
+    "hausa": {
+     "ok": false,
+     "missing": "ƁɓƊɗƘƙƳƴ",
+     "missing_combining": []
+    },
+    "yoruba": {
+     "ok": false,
+     "missing": "ẸẹỌọṢṣ",
+     "missing_combining": [
+      "U+0300",
+      "U+0301",
+      "U+0323"
+     ]
+    },
+    "igbo": {
+     "ok": false,
+     "missing": "ỊịỌọỤụṄṅ",
+     "missing_combining": []
+    },
+    "wolof": {
+     "ok": false,
+     "missing": "Ŋŋ",
+     "missing_combining": []
+    }
+   }
+  },
+  {
+   "family": "Sora",
+   "file": "Sora[wght].ttf",
+   "sets": {
+    "currency-west-africa": {
+     "ok": false,
+     "missing": "₵₦",
+     "missing_combining": []
+    },
+    "akan-twi-fante": {
+     "ok": false,
+     "missing": "ƐɛƆɔ",
+     "missing_combining": []
+    },
+    "ga": {
+     "ok": false,
+     "missing": "ƐɛƆɔ",
+     "missing_combining": []
+    },
+    "ewe": {
+     "ok": false,
+     "missing": "ƉɖƐɛƑƒƔɣƆɔƲʋ",
+     "missing_combining": []
+    },
+    "dagbani": {
+     "ok": false,
+     "missing": "ƐɛƔɣƆɔƷʒ",
+     "missing_combining": []
+    },
+    "hausa": {
+     "ok": false,
+     "missing": "ƁɓƊɗƘƙƳƴʼ",
+     "missing_combining": []
+    },
+    "yoruba": {
+     "ok": false,
+     "missing": "ẸẹỌọṢṣ",
+     "missing_combining": [
+      "U+0323"
+     ]
+    },
+    "igbo": {
+     "ok": false,
+     "missing": "ỊịỌọỤụṄṅ",
+     "missing_combining": []
+    },
+    "wolof": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    }
+   }
+  },
+  {
+   "family": "Space Grotesk Light",
+   "file": "SpaceGrotesk[wght].ttf",
+   "sets": {
+    "currency-west-africa": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "akan-twi-fante": {
+     "ok": false,
+     "missing": "ƐɛƆɔ",
+     "missing_combining": []
+    },
+    "ga": {
+     "ok": false,
+     "missing": "ƐɛƆɔ",
+     "missing_combining": []
+    },
+    "ewe": {
+     "ok": false,
+     "missing": "ƉɖƐɛƑƔɣƆɔƲʋ",
+     "missing_combining": []
+    },
+    "dagbani": {
+     "ok": false,
+     "missing": "ƐɛƔɣƆɔƷʒ",
+     "missing_combining": []
+    },
+    "hausa": {
+     "ok": false,
+     "missing": "ƁɓƊɗƘƙƳƴ",
+     "missing_combining": []
+    },
+    "yoruba": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "igbo": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "wolof": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    }
+   }
+  },
+  {
+   "family": "Syne",
+   "file": "Syne[wght].ttf",
+   "sets": {
+    "currency-west-africa": {
+     "ok": false,
+     "missing": "₵₦",
+     "missing_combining": []
+    },
+    "akan-twi-fante": {
+     "ok": false,
+     "missing": "ƐɛƆɔ",
+     "missing_combining": []
+    },
+    "ga": {
+     "ok": false,
+     "missing": "ƐɛƆɔ",
+     "missing_combining": []
+    },
+    "ewe": {
+     "ok": false,
+     "missing": "ƉɖƐɛƑƔɣƆɔƲʋ",
+     "missing_combining": []
+    },
+    "dagbani": {
+     "ok": false,
+     "missing": "ƐɛƔɣƆɔƷʒ",
+     "missing_combining": []
+    },
+    "hausa": {
+     "ok": false,
+     "missing": "ƁɓƊɗƘƙƳƴʼ",
+     "missing_combining": []
+    },
+    "yoruba": {
+     "ok": false,
+     "missing": "ẸẹỌọṢṣ",
+     "missing_combining": [
+      "U+0323"
+     ]
+    },
+    "igbo": {
+     "ok": false,
+     "missing": "ỊịỌọỤụṄṅ",
+     "missing_combining": []
+    },
+    "wolof": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    }
+   }
+  },
+  {
+   "family": "Work Sans",
+   "file": "WorkSans[wght].ttf",
+   "sets": {
+    "currency-west-africa": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "akan-twi-fante": {
+     "ok": false,
+     "missing": "ƐɛƆɔ",
+     "missing_combining": []
+    },
+    "ga": {
+     "ok": false,
+     "missing": "ƐɛƆɔ",
+     "missing_combining": []
+    },
+    "ewe": {
+     "ok": false,
+     "missing": "ƉɖƐɛƑƔɣƆɔƲʋ",
+     "missing_combining": []
+    },
+    "dagbani": {
+     "ok": false,
+     "missing": "ƐɛƔɣƆɔƷʒ",
+     "missing_combining": []
+    },
+    "hausa": {
+     "ok": false,
+     "missing": "ƁɓƊɗƘƙƳƴ",
+     "missing_combining": []
+    },
+    "yoruba": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "igbo": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    },
+    "wolof": {
+     "ok": true,
+     "missing": "",
+     "missing_combining": []
+    }
+   }
+  }
+ ]
+}

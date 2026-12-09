@@ -25,6 +25,7 @@ const catalog = {
   "humanize-my-writing": { category: "Writing", label: "Humanize My Writing" },
   "lunour-brand-strategy": { category: "Brand", featured: true, label: "Lunour Brand Strategy" },
   "lunour-naming": { category: "Brand", label: "Lunour Naming" },
+  "goldweight": { category: "Brand", featured: true, label: "Goldweight" },
   "consulting-grade-reports-decks": { category: "Reports & Research", label: "Consulting-Grade Reports & Decks" },
   "premium-editorial-report-pdf": { category: "Reports & Research", label: "Premium Editorial Reports" },
   "personal-craft": { category: "Workflow", label: "Personal Craft" },

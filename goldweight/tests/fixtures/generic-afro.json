@@ -1,0 +1,20 @@
+{
+  "name": "Sunset Roots Foods",
+  "markets": ["ghana"],
+  "sentence": "Authentic quality African food made with passion for a vibrant journey of taste.",
+  "facts": [{"fact": "Sells jollof and waakye.", "source": ""}],
+  "directions": [{"name": "Heritage", "idea": "Kente and Adinkra everywhere", "chosen": true}],
+  "symbol": {"meaning": "It represents unity, growth and connection across the whole continent of Africa today", "kind": "africa-map"},
+  "logos": {},
+  "ink": "#2B1D14", "paper": "#F3E6CF", "accent": "#C9822B",
+  "colours": [
+    {"name": "Bark", "hex": "#6B4A2B", "ratio": 40, "role": "ground"},
+    {"name": "Clay", "hex": "#8C5A2E", "ratio": 30, "role": "ink"},
+    {"name": "Ochre", "hex": "#C9822B", "ratio": 30, "role": "accent"}
+  ],
+  "type": {"display": {"family": "Tribal Display", "classification": "display", "style_tag": "tribal"}},
+  "world": {"motifs": ["kente-stripe border", "adinkra-scatter"]},
+  "cultural": {"motifs_used": [{"name": "Kente stripe", "origin": "Asante, Ghana", "meaning": "decoration", "status": "unknown"}]},
+  "market": {"competitors": [{"name": "Fidelity Bank Ghana", "hex": ["#F58326"]}]},
+  "voice": {}
+}

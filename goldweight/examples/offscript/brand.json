@@ -1,0 +1,115 @@
+{
+  "name": "OffScript",
+  "status": "Draft 02 · worked example",
+  "date": "2026-12-09",
+  "made_for": "Papa Kojo Mensah (Iconka), OffScript",
+  "markets": ["ghana"],
+
+  "sentence": "Nobody sells themselves here. A friend takes the mic and makes your case.",
+  "sentence_highlight": "A friend takes the mic and makes your case.",
+  "tagline": "Beyond the usual. Into connection.",
+  "facts": [
+    {"fact": "At Pitch Night, people take the mic to make the case for a friend, not for themselves.", "source": "https://makeyourcase.vercel.app (read 2026-12-09)"},
+    {"fact": "Pitch Night brings young single adults together for pitches, games and conversation.", "source": "https://makeyourcase.vercel.app (read 2026-12-09)"},
+    {"fact": "Edition 001 ran on Friday 13 November 2026 at Digital 360 Studio, Haatso, Accra, hosted by the comedian Khemikal.", "source": "https://makeyourcase.vercel.app (read 2026-12-09)"},
+    {"fact": "The Connection Board offers introductions only where interest is mutual and both people consent.", "source": "https://offscriptgh.com (read 2026-12-09)"},
+    {"fact": "The event props already speak in case language: Hear me out. I brought receipts. I rest my case.", "source": "https://offscriptgh.com (read 2026-12-09)"},
+    {"fact": "The owner wants the original logo kept exactly, flipped f at its original angle, full stacked lockup.", "source": "owner brief, November 2026"}
+  ],
+
+  "directions": [
+    {"name": "The courtroom", "idea": "The room is a friendly court. Friends argue the case, the room is the jury, the verdict is a conversation.", "chosen": true},
+    {"name": "The comedy club", "idea": "Spotlight, one mic, a brick wall. The host and the laugh carry the night.", "chosen": false},
+    {"name": "The recommendation letter", "idea": "Warm handwriting, a letter that vouches for someone. Soft, intimate, slower.", "chosen": false}
+  ],
+  "direction_reason": "The courtroom is already in the owner's own words and props, so the brand grows from what exists. The comedy club belongs to the host, not the event. The letter is too quiet for a loud room.",
+
+  "symbol": {
+    "meaning": "One f stepped out of line: the friend who steps up.",
+    "story": "The second f in Off is flipped and tilted out of the row. Read it as the friend who steps out of the crowd to speak up for you. The mark is the owner's original and is never redrawn.",
+    "kind": "wordmark",
+    "min_size": "24 px tall on screen, 15 mm in print",
+    "clear_space": "the height of the o in Off on every side",
+    "small_mark_proposal": "At 16 px the word Script breaks up. Proposal for the owner to approve: a companion tab icon of the flipped f alone. The stacked logo stays the primary mark everywhere else."
+  },
+  "logos": {
+    "primary": "logo-ink.svg",
+    "on_dark": "logo-paper.svg",
+    "on_accent": "logo-ink.svg",
+    "accent": "logo-accent.svg"
+  },
+
+  "ink": "#141414",
+  "paper": "#FAF4E7",
+  "accent": "#FF1A9D",
+  "colours": [
+    {"name": "Paper", "hex": "#FAF4E7", "ratio": 55, "role": "the room"},
+    {"name": "Ink", "hex": "#141414", "ratio": 30, "role": "the words"},
+    {"name": "Spotlight pink", "hex": "#FF1A9D", "ratio": 15, "role": "the one thing to look at"}
+  ],
+  "colour_reason": "The old yellow #FFD63B measured as a twin of CalBank (deltaE_OK 0.019) and MTN (0.027). A first pink, #FF3D8B, sat 0.078 from Absa's secondary pink-red. The colour engine's widest empty arc in the Ghana map is pink to magenta; #FF1A9D sits there, 0.108 from the nearest measured brand, with ink on it at 5.2:1.",
+
+  "type": {
+    "display": {"family": "Anton", "file": "../../assets/fonts/Anton-Regular.ttf", "use": "Headlines and verdicts. Always capitals.", "classification": "sans", "case": "upper", "weight": 400},
+    "accent": {"family": "Instrument Serif", "file": "../../assets/fonts/InstrumentSerif-Italic.ttf", "style": "italic", "use": "The warm aside. One line at a time.", "classification": "serif", "fallback": "Noto Serif Italic for any Twi, Ga or Ewe line"},
+    "body": {"family": "Space Grotesk", "file": "../../assets/fonts/SpaceGrotesk-Variable.ttf", "use": "Dates, venues, how the night runs.", "classification": "sans", "fallback": "Inter (bundled) for Twi, Ga and Ewe copy"}
+  },
+  "type_reason": "Anton sets the cedi sign and every Ghanaian letter tested. Space Grotesk and Instrument Serif cannot set the Twi letters ɛ and ɔ, and Instrument Serif has no cedi sign, so local-language lines switch to the named fallback.",
+
+  "voice": {
+    "is": ["Cheeky, never cruel", "Short, like a heckle from a friend", "Spoken in case language"],
+    "is_not": ["Corporate", "Dating-app sleazy", "Preachy about love"],
+    "lines": ["Hear me out.", "I brought receipts.", "The jury is still out.", "Pitch accepted.", "I rest my case."]
+  },
+
+  "world": {
+    "idea": "The room is a friendly courtroom.",
+    "stickers": ["Hear me out.", "I brought receipts.", "Pitch accepted", "the jury is still out", "I rest my case."],
+    "pattern": "flipped-f",
+    "pattern_note": "Rows of upright f letters with one flipped out of line: the symbol turned into a surface for walls, wristbands and backdrops.",
+    "motifs": [],
+    "rules": ["Pink is the spotlight: one thing per piece.", "Sharp corners and a hard ink shadow. Never rounded, never soft.", "The friend is the hero, never the brand."]
+  },
+
+  "applications": [
+    {"kind": "poster", "kicker": "Pitch Night · Edition 002", "headline": "Make your case.", "detail": "[DATE] · [VENUE], Accra"},
+    {"kind": "badge", "headline": "Hello, I'm the friend.", "detail": "Pitching"},
+    {"kind": "story", "kicker": "The Connection Board", "headline": "Did a pitch catch your eye?", "detail": "Tell us. We only introduce you if it is mutual."},
+    {"kind": "ticket", "headline": "Admit one friend", "price": "GH₵ [PRICE]", "detail": "Pay by MoMo to [MERCHANT NUMBER]"},
+    {"kind": "wristband", "headline": "I'm the friend"},
+    {"kind": "whatsapp"}
+  ],
+
+  "cultural": {
+    "motifs_used": [],
+    "note": "No traditional motif used. The brand speaks through the owner's logo and courtroom language, so no folklore permission is needed."
+  },
+
+  "market": {
+    "map": "../../assets/data/ghana-colour-map.json",
+    "competitors": [
+      {"name": "MTN Ghana", "hex": ["#FFCB05", "#1863DC"]},
+      {"name": "Telecel Ghana", "hex": ["#E32526"]},
+      {"name": "AT Ghana", "hex": ["#ED192B", "#1B3D74"]},
+      {"name": "Absa Bank Ghana", "hex": ["#DC0037", "#EB3158", "#FA551E"]},
+      {"name": "GCB Bank", "hex": ["#FFC52A", "#468847"]},
+      {"name": "CalBank", "hex": ["#FCD200"]},
+      {"name": "Ecobank", "hex": ["#0082BB", "#BED600"]},
+      {"name": "Fidelity Bank Ghana", "hex": ["#F58326"]},
+      {"name": "Hubtel", "hex": ["#009E96"]},
+      {"name": "Paystack", "hex": ["#3BB75E", "#0BA4DB"]},
+      {"name": "Jumia Ghana", "hex": ["#009063", "#F68B1E"]},
+      {"name": "Melcom", "hex": ["#324999"]},
+      {"name": "Creatives Connect Afrika", "hex": ["#F4A51F"]},
+      {"name": "Founders Live Accra", "hex": ["#00B2D1", "#43296B"]},
+      {"name": "Akwaaba", "hex": ["#EC6D05"]},
+      {"name": "Impact Hub Accra", "hex": ["#812926", "#F78A3C"]}
+    ],
+    "previous_accent": "#FFD63B"
+  },
+
+  "tests": {
+    "stress_sheet": "out/stress/sheet.png",
+    "blind": {"status": "not-run", "answers": []}
+  }
+}

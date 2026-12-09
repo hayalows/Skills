@@ -1,0 +1,51 @@
+{
+ "logo": "examples/offscript/logo-ink.svg",
+ "conditions": {
+  "favicon_16": {
+   "label": "16 px tab icon (enlarged)",
+   "file": "examples/offscript/out/stress/favicon_16.png",
+   "detail_kept": 0.704
+  },
+  "favicon_32": {
+   "label": "32 px tab icon (enlarged)",
+   "file": "examples/offscript/out/stress/favicon_32.png",
+   "detail_kept": 0.888
+  },
+  "photocopy": {
+   "label": "Photocopied flyer",
+   "file": "examples/offscript/out/stress/photocopy.png",
+   "detail_kept": 0.994
+  },
+  "sun_faded": {
+   "label": "Sun-faded banner",
+   "file": "examples/offscript/out/stress/sun_faded.png",
+   "detail_kept": 1.0
+  },
+  "whatsapp": {
+   "label": "WhatsApp circle, 96 px, heavy JPEG",
+   "file": "examples/offscript/out/stress/whatsapp.png",
+   "detail_kept": 0.975
+  },
+  "one_colour": {
+   "label": "One colour",
+   "file": "examples/offscript/out/stress/one_colour.png",
+   "detail_kept": 1.0
+  },
+  "reversed": {
+   "label": "Reversed on ink",
+   "file": "examples/offscript/out/stress/reversed.png",
+   "detail_kept": 1.0
+  },
+  "on_accent": {
+   "label": "Ink on accent",
+   "file": "examples/offscript/out/stress/on_accent.png",
+   "detail_kept": 1.0
+  },
+  "hand_painted": {
+   "label": "Hand-painted sign",
+   "file": "examples/offscript/out/stress/hand_painted.png",
+   "detail_kept": 0.992
+  }
+ },
+ "note": "detail_kept is a greyscale correlation with the original; use it to compare marks, and judge by eye."
+}

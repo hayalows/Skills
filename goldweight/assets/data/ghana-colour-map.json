@@ -1,0 +1,164 @@
+{
+ "measured": "2026-12-09",
+ "method": "Firecrawl scrape with formats=['branding'] on each brand's public home page. Colours are what the live site renders (primary, secondary, accent), not the brand's private guidelines. Re-measure before relying on a value; brands change.",
+ "threshold_note": "Distances use OKLab. CSS Color 4 treats deltaE_OK of 0.02 as a just-noticeable difference. Goldweight flags deltaE_OK below 0.08 as a 'close relative' and below 0.04 as a 'twin'. These two cut-offs are working heuristics, not a standard.",
+ "brands": [
+  {
+   "name": "MTN Ghana",
+   "sector": "telecom, mobile money",
+   "url": "https://mtn.com.gh/events/mtn-business-pitch-2026/",
+   "colours": {
+    "primary": "#FFCB05",
+    "secondary": "#122331",
+    "accent": "#1863DC"
+   }
+  },
+  {
+   "name": "Telecel Ghana",
+   "sector": "telecom",
+   "url": "https://telecel.com.gh",
+   "colours": {
+    "primary": "#E32526",
+    "secondary": "#D94142",
+    "accent": "#B83F3F"
+   }
+  },
+  {
+   "name": "AT Ghana",
+   "sector": "telecom",
+   "url": "https://www.at.com.gh/home",
+   "colours": {
+    "primary": "#ED192B",
+    "secondary": "#1B3D74",
+    "accent": "#ED192B"
+   }
+  },
+  {
+   "name": "Absa Bank Ghana",
+   "sector": "bank",
+   "url": "https://www.absa.com.gh/personal/",
+   "colours": {
+    "primary": "#DC0037",
+    "secondary": "#EB3158",
+    "accent": "#FA551E"
+   }
+  },
+  {
+   "name": "GCB Bank",
+   "sector": "bank",
+   "url": "https://www.gcb.com.gh/",
+   "colours": {
+    "primary": "#FFC52A",
+    "secondary": "#468847"
+   }
+  },
+  {
+   "name": "Ecobank",
+   "sector": "bank",
+   "url": "https://ecobank.com/gh/personal-banking",
+   "colours": {
+    "primary": "#0082BB",
+    "secondary": "#BED600"
+   }
+  },
+  {
+   "name": "Stanbic Bank Ghana",
+   "sector": "bank",
+   "url": "https://www.stanbicbank.com.gh/gh/personal",
+   "colours": {
+    "primary": "#0062E1",
+    "secondary": "#0A2240"
+   }
+  },
+  {
+   "name": "Fidelity Bank Ghana",
+   "sector": "bank",
+   "url": "https://fidelitybank.com.gh/",
+   "colours": {
+    "primary": "#F58326"
+   }
+  },
+  {
+   "name": "CalBank",
+   "sector": "bank",
+   "url": "https://calbank.net/",
+   "colours": {
+    "primary": "#FCD200"
+   }
+  },
+  {
+   "name": "Hubtel",
+   "sector": "payments",
+   "url": "https://hubtel.com/",
+   "colours": {
+    "primary": "#009E96",
+    "secondary": "#0A1F6E",
+    "accent": "#FFE094"
+   }
+  },
+  {
+   "name": "Paystack",
+   "sector": "payments",
+   "url": "https://paystack.com/",
+   "colours": {
+    "primary": "#3BB75E",
+    "secondary": "#011B33",
+    "accent": "#0BA4DB"
+   }
+  },
+  {
+   "name": "Jumia Ghana",
+   "sector": "e-commerce",
+   "url": "https://www.jumia.com.gh/",
+   "colours": {
+    "primary": "#009063",
+    "accent": "#F68B1E"
+   }
+  },
+  {
+   "name": "Melcom",
+   "sector": "retail",
+   "url": "https://melcom.com/",
+   "colours": {
+    "primary": "#324999",
+    "accent": "#383185"
+   }
+  },
+  {
+   "name": "Creatives Connect Afrika",
+   "sector": "events, creative",
+   "url": "https://creativesconnectafrika.com/",
+   "colours": {
+    "primary": "#F4A51F"
+   }
+  },
+  {
+   "name": "Founders Live Accra",
+   "sector": "events, startups",
+   "url": "https://www.founderslive.com/events-list/accra-2026-11",
+   "colours": {
+    "primary": "#00B2D1",
+    "secondary": "#43296B"
+   }
+  },
+  {
+   "name": "Akwaaba",
+   "sector": "events, tickets",
+   "url": "https://akwaaba.app/events/diaspora-business-networking-mixer",
+   "colours": {
+    "primary": "#EC6D05",
+    "secondary": "#0F1729"
+   }
+  },
+  {
+   "name": "Impact Hub Accra",
+   "sector": "coworking, events",
+   "url": "https://accra.impacthub.net",
+   "colours": {
+    "primary": "#812926",
+    "secondary": "#1C395C",
+    "accent": "#F78A3C"
+   }
+  }
+ ]
+}

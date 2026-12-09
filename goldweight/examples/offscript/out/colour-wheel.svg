@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="520" viewBox="0 0 520 520" font-family="Inter, Arial, sans-serif"><rect width="100%" height="100%" fill="#FFFFFF"/>
+<path d="M260,260 L84.6,164.0 A200,200 0 0 1 313.4,67.3 Z" fill="#EAF7EE" stroke="#9AD3A8" stroke-dasharray="4 4"/>
+<path d="M260,260 L230.4,457.8 A200,200 0 0 1 142.2,421.6 Z" fill="#EAF7EE" stroke="#9AD3A8" stroke-dasharray="4 4"/>
+<path d="M260,260 L437.2,352.7 A200,200 0 0 1 377.3,422.0 Z" fill="#EAF7EE" stroke="#9AD3A8" stroke-dasharray="4 4"/>
+<circle cx="260" cy="260" r="200" fill="none" stroke="#DDDDDD"/>
+<circle cx="377.3" cy="259.6" r="9" fill="#FFCB05" stroke="#111" stroke-width="1"><title>MTN Ghana primary #FFCB05</title></circle>
+<circle cx="249.2" cy="265.1" r="9" fill="#122331" stroke="#111" stroke-width="1"><title>MTN Ghana secondary #122331</title></circle>
+<circle cx="129.9" cy="282.5" r="9" fill="#1863DC" stroke="#111" stroke-width="1"><title>MTN Ghana accent #1863DC</title></circle>
+<circle cx="327.9" cy="128.5" r="9" fill="#E32526" stroke="#111" stroke-width="1"><title>Telecel Ghana primary #E32526</title></circle>
+<circle cx="312.5" cy="145.4" r="9" fill="#D94142" stroke="#111" stroke-width="1"><title>Telecel Ghana secondary #D94142</title></circle>
+<circle cx="302.6" cy="164.4" r="9" fill="#B83F3F" stroke="#111" stroke-width="1"><title>Telecel Ghana accent #B83F3F</title></circle>
+<circle cx="327.4" cy="118.6" r="9" fill="#ED192B" stroke="#111" stroke-width="1"><title>AT Ghana primary #ED192B</title></circle>
+<circle cx="192.5" cy="272.4" r="9" fill="#1B3D74" stroke="#111" stroke-width="1"><title>AT Ghana secondary #1B3D74</title></circle>
+<circle cx="327.4" cy="118.6" r="9" fill="#ED192B" stroke="#111" stroke-width="1"><title>AT Ghana accent #ED192B</title></circle>
+<circle cx="313.0" cy="118.3" r="9" fill="#DC0037" stroke="#111" stroke-width="1"><title>Absa Bank Ghana primary #DC0037</title></circle>
+<circle cx="298.8" cy="120.0" r="9" fill="#EB3158" stroke="#111" stroke-width="1"><title>Absa Bank Ghana secondary #EB3158</title></circle>
+<circle cx="344.1" cy="148.0" r="9" fill="#FA551E" stroke="#111" stroke-width="1"><title>Absa Bank Ghana accent #FA551E</title></circle>
+<circle cx="370.3" cy="251.5" r="9" fill="#FFC52A" stroke="#111" stroke-width="1"><title>GCB Bank primary #FFC52A</title></circle>
+<circle cx="306.1" cy="323.7" r="9" fill="#468847" stroke="#111" stroke-width="1"><title>GCB Bank secondary #468847</title></circle>
+<circle cx="187.6" cy="305.2" r="9" fill="#0082BB" stroke="#111" stroke-width="1"><title>Ecobank primary #0082BB</title></circle>
+<circle cx="373.4" cy="319.3" r="9" fill="#BED600" stroke="#111" stroke-width="1"><title>Ecobank secondary #BED600</title></circle>
+<circle cx="123.1" cy="285.9" r="9" fill="#0062E1" stroke="#111" stroke-width="1"><title>Stanbic Bank Ghana primary #0062E1</title></circle>
+<circle cx="218.7" cy="270.6" r="9" fill="#0A2240" stroke="#111" stroke-width="1"><title>Stanbic Bank Ghana secondary #0A2240</title></circle>
+<circle cx="350.7" cy="193.1" r="9" fill="#F58326" stroke="#111" stroke-width="1"><title>Fidelity Bank Ghana primary #F58326</title></circle>
+<circle cx="379.0" cy="268.9" r="9" fill="#FCD200" stroke="#111" stroke-width="1"><title>CalBank primary #FCD200</title></circle>
+<circle cx="249.3" cy="331.9" r="9" fill="#009E96" stroke="#111" stroke-width="1"><title>Hubtel primary #009E96</title></circle>
+<circle cx="168.3" cy="266.9" r="9" fill="#0A1F6E" stroke="#111" stroke-width="1"><title>Hubtel secondary #0A1F6E</title></circle>
+<circle cx="327.3" cy="257.9" r="9" fill="#FFE094" stroke="#111" stroke-width="1"><title>Hubtel accent #FFE094</title></circle>
+<circle cx="317.3" cy="355.4" r="9" fill="#3BB75E" stroke="#111" stroke-width="1"><title>Paystack primary #3BB75E</title></circle>
+<circle cx="224.6" cy="273.7" r="9" fill="#011B33" stroke="#111" stroke-width="1"><title>Paystack secondary #011B33</title></circle>
+<circle cx="188.8" cy="316.2" r="9" fill="#0BA4DB" stroke="#111" stroke-width="1"><title>Paystack accent #0BA4DB</title></circle>
+<circle cx="285.3" cy="340.1" r="9" fill="#009063" stroke="#111" stroke-width="1"><title>Jumia Ghana primary #009063</title></circle>
+<circle cx="355.3" cy="201.1" r="9" fill="#F68B1E" stroke="#111" stroke-width="1"><title>Jumia Ghana accent #F68B1E</title></circle>
+<circle cx="170.7" cy="262.7" r="9" fill="#324999" stroke="#111" stroke-width="1"><title>Melcom primary #324999</title></circle>
+<circle cx="171.1" cy="242.2" r="9" fill="#383185" stroke="#111" stroke-width="1"><title>Melcom accent #383185</title></circle>
+<circle cx="361.4" cy="229.2" r="9" fill="#F4A51F" stroke="#111" stroke-width="1"><title>Creatives Connect Afrika primary #F4A51F</title></circle>
+<circle cx="210.9" cy="327.3" r="9" fill="#00B2D1" stroke="#111" stroke-width="1"><title>Founders Live Accra primary #00B2D1</title></circle>
+<circle cx="195.1" cy="224.5" r="9" fill="#43296B" stroke="#111" stroke-width="1"><title>Founders Live Accra secondary #43296B</title></circle>
+<circle cx="350.8" cy="180.5" r="9" fill="#EC6D05" stroke="#111" stroke-width="1"><title>Akwaaba primary #EC6D05</title></circle>
+<circle cx="248.0" cy="261.0" r="9" fill="#0F1729" stroke="#111" stroke-width="1"><title>Akwaaba secondary #0F1729</title></circle>
+<circle cx="295.5" cy="186.8" r="9" fill="#812926" stroke="#111" stroke-width="1"><title>Impact Hub Accra primary #812926</title></circle>
+<circle cx="214.4" cy="272.8" r="9" fill="#1C395C" stroke="#111" stroke-width="1"><title>Impact Hub Accra secondary #1C395C</title></circle>
+<circle cx="344.7" cy="195.2" r="9" fill="#F78A3C" stroke="#111" stroke-width="1"><title>Impact Hub Accra accent #F78A3C</title></circle>
+<rect x="359.5" y="255.2" width="22" height="22" fill="#FFD63B" stroke="#111" stroke-width="3"/><text x="386.5" y="271.2" font-size="13" font-weight="700">#FFD63B</text>
+<rect x="230.7" y="74.6" width="22" height="22" fill="#FF1A9D" stroke="#111" stroke-width="3"/><text x="257.7" y="90.6" font-size="13" font-weight="700">#FF1A9D</text>
+<text x="20" y="500" font-size="12" fill="#444">Hue round the circle, chroma outwards (OKLCh). Circles: competitors. Square: candidate. Green arcs: widest empty hues.</text></svg>

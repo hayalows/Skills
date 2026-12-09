@@ -1,0 +1,3 @@
+examples/*/out/*.html
+examples/*/out/pages/
+__pycache__/

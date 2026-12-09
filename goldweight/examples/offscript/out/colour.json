@@ -1,0 +1,831 @@
+{
+ "competitors": [
+  {
+   "brand": "MTN Ghana",
+   "role": "primary",
+   "hex": "#FFCB05",
+   "sector": "telecom, mobile money",
+   "L": 0.863,
+   "C": 0.176,
+   "h": 89.8,
+   "chromatic": true,
+   "hue_family": "amber"
+  },
+  {
+   "brand": "MTN Ghana",
+   "role": "secondary",
+   "hex": "#122331",
+   "sector": "telecom, mobile money",
+   "L": 0.248,
+   "C": 0.035,
+   "h": 244.7,
+   "chromatic": false,
+   "hue_family": "neutral"
+  },
+  {
+   "brand": "MTN Ghana",
+   "role": "accent",
+   "hex": "#1863DC",
+   "sector": "telecom, mobile money",
+   "L": 0.531,
+   "C": 0.198,
+   "h": 260.2,
+   "chromatic": true,
+   "hue_family": "blue"
+  },
+  {
+   "brand": "Telecel Ghana",
+   "role": "primary",
+   "hex": "#E32526",
+   "sector": "telecom",
+   "L": 0.589,
+   "C": 0.222,
+   "h": 27.3,
+   "chromatic": true,
+   "hue_family": "red"
+  },
+  {
+   "brand": "Telecel Ghana",
+   "role": "secondary",
+   "hex": "#D94142",
+   "sector": "telecom",
+   "L": 0.597,
+   "C": 0.189,
+   "h": 24.6,
+   "chromatic": true,
+   "hue_family": "red"
+  },
+  {
+   "brand": "Telecel Ghana",
+   "role": "accent",
+   "hex": "#B83F3F",
+   "sector": "telecom",
+   "L": 0.539,
+   "C": 0.157,
+   "h": 24.0,
+   "chromatic": true,
+   "hue_family": "red"
+  },
+  {
+   "brand": "AT Ghana",
+   "role": "primary",
+   "hex": "#ED192B",
+   "sector": "telecom",
+   "L": 0.602,
+   "C": 0.235,
+   "h": 25.5,
+   "chromatic": true,
+   "hue_family": "red"
+  },
+  {
+   "brand": "AT Ghana",
+   "role": "secondary",
+   "hex": "#1B3D74",
+   "sector": "telecom",
+   "L": 0.367,
+   "C": 0.103,
+   "h": 259.6,
+   "chromatic": true,
+   "hue_family": "blue"
+  },
+  {
+   "brand": "AT Ghana",
+   "role": "accent",
+   "hex": "#ED192B",
+   "sector": "telecom",
+   "L": 0.602,
+   "C": 0.235,
+   "h": 25.5,
+   "chromatic": true,
+   "hue_family": "red"
+  },
+  {
+   "brand": "Absa Bank Ghana",
+   "role": "primary",
+   "hex": "#DC0037",
+   "sector": "bank",
+   "L": 0.566,
+   "C": 0.227,
+   "h": 20.5,
+   "chromatic": true,
+   "hue_family": "red"
+  },
+  {
+   "brand": "Absa Bank Ghana",
+   "role": "secondary",
+   "hex": "#EB3158",
+   "sector": "bank",
+   "L": 0.618,
+   "C": 0.218,
+   "h": 15.5,
+   "chromatic": true,
+   "hue_family": "red"
+  },
+  {
+   "brand": "Absa Bank Ghana",
+   "role": "accent",
+   "hex": "#FA551E",
+   "sector": "bank",
+   "L": 0.669,
+   "C": 0.21,
+   "h": 36.9,
+   "chromatic": true,
+   "hue_family": "red"
+  },
+  {
+   "brand": "GCB Bank",
+   "role": "primary",
+   "hex": "#FFC52A",
+   "sector": "bank",
+   "L": 0.853,
+   "C": 0.166,
+   "h": 85.6,
+   "chromatic": true,
+   "hue_family": "amber"
+  },
+  {
+   "brand": "GCB Bank",
+   "role": "secondary",
+   "hex": "#468847",
+   "sector": "bank",
+   "L": 0.567,
+   "C": 0.118,
+   "h": 144.1,
+   "chromatic": true,
+   "hue_family": "green"
+  },
+  {
+   "brand": "Ecobank",
+   "role": "primary",
+   "hex": "#0082BB",
+   "sector": "bank",
+   "L": 0.576,
+   "C": 0.128,
+   "h": 238.0,
+   "chromatic": true,
+   "hue_family": "blue"
+  },
+  {
+   "brand": "Ecobank",
+   "role": "secondary",
+   "hex": "#BED600",
+   "sector": "bank",
+   "L": 0.829,
+   "C": 0.192,
+   "h": 117.6,
+   "chromatic": true,
+   "hue_family": "yellow"
+  },
+  {
+   "brand": "Stanbic Bank Ghana",
+   "role": "primary",
+   "hex": "#0062E1",
+   "sector": "bank",
+   "L": 0.53,
+   "C": 0.209,
+   "h": 259.3,
+   "chromatic": true,
+   "hue_family": "blue"
+  },
+  {
+   "brand": "Stanbic Bank Ghana",
+   "role": "secondary",
+   "hex": "#0A2240",
+   "sector": "bank",
+   "L": 0.252,
+   "C": 0.064,
+   "h": 255.6,
+   "chromatic": true,
+   "hue_family": "blue"
+  },
+  {
+   "brand": "Fidelity Bank Ghana",
+   "role": "primary",
+   "hex": "#F58326",
+   "sector": "bank",
+   "L": 0.724,
+   "C": 0.169,
+   "h": 53.6,
+   "chromatic": true,
+   "hue_family": "orange"
+  },
+  {
+   "brand": "CalBank",
+   "role": "primary",
+   "hex": "#FCD200",
+   "sector": "bank",
+   "L": 0.874,
+   "C": 0.179,
+   "h": 94.3,
+   "chromatic": true,
+   "hue_family": "amber"
+  },
+  {
+   "brand": "Hubtel",
+   "role": "primary",
+   "hex": "#009E96",
+   "sector": "payments",
+   "L": 0.63,
+   "C": 0.109,
+   "h": 188.5,
+   "chromatic": true,
+   "hue_family": "teal"
+  },
+  {
+   "brand": "Hubtel",
+   "role": "secondary",
+   "hex": "#0A1F6E",
+   "sector": "payments",
+   "L": 0.289,
+   "C": 0.138,
+   "h": 265.7,
+   "chromatic": true,
+   "hue_family": "indigo-violet"
+  },
+  {
+   "brand": "Hubtel",
+   "role": "accent",
+   "hex": "#FFE094",
+   "sector": "payments",
+   "L": 0.916,
+   "C": 0.101,
+   "h": 88.2,
+   "chromatic": true,
+   "hue_family": "amber"
+  },
+  {
+   "brand": "Paystack",
+   "role": "primary",
+   "hex": "#3BB75E",
+   "sector": "payments",
+   "L": 0.691,
+   "C": 0.167,
+   "h": 149.0,
+   "chromatic": true,
+   "hue_family": "green"
+  },
+  {
+   "brand": "Paystack",
+   "role": "secondary",
+   "hex": "#011B33",
+   "sector": "payments",
+   "L": 0.217,
+   "C": 0.057,
+   "h": 248.8,
+   "chromatic": true,
+   "hue_family": "blue"
+  },
+  {
+   "brand": "Paystack",
+   "role": "accent",
+   "hex": "#0BA4DB",
+   "sector": "payments",
+   "L": 0.675,
+   "C": 0.136,
+   "h": 231.7,
+   "chromatic": true,
+   "hue_family": "blue"
+  },
+  {
+   "brand": "Jumia Ghana",
+   "role": "primary",
+   "hex": "#009063",
+   "sector": "e-commerce",
+   "L": 0.578,
+   "C": 0.126,
+   "h": 162.5,
+   "chromatic": true,
+   "hue_family": "green"
+  },
+  {
+   "brand": "Jumia Ghana",
+   "role": "accent",
+   "hex": "#F68B1E",
+   "sector": "e-commerce",
+   "L": 0.738,
+   "C": 0.168,
+   "h": 58.3,
+   "chromatic": true,
+   "hue_family": "orange"
+  },
+  {
+   "brand": "Melcom",
+   "role": "primary",
+   "hex": "#324999",
+   "sector": "retail",
+   "L": 0.433,
+   "C": 0.134,
+   "h": 268.3,
+   "chromatic": true,
+   "hue_family": "indigo-violet"
+  },
+  {
+   "brand": "Melcom",
+   "role": "accent",
+   "hex": "#383185",
+   "sector": "retail",
+   "L": 0.373,
+   "C": 0.136,
+   "h": 281.3,
+   "chromatic": true,
+   "hue_family": "indigo-violet"
+  },
+  {
+   "brand": "Creatives Connect Afrika",
+   "role": "primary",
+   "hex": "#F4A51F",
+   "sector": "events, creative",
+   "L": 0.781,
+   "C": 0.159,
+   "h": 73.1,
+   "chromatic": true,
+   "hue_family": "amber"
+  },
+  {
+   "brand": "Founders Live Accra",
+   "role": "primary",
+   "hex": "#00B2D1",
+   "sector": "events, startups",
+   "L": 0.704,
+   "C": 0.125,
+   "h": 216.1,
+   "chromatic": true,
+   "hue_family": "cyan"
+  },
+  {
+   "brand": "Founders Live Accra",
+   "role": "secondary",
+   "hex": "#43296B",
+   "sector": "events, startups",
+   "L": 0.349,
+   "C": 0.111,
+   "h": 298.7,
+   "chromatic": true,
+   "hue_family": "indigo-violet"
+  },
+  {
+   "brand": "Akwaaba",
+   "role": "primary",
+   "hex": "#EC6D05",
+   "sector": "events, tickets",
+   "L": 0.677,
+   "C": 0.181,
+   "h": 48.8,
+   "chromatic": true,
+   "hue_family": "orange"
+  },
+  {
+   "brand": "Akwaaba",
+   "role": "secondary",
+   "hex": "#0F1729",
+   "sector": "events, tickets",
+   "L": 0.207,
+   "C": 0.038,
+   "h": 265.1,
+   "chromatic": false,
+   "hue_family": "neutral"
+  },
+  {
+   "brand": "Impact Hub Accra",
+   "role": "primary",
+   "hex": "#812926",
+   "sector": "coworking, events",
+   "L": 0.414,
+   "C": 0.122,
+   "h": 25.9,
+   "chromatic": true,
+   "hue_family": "red"
+  },
+  {
+   "brand": "Impact Hub Accra",
+   "role": "secondary",
+   "hex": "#1C395C",
+   "sector": "coworking, events",
+   "L": 0.341,
+   "C": 0.071,
+   "h": 254.3,
+   "chromatic": true,
+   "hue_family": "blue"
+  },
+  {
+   "brand": "Impact Hub Accra",
+   "role": "accent",
+   "hex": "#F78A3C",
+   "sector": "coworking, events",
+   "L": 0.739,
+   "C": 0.16,
+   "h": 52.6,
+   "chromatic": true,
+   "hue_family": "orange"
+  }
+ ],
+ "gaps": [
+  {
+   "from": 298.7,
+   "to": 15.5,
+   "width": 76.8,
+   "centre": 337.1
+  },
+  {
+   "from": 188.5,
+   "to": 216.1,
+   "width": 27.6,
+   "centre": 202.3
+  },
+  {
+   "from": 117.6,
+   "to": 144.1,
+   "width": 26.5,
+   "centre": 130.8
+  },
+  {
+   "from": 162.5,
+   "to": 188.5,
+   "width": 26.0,
+   "centre": 175.5
+  },
+  {
+   "from": 94.3,
+   "to": 117.6,
+   "width": 23.3,
+   "centre": 105.9
+  },
+  {
+   "from": 281.3,
+   "to": 298.7,
+   "width": 17.4,
+   "centre": 290.0
+  },
+  {
+   "from": 216.1,
+   "to": 231.7,
+   "width": 15.6,
+   "centre": 223.9
+  },
+  {
+   "from": 58.3,
+   "to": 73.1,
+   "width": 14.8,
+   "centre": 65.7
+  },
+  {
+   "from": 149.0,
+   "to": 162.5,
+   "width": 13.5,
+   "centre": 155.8
+  },
+  {
+   "from": 268.3,
+   "to": 281.3,
+   "width": 13.0,
+   "centre": 274.8
+  },
+  {
+   "from": 73.1,
+   "to": 85.6,
+   "width": 12.5,
+   "centre": 79.3
+  },
+  {
+   "from": 36.9,
+   "to": 48.8,
+   "width": 11.9,
+   "centre": 42.8
+  },
+  {
+   "from": 238.0,
+   "to": 248.8,
+   "width": 10.8,
+   "centre": 243.4
+  },
+  {
+   "from": 27.3,
+   "to": 36.9,
+   "width": 9.6,
+   "centre": 32.1
+  },
+  {
+   "from": 231.7,
+   "to": 238.0,
+   "width": 6.3,
+   "centre": 234.8
+  },
+  {
+   "from": 248.8,
+   "to": 254.3,
+   "width": 5.5,
+   "centre": 251.6
+  },
+  {
+   "from": 260.2,
+   "to": 265.7,
+   "width": 5.5,
+   "centre": 262.9
+  },
+  {
+   "from": 15.5,
+   "to": 20.5,
+   "width": 5.0,
+   "centre": 18.0
+  },
+  {
+   "from": 144.1,
+   "to": 149.0,
+   "width": 4.9,
+   "centre": 146.6
+  },
+  {
+   "from": 53.6,
+   "to": 58.3,
+   "width": 4.7,
+   "centre": 56.0
+  },
+  {
+   "from": 89.8,
+   "to": 94.3,
+   "width": 4.5,
+   "centre": 92.0
+  },
+  {
+   "from": 48.8,
+   "to": 52.6,
+   "width": 3.8,
+   "centre": 50.7
+  },
+  {
+   "from": 255.6,
+   "to": 259.3,
+   "width": 3.7,
+   "centre": 257.4
+  },
+  {
+   "from": 20.5,
+   "to": 24.0,
+   "width": 3.5,
+   "centre": 22.2
+  },
+  {
+   "from": 85.6,
+   "to": 88.2,
+   "width": 2.6,
+   "centre": 86.9
+  },
+  {
+   "from": 265.7,
+   "to": 268.3,
+   "width": 2.6,
+   "centre": 267.0
+  },
+  {
+   "from": 88.2,
+   "to": 89.8,
+   "width": 1.6,
+   "centre": 89.0
+  },
+  {
+   "from": 25.9,
+   "to": 27.3,
+   "width": 1.4,
+   "centre": 26.6
+  },
+  {
+   "from": 254.3,
+   "to": 255.6,
+   "width": 1.3,
+   "centre": 254.9
+  },
+  {
+   "from": 52.6,
+   "to": 53.6,
+   "width": 1.0,
+   "centre": 53.1
+  },
+  {
+   "from": 24.6,
+   "to": 25.5,
+   "width": 0.9,
+   "centre": 25.1
+  },
+  {
+   "from": 24.0,
+   "to": 24.6,
+   "width": 0.6,
+   "centre": 24.3
+  },
+  {
+   "from": 259.6,
+   "to": 260.2,
+   "width": 0.6,
+   "centre": 259.9
+  },
+  {
+   "from": 25.5,
+   "to": 25.9,
+   "width": 0.4,
+   "centre": 25.7
+  },
+  {
+   "from": 259.3,
+   "to": 259.6,
+   "width": 0.3,
+   "centre": 259.5
+  }
+ ],
+ "open_space": [
+  {
+   "from": 298.7,
+   "to": 15.5,
+   "width": 76.8,
+   "centre": 337.1,
+   "hue_family": "pink",
+   "samples": [
+    {
+     "hex": "#CC4AB1",
+     "L": 0.62,
+     "C": 0.2,
+     "contrast_ink": 4.55,
+     "contrast_paper": 3.7
+    },
+    {
+     "hex": "#EF6BD1",
+     "L": 0.72,
+     "C": 0.2,
+     "contrast_ink": 6.75,
+     "contrast_paper": 2.49
+    },
+    {
+     "hex": "#FF9EE6",
+     "L": 0.82,
+     "C": 0.144,
+     "contrast_ink": 9.9,
+     "contrast_paper": 1.7
+    }
+   ]
+  },
+  {
+   "from": 188.5,
+   "to": 216.1,
+   "width": 27.6,
+   "centre": 202.3,
+   "hue_family": "cyan",
+   "samples": [
+    {
+     "hex": "#0098A2",
+     "L": 0.62,
+     "C": 0.106,
+     "contrast_ink": 5.28,
+     "contrast_paper": 3.19
+    },
+    {
+     "hex": "#00BBC6",
+     "L": 0.72,
+     "C": 0.123,
+     "contrast_ink": 7.83,
+     "contrast_paper": 2.15
+    },
+    {
+     "hex": "#00DEEB",
+     "L": 0.82,
+     "C": 0.14,
+     "contrast_ink": 11.1,
+     "contrast_paper": 1.51
+    }
+   ]
+  },
+  {
+   "from": 117.6,
+   "to": 144.1,
+   "width": 26.5,
+   "centre": 130.8,
+   "hue_family": "lime",
+   "samples": [
+    {
+     "hex": "#619900",
+     "L": 0.62,
+     "C": 0.169,
+     "contrast_ink": 5.32,
+     "contrast_paper": 3.16
+    },
+    {
+     "hex": "#78BB00",
+     "L": 0.72,
+     "C": 0.196,
+     "contrast_ink": 7.81,
+     "contrast_paper": 2.15
+    },
+    {
+     "hex": "#95DD3B",
+     "L": 0.82,
+     "C": 0.2,
+     "contrast_ink": 11.13,
+     "contrast_paper": 1.51
+    }
+   ]
+  },
+  {
+   "from": 162.5,
+   "to": 188.5,
+   "width": 26.0,
+   "centre": 175.5,
+   "hue_family": "teal",
+   "samples": [
+    {
+     "hex": "#009C83",
+     "L": 0.62,
+     "C": 0.116,
+     "contrast_ink": 5.34,
+     "contrast_paper": 3.15
+    },
+    {
+     "hex": "#00BFA1",
+     "L": 0.72,
+     "C": 0.135,
+     "contrast_ink": 7.87,
+     "contrast_paper": 2.14
+    },
+    {
+     "hex": "#00E4BF",
+     "L": 0.82,
+     "C": 0.154,
+     "contrast_ink": 11.27,
+     "contrast_paper": 1.49
+    }
+   ]
+  }
+ ],
+ "candidates": [
+  {
+   "candidate": "#FFD63B",
+   "L": 0.887,
+   "C": 0.166,
+   "h": 93.2,
+   "hue_family": "amber",
+   "nearest": [
+    {
+     "brand": "CalBank",
+     "role": "primary",
+     "hex": "#FCD200",
+     "deltaE_ok": 0.019,
+     "hue_diff": 1.1
+    },
+    {
+     "brand": "MTN Ghana",
+     "role": "primary",
+     "hex": "#FFCB05",
+     "deltaE_ok": 0.027,
+     "hue_diff": 3.4
+    },
+    {
+     "brand": "GCB Bank",
+     "role": "primary",
+     "hex": "#FFC52A",
+     "deltaE_ok": 0.04,
+     "hue_diff": 7.6
+    }
+   ],
+   "verdict": "TWIN: reads as the same colour as CalBank",
+   "sits_in_gap_of_width": 4.5,
+   "contrast_ink": 13.1,
+   "contrast_paper": 1.28
+  },
+  {
+   "candidate": "#FF1A9D",
+   "L": 0.66,
+   "C": 0.263,
+   "h": 354.0,
+   "hue_family": "pink",
+   "nearest": [
+    {
+     "brand": "Absa Bank Ghana",
+     "role": "secondary",
+     "hex": "#EB3158",
+     "deltaE_ok": 0.108,
+     "hue_diff": 21.5
+    },
+    {
+     "brand": "AT Ghana",
+     "role": "primary",
+     "hex": "#ED192B",
+     "deltaE_ok": 0.149,
+     "hue_diff": 31.5
+    },
+    {
+     "brand": "AT Ghana",
+     "role": "accent",
+     "hex": "#ED192B",
+     "deltaE_ok": 0.149,
+     "hue_diff": 31.5
+    }
+   ],
+   "verdict": "DISTINCT from every measured competitor",
+   "sits_in_gap_of_width": 76.8,
+   "contrast_ink": 5.16,
+   "contrast_paper": 3.25
+  }
+ ],
+ "thresholds": {
+  "twin": 0.04,
+  "close": 0.08,
+  "chroma_min": 0.05
+ }
+}

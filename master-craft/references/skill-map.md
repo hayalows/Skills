@@ -19,6 +19,7 @@ Six skills touch interface work. The chooser table is in the [entrypoint](../SKI
 - [vercel-deployment-steward](../vercel-deployment-steward/SKILL.md) — Mandatory preflight for relevant Vercel builds/releases or quota issues.
 - [security-audit](../security-audit/SKILL.md) — Explicit defensive security reviews or real identified trust-boundary risk.
 - [proof-studio](../proof-studio/SKILL.md) — Proof Studio (made by Claude): render, measure, lint and explain social graphics, posters, flyers and campaign series from a brief. Lead when a finished file and an evidence-backed rationale are needed; pair with graphic-design-taste for art direction and human-copywriting for words.
+- [goldweight](../goldweight/SKILL.md) — Goldweight (made by Claude): build a complete brand identity system with board, book and checks, with African design grammar, a measured Ghana colour map, language and currency checks for type, folklore rights and real-world stress tests. Lead for identity and brand books; pair with lunour-brand-strategy for positioning and lunour-naming for the name.
 - [lunour-brand-strategy](../lunour-brand-strategy/SKILL.md) — Positioning, messaging, visual identity, brand systems and audits.
 - [lunour-naming](../lunour-naming/SKILL.md) — Company/product/feature naming and screening.
 - [human-copywriting](../human-copywriting/SKILL.md) — Audience-aware persuasive or explanatory original writing.
