@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "width": 800,
+  "height": 1000,
+  "background": "#131716",
+  "palette": {
+    "paper": "#F2E9CF",
+    "teal": "#00B6AC",
+    "gold": "#E6AE42"
+  },
+  "fonts": {
+    "display": "Inter",
+    "body": "Inter"
+  },
+  "required": [
+    "title",
+    "groove-1",
+    "groove-2",
+    "caption"
+  ],
+  "layers": [
+    {
+      "id": "title",
+      "type": "text",
+      "text": "NOISE & BRASS",
+      "x": 60,
+      "y": 155,
+      "size": 74,
+      "weight": 900,
+      "fontRole": "display",
+      "fill": "paper"
+    },
+    {
+      "id": "groove-1",
+      "type": "path",
+      "d": "M195 390 A270 270 0 1 1 195 660",
+      "stroke": "teal",
+      "strokeWidth": 10,
+      "fill": "none"
+    },
+    {
+      "id": "groove-2",
+      "type": "path",
+      "d": "M255 425 A200 200 0 1 1 255 625",
+      "stroke": "gold",
+      "strokeWidth": 14,
+      "fill": "none"
+    },
+    {
+      "id": "caption",
+      "type": "text",
+      "text": "Hear the geometry.",
+      "x": 60,
+      "y": 925,
+      "size": 40,
+      "weight": 700,
+      "fontRole": "body",
+      "fill": "paper"
+    }
+  ]
+}
