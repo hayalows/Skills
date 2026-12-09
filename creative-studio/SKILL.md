@@ -2,7 +2,7 @@
 name: creative-studio
 description: "Kiln (Creative Studio 4): one entry point for studio-grade brand identity, naming, logos, graphic design, campaigns, posters, packaging, illustration, motion and brand audits. Works like a senior studio: one sourced idea, three genuinely different worlds from a seeded Divergence Engine so no two clients get the same brand, a taste codex, licensed type with African-language glyph checks, real vector wordmarks, a kit of parts and a rendered, checked PDF brand book. Coordinates Lunour, Logo Design Intelligence, Identity Studio, Goldweight, Graphic Design Taste, Proof Studio and Visual Intelligence. Use for 'use Creative Studio' or 'use Kiln'. Not for product UI or website code."
 metadata:
-  version: "4.0.0"
+  version: "4.1.0"
   codename: "Kiln"
   author: "Hayalows; versions 1 to 3.1 with OpenAI Codex; version 4 (Kiln) by Claude"
 routing:
@@ -52,7 +52,7 @@ Read [Studio Method](references/studio-method.md) for the full playbook. In shor
 3. **Diverge.** `node creative-studio/scripts/diverge.mjs deal brief.json --md genomes.md --out genomes.json --ledger <workspace>/genome-ledger.jsonl`. Tie every axis of each genome to a fact or reroll it. Sketch three worlds: marks, a type set in the real name, a palette in real proportion, one hero application. [Divergence Engine](references/divergence-engine.md).
 4. **Decide.** Run the [Crit Panel](references/crit-panel.md) on all three. Choose one for stated reasons; keep what survives from the others. Ask the user to choose when they are present and the choice is costly.
 5. **Build the system.** Mark refined with [Logo Design Intelligence](../logo-design-intelligence/SKILL.md) (drawn, never just typed and kerned), type that carries the brief's languages and currency, colour roles, the signature device, image rules, voice and the intensity dial. [Brand World](references/brand-world.md), [Taste Codex](references/taste-codex.md), [Type Library](references/type-library.md).
-6. **Prove it in the world.** At least eight touchpoints from the business itself, one quiet, one loud, one cheap, with real copy. Draw local objects from reference, not from memory. One launch idea in three executions.
+6. **Prove it in the world.** Apply Application Mockup Preflight before accepting any photographic branded mockup. At least eight touchpoints from the business itself, one quiet, one loud, one cheap, with real copy. Draw local objects from reference, not from memory. One launch idea in three executions.
 7. **Tell the story.** Author the book in HTML and CSS with real fonts and vector art, build and check it, look at every page, lint it against the brief (`--brief`), crit it, package the files ([Editorial Brand Book](references/editorial-brand-book.md)).
 
 ## Tools (all local, all honest about what they do)
@@ -66,6 +66,8 @@ Read [Studio Method](references/studio-method.md) for the full playbook. In shor
 | v3 production tools | `studio.mjs` plan, prepare and build; `dna-cli.mjs`; `scene.mjs`; `render_audit.py`; `type_lab.py`; `motion_lab.py`; `pdf_proof.py`; `visual_delivery.py`; `shot-brief.mjs`. See [README](README.md) |
 
 Install what is missing only where the user allows it (`pip install fonttools uharfbuzz pymupdf pillow playwright`). If a tool cannot run, say so and mark the step not run.
+
+**Application Mockup Preflight is mandatory for photographic branded applications.** Read [the surface-aware production contract](references/application-mockup-preflight.md). Freeze newly selected and existing vector masters, export actual raster references, request clean scenes and map the original art onto inspected surfaces. No generated redraw counts as exact. Use `surface_mockup.py reference / compose / verify`; complex surfaces need authorized professional compositing or a new blank plate. Do not accept a pasted-on appearance merely because the logo is correct. Check the final application against its hash and seven visual checks before book assembly.
 
 Image generation is the host's tool, not the skill's. Use it for scenes and blank surfaces when available and permitted; place exact marks and text afterwards; label generated images as concepts. Without it, design with type, vector illustration and drawn concepts, and write the photography brief.
 

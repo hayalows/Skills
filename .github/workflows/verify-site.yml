@@ -98,6 +98,7 @@ jobs:
         run: |
           python3 creative-studio/tests/production_test.py
           python3 creative-studio/tests/visual_delivery_test.py
+          python3 creative-studio/tests/surface_mockup_test.py
       - name: Validate Master Craft files and skill routing index
         run: |
           node --check master-craft/scripts/inventory.mjs
