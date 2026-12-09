@@ -83,6 +83,12 @@ jobs:
           python3 creative-studio/scripts/render_audit.py /tmp/dna-scene.svg --required title groove-1 groove-2 caption --out /tmp/dna-scene-proof
           python3 creative-studio/scripts/render_audit.py /tmp/creative-native-relay/poster.svg --required frame wheel-left wheel-right --out /tmp/relay-poster-proof
           python3 creative-studio/scripts/render_audit.py /tmp/creative-native-relay/board.svg --required frame wheel-left wheel-right --out /tmp/relay-board-proof
+      - name: Set up motion encoder
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
       - name: Test real typography, motion and PDF proof tools
         run: python3 creative-studio/tests/production_test.py
       - name: Validate Master Craft files and skill routing index
