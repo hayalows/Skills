@@ -1,3 +1,6 @@
+# 2.5.1
+Principal art direction adapted from user feedback and Gemini Frontend Design; three visually observed precedents added to existing 28 leads; authored subset font compilation and kerning, actual motion engine and encoded frame count, PDF raster/text proof, new E2E regressions. Corrected concept-collapse fixture in alpha. Original Master Craft and native fixture preserved. Still requires professional typography/packaging proof, actual visual review and independent benchmarking. No broad creative superiority claimed.
+
 # 2.5.0-alpha.1
 Selectively integrates Gemini's reference retrieval, layer visibility and carton ideas, not its unverified taste rules or corrupt PDF exporter. Adds original Design DNA workflow, concept diagnostics, transparent evidence statuses, differential pixel checks and bounded carton geometry. Fixes legacy illustration surface collisions and swatch visibility. Preserves Master Craft, native fixtures and Agent Team Architect. Existing design quality is not independently ranked.
 

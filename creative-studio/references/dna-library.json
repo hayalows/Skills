@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "provenance": "Gemini V2 reference sheet and supplied ZIP, 2026-12-09. All imported observations are leads; verify primary sources and inspect originals before project use. No artworks included.",
+  "provenance": "Gemini V2 reference sheet and supplied ZIP, 2026-12-09. All imported observations are leads; verify primary sources and inspect originals before project use. No artworks included. Three additional images visually inspected in this release; source and observed features recorded separately.",
   "entries": [
     {
       "id": "ref-rand-ibm-eyebeem",
@@ -534,6 +534,69 @@
       "source": "https://fontsinuse.com/uses/67893/black-girl-la-noire-de-movie-poster-for-nonst",
       "evidence": "gemini-imported-lead",
       "rights": "reference only; no artwork license implied"
+    },
+    {
+      "id": "observed-public-theater",
+      "region": "global",
+      "country": "USA",
+      "category": "Cultural identity",
+      "designer": "Paula Scher / Pentagram",
+      "project": "Public Theater 1995–96 season",
+      "year": "1995–96",
+      "problem": "Make a dense season of theatre performances feel accessible and energetic",
+      "mechanisms": [
+        "type-as-image",
+        "variable-direction",
+        "photo-type-interlock"
+      ],
+      "grid": "large masthead with dense perpendicular type around the performer",
+      "principle": "Make the hierarchy itself communicate the institution's character; use varied scale and direction only when reading order survives.",
+      "source": "https://www.pentagram.com/archive/item/5186",
+      "evidence": "visual-inspected",
+      "observed": "Large black vertical PUBLIC at left, dense black/yellow type rotated around the black-and-white performer, limited red informational accents. The performer interrupts typography, not a separate image card.",
+      "rights": "Reference only; do not reproduce artwork."
+    },
+    {
+      "id": "observed-ghana-airways-zurich",
+      "region": "africa",
+      "country": "Ghana",
+      "category": "Historic advertising",
+      "designer": "Not verified",
+      "project": "Ghana Airways Zürich poster",
+      "year": "Circa 1960s (seller attribution)",
+      "problem": "Communicate international reach and destination",
+      "mechanisms": [
+        "route-list-as-pattern",
+        "brand-block",
+        "information-hierarchy"
+      ],
+      "grid": "central masthead with compact horizontal route rows",
+      "principle": "Turn necessary information into the graphic rhythm rather than adding decorative labels.",
+      "source": "https://www.altinteriors.co.uk/products/a-ghana-airways-poster-circa-1960s",
+      "evidence": "visual-inspected",
+      "observed": "Photographic crop above a centered Ghana Airways block; route names grouped in three narrow coloured horizontal bands, destination on its own line. Date/creator not independently verified.",
+      "rights": "Reference only; secondary source, no reproduction."
+    },
+    {
+      "id": "observed-affiche-plaisir-al-aar",
+      "region": "africa",
+      "country": "Egypt",
+      "category": "Film poster reinterpretation",
+      "designer": "Not verified",
+      "project": "Al`Aar poster, Affiche Plaisir",
+      "year": "Film 1982; poster date not verified",
+      "problem": "Communicate the mood of a film through one visual tension",
+      "mechanisms": [
+        "object-metaphor",
+        "texture",
+        "typographic-restraint"
+      ],
+      "grid": "one object breaking a broad horizontal field",
+      "principle": "Choose a physical object and its behaviour to convey meaning; let typography support rather than explain the metaphor.",
+      "source": "https://www.cairopolitan.com/affiche-plaisir",
+      "evidence": "visual-inspected",
+      "observed": "A suspended rectangular object with drops below it interrupts the brown/teal dividing line. Tall spaced title is much smaller than the object; credit text is secondary. Not asserted as original 1982 poster.",
+      "rights": "Reference only; do not copy image."
     }
   ]
 }

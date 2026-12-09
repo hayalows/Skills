@@ -15,7 +15,7 @@ export function makeCraft(b){
  const mark=(atX,atY,size,colour)=>'<g transform="translate('+atX+' '+atY+') scale('+size/100+')">'+logo(colour)+'</g>';
  const wmark=(atX,atY,width,colour)=>'<g transform="translate('+atX+' '+atY+') scale('+width/x+')">'+word(colour)+'</g>';
  const wordmarkSVG=svg(x,100,'<title>'+esc(b.name)+' custom wordmark</title>'+word(ink));
- const layersFor=(surface)=>illustration.layers.map(l=>{const original=l.role==="ground"?paper:l.role==="accent"?accent:ink;const col=original===surface?(surface===ink?paper:ink):original;return '<g id="'+esc(l.id)+'">'+inner(markSVG({shapes:l.shapes},col,null,100))+'</g>'}).join("");
+ const layersFor=(surface)=>illustration.layers.map(l=>{const original=l.role==="ground"?paper:l.role==="accent"?accent:ink;const col=original.toLowerCase()===surface.toLowerCase()?(surface.toLowerCase()===ink.toLowerCase()?paper:ink):original;return '<g id="'+esc(l.id)+'">'+inner(markSVG({shapes:l.shapes},col,null,100))+'</g>'}).join("");
  const layers=layersFor(paper);
  const il=svg(100,100,'<title>Layered illustration</title>'+layers);
  const pattern=(w,h,col)=>'<g fill="'+col+'">'+Array.from({length:Math.ceil(w/120)+2},(_,i)=>'<path d="M'+(i*120-120)+' 0h65l-100 '+h+'h-65Z"/>').join("")+'</g>';

@@ -1,7 +1,7 @@
 import test from "node:test";import assert from "node:assert/strict";import {readFileSync} from "node:fs";import {retrieve,inspectDNA} from "../scripts/dna.mjs";import {cartonSVG} from "../scripts/carton.mjs";import {makeCraft} from "../scripts/craft.mjs";
 const dna=JSON.parse(readFileSync(new URL("../examples/dna-lab.json",import.meta.url)));
 const fixture=JSON.parse(readFileSync(new URL("../examples/relay.json",import.meta.url)));
-test("reference relevance and provenance",()=>{const r=retrieve("rhythm");assert.ok(r.length);assert.ok(r.every(x=>x.evidence==="gemini-imported-lead"&&x.matched.length));});
+test("reference relevance and provenance",()=>{const r=retrieve("rhythm");assert.ok(r.length);assert.ok(r.every(x=>["gemini-imported-lead","visual-inspected"].includes(x.evidence)&&x.matched.length));});
 test("African filter",()=>assert.ok(retrieve("typography",{region:"africa"}).every(x=>x.region==="africa")));
 test("query bounds",()=>{assert.throws(()=>retrieve(""));assert.throws(()=>retrieve("rhythm",{limit:100}));});
 test("no invented taste score",()=>{let r=inspectDNA(dna);assert.equal(r.tasteScore,null);assert.equal(r.status,"review-required");assert.equal(r.missingPhases.length,3);});
