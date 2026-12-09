@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "name": "Relay",
+  "status": "fictional",
+  "idea": "A mobile bicycle repair service brings a workshop to riders.",
+  "date": "2026-12-09",
+  "markets": [
+    "ghana"
+  ],
+  "facts": [
+    {
+      "id": "f1",
+      "fact": "Repair requests are collected via WhatsApp in the fictional brief.",
+      "source": "Synthetic benchmark brief",
+      "status": "assumption"
+    },
+    {
+      "id": "f2",
+      "fact": "A mobile mechanic travels to riders.",
+      "source": "Synthetic benchmark brief",
+      "status": "assumption"
+    }
+  ],
+  "palette": {
+    "ink": "#192534",
+    "paper": "#F8F4E9",
+    "signal": "#D8EE52",
+    "cobalt": "#3449AA"
+  },
+  "roles": {
+    "paper": "paper",
+    "ink": "ink",
+    "accent": "signal",
+    "onAccent": "ink"
+  },
+  "pairings": [
+    {
+      "fg": "ink",
+      "bg": "paper",
+      "kind": "normal"
+    },
+    {
+      "fg": "ink",
+      "bg": "signal",
+      "kind": "normal"
+    },
+    {
+      "fg": "paper",
+      "bg": "cobalt",
+      "kind": "normal"
+    }
+  ],
+  "concepts": [
+    {
+      "id": "relay",
+      "mechanism": "repair station",
+      "rationale": "A moving workshop",
+      "shapes": [
+        {
+          "type": "path",
+          "d": "M8 16H61Q90 16 90 45Q90 65 72 72L92 88H65L38 64H27V88H8Z M27 34V47H62Q72 47 72 40Q72 34 62 34Z"
+        }
+      ]
+    },
+    {
+      "id": "chain",
+      "mechanism": "interlocking",
+      "rationale": "Two linked tasks",
+      "shapes": [
+        {
+          "type": "rect",
+          "x": 9,
+          "y": 15,
+          "w": 36,
+          "h": 58,
+          "rx": 13
+        },
+        {
+          "type": "rect",
+          "x": 55,
+          "y": 27,
+          "w": 36,
+          "h": 58,
+          "rx": 13
+        }
+      ]
+    }
+  ],
+  "selected": "relay",
+  "competitors": [
+    {
+      "source": "Synthetic fixture, excluded",
+      "role": "accent",
+      "hex": "#AA5511",
+      "status": "synthetic",
+      "date": "2026-12-09"
+    }
+  ],
+  "applications": [
+    {
+      "layout": "swiss-axis",
+      "format": "ig-portrait",
+      "proofType": "swiss",
+      "content": {
+        "headline": "Back on the road.",
+        "kicker": "Relay",
+        "cta": "Book a repair [CONTACT]"
+      },
+      "goal": "action"
+    }
+  ]
+}

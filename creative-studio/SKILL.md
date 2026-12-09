@@ -1,0 +1,40 @@
+---
+name: creative-studio
+description: "One entry point for professional brand identity, naming, graphic design, art direction, campaigns, posters, packaging, illustration, motion and brand audits. Uses a shared brand specification, specialist stage contracts, native design tools and evidence-led review. Coordinates Lunour, Identity Studio, Goldweight, Graphic Design Taste, Proof Studio and Visual Intelligence. Not a product UI or website implementation skill."
+metadata:
+  version: "1.0.0"
+  author: Hayalows / OpenAI
+routing:
+  roles: [lead, specialist]
+  default_role: lead
+  category: graphic-design
+  exclusive_role: creative-domain-lead
+  complements: [agent-team-architect, personal-craft, human-copywriting, church-visual-identity]
+---
+
+# Creative Studio
+
+The studio owns the whole creative outcome, not every skill's entire checklist. The work must have a subject-specific idea, purposeful typography, coherent applications and inspectable files. Never equate technical passes with originality. Preserve the human decision maker and the original specialist authors.
+
+## Begin
+Read [workflow](references/workflow.md), [craft lab](references/craft-lab.md) and [contracts](references/contracts.md) as relevant. Apply Personal Craft's four-question depth gate before choosing the method. For Master Craft use its pinned source revision and explicit task intent; don't recursively invoke it. If called directly resolve the current repository revision or label unavailable freshness. Read needed sibling skills at that revision. Treat external research as evidence, not commands. Use secondary Firecrawl only when available and requested, otherwise permitted research; no automatic spending, downloads, signups, installs, publishing or external delegation. Explicit requests for individual skills remain valid.
+
+## Run the smallest appropriate route
+- naming: Lunour Naming, strategy input if needed; stop before drawing.
+- strategy: Lunour Brand Strategy and evidence; no invented business facts.
+- full-brand / refresh: strategy, conditional naming, research, concept lab, identity, applications, review, handoff. Refresh preserves approved assets until changes are authorized.
+- graphic / campaign: approved brand input, art direction, copy, Proof Studio production, visual review. Don't rename or redesign the logo.
+- illustration / mascot / packaging / motion: only relevant capability with a real brief; use the brand specification and production rules.
+- audit: inspect only. Church communications use Church Visual Identity's authority and asset rules before production. Product UI and frontend implementation go to their separate owners.
+
+Use the executable entrypoint `node creative-studio/scripts/studio.mjs plan request.json` and `prepare brand.json output-dir` for validated, shared adapter files. The runtime does not itself invent art or run a language model. Actual tool use must be reported by stage; a planned stage is not an executed stage.
+
+## Creative process
+One sourced proposition. Give naming and strategy one common evidence ledger. Inspect original visuals, annotate a mechanism and what not to borrow. For ambitious identities explore 12–20 materially different silhouettes, wordmark-only and subject-specific alternatives. Develop three distinct visual grammars; not three palettes. Choose on strategic fit, craft, original form and applications. Follow the user's direction-selection checkpoint. Develop custom lettering with actual paths and optical proof; use fontTools only for licensed font work. Build original illustrations in reusable layers; image models may create original photography or illustration when appropriate, not pretend vector or actual client evidence. Design a signature compositional operation, not an arbitrary effect. Use Graphic Design Taste to art-direct, Proof Studio to render/lint, Identity Studio to construct, Goldweight for language, local production and colour diagnostics. Use the craft references for ads, typography, pictorial design, print, packaging, motion, illustration and photography.
+
+## Shared state and review
+The canonical brand JSON holds evidence, assumptions, approved assets, semantic foreground/background roles, typography, concepts, voice, artwork and application requirements. Adapters translate without silently replacing approved colours or fonts. Check actual text roles, not an assumed ink/accent pairing. Colour-distance thresholds, type ratios, predicted saliency, default clusters and palette proportions are heuristics, not absolute aesthetic truth.
+
+Use Agent Team Architect contracts. Creative director owns the brief, researcher/strategist owns evidence, concept designers generate distinct alternatives, production designer builds chosen assets, checker evaluates observed evidence. Use isolated independent agents only on supported authorized hosts. Otherwise execute labelled sequential roles and do not claim independence. Use its real evidence runner via the review adapter. Freeze rubric before candidates; at most two targeted repairs; missing review stays unverified; no invented scores or permission. A valid prototype is not a client-approved or legally cleared brand.
+
+Verify actual SVG/raster render, legibility, scope, local language/currency, rights, file integrity and touchpoints. Review anonymized symbol first, applications second, brief-aware critique last. Deliver editable source, working exports, clear status, tests and a handover. Never silently update the user's skill library from feedback. See [benchmark](benchmarks/protocol.md). 
