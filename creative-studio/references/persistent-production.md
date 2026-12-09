@@ -1,6 +1,6 @@
-# Persistent production prototype
+# Persistent production
 
-Run this optional route for full identities that need protected artwork and separate reviewed media. The existing planning and planar tools remain available. Use the host's design tools for concept work and prepare the project files once the direction is selected.
+Use this route for full identities with outlined artwork on a host that can run the required tools. The existing planning and planar tools remain available. Use the host's design tools for concept work and prepare the project files once the direction is selected.
 
 ## First prove the idea
 

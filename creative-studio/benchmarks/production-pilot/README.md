@@ -1,6 +1,6 @@
 # Kiln production pilot
 
-**An incremental production release is justified. Hold the Kiln 5 name.** Five concept identities demonstrate stronger production integrity and completion. The creative and cross-host autonomy gates still need evidence. No version bump is included.
+**An incremental production release is justified. Hold the Kiln 5 name.** Five concept identities demonstrate stronger production integrity and completion. The creative and cross-host autonomy gates still need evidence. These production changes ship as [Kiln 4.3.0 · Register](../../README.md).
 
 | Fictional business | Separate applications | Blank native photo plates incorporated | Main production proof |
 | --- | ---: | ---: | --- |
