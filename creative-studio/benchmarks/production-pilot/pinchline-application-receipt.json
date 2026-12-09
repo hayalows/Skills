@@ -1,0 +1,82 @@
+[
+  {
+    "file": "apron-transfer.png",
+    "sha256": "fabafcd13493a755ef3ccbd28ccaa9a75af4a1425b61bc7f70fa7b9143f1cd4f",
+    "size": [
+      1200,
+      921
+    ]
+  },
+  {
+    "file": "broth-sleeve.png",
+    "sha256": "6595e1fc784dc67e1dd2819a927ccf66344abb989689221635f047310eabe074",
+    "size": [
+      1200,
+      530
+    ]
+  },
+  {
+    "file": "carton-lid.png",
+    "sha256": "565d8b43e855ffdb5556595d9e387c11b641b7c5fb5b1f4c5670d5b1556d95b5",
+    "size": [
+      1200,
+      942
+    ]
+  },
+  {
+    "file": "counter-menu.png",
+    "sha256": "8911aec344164fbf7dd8538d19abc6d53cf42e739a0b7ceeac1d435b7f3f4e07",
+    "size": [
+      1200,
+      1575
+    ]
+  },
+  {
+    "file": "kitchen-ticket.png",
+    "sha256": "9741d8373222406791de0b3fb728d00126581f3b722c83362da651b7730fd13d",
+    "size": [
+      1200,
+      2188
+    ]
+  },
+  {
+    "file": "launch-counter-card.png",
+    "sha256": "e4b2a775eb37a051690317589828d9799aa4a7de396a48c181d14770d8b722e1",
+    "size": [
+      1200,
+      902
+    ]
+  },
+  {
+    "file": "launch-social-square.png",
+    "sha256": "a221ba0ab7d24ce7ba904e1fe30085a61a4cf4645bcef8adf29691fecec382c1",
+    "size": [
+      1200,
+      1200
+    ]
+  },
+  {
+    "file": "launch-street-poster.png",
+    "sha256": "47a3887c02570566ea6fb04b51b3d6604bad18e608f6c5603175cf3c28d11ccb",
+    "size": [
+      1200,
+      1495
+    ]
+  },
+  {
+    "file": "pickup-label.png",
+    "sha256": "ee490e8b0c557c153ce907fb4d6de67b4e88861b04097b9759f8c8a027bec5e8",
+    "size": [
+      1200,
+      497
+    ]
+  },
+  {
+    "file": "window-sign.png",
+    "sha256": "daf211e3b364977b2df427ccadad0504e8a82f13f56db6b1fdc62e31985ebe20",
+    "size": [
+      1200,
+      473
+    ]
+  }
+]
