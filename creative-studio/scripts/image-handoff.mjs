@@ -11,3 +11,12 @@ export function imageHandoff(q={}) {
  if(!freshGenerationAvailable)return {action:"no-image-call",status:"image-unavailable",fallback:"optional separately labelled synthetic proof"};
  return {action:"generate-new-scene",status:"planned",referenceId:null,brief:"One blank planar surface, no logo or text; composite locked PNG after generation"};
 }
+
+ // Evaluate actual image observation from the host; cannot authenticate aesthetic judgement.
+ export function sceneAcceptance(o={}) {
+  if(o.generated!==true||typeof o.outputId!=="string"||!o.outputId.trim())return {status:"blocked",reason:"no actual generated scene"};
+  if(o.inspected!==true)return {status:"review-pending",reason:"open actual generated image"};
+  if(o.correctProject!==true||o.blankBrandingSurface!==true||o.usablePlane!==true)return {status:"reject",reason:"wrong project, unwanted marks or unsuitable placement plane"};
+  if(typeof o.observation!=="string"||o.observation.trim().length<20)return {status:"review-pending",reason:"record visible surface and scene details"};
+  return {status:"accepted-clean-plate",outputId:o.outputId,next:"compose frozen PNG, inspect result, deliver publication"};
+ }

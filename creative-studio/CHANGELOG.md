@@ -1,3 +1,6 @@
+# 4.3.0-experimental.3 (branch only)
+KERN live clean-plate generation accepted, wrong-brand response rejected. Add scene acceptance gate and regression tests. Exact frozen PNG applied to the generated image, motion and 22-page identity PDF completed locally. Actual image reference attachment remains unverified; not a provider repair or native full-suite test.
+
 # 4.3.0-experimental.2 (branch only)
 Add explicit image-handoff capability and failure recovery policy; reject local paths as references, stop on missing-target response, preserve partial output and label synthetic fallback. Six isolated policy regressions pass; actual host attachment remains unverified.
 

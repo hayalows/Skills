@@ -2,7 +2,7 @@
 name: creative-studio
 description: "Kiln (Creative Studio 4): one entry point for studio-grade brand identity, naming, logos, graphic design, campaigns, posters, packaging, illustration, motion and brand audits. Works like a senior studio: one sourced idea, three genuinely different worlds from a seeded Divergence Engine so no two clients get the same brand, a taste codex, licensed type with African-language glyph checks, real vector wordmarks, a kit of parts and a rendered, checked PDF brand book. Coordinates Lunour, Logo Design Intelligence, Identity Studio, Goldweight, Graphic Design Taste, Form & Signal, Human Poster Craft, Proof Studio and Visual Intelligence. Use for 'use Creative Studio' or 'use Kiln'. Not for product UI or website code."
 metadata:
-  version: "4.3.0-experimental.2"
+  version: "4.3.0-experimental.3"
   codename: "Kiln"
   author: "Hayalows; versions 1 to 3.1 with OpenAI Codex; version 4 (Kiln) by Claude"
 routing:
@@ -91,3 +91,6 @@ When making branded applications, first author and inspect the master, freeze it
 
 ### Image handoff recovery
 Before an image call, distinguish fresh scene generation from reference-guided editing. Use `scripts/image-handoff.mjs` with actual host capability evidence. A local file path or an SVG rasterization does not prove an image-tool attachment. When a missing-target rejection occurs, stop further image calls and request an explicitly identified, host-accessible image. Do not keep rephrasing or retrying an unsupported edit. Preserve the frozen PNG, actual error, receipts and unfinished delivery. Synthetic proofs must be labelled and cannot close the photographic gate. This policy prevents repeated invalid requests; it does not repair the host integration.
+
+### Fresh scene success and scene acceptance
+For a new image request, isolate a concise new-project scene brief and do not implicitly carry older brand boards forward. Only use the host-supported generation mode. Inspect the actual result immediately using sceneAcceptance in scripts/image-handoff.mjs: reject stale brands, text, nonblank or unusable surfaces. A successful response alone is not enough. A new-scene request succeeded for KERN, but a second returned KEEL, so image context routing is not fully solved. Continue from accepted clean plates through locked artwork composition and requested deliverables. Never label local PNG attachment or repeated generation as proven when it is not.
