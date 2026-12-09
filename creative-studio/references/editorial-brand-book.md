@@ -54,3 +54,5 @@ Then look at every page at reading size, and at the contact sheet for pacing. Th
 
 ## Completion
 A page plan is not a book. Missing requested PDF blocks completion; tool-unavailable output is partial. Visual review must inspect every final page; self-review is labelled as such. No fixed page count overrides user intent. Never publish externally without permission. The older `visual_delivery.py book` primitive remains available for image-plate books built from locked assets.
+
+Before assembling the book, apply [Application Mockup Preflight](application-mockup-preflight.md) to each photographic branded plate. Keep reviewed output hash and master hash in working files, verify final approved plates are used in the PDF and inspect them at actual reading size. A reference-conditioned image is not an exact application. If unverified concepts are shown, identify them honestly.
