@@ -1,0 +1,89 @@
+{
+  "schema": "creative-studio/brief@1",
+  "fictional": true,
+  "name": "Kumasi food hotel (name to be found)",
+  "sector": [
+    "hospitality",
+    "food"
+  ],
+  "description": "A sixteen-room hotel in Kumasi, Ghana, built around its kitchen. People come for the food and stay the night.",
+  "facts": [
+    {
+      "id": "f1",
+      "status": "stated",
+      "text": "Sixteen rooms on two floors above an open kitchen that is visible from the street."
+    },
+    {
+      "id": "f2",
+      "status": "stated",
+      "text": "The chef walks to Kejetia market at 6:00 every morning; breakfast and the day's menu are written after the market run."
+    },
+    {
+      "id": "f3",
+      "status": "stated",
+      "text": "Guests may join the 6:00 market walk and then cook one dish with the kitchen team."
+    },
+    {
+      "id": "f4",
+      "status": "stated",
+      "text": "Dinner is one long shared table of 24 seats at 19:30."
+    },
+    {
+      "id": "f5",
+      "status": "stated",
+      "text": "The kitchen cooks on charcoal coal pots and one wood-fired oven."
+    },
+    {
+      "id": "f6",
+      "status": "stated",
+      "text": "The founder is a Kumasi-born chef who came home after twelve years cooking abroad."
+    },
+    {
+      "id": "f7",
+      "status": "stated",
+      "text": "The menu changes every day; nothing is printed more than a day ahead."
+    },
+    {
+      "id": "f8",
+      "status": "assumed",
+      "text": "Price is mid to upper for Kumasi: not a luxury chain, not a guesthouse."
+    }
+  ],
+  "audience": [
+    "food-curious travellers",
+    "diaspora visitors in December",
+    "Accra weekenders",
+    "Kumasi families for Sunday lunch"
+  ],
+  "tension": "Market-day energy and hotel-night calm.",
+  "touchpoints": [
+    "street facade and sign",
+    "room key",
+    "daily menu",
+    "market tote",
+    "breakfast tray card",
+    "apron",
+    "receipt",
+    "WhatsApp booking",
+    "Instagram",
+    "website",
+    "take-home jar of shito",
+    "do-not-disturb hanger"
+  ],
+  "mustNot": [
+    "look like a luxury chain",
+    "kente or Adinkra used as decoration",
+    "fork and knife",
+    "chef hat"
+  ],
+  "deliverables": [
+    "name",
+    "identity",
+    "brand book PDF",
+    "applications"
+  ],
+  "languages": [
+    "twi"
+  ],
+  "currency": "cedi"
+}

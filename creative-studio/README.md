@@ -1,4 +1,36 @@
-# Creative Studio v1.0
+# Kiln · Creative Studio 4
+
+Start at [SKILL.md](SKILL.md). Version 4 adds a studio method on top of the v1 to v3 runtime below, which is unchanged and still tested.
+
+## Kiln tools (v4)
+Run from the repository root.
+
+```sh
+# 3 Diverge: deal three cliché-aware genomes; same seed, same result; the ledger pushes repeat sectors to new territory
+node creative-studio/scripts/diverge.mjs deal creative-studio/examples/brief-food-hotel.json --md /tmp/genomes.md --out /tmp/genomes.json --ledger /tmp/genome-ledger.jsonl
+node creative-studio/scripts/diverge.mjs stats creative-studio/examples/brief-food-hotel.json --runs 300
+
+# 5 Type: fetch licensed families with licence files and @font-face CSS; check language and currency glyphs
+python creative-studio/scripts/fonts.py fetch "Brygada 1918" "Source Sans 3" --out /tmp/fonts
+python creative-studio/scripts/fonts.py check /tmp/fonts --need twi,cedi
+
+# 5 Wordmark: shape and kern with HarfBuzz, one SVG path per glyph
+python creative-studio/scripts/outline.py /tmp/fonts/brygada1918/Brygada1918[wght].ttf "gyaade" /tmp/wm.svg --axes wght=600 --size 400
+
+# 7 Book: HTML to PDF, every page rendered from the PDF, contact sheet, font and overflow report
+python creative-studio/scripts/book.py build book.html /tmp/book-out
+node creative-studio/scripts/taste-lint.mjs book.html
+
+# tests
+node --test creative-studio/tests/v4.test.mjs
+python creative-studio/tests/v4_production_test.py
+```
+
+Optional Python packages: fonttools, uharfbuzz, pymupdf, pillow, playwright (with Chrome or Chromium). `diverge.mjs` and `taste-lint.mjs` need only Node. Network access is used only by `fonts.py`, and only to raw.githubusercontent.com.
+
+The proof run, the A/B test and their limits are in [benchmarks/kiln-proof](benchmarks/kiln-proof/README.md).
+
+# Creative Studio v1.0 to v3.1 runtime
 
 One domain owner, existing specialist skills preserved. Node 20+ for shared CLI and evidence adapter. Read SKILL.md. Run from repository root:
 

@@ -1,20 +1,16 @@
 # Stage ownership and adaptive routes
 
-Master Craft owns outer orchestration; Creative Studio owns graphic/brand design. Personal Craft is execution discipline. Agent Team Architect supplies the evaluation/control protocol, not a second lead or a model service. Direct invocation of original skills is supported; no recursive delegation.
+Kiln (Creative Studio 4) runs the seven movements of the [Studio Method](studio-method.md). This table maps them to the stage owners and durable outputs that the v3 runtime (`studio.mjs plan`) records. Master Craft owns outer orchestration; Creative Studio owns graphic and brand design. Personal Craft is execution discipline. Agent Team Architect supplies the evaluation and control protocol, not a second lead or a model service. Direct invocation of original skills is supported; no recursive delegation.
 
-| Stage | Owner | Durable output |
-|---|---|---|
-| intake | Creative director | frozen brief, permission, protected assets, requested artifacts |
-| research | Visual Intelligence | sourced business/market observations; visually inspected vs text leads |
-| strategy | Lunour Brand Strategy | proposition, audience, architecture, voice boundaries |
-| name | Lunour Naming | shortlisted names, decision, separate clearance state |
-| concepts | Logo Design Intelligence + Identity Studio | 12–20 thumbnails on ambitious briefs, 3 routes, rejection ledger |
-| identity | Logo Design Intelligence + Identity Studio + Goldweight | editable symbol and lettering, local script/colour checks, semantic token system |
-| art | Graphic Design Taste | composition, type, image grammar, purposeful signature |
-| copy | Human Copywriting | claims sourced, copy and action, not owner's personal voice |
-| production | Proof Studio + relevant renderer | actual assets, specifications, source files |
-| assurance | Goldweight + independent reviewer | stress, glyphs, actual contrast, render checks and blind review |
-| handoff | Creative director | assets, guide, rights/approvals, tests, open limitations |
+| Movement | Stage | Owner | Durable output |
+|---|---|---|---|
+| 1 Listen | intake, research | Creative director, Visual Intelligence | frozen brief with labelled facts, protected assets, category map |
+| 2 Find the truth | strategy, name | Lunour Brand Strategy, Lunour Naming | proposition, tension, audience, voice boundaries, name record with separate clearance state |
+| 3 Diverge | concepts | Divergence Engine, Logo Design Intelligence, Identity Studio | seed and genomes, three worlds, sketches, rejection ledger |
+| 4 Decide | critique | Crit Panel | decision record, what survived |
+| 5 Build the system | identity, art | Logo Design Intelligence, Identity Studio, Goldweight, Graphic Design Taste | vector masters, type system with glyph checks, colour roles, device, image rules, voice, intensity dial |
+| 6 Prove it in the world | copy, production | Human Copywriting, Proof Studio, Visual Production Director | applications with real copy, launch idea |
+| 7 Tell the story | assurance, handoff | Creative director, critic | built and checked PDF, lint answered, independent review where possible, files and open risks |
 
 For campaigns add a creative brief with one audience decision, truthful proof, one action and three different ad concepts. Derive hierarchy from the message rather than preset style. Test at real phone size; paid-ad placement, platform safe zones and claims must be verified for current market. No fabricated conversion forecasts. Art direction is the decision of visual behavior, not template decoration.
 

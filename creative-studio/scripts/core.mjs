@@ -1,5 +1,5 @@
 import {productionPlan} from "./production-plan.mjs";
-function planRequest(q){
+function planRequestBase(q){
  const modes=["naming","strategy","full-brand","refresh","graphic","campaign","illustration","mascot","packaging","motion","audit","product-ui","logo","logo-refine","logo-audit"];
  if(!q||!modes.includes(q.mode))throw Error("Unknown creative mode");
  if(q.mode==="product-ui")return {owner:"product-design-os",stages:[],modules:[],status:"routed-out"};
@@ -76,4 +76,16 @@ async function runStages(request,handlers,verify){
  }
  return {plan,results,status:"stages-complete-review-required"};
 }
+// Kiln (v4): every route that explores concepts starts from seeded, cliché-aware genomes.
+function planRequest(q){
+ const plan=planRequestBase(q);
+ if(plan.stages&&plan.stages.some(s=>s.id==="concepts"||s.id==="visual-concepts")){
+  plan.divergence={required:true,command:"node creative-studio/scripts/diverge.mjs deal brief.json --md genomes.md --out genomes.json --ledger <workspace>/genome-ledger.jsonl",rule:"Tie every genome axis to a brief fact or reroll it; record the seed.",reference:"creative-studio/references/divergence-engine.md"};
+ }
+ if(plan.owner==="creative-studio"&&["full-brand","refresh"].includes(plan.mode)){
+  plan.book={builder:"python creative-studio/scripts/book.py build book.html out/",lint:"node creative-studio/scripts/taste-lint.mjs book.html",glyphs:"python creative-studio/scripts/fonts.py check fonts/ --need <languages>,<currency>",reference:"creative-studio/references/editorial-brand-book.md"};
+ }
+ return plan;
+}
+
 export {planRequest,contrast,validateBrand,auditBrand,adapters,runStages};

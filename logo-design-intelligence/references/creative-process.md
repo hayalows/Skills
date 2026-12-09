@@ -12,6 +12,9 @@ Start with terms that actually exist in the brief. For each root, free-associate
 
 Example (fictional): a community seed library. Roots: borrowing, seed, reciprocity, seasonal renewal, record, neighborhood. Associations: exchange → return → cycle; dormant → opening → emergence; record → notch → catalog. Territories: shared resource (interlocking units); quiet growth (opening contour); civic catalog (custom wordmark with systematic indexing). Avoid default sprout-in-circle unless the brief supports a distinctly drawn variant. The story must survive without a literal seed illustration.
 
+## Seeded territories (with Kiln)
+When called from Creative Studio 4, take the three genomes it dealt as the starting points for three territories. The genome names a source of meaning (the place, the process, a tool, the letters of the name) and a form (a drawn intervention, a ligature, a variable mark). The word map then fills each territory with real facts. This keeps three territories genuinely apart and stops two clients in one category from drifting to the same mark.
+
 ## Exploration protocol
 
 1. Map ideas; delay formal restrictions. Collect references for shape logic, type rhythm, material and cultural language. Categorize by territory rather than by attractive image. Describe exactly what can transfer without copying. Do not use another existing logo as geometry source.

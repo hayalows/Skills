@@ -18,7 +18,7 @@ const catalog = {
   "ui-ux-craft": { category: "Product & UX", label: "UI/UX Craft" },
   "design-taste-frontend": { category: "Design & Frontend", featured: true, label: "Design Taste: Frontend" },
   "frontend-design": { category: "Design & Frontend", label: "Frontend Design" },
-  "creative-studio": { category: "Brand", featured: true, label: "Creative Studio" },
+  "creative-studio": { category: "Brand", featured: true, label: "Kiln · Creative Studio" },
   "logo-design-intelligence": { category: "Brand", label: "Logo Design Intelligence" },
   "identity-studio": { category: "Brand", featured: true, label: "Identity Studio" },
   "proof-studio": { category: "Design & Frontend", featured: true, label: "Proof Studio" },

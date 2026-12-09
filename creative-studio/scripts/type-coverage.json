@@ -1,0 +1,378 @@
+{
+ "measured": "2026-12-09",
+ "source": "google/fonts main branch, first font file of each family, by fonts.py",
+ "needs": [
+  "twi",
+  "ga",
+  "ewe",
+  "yoruba",
+  "igbo",
+  "hausa",
+  "cedi",
+  "naira"
+ ],
+ "supports": {
+  "Alegreya": [
+   "yoruba",
+   "igbo",
+   "cedi",
+   "naira"
+  ],
+  "Alegreya Sans": [
+   "yoruba",
+   "igbo",
+   "cedi",
+   "naira"
+  ],
+  "Alfa Slab One": [
+   "yoruba",
+   "igbo",
+   "cedi",
+   "naira"
+  ],
+  "Andika": [
+   "twi",
+   "ga",
+   "ewe",
+   "yoruba",
+   "igbo",
+   "hausa",
+   "cedi",
+   "naira"
+  ],
+  "Antonio": [],
+  "Anybody": [
+   "yoruba",
+   "igbo",
+   "cedi",
+   "naira"
+  ],
+  "Archivo": [
+   "yoruba",
+   "cedi",
+   "naira"
+  ],
+  "Atkinson Hyperlegible Next": [],
+  "Besley": [],
+  "Big Shoulders Display": [
+   "yoruba",
+   "igbo",
+   "cedi",
+   "naira"
+  ],
+  "Bitter": [
+   "yoruba",
+   "igbo",
+   "cedi",
+   "naira"
+  ],
+  "Bodoni Moda": [],
+  "Bricolage Grotesque": [
+   "cedi",
+   "naira"
+  ],
+  "Brygada 1918": [
+   "yoruba",
+   "igbo",
+   "cedi",
+   "naira"
+  ],
+  "Charis SIL": [
+   "twi",
+   "ga",
+   "ewe",
+   "yoruba",
+   "igbo",
+   "hausa",
+   "cedi",
+   "naira"
+  ],
+  "Climate Crisis": [
+   "yoruba",
+   "igbo",
+   "hausa"
+  ],
+  "Crimson Pro": [
+   "yoruba",
+   "igbo",
+   "cedi",
+   "naira"
+  ],
+  "DM Mono": [],
+  "Danfo": [
+   "twi",
+   "ga",
+   "ewe",
+   "yoruba",
+   "igbo",
+   "hausa",
+   "cedi",
+   "naira"
+  ],
+  "EB Garamond": [
+   "twi",
+   "ga",
+   "ewe",
+   "yoruba",
+   "igbo",
+   "hausa",
+   "cedi",
+   "naira"
+  ],
+  "Epilogue": [
+   "yoruba",
+   "igbo",
+   "cedi",
+   "naira"
+  ],
+  "Familjen Grotesk": [
+   "cedi",
+   "naira"
+  ],
+  "Figtree": [],
+  "Fira Sans": [
+   "twi",
+   "ga",
+   "ewe",
+   "yoruba",
+   "igbo",
+   "hausa",
+   "naira"
+  ],
+  "Fragment Mono": [
+   "cedi",
+   "naira"
+  ],
+  "Fraunces": [
+   "yoruba",
+   "cedi",
+   "naira"
+  ],
+  "Geist": [],
+  "Geist Mono": [],
+  "Gelasio": [
+   "twi",
+   "ga",
+   "yoruba",
+   "igbo",
+   "hausa",
+   "cedi",
+   "naira"
+  ],
+  "Gentium Book Plus": [
+   "twi",
+   "ga",
+   "ewe",
+   "yoruba",
+   "igbo",
+   "hausa",
+   "cedi",
+   "naira"
+  ],
+  "Gloock": [
+   "cedi",
+   "naira"
+  ],
+  "Hanken Grotesk": [
+   "igbo"
+  ],
+  "Host Grotesk": [],
+  "IBM Plex Mono": [
+   "cedi",
+   "naira"
+  ],
+  "IBM Plex Sans": [
+   "cedi",
+   "naira"
+  ],
+  "Instrument Sans": [],
+  "Instrument Serif": [],
+  "Inter": [
+   "twi",
+   "ga",
+   "ewe",
+   "yoruba",
+   "igbo",
+   "hausa",
+   "cedi",
+   "naira"
+  ],
+  "Inter Tight": [
+   "twi",
+   "ga",
+   "ewe",
+   "yoruba",
+   "igbo",
+   "hausa",
+   "cedi",
+   "naira"
+  ],
+  "JetBrains Mono": [],
+  "Krona One": [],
+  "League Gothic": [],
+  "Lexend": [
+   "yoruba",
+   "igbo",
+   "cedi",
+   "naira"
+  ],
+  "Libre Caslon Display": [
+   "yoruba",
+   "igbo",
+   "naira"
+  ],
+  "Literata": [
+   "yoruba",
+   "igbo",
+   "cedi",
+   "naira"
+  ],
+  "Manrope": [],
+  "Martian Mono": [],
+  "Merriweather": [
+   "twi",
+   "ga",
+   "ewe",
+   "yoruba",
+   "igbo",
+   "hausa",
+   "cedi",
+   "naira"
+  ],
+  "Newsreader": [
+   "cedi",
+   "naira"
+  ],
+  "Noto Sans": [
+   "twi",
+   "ga",
+   "ewe",
+   "yoruba",
+   "igbo",
+   "hausa",
+   "cedi",
+   "naira"
+  ],
+  "Noto Serif": [
+   "twi",
+   "ga",
+   "ewe",
+   "yoruba",
+   "igbo",
+   "hausa",
+   "cedi",
+   "naira"
+  ],
+  "Noto Serif Display": [
+   "twi",
+   "ga",
+   "ewe",
+   "yoruba",
+   "igbo",
+   "hausa",
+   "cedi",
+   "naira"
+  ],
+  "Ojuju": [
+   "twi",
+   "ga",
+   "ewe",
+   "yoruba",
+   "igbo",
+   "hausa",
+   "cedi",
+   "naira"
+  ],
+  "Onest": [
+   "twi",
+   "ga",
+   "ewe",
+   "yoruba",
+   "igbo",
+   "hausa"
+  ],
+  "Petrona": [
+   "yoruba",
+   "igbo",
+   "cedi",
+   "naira"
+  ],
+  "Prata": [],
+  "Public Sans": [
+   "yoruba",
+   "igbo",
+   "naira"
+  ],
+  "Recursive": [
+   "yoruba",
+   "igbo",
+   "cedi",
+   "naira"
+  ],
+  "Roboto Flex": [
+   "cedi",
+   "naira"
+  ],
+  "Roboto Serif": [
+   "yoruba",
+   "igbo",
+   "hausa",
+   "cedi",
+   "naira"
+  ],
+  "Rokkitt": [
+   "yoruba",
+   "igbo",
+   "cedi",
+   "naira"
+  ],
+  "Schibsted Grotesk": [],
+  "Sofia Sans Extra Condensed": [],
+  "Sora": [],
+  "Source Sans 3": [
+   "twi",
+   "ga",
+   "yoruba",
+   "igbo",
+   "cedi",
+   "naira"
+  ],
+  "Source Serif 4": [
+   "yoruba",
+   "igbo",
+   "cedi",
+   "naira"
+  ],
+  "Spectral": [
+   "yoruba",
+   "igbo",
+   "cedi",
+   "naira"
+  ],
+  "Syne": [],
+  "Ultra": [],
+  "Unbounded": [
+   "twi",
+   "ga",
+   "ewe",
+   "yoruba",
+   "igbo",
+   "hausa",
+   "cedi",
+   "naira"
+  ],
+  "Work Sans": [
+   "yoruba",
+   "igbo",
+   "cedi",
+   "naira"
+  ],
+  "Young Serif": [
+   "yoruba",
+   "igbo"
+  ],
+  "Zilla Slab": [
+   "naira"
+  ]
+ }
+}
