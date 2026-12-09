@@ -61,6 +61,13 @@ export function plan(intent, snapshot) {
   }
 
   if (intent.substantial) select("personal-craft/SKILL.md", true);
+  // The host classifies graphic/brand design; do not infer from raw words here.
+  if (intent.creativeStudio === true) {
+    select("creative-studio/SKILL.md", true);
+    if (intent.productDesign) blockers.push("creative-product-scope-conflict");
+    const otherLeads=["goldweight","identity-studio","proof-studio","lunour-naming","lunour-brand-strategy","graphic-design-taste"];
+    for (const name of otherLeads) if (proposals.includes(name+"/SKILL.md")) blockers.push("creative-duplicate-owner:"+name);
+  }
   if (intent.productDesign && !readOnly) select("product-design-os/SKILL.md", true);
   if (intent.securityReview === true) select("security-audit/SKILL.md", true);
   if (intent.measureProduct) select("product-evidence/SKILL.md", true);

@@ -60,6 +60,9 @@ Read [routing and tool selection](references/routing.md). Use its scope and capa
 4. **Add evidence specialists when the work needs them.** [Product Evidence](../product-evidence/SKILL.md) for product comparisons, instrumentation and rollout decisions. [Model Assurance](../model-assurance/SKILL.md) for material financial models, simulations, forecasts and quantitative decision reviews. Simple polish or a summary needs neither.
 5. **Choose the sequence.** Read the matching branch in [task playbooks](references/playbooks.md). For anything that produces a site, app or product, follow [building a product that holds up](references/product-build.md). Use the order the dependencies demand, not a fixed parade of every skill. Check [quality gates](references/quality-gates.md) before consequential actions.
 
+### Graphic design and branding
+For naming, brand identity, rebrands, posters, flyers, campaigns, illustration, packaging and motion, select **Creative Studio** as the domain owner and set optional structured intent `creativeStudio: true`. It runs the relevant specialist stages from the same pinned snapshot. Do not also select its constituent skills as parallel domain owners. For an explicit standalone skill experiment select the requested skill normally and leave the flag false. Product UI remains Product Design OS; split mixed assignments into separate plans. Agent Team Architect may be used as a specialist for substantial authorized orchestration, never as a second workflow lead. Creative Studio's native CLI does not grant agents or publish.
+
 ### Which design skill
 
 Six skills touch interface work. Choose by the job, one lead at a time.

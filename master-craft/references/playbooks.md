@@ -32,7 +32,7 @@ For anything that produces a site, app or tool, [building a product that holds u
 
 ## Brand strategy, naming and content
 
-1. Pick lunour-naming for naming, lunour-brand-strategy for positioning/identity, human-copywriting for audience-directed copy. For writing as the user add papa-kojo-writing-style; never impose the user's personal voice on a client's brand.
+1. For coordinated graphic/brand work choose Creative Studio as one domain owner (structured `creativeStudio: true`), and follow its adaptive route. For explicit standalone requests select lunour-naming for naming, lunour-brand-strategy for positioning/identity, or human-copywriting for audience-directed copy. For writing as the user add papa-kojo-writing-style; never impose the user's personal voice on a client's brand.
 2. Research real audiences, competitors, claims, legal/domain availability when relevant; distinguish screening from legal clearance. Avoid fabricated evidence and clichéd generic identity work.
 3. For marketing sites use design-taste-frontend as the lead and frontend-design only as a visual-direction helper. Add Product Design OS only for meaningful customer flows, forms or app-like interactions.
 4. Deliver usable original assets, explanations, audience-fit and relevant files; inspect output and rights/attribution.

@@ -8,6 +8,9 @@ on:
       - "*/SKILL.md"
       - "vercel-deployment-steward/**"
       - "master-craft/**"
+      - "creative-studio/**"
+      - "agent-team-architect/**"
+      - "identity-studio/**"
       - "model-assurance/**"
       - "product-evidence/**"
       - "product-design-os/**"
@@ -19,6 +22,9 @@ on:
   pull_request:
     paths:
       - "master-craft/**"
+      - "creative-studio/**"
+      - "agent-team-architect/**"
+      - "identity-studio/**"
       - "model-assurance/**"
       - "product-evidence/**"
       - "product-design-os/**"
@@ -54,11 +60,21 @@ jobs:
           test -f dist/bundles/product-design-os.md
           test -f dist/bundles/product-design-os-full.md
           test -f dist/skills/identity-studio.json
-          node -e "const s=require('./dist/skill-index.json'); if(s.length !== 22 || new Set(s.map(x=>x.slug)).size !== s.length || !s.some(x=>x.slug==='identity-studio')) process.exit(1);"
+          test -f dist/skills/creative-studio.json
+          node -e "const fs=require('fs'),s=require('./dist/skill-index.json'),m=fs.readFileSync('site/build.mjs','utf8').split('const catalog = {')[1].split('\\n};')[0],expected=[...m.matchAll(/^\\s*\"([^\"]+)\":\\s*\\{/gm)].map(x=>x[1]); if(s.length!==expected.length || new Set(s.map(x=>x.slug)).size!==s.length || expected.some(k=>!s.some(x=>x.slug===k))) process.exit(1);"
       - name: Test Identity Studio toolkit
         run: |
           node --test identity-studio/tests/engine.test.mjs
           node identity-studio/scripts/studio.mjs build identity-studio/examples/memento.json /tmp/identity-studio-smoke
+      - name: Test Creative Studio CLI and native handoffs
+        run: |
+          node creative-studio/tests/e2e.mjs
+          node creative-studio/tests/v11-e2e.mjs
+          node creative-studio/tests/v12-e2e.mjs
+      - name: Set up native creative fixture dependencies
+        run: python3 -m pip install fonttools brotli pillow numpy playwright opencv-python-headless
+      - name: Execute native creative fixture
+        run: node creative-studio/scripts/native-smoke.mjs /tmp/creative-native-relay
       - name: Validate Master Craft files and skill routing index
         run: |
           node --check master-craft/scripts/inventory.mjs
