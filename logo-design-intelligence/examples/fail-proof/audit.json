@@ -1,0 +1,23 @@
+{
+  "input": "fail.svg",
+  "technical_status": "fail",
+  "flags": [
+    "embedded or referenced raster/image element; not pure vector",
+    "live text: font-dependent production asset",
+    "no supported vector geometry detected",
+    "nonlocal reference"
+  ],
+  "notes": [],
+  "observations": [],
+  "not_tested": [
+    "originality",
+    "optical judgment",
+    "true reverse variant",
+    "typographic quality",
+    "print production",
+    "minimum size acceptance",
+    "human recognition",
+    "client approval",
+    "full SVG security validation"
+  ]
+}

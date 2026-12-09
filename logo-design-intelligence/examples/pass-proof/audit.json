@@ -1,0 +1,85 @@
+{
+  "input": "pass.svg",
+  "technical_status": "pass_narrow_preflight",
+  "flags": [],
+  "notes": [],
+  "observations": [
+    {
+      "size_px": 16,
+      "alpha_bbox": [
+        2,
+        3,
+        14,
+        13
+      ],
+      "touches_edge": false,
+      "nonzero_alpha_pixels": 72
+    },
+    {
+      "size_px": 24,
+      "alpha_bbox": [
+        3,
+        5,
+        21,
+        19
+      ],
+      "touches_edge": false,
+      "nonzero_alpha_pixels": 144
+    },
+    {
+      "size_px": 32,
+      "alpha_bbox": [
+        5,
+        7,
+        27,
+        25
+      ],
+      "touches_edge": false,
+      "nonzero_alpha_pixels": 228
+    },
+    {
+      "size_px": 48,
+      "alpha_bbox": [
+        7,
+        10,
+        41,
+        38
+      ],
+      "touches_edge": false,
+      "nonzero_alpha_pixels": 556
+    },
+    {
+      "size_px": 128,
+      "alpha_bbox": [
+        20,
+        28,
+        108,
+        100
+      ],
+      "touches_edge": false,
+      "nonzero_alpha_pixels": 3648
+    },
+    {
+      "size_px": 256,
+      "alpha_bbox": [
+        40,
+        56,
+        216,
+        200
+      ],
+      "touches_edge": false,
+      "nonzero_alpha_pixels": 14592
+    }
+  ],
+  "not_tested": [
+    "originality",
+    "optical judgment",
+    "true reverse variant",
+    "typographic quality",
+    "print production",
+    "minimum size acceptance",
+    "human recognition",
+    "client approval",
+    "full SVG security validation"
+  ]
+}

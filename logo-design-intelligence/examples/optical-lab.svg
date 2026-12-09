@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850">
+<rect width="1200" height="850" fill="#f7f6f2"/>
+<g fill="#222" font-family="sans-serif">
+<text x="45" y="55" font-size="33" font-weight="bold">Optical experiments</text><text x="45" y="85" font-size="16">Original teaching geometry • compare visually, then test in context</text>
+<text x="45" y="142" font-size="22" font-weight="bold">01  Apparent size / overshoot</text><text x="45" y="168" font-size="15">A curved extremum can need a little extra height to feel equal.</text>
+<text x="45" y="390" font-size="22" font-weight="bold">02  Reversal / perceived weight</text><text x="45" y="416" font-size="15">Compare unchanged reversal with a modest reduction; choose by eye at actual size.</text>
+<text x="45" y="638" font-size="22" font-weight="bold">03  Counterspace / small-size resilience</text><text x="45" y="664" font-size="15">A narrow opening may need a dedicated compact version.</text>
+</g>
+<g stroke="#a4a4a4" stroke-dasharray="5 5"><path d="M55 200H1140M55 310H1140"/></g>
+<g fill="#222"><rect x="110" y="200" width="110" height="110"/><circle cx="295" cy="255" r="55"/><rect x="710" y="200" width="110" height="110"/><circle cx="895" cy="255" r="58"/></g>
+<g font-family="sans-serif" fill="#222" font-size="15"><text x="110" y="340">Equal measured height</text><text x="710" y="340">Example: +6 px curved height</text></g>
+<g><rect x="110" y="438" width="170" height="145" fill="white"/><rect x="300" y="438" width="170" height="145" fill="#222"/><rect x="710" y="438" width="170" height="145" fill="white"/><rect x="900" y="438" width="170" height="145" fill="#222"/>
+<path id="m" d="M0 0H100V26H39V38H85V63H39V100H0Z" transform="translate(145 460)" fill="#222"/><path d="M0 0H100V26H39V38H85V63H39V100H0Z" transform="translate(335 460)" fill="white"/><path d="M0 0H100V26H39V38H85V63H39V100H0Z" transform="translate(745 460)" fill="#222"/><path d="M0 0H100V26H39V38H85V63H39V100H0Z" transform="translate(937 462) scale(.96)" fill="white"/></g>
+<g font-family="sans-serif" fill="#222" font-size="15"><text x="110" y="605">Identical geometry</text><text x="710" y="605">Illustrative 4% scale reduction</text></g>
+<g fill="#222"><path d="M0 0H94V94H0ZM12 45H82V49H12Z" fill-rule="evenodd" transform="translate(110 690)"/><path d="M0 0H94V94H0ZM12 45H82V49H12Z" fill-rule="evenodd" transform="translate(236 724) scale(.17)"/><path d="M0 0H94V94H0ZM12 39H82V55H12Z" fill-rule="evenodd" transform="translate(710 690)"/><path d="M0 0H94V94H0ZM12 39H82V55H12Z" fill-rule="evenodd" transform="translate(836 724) scale(.17)"/></g>
+<g font-family="sans-serif" fill="#222" font-size="15"><text x="110" y="815">Narrow opening + ~16 px</text><text x="710" y="815">Wider opening + ~16 px</text></g>
+</svg>

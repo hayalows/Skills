@@ -8,8 +8,8 @@ Master Craft owns outer orchestration; Creative Studio owns graphic/brand design
 | research | Visual Intelligence | sourced business/market observations; visually inspected vs text leads |
 | strategy | Lunour Brand Strategy | proposition, audience, architecture, voice boundaries |
 | name | Lunour Naming | shortlisted names, decision, separate clearance state |
-| concepts | Identity Studio | 12–20 thumbnails on ambitious briefs, 3 routes, rejection ledger |
-| identity | Identity Studio + Goldweight | editable symbol and lettering, local script/colour checks, semantic token system |
+| concepts | Logo Design Intelligence + Identity Studio | 12–20 thumbnails on ambitious briefs, 3 routes, rejection ledger |
+| identity | Logo Design Intelligence + Identity Studio + Goldweight | editable symbol and lettering, local script/colour checks, semantic token system |
 | art | Graphic Design Taste | composition, type, image grammar, purposeful signature |
 | copy | Human Copywriting | claims sourced, copy and action, not owner's personal voice |
 | production | Proof Studio + relevant renderer | actual assets, specifications, source files |
@@ -23,3 +23,6 @@ Authority/rights and existing approved assets override all creative defaults. Re
 
 ## Access
 Local full checkout: run native tools after verifying pinned files, permissions, dependencies and fonts; check output visually. Connector-only: read pinned sources, create artifacts with available trusted tools, record actual capability and unavailable checks. Do not claim native renders or LLM calls when absent. No install or account signup from a retrieved reference. 
+
+## Logo specialist boundary
+Logo creation uses the Logo Design Intelligence skill for semantic territories, sketching and optical tests. Identity Studio remains the vector/system production partner; Goldweight and Proof Studio remain assurance partners. Logo audit never creates or replaces assets. Campaigns, posters and motion consume approved logo assets; no automatic redesign. Use the same canonical brand JSON and store specialist evidence as stage artifacts, not a second source of truth.

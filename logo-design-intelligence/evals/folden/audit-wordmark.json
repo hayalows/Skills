@@ -1,0 +1,90 @@
+{
+  "input": "wordmark.svg",
+  "technical_status": "pass_narrow_preflight",
+  "flags": [],
+  "notes": [
+    "16px: artwork touches raster edge; inspect clipping manually",
+    "24px: artwork touches raster edge; inspect clipping manually",
+    "32px: artwork touches raster edge; inspect clipping manually",
+    "48px: artwork touches raster edge; inspect clipping manually"
+  ],
+  "observations": [
+    {
+      "size_px": 16,
+      "alpha_bbox": [
+        0,
+        6,
+        16,
+        10
+      ],
+      "touches_edge": true,
+      "nonzero_alpha_pixels": 60
+    },
+    {
+      "size_px": 24,
+      "alpha_bbox": [
+        0,
+        10,
+        24,
+        14
+      ],
+      "touches_edge": true,
+      "nonzero_alpha_pixels": 88
+    },
+    {
+      "size_px": 32,
+      "alpha_bbox": [
+        0,
+        13,
+        32,
+        19
+      ],
+      "touches_edge": true,
+      "nonzero_alpha_pixels": 161
+    },
+    {
+      "size_px": 48,
+      "alpha_bbox": [
+        0,
+        20,
+        48,
+        28
+      ],
+      "touches_edge": true,
+      "nonzero_alpha_pixels": 285
+    },
+    {
+      "size_px": 128,
+      "alpha_bbox": [
+        1,
+        53,
+        127,
+        75
+      ],
+      "touches_edge": false,
+      "nonzero_alpha_pixels": 1592
+    },
+    {
+      "size_px": 256,
+      "alpha_bbox": [
+        3,
+        106,
+        253,
+        150
+      ],
+      "touches_edge": false,
+      "nonzero_alpha_pixels": 5454
+    }
+  ],
+  "not_tested": [
+    "originality",
+    "optical judgment",
+    "true reverse variant",
+    "typographic quality",
+    "print production",
+    "minimum size acceptance",
+    "human recognition",
+    "client approval",
+    "full SVG security validation"
+  ]
+}

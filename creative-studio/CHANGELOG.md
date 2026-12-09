@@ -1,3 +1,6 @@
+# 2.5.1 logo specialist integration candidate
+Adds Logo Design Intelligence 1.0.0 as a specialist, explicit logo/refinement/read-only audit routes, full-brand routing, campaign isolation and a fictional Folden worked trial. No native build replacement; independent creative comparison and full integration CI pending.
+
 # 2.5.1
 Principal art direction adapted from user feedback and Gemini Frontend Design; three visually observed precedents added to existing 28 leads; authored subset font compilation and kerning, actual motion engine and encoded frame count, PDF raster/text proof, new E2E regressions. Corrected concept-collapse fixture in alpha. Original Master Craft and native fixture preserved. Still requires professional typography/packaging proof, actual visual review and independent benchmarking. No broad creative superiority claimed.
 
