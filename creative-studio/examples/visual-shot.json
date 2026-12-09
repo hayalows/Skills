@@ -1,0 +1,34 @@
+{
+  "brand": {
+    "name": "Example service brand",
+    "proposition": "Make household collection predictable and respectful.",
+    "signature": "A continuous route ribbon joins the customer's gate to the street.",
+    "palette": {
+      "ink": "#12362E",
+      "paper": "#F4EFE6",
+      "signal": "#ADD54C"
+    },
+    "typography": "Clear, weighty sans serif for service information",
+    "existingBrand": false
+  },
+  "shot": {
+    "id": "household-collection",
+    "surface": "poster",
+    "objective": "Explain the booking service without unsupported claims",
+    "audience": "Residents of an urban neighbourhood",
+    "scene": "A clean, unbranded collection vehicle beside a residential gate in Ghana",
+    "composition": "Asymmetric editorial crop, human interaction on right, quiet left field for headline",
+    "materialLight": "Soft morning daylight, realistic materials, no fake glossy effects",
+    "focalPoint": "Respectful interaction at the gate",
+    "reservedArea": "Open left third and blank vehicle side",
+    "referenceIds": [],
+    "copy": [
+      "We come to you.",
+      "Book a collection [CONTACT]"
+    ],
+    "exclusions": [
+      "invented contact details",
+      "fake uniforms or municipal authorization"
+    ]
+  }
+}

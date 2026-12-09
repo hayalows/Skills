@@ -1,3 +1,6 @@
+# 3.0.0
+Default combined visual-led production for full identity, exact existing asset preservation, host capability routing and PDF completion contract. Added visual production direction, editorial publication guide, source-lock/compositing/PDF primitives and regression tests. Retains previous specialist pipelines. Generation and creative judgment remain host-directed; exact flat placement is not arbitrary 3D/UV placement. No independently proven 100x improvement.
+
 # 2.5.1
 Principal art direction adapted from user feedback and Gemini Frontend Design; three visually observed precedents added to existing 28 leads; authored subset font compilation and kerning, actual motion engine and encoded frame count, PDF raster/text proof, new E2E regressions. Corrected concept-collapse fixture in alpha. Original Master Craft and native fixture preserved. Still requires professional typography/packaging proof, actual visual review and independent benchmarking. No broad creative superiority claimed.
 
