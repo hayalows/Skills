@@ -5,7 +5,7 @@ const terms=s=>[...new Set(String(s).normalize("NFKC").toLowerCase().match(/[\p{
 const str=(x,n=1)=>typeof x==="string"&&x.trim().length>=n;
 const uniq=a=>new Set(a).size===a.length;
 export function retrieve(query,{region,limit=6}={}){
- if(!str(query,3)||!Number.isInteger(limit)||limit<1||limit>100)throw Error("Bounded nonempty research query required");
+ if(!str(query,3)||!Number.isInteger(limit)||limit<1||limit>32)throw Error("Bounded nonempty research query required");
  if(region&&!["africa","global"].includes(region))throw Error("Unknown region");
  const q=terms(query);if(!q.length)return [];
  const db=JSON.parse(readFileSync(DB,"utf8")).entries;

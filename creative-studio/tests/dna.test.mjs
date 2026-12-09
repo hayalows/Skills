@@ -11,3 +11,5 @@ test("duplicate routes",()=>{const d=structuredClone(dna);d.routes.push(d.routes
 test("invalid carton dimensions",()=>{for(const width of [-1,NaN,Infinity,5,501])assert.throws(()=>cartonSVG({width,height:80,depth:30,glue:12,bleed:3}));});
 test("net is explicitly prototype with fold cuts",()=>{const s=cartonSVG({width:80,height:120,depth:40,glue:18,bleed:3});assert.ok(s.includes("PROTOTYPE ONLY")&&s.includes("stroke-dasharray"));assert.ok(!s.includes("GS1"));});
 test("legacy illustration surface roles changed",()=>{const a=makeCraft(fixture);assert.ok(a["poster.svg"].includes('id="frame"'));assert.ok(a["board.svg"].includes('id="wheel-left"'));assert.ok(a["board.svg"].includes('stroke-width="1"'));});
+
+test("explicit poster typography and no internal status label",()=>{const a=makeCraft(fixture)["poster.svg"];assert.ok(a.includes('font-family="Inter"'));assert.ok(!a.includes("fictional / proposal"));});

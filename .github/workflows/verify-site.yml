@@ -81,6 +81,8 @@ jobs:
           python3 creative-studio/tests/render_audit_test.py
           node creative-studio/scripts/scene.mjs creative-studio/examples/scene-study.json /tmp/dna-scene.svg
           python3 creative-studio/scripts/render_audit.py /tmp/dna-scene.svg --required title groove-1 groove-2 caption --out /tmp/dna-scene-proof
+          python3 creative-studio/scripts/render_audit.py /tmp/creative-native-relay/poster.svg --required frame wheel-left wheel-right --out /tmp/relay-poster-proof
+          python3 creative-studio/scripts/render_audit.py /tmp/creative-native-relay/board.svg --required frame wheel-left wheel-right --out /tmp/relay-board-proof
       - name: Test real typography, motion and PDF proof tools
         run: python3 creative-studio/tests/production_test.py
       - name: Validate Master Craft files and skill routing index
