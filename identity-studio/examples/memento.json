@@ -1,0 +1,443 @@
+{
+  "name": "Memento",
+  "idea": "Hypothetical personal reflection app: revisit saved experiences and turn them into better decisions.",
+  "palette": {
+    "ink": "#381B30",
+    "signal": "#DDF56B",
+    "paper": "#F2EFE5"
+  },
+  "pairings": [
+    {
+      "fg": "ink",
+      "bg": "signal",
+      "kind": "normal"
+    },
+    {
+      "fg": "ink",
+      "bg": "paper",
+      "kind": "normal"
+    }
+  ],
+  "competitors": [
+    {
+      "source": "Synthetic fixture only",
+      "role": "accent",
+      "hex": "#3462DC",
+      "status": "synthetic"
+    }
+  ],
+  "concepts": [
+    {
+      "id": "index",
+      "mechanism": "Index tab",
+      "rationale": "An index tab above a retained record",
+      "shapes": [
+        {
+          "type": "path",
+          "d": "M12 24H43L52 14H88V84H12Z M24 38V72H76V38Z"
+        }
+      ]
+    },
+    {
+      "id": "return",
+      "mechanism": "Retrieval gesture",
+      "rationale": "A path returning into an open record",
+      "shapes": [
+        {
+          "type": "path",
+          "d": "M13 16H77V35H32V65H69V50L90 73L69 94V82H13Z"
+        }
+      ]
+    },
+    {
+      "id": "imprint",
+      "mechanism": "Imprint",
+      "rationale": "One impression repeated at increasing scale",
+      "shapes": [
+        {
+          "type": "path",
+          "d": "M8 50A42 42 0 1 1 92 50A42 42 0 1 1 8 50Z M20 50A30 30 0 1 0 80 50A30 30 0 1 0 20 50Z"
+        },
+        {
+          "type": "circle",
+          "cx": 50,
+          "cy": 50,
+          "r": 13
+        }
+      ]
+    },
+    {
+      "id": "chronicle",
+      "mechanism": "Sequence",
+      "rationale": "Three moments aligned on a shared timeline",
+      "shapes": [
+        {
+          "type": "rect",
+          "x": 12,
+          "y": 17,
+          "w": 14,
+          "h": 66
+        },
+        {
+          "type": "rect",
+          "x": 43,
+          "y": 36,
+          "w": 14,
+          "h": 47
+        },
+        {
+          "type": "rect",
+          "x": 74,
+          "y": 8,
+          "w": 14,
+          "h": 75
+        }
+      ]
+    },
+    {
+      "id": "fold",
+      "mechanism": "Fold",
+      "rationale": "A single page turning back on itself",
+      "shapes": [
+        {
+          "type": "polygon",
+          "points": [
+            [
+              10,
+              12
+            ],
+            [
+              78,
+              12
+            ],
+            [
+              90,
+              24
+            ],
+            [
+              90,
+              88
+            ],
+            [
+              51,
+              49
+            ],
+            [
+              28,
+              49
+            ],
+            [
+              28,
+              88
+            ],
+            [
+              10,
+              88
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "margin",
+      "mechanism": "Editorial annotation",
+      "rationale": "A margin marker beside a passage",
+      "shapes": [
+        {
+          "type": "rect",
+          "x": 10,
+          "y": 15,
+          "w": 13,
+          "h": 70
+        },
+        {
+          "type": "rect",
+          "x": 33,
+          "y": 15,
+          "w": 56,
+          "h": 13
+        },
+        {
+          "type": "rect",
+          "x": 33,
+          "y": 43,
+          "w": 38,
+          "h": 13
+        },
+        {
+          "type": "rect",
+          "x": 33,
+          "y": 72,
+          "w": 49,
+          "h": 13
+        }
+      ]
+    },
+    {
+      "id": "join",
+      "mechanism": "Juxtaposition",
+      "rationale": "Two fragments meet to create a complete form",
+      "shapes": [
+        {
+          "type": "polygon",
+          "points": [
+            [
+              10,
+              10
+            ],
+            [
+              48,
+              10
+            ],
+            [
+              48,
+              48
+            ],
+            [
+              10,
+              48
+            ],
+            [
+              27,
+              29
+            ]
+          ]
+        },
+        {
+          "type": "polygon",
+          "points": [
+            [
+              52,
+              52
+            ],
+            [
+              90,
+              52
+            ],
+            [
+              73,
+              71
+            ],
+            [
+              90,
+              90
+            ],
+            [
+              52,
+              90
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "window",
+      "mechanism": "Framing",
+      "rationale": "A retained window in a field of experience",
+      "shapes": [
+        {
+          "type": "path",
+          "d": "M9 9H91V91H9Z M29 29H71V71H29Z"
+        },
+        {
+          "type": "rect",
+          "x": 44,
+          "y": 44,
+          "w": 12,
+          "h": 12
+        }
+      ]
+    },
+    {
+      "id": "thread",
+      "mechanism": "Continuity",
+      "rationale": "A thread carried through two moments",
+      "shapes": [
+        {
+          "type": "path",
+          "d": "M8 20H54Q88 20 88 48Q88 76 54 76H36V92L8 65L36 38V55H54Q66 55 66 48Q66 41 54 41H8Z"
+        }
+      ]
+    },
+    {
+      "id": "bookmark",
+      "mechanism": "Retrieval marker",
+      "rationale": "A bookmark with an offset second layer",
+      "shapes": [
+        {
+          "type": "polygon",
+          "points": [
+            [
+              14,
+              10
+            ],
+            [
+              62,
+              10
+            ],
+            [
+              62,
+              83
+            ],
+            [
+              38,
+              64
+            ],
+            [
+              14,
+              83
+            ]
+          ]
+        },
+        {
+          "type": "polygon",
+          "points": [
+            [
+              70,
+              25
+            ],
+            [
+              86,
+              25
+            ],
+            [
+              86,
+              94
+            ],
+            [
+              70,
+              80
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "interval",
+      "mechanism": "Time interval",
+      "rationale": "An interval singled out of a set",
+      "shapes": [
+        {
+          "type": "rect",
+          "x": 10,
+          "y": 10,
+          "w": 80,
+          "h": 12
+        },
+        {
+          "type": "rect",
+          "x": 10,
+          "y": 78,
+          "w": 80,
+          "h": 12
+        },
+        {
+          "type": "rect",
+          "x": 40,
+          "y": 34,
+          "w": 20,
+          "h": 32
+        }
+      ]
+    },
+    {
+      "id": "mosaic",
+      "mechanism": "Assembly",
+      "rationale": "Different pieces form a stable whole",
+      "shapes": [
+        {
+          "type": "polygon",
+          "points": [
+            [
+              8,
+              8
+            ],
+            [
+              50,
+              8
+            ],
+            [
+              50,
+              38
+            ],
+            [
+              38,
+              50
+            ],
+            [
+              8,
+              50
+            ]
+          ]
+        },
+        {
+          "type": "polygon",
+          "points": [
+            [
+              58,
+              8
+            ],
+            [
+              92,
+              8
+            ],
+            [
+              92,
+              42
+            ],
+            [
+              58,
+              42
+            ]
+          ]
+        },
+        {
+          "type": "polygon",
+          "points": [
+            [
+              8,
+              58
+            ],
+            [
+              42,
+              58
+            ],
+            [
+              42,
+              92
+            ],
+            [
+              8,
+              92
+            ]
+          ]
+        },
+        {
+          "type": "polygon",
+          "points": [
+            [
+              50,
+              62
+            ],
+            [
+              62,
+              50
+            ],
+            [
+              92,
+              50
+            ],
+            [
+              92,
+              92
+            ],
+            [
+              50,
+              92
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

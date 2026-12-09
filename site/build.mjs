@@ -18,6 +18,7 @@ const catalog = {
   "ui-ux-craft": { category: "Product & UX", label: "UI/UX Craft" },
   "design-taste-frontend": { category: "Design & Frontend", featured: true, label: "Design Taste: Frontend" },
   "frontend-design": { category: "Design & Frontend", label: "Frontend Design" },
+  "identity-studio": { category: "Brand", featured: true, label: "Identity Studio" },
   "proof-studio": { category: "Design & Frontend", featured: true, label: "Proof Studio" },
   "papa-kojo-writing-style": { category: "Writing", featured: true, label: "Papa Kojo Writing Style" },
   "human-copywriting": { category: "Writing", label: "Human Copywriting" },

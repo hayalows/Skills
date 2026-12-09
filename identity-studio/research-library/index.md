@@ -1,0 +1,31 @@
+# Seed library (2026-12-09)
+
+## Written case descriptions directly fetched with secondary Firecrawl
+These are source-authored accounts, not independent evidence of commercial effects. No exact visual measurements or full screenshot inspections were performed in this build. Principles below are original transferable interpretations, not assets to copy.
+| Project / creator | Source | Transfer / exclusion |
+|---|---|---|
+| MIT Media Lab / Pentagram | https://www.pentagram.com/work/mit-media-lab | Shared construction rule can distinguish subgroups; do not copy glyphs. |
+| Mastercard / Pentagram | https://www.pentagram.com/work/mastercard | Retain known equity; test simplification across scales and colours. No imitation of circles. |
+| SF Symphony / COLLINS | https://wearecollins.com/case-studies/san-francisco-symphony/ | Subject-specific responsive typography; stakeholder evidence precedes experimentation. |
+| Mailchimp / COLLINS | https://wearecollins.com/case-studies/mailchimp/ | Preserve humour and character through expansion; don't copy illustrations or infer sales causality. |
+| Premier League / DesignStudio | https://www.design.studio/work/premier-league | People-centred proposition and medium-specific stress tests; preserve familiar cues. |
+| Uber / Wolff Olins | https://wolffolins.com/work/uber | Align identity, architecture and service reality; visual change cannot repair culture alone. |
+| IAAC / Mucho | https://wearemucho.com/work/iaac-2 | Build a generative grammar around a fundamental unit, with tool for continuing use. |
+| Quilt / Manual | https://manualcreative.com/work/quilt | Connect technical function with human experience; extend the idea through actual touchpoints. |
+| Tribal House, Accra / Alutrade, Africa Aura and other written cases | https://tribalhousestudios.com/blog/african-brand-identity-lessons | Start with specific goods and markets. Distinguish written account from measured outcomes. |
+| Ghana surf club and Nairobi packaging / AIDA article | https://africainternationaldesignawards.com/african-graphic-design-brand-identities-and-packaging-to-know/ | Local cultural detail and maker collaboration; verify meaning and permissions, do not borrow motifs. |
+| WCAG text contrast / W3C | https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html | Implement text contrast checks; check actual contexts and limitations. |
+| Tobi /brand public page | https://www.tobiadonadon.com/projects/construct/material/skills/brand | Strategy before drawing, blind test, real vector output. Original package not obtained. |
+
+## Search-verified leads: open originals and inspect visuals before use
+These URLs were surfaced in secondary Firecrawl searches; not individually reviewed. Research breadth is not depth. The corpus is intentionally expandable.
+- Pentagram: [National Gallery](https://www.pentagram.com/work/national-gallery-of-art-2), [The Joslyn](https://www.pentagram.com/work/the-joslyn), [Guggenheim](https://www.pentagram.com/work/guggenheim-3), [Hood Museum](https://www.pentagram.com/work/hood-museum-of-art), [MoN Takanawa](https://www.pentagram.com/work/mon-takanawa-the-museum-of-narratives), [MoMA](https://www.pentagram.com/work/moma/story), [Museum of Arts and Design](https://www.pentagram.com/work/museum-of-arts-and-design), [London Design Festival 2018](https://www.pentagram.com/work/london-design-festival-2018), [LDF 2024](https://www.pentagram.com/work/london-design-festival-2024), [LDF 2025](https://www.pentagram.com/work/london-design-festival-2025), [LDF 2026](https://www.pentagram.com/work/london-design-festival-2026), [30 years MIT Media Lab](https://www.pentagram.com/work/30-years-of-mit-media-lab).
+- DesignStudio: [Airbnb](https://www.design.studio/work/air-bnb), [Royal Ballet and Opera](https://www.design.studio/work/royal-ballet-and-opera), [Deliveroo](https://www.design.studio/work/deliveroo), [Designing Iconic Logos](https://www.design.studio/collection/designing-iconic-logos).
+- Wolff Olins: [The Met](https://wolffolins.com/work/the-met), [Blank Street](https://www.wolffolins.com/work/blank-street).
+- Mucho: [Visa](https://wearemucho.com/work/visa), [Digilant](https://wearemucho.com/work/digilant), [SalesWings](https://wearemucho.com/work/saleswings), [Ocean Race](https://wearemucho.com/work/the-ocean-race), [Tigrelab](https://wearemucho.com/work/tigrelab), [Definite Articles](https://wearemucho.com/work/definite-articles), [Yosoy](https://wearemucho.com/work/yosoy), [Cabka](https://wearemucho.com/work/cabka), [Pikok](https://wearemucho.com/work/pikok), [Trove](https://wearemucho.com/work/trove), [Cue](https://wearemucho.com/work/cue), [Bookish](https://wearemucho.com/work/bookish).
+- Manual: [Vast](https://manualcreative.com/work/vast), [Mill](https://manualcreative.com/work/mill), [Eames Institute](https://manualcreative.com/work/eames-institute), [Fort Point](https://manualcreative.com/work/fort-point), [TPC](https://manualcreative.com/work/tpc), [Louisa Parris](https://manualcreative.com/work/louisa-parris).
+- Ghana and regional: [Tribal House project index](https://tribalhousestudios.com/projects), [Consar](https://tribalhousestudios.com/projects/consar), [African studio directory](https://thecareerbuddy.com/directory/branding-design-studios).
+- Standards and history: [NASA](https://standardsmanual.com/products/nasa-graphics-standards-manual), [EPA](https://standardsmanual.com/products/epa), [Munich 1972](https://standardsmanual.com/products/guidelines-and-standards-for-the-visual-design-the-games-of-the-xx-olympiad-munich-1972), [Typography proofing](https://www.typography.com/blog/text-for-proofing-fonts), [OKLCH](https://oklch.com/), [WCAG 2.2](https://www.w3.org/TR/WCAG22/), [non-text contrast](https://www.w3.org/WAI/WCAG21/Understanding/non-text-contrast.html).
+
+## Expansion policy
+Target 150–300 eventually, in batches by industry, region and design problem. Capture primary sources and visual observations with rights status and specific lessons. Prioritize underrepresented regional studios, public-service design, vernacular typography, packaging, wayfinding and low-resource production alongside major international studios. Do not claim the target has been reached. Stop when a brief has adequate evidence.
