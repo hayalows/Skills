@@ -2,7 +2,7 @@
 name: creative-studio
 description: "Kiln (Creative Studio 4): one entry point for studio-grade brand identity, naming, logos, graphic design, campaigns, posters, packaging, illustration, motion and brand audits. Works like a senior studio: one sourced idea, three genuinely different worlds from a seeded Divergence Engine so no two clients get the same brand, a taste codex, licensed type with African-language glyph checks, real vector wordmarks, a kit of parts and a rendered, checked PDF brand book. Coordinates Lunour, Logo Design Intelligence, Identity Studio, Goldweight, Graphic Design Taste, Form & Signal, Human Poster Craft, Proof Studio and Visual Intelligence. Use for 'use Creative Studio' or 'use Kiln'. Not for product UI or website code."
 metadata:
-  version: "4.3.0-experimental.1"
+  version: "4.3.0-experimental.2"
   codename: "Kiln"
   author: "Hayalows; versions 1 to 3.1 with OpenAI Codex; version 4 (Kiln) by Claude"
 routing:
@@ -88,3 +88,6 @@ A stranger can make a new, correct piece of the brand from the book without aski
 
 ## PNG-first experiment
 When making branded applications, first author and inspect the master, freeze its SVG and PNG derivatives, and open a real raster proof. Read [PNG-first production](references/png-first-production.md). Continue in the same assignment through scene generation where supported, exact PNG placement, image inspection, motion if requested, and final PDF/source delivery. Do not stop at a generated image. Preserve existing V4.1 mockup preflight: the new PNG bridge is a planar proof utility, not a replacement for its stronger safe zones, forbidden masks and review gates. Do not claim native image attachment when the host does not expose it. Do not claim synthetic scenes are generated photographs.
+
+### Image handoff recovery
+Before an image call, distinguish fresh scene generation from reference-guided editing. Use `scripts/image-handoff.mjs` with actual host capability evidence. A local file path or an SVG rasterization does not prove an image-tool attachment. When a missing-target rejection occurs, stop further image calls and request an explicitly identified, host-accessible image. Do not keep rephrasing or retrying an unsupported edit. Preserve the frozen PNG, actual error, receipts and unfinished delivery. Synthetic proofs must be labelled and cannot close the photographic gate. This policy prevents repeated invalid requests; it does not repair the host integration.

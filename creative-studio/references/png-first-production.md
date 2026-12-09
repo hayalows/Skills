@@ -12,3 +12,6 @@ The user wants high-quality finished PNGs and one continuous production flow, no
 - https://help.openai.com/en/articles/11084440-images-in-chatgpt
 - https://developers.openai.com/api/docs/guides/video-generation
 OpenAI documents image reference inputs and editing, but acknowledges consistency limitations. Model-specific input fidelity parameters differ; inspect live API documentation before a provider integration. The ChatGPT host and API are separate capability surfaces.
+
+## Observed handoff failure and recovery
+The KEEL proof exported nine PNGs and produced verified planar composites, a camera-motion MP4 and a review PDF. The image tool rejected the scene request as lacking an image target. The attempted standalone retry received the same blocker. Exact failure cause inside the provider is unknown. Use `imageHandoff` to distinguish supported fresh generation, host-confirmed user-identified reference editing, unavailable capability and stop-on-missing-target. No automatic second call after that rejection. Never treat local paths as attachment IDs. Resume image editing only after the user identifies a usable target and the host confirms access; otherwise return actual partial results. The six regression cases exercise the decision policy, not provider image generation.

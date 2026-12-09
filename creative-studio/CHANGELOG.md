@@ -1,3 +1,6 @@
+# 4.3.0-experimental.2 (branch only)
+Add explicit image-handoff capability and failure recovery policy; reject local paths as references, stop on missing-target response, preserve partial output and label synthetic fallback. Six isolated policy regressions pass; actual host attachment remains unverified.
+
 # 4.3.0-experimental.1 (branch only)
 PNG-first asset vault, verified PNG derivatives, planar PNG composition, exact source linkage, deterministic motion and proof publication. Host image generation/reference attachment remains conditional; this is not a new image model or a replacement for V4.1 application preflight. Synthetic proof scenes are not photographic generation. Main unchanged.
 
