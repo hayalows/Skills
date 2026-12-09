@@ -1,0 +1,21 @@
+{
+  "lock_seconds": 2.913,
+  "one_app_state_sha": "0c5d27778e54ec82eea4ba6d818c1ae2a37a5e2922d57b8f2aabc30cedebd560",
+  "premature_export_blocked": true,
+  "resume_seconds": 3.514,
+  "resume_reused": 1,
+  "byte_matches": 8,
+  "sha256_by_application": {
+    "campaign": "0c5d27778e54ec82eea4ba6d818c1ae2a37a5e2922d57b8f2aabc30cedebd560",
+    "shell-detail": "b5e87d0d5f6e20492922aa04df1b0caba237085eae616882b36c0518ce08bfb2",
+    "storefront": "4135149bfc021e89e32802de8311c485e0767bb5619b5a29b8adaedf9fc7c491",
+    "swing-tag": "7d6e169d39d470b40084af83dc25e1da8e969b849a6d27cbdee745d0f6cf0e10",
+    "mailer": "8e426dd9c77a9e58046b42188261a91bc1e9bb04d1c173a07a0383a98d064107",
+    "transit": "b1d4182771b285c527642616dab71a60e4e5282be80cdc4c1bc395a2806286df",
+    "phone": "c7c938eb1ec32e3ef16bf8523f838d8d6fcbc34767bfc7dc8bb404686d587174",
+    "repair": "2367d6eb8b1d8d7fd2483f5598e7e9b7b17b00abe68f60407ea7d59f1afe957b"
+  },
+  "replay_seconds": 0.183,
+  "replay_reused": 8,
+  "all_eight_exported": true
+}

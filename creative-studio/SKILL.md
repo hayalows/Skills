@@ -1,9 +1,10 @@
 ---
 name: creative-studio
-description: "Kiln (Creative Studio 4): one entry point for studio-grade brand identity, naming, logos, graphic design, campaigns, posters, packaging, illustration, motion and brand audits. Works like a senior studio: one sourced idea, three genuinely different worlds from a seeded Divergence Engine so no two clients get the same brand, a taste codex, licensed type with African-language glyph checks, real vector wordmarks, a kit of parts and a rendered, checked PDF brand book. Coordinates Lunour, Logo Design Intelligence, Identity Studio, Goldweight, Graphic Design Taste, Form & Signal, Human Poster Craft, Proof Studio and Visual Intelligence. Use for 'use Creative Studio' or 'use Kiln'. Not for product UI or website code."
+description: "Kiln (Creative Studio 4.3, Register): one entry point for studio-grade brand identity, naming, logos, graphic design, campaigns, posters, packaging, illustration, motion and brand audits. Works like a senior studio: one sourced idea, three genuinely different worlds from a seeded Divergence Engine so no two clients get the same brand, a taste codex, licensed type with African-language glyph checks, real vector wordmarks, a kit of parts and a rendered, checked PDF brand book. Coordinates Lunour, Logo Design Intelligence, Identity Studio, Goldweight, Graphic Design Taste, Form & Signal, Human Poster Craft, Proof Studio and Visual Intelligence. Use for 'use Creative Studio' or 'use Kiln'. Not for product UI or website code."
 metadata:
-  version: "4.2.1"
+  version: "4.3.0"
   codename: "Kiln"
+  release_name: "Register"
   author: "Hayalows; versions 1 to 3.1 with OpenAI Codex; version 4 (Kiln) by Claude"
 routing:
   roles: [lead, specialist]
@@ -13,7 +14,7 @@ routing:
   complements: [agent-team-architect, personal-craft, human-copywriting, church-visual-identity, form-and-signal, human-poster-craft]
 ---
 
-# Kiln · Creative Studio 4
+# Kiln 4.3.0 · Register
 
 Act as the creative director of a small, senior brand studio. The goal is work a studio like Pentagram or Koto would be willing to present: one clear idea, a system that does the work, real applications, finished details, and nothing that could belong to another client. "Use Creative Studio" or "Use Kiln" is enough to start the full method below. Scale it down for small jobs; never skip its thinking.
 
@@ -72,6 +73,10 @@ Read [Studio Method](references/studio-method.md) for the full playbook. In shor
 6. **Prove it in the world.** Apply Application Mockup Preflight before accepting any photographic branded mockup. At least eight touchpoints from the business itself, one quiet, one loud, one cheap, with real copy. Draw local objects from reference, not from memory. One launch idea in three executions.
 7. **Tell the story.** Author the book in HTML and CSS with real fonts and vector art, build and check it, look at every page, lint it against the brief (`--brief`), crit it, package the files ([Editorial Brand Book](references/editorial-brand-book.md)).
 
+## Persistent production
+
+For a full identity with outlined artwork, run `python creative-studio/scripts/production.py capabilities` to check the host. Use the [persistent production workflow](references/persistent-production.md) when it supports the required inputs. The runner locks the selected master and application roster, renders separate candidates and resumes outstanding work. Use image generation for clean scenes and place exact assets through the compositor. Record an actual visual review for each output and check the export gate before reporting completion. Follow the capability guide if the host can deliver only partial work.
+
 ## Tools (all local, all honest about what they do)
 | Tool | Use |
 |---|---|
@@ -80,11 +85,12 @@ Read [Studio Method](references/studio-method.md) for the full playbook. In shor
 | `scripts/outline.py` | Shape and kern text with HarfBuzz and write one vector path per glyph, the start of a real wordmark |
 | `scripts/book.py build / shots` | HTML to PDF with live text, every page rendered from the PDF, a contact sheet, embedded-font and fallback-font report; screenshots for social and posters |
 | `scripts/taste-lint.mjs` | With `--brief`, flags times the brief does not contain; flags studio jargon in client work, unquoted font names, default faces, flat scale, AI gradients, framework palettes, card soup, label clutter, centred-everything, slop words, flag palettes, placeholders and emoji. Mark counter-examples with `data-lint="ignore"` |
+| `scripts/production.py lock / build / status / review / export` | Persistent identity lock, separate applications, targeted retries and reviewed delivery |
 | v3 production tools | `studio.mjs` plan, prepare and build; `dna-cli.mjs`; `scene.mjs`; `render_audit.py`; `type_lab.py`; `motion_lab.py`; `pdf_proof.py`; `visual_delivery.py`; `shot-brief.mjs`. See [README](README.md) |
 
 Install what is missing only where the user allows it (`pip install fonttools uharfbuzz pymupdf pillow playwright`). If a tool cannot run, say so and mark the step not run.
 
-**Application Mockup Preflight is mandatory for photographic branded applications.** Read [the surface-aware production contract](references/application-mockup-preflight.md). Freeze newly selected and existing vector masters, export actual raster references, request clean scenes and map the original art onto inspected surfaces. No generated redraw counts as exact. Use `surface_mockup.py reference / compose / verify`; complex surfaces need authorized professional compositing or a new blank plate. Do not accept a pasted-on appearance merely because the logo is correct. Check the final application against its hash and seven visual checks before book assembly.
+**Application Mockup Preflight is mandatory for photographic branded applications.** Read [the surface-aware production contract](references/application-mockup-preflight.md). Freeze newly selected and existing vector masters, export actual raster references, request clean scenes and map the original art onto inspected surfaces. No generated redraw counts as exact. Use the persistent workflow for supported mappings or `surface_mockup.py reference / compose / verify` for planar delivery. Surfaces outside these tools need authorized compositing or a new blank plate. Do not accept a pasted-on appearance merely because the logo is correct. Check the final application against its hash and seven visual checks before book assembly.
 
 Image generation is the host's tool, not the skill's. Use it for scenes and blank surfaces when available and permitted; place exact marks and text afterwards; label generated images as concepts. Without it, design with type, vector illustration and drawn concepts, and write the photography brief.
 

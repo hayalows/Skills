@@ -1,6 +1,16 @@
-# Kiln · Creative Studio 4
+# Kiln 4.3.0 · Register
 
-Start at [SKILL.md](SKILL.md). Version 4 adds a studio method on top of the v1 to v3 runtime below, which is unchanged and still tested.
+Start at [SKILL.md](SKILL.md).
+
+## What's new in Register
+
+Register brings print registration and the project register together. The canonical artwork stays aligned through placement, and each application has a record of what was rendered, reviewed and accepted.
+
+- Lock the outlined identity and the requested application list before production.
+- Render standalone applications with planar, curved, displaced or masked artwork placement.
+- Resume a project and rebuild individual applications. Export checks that each requested application has a current accepted render.
+
+Run `python creative-studio/scripts/production.py capabilities` to check the host, then follow the [persistent production workflow](references/persistent-production.md). The [production benchmark](benchmarks/production-pilot/README.md) covers five fictional identities and 42 applications, including the remaining creative and material limits.
 
 ## Kiln tools (v4)
 Run from the repository root.

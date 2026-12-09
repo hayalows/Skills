@@ -1,0 +1,11 @@
+{
+  "status": "prototype-built",
+  "native": {
+    "identity": "executed",
+    "goldweight": "input prepared; checker and renderer not executed",
+    "proof": "input prepared; renderer not executed"
+  },
+  "files": 24,
+  "review": "unverified",
+  "coverage": 70
+}

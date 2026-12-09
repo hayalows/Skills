@@ -1,0 +1,123 @@
+{
+  "baseline": "Kiln 4.2.1 main at 5ce5497",
+  "sameInputs": "Synthetic textured scene, exact master raster, screen-space placement quad",
+  "scope": "Projection and mask handling only. Scene is a textured synthetic swatch rather than an object.",
+  "cases": {
+    "plane": {
+      "baseline": {
+        "status": "technical-pass-review-pending",
+        "visiblePixels": 10634
+      },
+      "candidate": {
+        "status": "rendered",
+        "changedPixels": 10597,
+        "renderer": {
+          "solid_pixels": 10530,
+          "median_channel_delta": 0.7098,
+          "visible_alpha_fraction": 1.0,
+          "mode": "flat",
+          "curvature": 0,
+          "projected_aspect_ratio": 3.0454207580815136,
+          "master_aspect_ratio": 3.0018761726078798,
+          "matrix_output_to_master": [
+            [
+              0.0038592782252936963,
+              -0.0001418278993217216,
+              -0.45272985053552023
+            ],
+            [
+              -0.0008468201070355351,
+              0.011557125391616324,
+              -1.5287834519673387
+            ],
+            [
+              -2.6298232589260214e-05,
+              -0.0004621159501727342,
+              1.0
+            ]
+          ]
+        }
+      },
+      "sameCanonicalRaster": true,
+      "meanMaxChannelDifferenceInsideBaselineMask": 0.3342,
+      "differentPixelsOutsideBaselineMask": 0
+    },
+    "cylinder": {
+      "baseline": {
+        "status": "rejected",
+        "reason": "Complex surface: use dedicated professional UV/displacement workflow or generate a clean scene"
+      },
+      "candidate": {
+        "status": "rendered",
+        "changedPixels": 10262,
+        "renderer": {
+          "solid_pixels": 10116,
+          "median_channel_delta": 0.7098,
+          "visible_alpha_fraction": 1.0,
+          "mode": "ink",
+          "curvature": 0.34,
+          "projected_aspect_ratio": 3.0454207580815136,
+          "master_aspect_ratio": 3.0018761726078798,
+          "matrix_output_to_master": [
+            [
+              0.0038592782252936963,
+              -0.0001418278993217216,
+              -0.45272985053552023
+            ],
+            [
+              -0.0008468201070355351,
+              0.011557125391616324,
+              -1.5287834519673387
+            ],
+            [
+              -2.6298232589260214e-05,
+              -0.0004621159501727342,
+              1.0
+            ]
+          ]
+        }
+      }
+    },
+    "fabric": {
+      "baseline": {
+        "status": "rejected",
+        "reason": "Complex surface: use dedicated professional UV/displacement workflow or generate a clean scene"
+      },
+      "planarBaselineWithOverlappingForbiddenMask": {
+        "status": "rejected",
+        "reason": "Logo overlaps forbidden area"
+      },
+      "candidate": {
+        "status": "rendered",
+        "changedPixels": 8908,
+        "renderer": {
+          "solid_pixels": 8817,
+          "median_channel_delta": 0.7098,
+          "visible_alpha_fraction": 0.8388,
+          "mode": "ink",
+          "curvature": 0,
+          "projected_aspect_ratio": 3.0454207580815136,
+          "master_aspect_ratio": 3.0018761726078798,
+          "matrix_output_to_master": [
+            [
+              0.0038592782252936963,
+              -0.0001418278993217216,
+              -0.45272985053552023
+            ],
+            [
+              -0.0008468201070355351,
+              0.011557125391616324,
+              -1.5287834519673387
+            ],
+            [
+              -2.6298232589260214e-05,
+              -0.0004621159501727342,
+              1.0
+            ]
+          ]
+        }
+      },
+      "candidatePixelsChangedInFullyOccludedRegion": 0
+    }
+  }
+}

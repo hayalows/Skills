@@ -1,0 +1,106 @@
+{
+  "status": "unverified",
+  "reason": "evidence incomplete; do not invent a score or repair unavailable evidence",
+  "repairs": 0,
+  "best": {
+    "candidate": {
+      "files": {
+        "audit.json": "e6fb7adc16c2c10997e04dd4f468dcab2f45abc871024d031b9f1a43936e75dd",
+        "board.svg": "3adbdd5d3aa02552794fab51600a635bf44faa60d831c96d34b4bc182b984137",
+        "brand-book.html": "209120ec485516f873adeefec5399748eb9653d07484fde0eff70f0878bc388e",
+        "carton-dieline.svg": "688443a3785751a6f9051743de3c880582ee129b6d9f70b673bbee6e744136a8",
+        "compatibility.json": "360ae1c5fca3ccf1cd264b1ea203075f0d1e39f44e791ac5e8b9fa92366f1b6c",
+        "goldweight.json": "dc85dae8ff336c218f49e9cc414cc7a2775aad6b63efe3de00effa1ef9505d0f",
+        "identity.json": "dccb609de45874ae75e4fa841c60b854566d196c24c351b91ef187ffc639cf0e",
+        "illustration.svg": "4af1f78032284d991ecfcae3545332844c170495047adb77b2e31b06b45bb2dc",
+        "lab/audit.json": "0d6daff46cce01df50d9db7ffef8b46eceaa8052419edfe69366b4ee64d7cfd5",
+        "lab/manifest.json": "83b56638d146cafc184d3117a4f1a5f5ebbce347210fa37cb41aa3826a9bd766",
+        "mark-reverse.svg": "4870d5695d96474ec3397da48057a8a4cfe5f5c114881a3de1db2b59abb59b22",
+        "mark.svg": "dfac3b8b09c3aabbf1a6ca84fdd8468709a6502c26d9a43ea8534369e4c6b5c8",
+        "motion-plan.json": "2ed77bd88190db6a593c8a6e9fadcd74273566762f7cd7ec4c41ad910c82f9c6",
+        "poster.svg": "e7f0457949b134fe87664c914c6e628b55e85a08395fa2ae7402f43a76e7a1f9",
+        "proof-0.json": "2e849bcc716d663db65278bebd0823c730a4db2d21546045e96c32583dd67740",
+        "proof-1.json": "754e8cf4625c7d23ad0f123e15a6e9430571043875b1b46e87e216a7d9682f57",
+        "proof-2.json": "b5ef382bb61bb3b66c244c4c2f8045d4c6828726587d6e78a225176ce597b306",
+        "proof-3.json": "787b38c0c71e51f81af5b2337d551c6ebe51b5b952708ab500fd674651d02d9d",
+        "proof-4.json": "5a88c779daa07b9a06e8661a7b7ffe282e8cc616d041f9428b446c6b9b237c40",
+        "proof-5.json": "5d82eb6bf13b4a55be826754fb9ceab074405fc5d4fb8f4dd55047d453d579c1",
+        "proof-6.json": "a6a2408a6a0a033367e574115f4e3f32234bab4dcbc95409fa057397537f7446",
+        "proof-7.json": "52ba7245804d90a4c91dcd76103d9041027e0cf71f1fb9fd3db8bc87c9cd1dbf",
+        "tokens.json": "28589078af45475b3057b96b386fb7f68f8aea8085e6ba962866a6385774223c",
+        "wordmark.svg": "01bb70dc776b6096a80b9b6d93efa857e082a19b1bbe3d9a95cad4b01ff04cd6"
+      }
+    },
+    "review": {
+      "blockers": [
+        "audience: trusted adapter unavailable or method mismatch"
+      ],
+      "coverage": 70,
+      "criteria": [
+        {
+          "evidence": [
+            {
+              "detail": "Recomputed SHA-256 for 24 generated files.",
+              "ref": "build-manifest.json"
+            }
+          ],
+          "id": "file-integrity",
+          "independent": true,
+          "method": "deterministic",
+          "required": true,
+          "score": 100,
+          "source": "file-verifier",
+          "weight": 35
+        },
+        {
+          "evidence": [
+            {
+              "detail": "All declared normal/large text roles evaluated by both engines.",
+              "ref": "audit.json and lab/audit.json"
+            }
+          ],
+          "id": "contrast",
+          "independent": true,
+          "method": "deterministic",
+          "required": true,
+          "score": 100,
+          "source": "contrast-verifier",
+          "weight": 35
+        },
+        {
+          "evidence": [],
+          "id": "audience",
+          "method": "human",
+          "reason": "trusted adapter unavailable or method mismatch",
+          "required": true,
+          "score": null,
+          "source": "human-review",
+          "weight": 30
+        }
+      ],
+      "fixes": [],
+      "range": [
+        70,
+        100
+      ],
+      "score": null,
+      "threshold": 85,
+      "verdict": "unverified"
+    },
+    "round": 0
+  },
+  "accepted": null,
+  "approval": null,
+  "trace": [
+    {
+      "phase": "review",
+      "round": 0,
+      "score": null,
+      "coverage": 70,
+      "blockers": 1,
+      "verdict": "unverified",
+      "bestRound": 0
+    }
+  ],
+  "executedExternalAction": false
+}

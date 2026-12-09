@@ -1,0 +1,250 @@
+{
+  "method": "Centered aspect-preserving alpha masks; RGB palette candidates within 32 channel units",
+  "limitation": "Shape and RGB cues only. Judge construction motif, meaning, typography and use in context.",
+  "pairs": [
+    {
+      "left": "SOFT COAL",
+      "right": "RILLWARD",
+      "silhouette_overlap": 0.422,
+      "near_palette_pairs": []
+    },
+    {
+      "left": "SOFT COAL",
+      "right": "Tallyyard",
+      "silhouette_overlap": 0.368,
+      "near_palette_pairs": [
+        {
+          "left": [
+            "menu stock",
+            "#fbefd4"
+          ],
+          "right": [
+            "paper",
+            "#fff4dd"
+          ],
+          "rgb_distance": 11.0
+        }
+      ]
+    },
+    {
+      "left": "RILLWARD",
+      "right": "WEIRLINE",
+      "silhouette_overlap": 0.347,
+      "near_palette_pairs": [
+        {
+          "left": [
+            "mineral silver",
+            "#e6e7ef"
+          ],
+          "right": [
+            "paper",
+            "#F3EFE4"
+          ],
+          "rgb_distance": 18.8
+        },
+        {
+          "left": [
+            "ink violet",
+            "#222044"
+          ],
+          "right": [
+            "coal",
+            "#29252D"
+          ],
+          "rgb_distance": 24.6
+        },
+        {
+          "left": [
+            "mineral silver",
+            "#e6e7ef"
+          ],
+          "right": [
+            "shell",
+            "#D9D3E8"
+          ],
+          "rgb_distance": 24.9
+        }
+      ]
+    },
+    {
+      "left": "SOFT COAL",
+      "right": "WEIRLINE",
+      "silhouette_overlap": 0.344,
+      "near_palette_pairs": [
+        {
+          "left": [
+            "main ink",
+            "#782b2b"
+          ],
+          "right": [
+            "spill",
+            "#741E33"
+          ],
+          "rgb_distance": 15.8
+        },
+        {
+          "left": [
+            "menu stock",
+            "#fbefd4"
+          ],
+          "right": [
+            "paper",
+            "#F3EFE4"
+          ],
+          "rgb_distance": 17.9
+        },
+        {
+          "left": [
+            "secondary ink",
+            "#211b1a"
+          ],
+          "right": [
+            "coal",
+            "#29252D"
+          ],
+          "rgb_distance": 22.9
+        }
+      ]
+    },
+    {
+      "left": "SOFT COAL",
+      "right": "Grazework",
+      "silhouette_overlap": 0.328,
+      "near_palette_pairs": [
+        {
+          "left": [
+            "secondary ink",
+            "#211b1a"
+          ],
+          "right": [
+            "ink",
+            "#191c1b"
+          ],
+          "rgb_distance": 8.1
+        },
+        {
+          "left": [
+            "menu stock",
+            "#fbefd4"
+          ],
+          "right": [
+            "paper",
+            "#e9e7df"
+          ],
+          "rgb_distance": 22.6
+        }
+      ]
+    },
+    {
+      "left": "RILLWARD",
+      "right": "Grazework",
+      "silhouette_overlap": 0.315,
+      "near_palette_pairs": [
+        {
+          "left": [
+            "mineral silver",
+            "#e6e7ef"
+          ],
+          "right": [
+            "paper",
+            "#e9e7df"
+          ],
+          "rgb_distance": 16.3
+        }
+      ]
+    },
+    {
+      "left": "Tallyyard",
+      "right": "Grazework",
+      "silhouette_overlap": 0.292,
+      "near_palette_pairs": [
+        {
+          "left": [
+            "paper",
+            "#fff4dd"
+          ],
+          "right": [
+            "paper",
+            "#e9e7df"
+          ],
+          "rgb_distance": 25.6
+        }
+      ]
+    },
+    {
+      "left": "Tallyyard",
+      "right": "WEIRLINE",
+      "silhouette_overlap": 0.277,
+      "near_palette_pairs": [
+        {
+          "left": [
+            "paper",
+            "#fff4dd"
+          ],
+          "right": [
+            "paper",
+            "#F3EFE4"
+          ],
+          "rgb_distance": 14.8
+        },
+        {
+          "left": [
+            "ink",
+            "#422027"
+          ],
+          "right": [
+            "coal",
+            "#29252D"
+          ],
+          "rgb_distance": 26.2
+        }
+      ]
+    },
+    {
+      "left": "Grazework",
+      "right": "WEIRLINE",
+      "silhouette_overlap": 0.268,
+      "near_palette_pairs": [
+        {
+          "left": [
+            "paper",
+            "#e9e7df"
+          ],
+          "right": [
+            "paper",
+            "#F3EFE4"
+          ],
+          "rgb_distance": 13.7
+        },
+        {
+          "left": [
+            "ink",
+            "#191c1b"
+          ],
+          "right": [
+            "coal",
+            "#29252D"
+          ],
+          "rgb_distance": 25.7
+        },
+        {
+          "left": [
+            "paper",
+            "#e9e7df"
+          ],
+          "right": [
+            "shell",
+            "#D9D3E8"
+          ],
+          "rgb_distance": 27.1
+        }
+      ]
+    },
+    {
+      "left": "RILLWARD",
+      "right": "Tallyyard",
+      "silhouette_overlap": 0.157,
+      "near_palette_pairs": []
+    }
+  ]
+}
