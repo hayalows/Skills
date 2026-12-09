@@ -71,7 +71,7 @@ jobs:
           node creative-studio/tests/e2e.mjs
           node creative-studio/tests/v11-e2e.mjs
           node creative-studio/tests/v12-e2e.mjs
-          node --test creative-studio/tests/dna.test.mjs creative-studio/tests/scene.test.mjs
+          node --test creative-studio/tests/dna.test.mjs creative-studio/tests/scene.test.mjs creative-studio/tests/v3.test.mjs
       - name: Set up native creative fixture dependencies
         run: python3 -m pip install fonttools brotli pillow numpy playwright opencv-python-headless cairosvg pymupdf
       - name: Execute native creative fixture
@@ -90,7 +90,9 @@ jobs:
             sudo apt-get install -y ffmpeg
           fi
       - name: Test real typography, motion and PDF proof tools
-        run: python3 creative-studio/tests/production_test.py
+        run: |
+          python3 creative-studio/tests/production_test.py
+          python3 creative-studio/tests/visual_delivery_test.py
       - name: Validate Master Craft files and skill routing index
         run: |
           node --check master-craft/scripts/inventory.mjs
