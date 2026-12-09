@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "proposition": "A mobile mechanic reconnects a rider to the rest of the day.",
+  "audience": "Everyday cyclists in Kumasi",
+  "tension": "The bicycle is useful because of where it takes someone, not because of its mechanics.",
+  "invariants": [
+    "Interrupted road segments visibly reconnect.",
+    "Booking contact is always readable."
+  ],
+  "variations": [
+    "Change the scale and angle of the road operation across surfaces."
+  ],
+  "routes": [
+    {
+      "id": "splice",
+      "thesis": "A break can be repaired",
+      "mechanism": "Complementary splice",
+      "family": "structural",
+      "why": "Turn service into a reconnecting operation.",
+      "tradeoff": "May read as a technology mark.",
+      "removeTest": "Without the join, the graphic loses its proposition.",
+      "surfaces": [
+        {
+          "kind": "mark",
+          "artifact": "lab/relay.svg",
+          "intent": "Recognizable at thumbnail."
+        },
+        {
+          "kind": "poster",
+          "artifact": "poster.svg",
+          "intent": "Show the return to the road."
+        },
+        {
+          "kind": "board",
+          "artifact": "board.svg",
+          "intent": "Demonstrate repeated geometry."
+        }
+      ]
+    },
+    {
+      "id": "trace",
+      "thesis": "The interrupted day continues",
+      "mechanism": "Route with gap",
+      "family": "narrative",
+      "why": "The path belongs to the rider's day.",
+      "tradeoff": "Can resemble navigation.",
+      "removeTest": "Without interruption it becomes a generic route.",
+      "surfaces": [],
+      "rejection": "Not selected in the earlier illustrative fixture; actual comparative proof still needed."
+    },
+    {
+      "id": "tool",
+      "thesis": "A workshop unfolds",
+      "mechanism": "Object opens",
+      "family": "object-derived",
+      "why": "Make portability tangible.",
+      "tradeoff": "Can look like a toolbox retailer.",
+      "removeTest": "The opening action must imply mobile repair.",
+      "surfaces": [],
+      "rejection": "Not selected in the earlier illustrative fixture; actual comparative proof still needed."
+    }
+  ],
+  "selected": "splice",
+  "reviews": []
+}

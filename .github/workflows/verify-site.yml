@@ -71,10 +71,13 @@ jobs:
           node creative-studio/tests/e2e.mjs
           node creative-studio/tests/v11-e2e.mjs
           node creative-studio/tests/v12-e2e.mjs
+          node --test creative-studio/tests/dna.test.mjs
       - name: Set up native creative fixture dependencies
         run: python3 -m pip install fonttools brotli pillow numpy playwright opencv-python-headless
       - name: Execute native creative fixture
         run: node creative-studio/scripts/native-smoke.mjs /tmp/creative-native-relay
+      - name: Test actual differential render visibility
+        run: python3 creative-studio/tests/render_audit_test.py
       - name: Validate Master Craft files and skill routing index
         run: |
           node --check master-craft/scripts/inventory.mjs

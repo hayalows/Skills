@@ -2,7 +2,7 @@
 name: creative-studio
 description: "One entry point for professional brand identity, naming, graphic design, art direction, campaigns, posters, packaging, illustration, motion and brand audits. Uses a shared brand specification, specialist stage contracts, native design tools and evidence-led review. Coordinates Lunour, Identity Studio, Goldweight, Graphic Design Taste, Proof Studio and Visual Intelligence. Not a product UI or website implementation skill."
 metadata:
-  version: "1.2.0"
+  version: "2.5.0-alpha.1"
   author: Hayalows / OpenAI
 routing:
   roles: [lead, specialist]
@@ -41,3 +41,6 @@ Verify actual SVG/raster render, legibility, scope, local language/currency, rig
 
 ## Native production fixture
 Run `node creative-studio/scripts/native-smoke.mjs new-output-dir` in a full trusted checkout with Python, fonttools, pillow, numpy, Playwright, Chromium and OpenCV available. This executes native Goldweight glyph/stress/checker/book and Proof Studio compose/lint/analyse on the Relay benchmark. It is an explicitly scoped integration fixture, not general automatic access to arbitrary client fonts or files. Inspect its receipts and real renders. If unavailable, mark native work not run; never substitute a synthetic receipt. For other briefs, use the prepared adapter files, read their compatibility warnings, and execute native tools with validated paths and actual art direction. Use the shared spec and original references, not the sample's styling as a universal template.
+
+## V2.5 Design DNA and actual visual verification
+For full identity and ambitious campaigns read [Design DNA Lab](references/design-dna-lab.md). Use `node creative-studio/scripts/dna-cli.mjs references "communication problem" [africa|global]` to retrieve 28 Gemini-derived research leads. Verify selected original work; imported observations are not verified imagery. Record concept families, actual artifact proofs and critical observations using examples/dna-lab.json and the inspect command. The diagnostics never approve taste or claim independent reviewers. Do not use a fixed template for final artwork: author bespoke composition and letterforms; the legacy craft renderer is a prototype only. Run `python creative-studio/scripts/render_audit.py poster.svg --required <actual-layer-ids> --out <new-directory>` for offline differential render verification. Test board, poster and guide separately, inspect every PDF page and actual pixel-size assets before approval. Missing IDs or invisible required layers block technical approval. Source code and creative choices must remain separable; do not replace approved assets. The tuck-end net is a structural prototype requiring supplier proof. Retain Agent Team Architect and existing specialist workflows. No automatic claim of completion or design superiority.

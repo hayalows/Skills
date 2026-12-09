@@ -1,0 +1,539 @@
+{
+  "schemaVersion": 1,
+  "provenance": "Gemini V2 reference sheet and supplied ZIP, 2026-12-09. All imported observations are leads; verify primary sources and inspect originals before project use. No artworks included.",
+  "entries": [
+    {
+      "id": "ref-rand-ibm-eyebeem",
+      "region": "global",
+      "country": "USA",
+      "category": "Historical Master",
+      "designer": "Paul Rand",
+      "project": "IBM Eye-Bee-M Poster & 8-Bar Identity",
+      "year": "1981",
+      "problem": "Humanize intimidating enterprise hardware monolith",
+      "mechanisms": [
+        "rebus-substitution",
+        "structural-echoing"
+      ],
+      "grid": "centered-horizontal-axis",
+      "principle": "Unify disparate assets by repeating one structural rhythm",
+      "source": "https://www.artic.edu/artworks/239908/eye-bee-m-ibm-poster",
+      "evidence": "gemini-imported-lead",
+      "rights": "reference only; no artwork license implied"
+    },
+    {
+      "id": "ref-bass-golden-arm",
+      "region": "global",
+      "country": "USA",
+      "category": "Historical Master",
+      "designer": "Saul Bass",
+      "project": "The Man with the Golden Arm",
+      "year": "1955",
+      "problem": "Market taboo film without literal melodrama",
+      "mechanisms": [
+        "synecdoche",
+        "controlled-instability",
+        "kinetic-modularity"
+      ],
+      "grid": "fractured-vertical-bars",
+      "principle": "Design marks so geometry naturally animates; use 2-5 deg tilt for urgency",
+      "source": "https://www.moma.org/collection/works/5665",
+      "evidence": "gemini-imported-lead",
+      "rights": "reference only; no artwork license implied"
+    },
+    {
+      "id": "ref-vignelli-nycta",
+      "region": "global",
+      "country": "USA",
+      "category": "Historical Master",
+      "designer": "Massimo Vignelli & Bob Noorda",
+      "project": "NYCTA Graphics Standards Manual",
+      "year": "1970",
+      "problem": "Guide hurried multilingual subway commuters",
+      "mechanisms": [
+        "progressive-disclosure",
+        "chromatic-route-bullets"
+      ],
+      "grid": "strict-modular-horizontal",
+      "principle": "Show only data needed at decision point; test polarity against grime",
+      "source": "https://www.moma.org/collection/works/89303",
+      "evidence": "gemini-imported-lead",
+      "rights": "reference only; no artwork license implied"
+    },
+    {
+      "id": "ref-brockmann-musica-viva",
+      "region": "global",
+      "country": "Switzerland",
+      "category": "Historical Master",
+      "designer": "Josef Müller-Brockmann",
+      "project": "Musica Viva Concert Poster",
+      "year": "1957",
+      "problem": "Represent avant-garde music without literal instruments",
+      "mechanisms": [
+        "structural-isomorphism",
+        "diagonal-progression"
+      ],
+      "grid": "mathematical-diagonal-grid",
+      "principle": "Use mathematical scale ratios to encode priority; whitespace as tempo",
+      "source": "https://www.moma.org/collection/works/4885",
+      "evidence": "gemini-imported-lead",
+      "rights": "reference only; no artwork license implied"
+    },
+    {
+      "id": "ref-aicher-munich-72",
+      "region": "global",
+      "country": "Germany",
+      "category": "Historical Master",
+      "designer": "Otl Aicher",
+      "project": "1972 Munich Olympic Identity & Pictograms",
+      "year": "1972",
+      "problem": "Project democratic Germany & guide global crowds",
+      "mechanisms": [
+        "strategic-color-exclusion",
+        "angle-constrained-syntax"
+      ],
+      "grid": "orthogonal-and-45-matrix",
+      "principle": "Define palette by what you ban; lock icons to shared angular rules",
+      "source": "https://www.thegraphicdesignschool.com/design-history/otl-aicher/",
+      "evidence": "gemini-imported-lead",
+      "rights": "reference only; no artwork license implied"
+    },
+    {
+      "id": "ref-saville-unknown-pleasures",
+      "region": "global",
+      "country": "UK",
+      "category": "Historical Master",
+      "designer": "Peter Saville",
+      "project": "Joy Division — Unknown Pleasures",
+      "year": "1979",
+      "problem": "Create cult album sleeve without band portraits",
+      "mechanisms": [
+        "extreme-information-withholding",
+        "tactile-monochrome"
+      ],
+      "grid": "monumental-centered-field",
+      "principle": "Removing expected labels signals extreme luxury/art confidence",
+      "source": "https://www.moma.org/collection/works/186051",
+      "evidence": "gemini-imported-lead",
+      "rights": "reference only; no artwork license implied"
+    },
+    {
+      "id": "ref-fukuda-victory-1945",
+      "region": "global",
+      "country": "Japan",
+      "category": "Historical Master",
+      "designer": "Shigeo Fukuda",
+      "project": "Victory 1945 Poster",
+      "year": "1975",
+      "problem": "Deliver instant anti-war message across languages",
+      "mechanisms": [
+        "visual-paradox",
+        "figure-ground-economy"
+      ],
+      "grid": "asymmetric-diagonal-tension",
+      "principle": "Test if one directional reversal can carry the entire idea",
+      "source": "https://www.thegraphicdesignschool.com/design-history/shigeo-fukuda/",
+      "evidence": "gemini-imported-lead",
+      "rights": "reference only; no artwork license implied"
+    },
+    {
+      "id": "ref-fletcher-va-logo",
+      "region": "global",
+      "country": "UK",
+      "category": "Historical Master",
+      "designer": "Alan Fletcher",
+      "project": "Victoria & Albert Museum (V&A) Wordmark",
+      "year": "1989",
+      "problem": "Modernize historic museum acronym",
+      "mechanisms": [
+        "gestalt-closure",
+        "typographic-ligature-fusion"
+      ],
+      "grid": "typographic-baseline-lock",
+      "principle": "Remove one redundant stroke where Gestalt closure completes the letter",
+      "source": "https://www.pentagram.com/work/v-and-a-south-kensington",
+      "evidence": "gemini-imported-lead",
+      "rights": "reference only; no artwork license implied"
+    },
+    {
+      "id": "ref-sussman-la84",
+      "region": "global",
+      "country": "USA",
+      "category": "Historical Master",
+      "designer": "Deborah Sussman",
+      "project": "1984 LA Olympics Environmental Identity",
+      "year": "1984",
+      "problem": "Unify 28 venues on zero-construction budget",
+      "mechanisms": [
+        "chromatic-architecture",
+        "modular-kit-of-parts"
+      ],
+      "grid": "architectural-modular-bay",
+      "principle": "Disciplined chromatic kit-of-parts beats expensive custom fabrication",
+      "source": "https://a-g-i.org/design/los-angeles-olympics",
+      "evidence": "gemini-imported-lead",
+      "rights": "reference only; no artwork license implied"
+    },
+    {
+      "id": "ref-collins-sfsymphony",
+      "region": "global",
+      "country": "USA",
+      "category": "Contemporary Studio",
+      "designer": "Collins",
+      "project": "San Francisco Symphony Rebrand",
+      "year": "2020",
+      "problem": "Make classical orchestra urgent to young audiences",
+      "mechanisms": [
+        "audio-reactive-typography",
+        "living-wordmark"
+      ],
+      "grid": "kinetic-typographic-stack",
+      "principle": "Tie typographic scale/motion directly to a live brand signal",
+      "source": "https://bpando.org/2022/09/21/branding-san-francisco-symphony/",
+      "evidence": "gemini-imported-lead",
+      "rights": "reference only; no artwork license implied"
+    },
+    {
+      "id": "ref-experimental-jetset-whitney",
+      "region": "global",
+      "country": "Netherlands/USA",
+      "category": "Contemporary Studio",
+      "designer": "Experimental Jetset",
+      "project": "Whitney Museum Responsive W",
+      "year": "2013",
+      "problem": "Frame diverse artworks without competing",
+      "mechanisms": [
+        "responsive-mark",
+        "restraint-framing"
+      ],
+      "grid": "swiss-neo-modernist",
+      "principle": "Make identity a responsive monochrome frame when content supplies color",
+      "source": "https://whitney.org/about/new-identity",
+      "evidence": "gemini-imported-lead",
+      "rights": "reference only; no artwork license implied"
+    },
+    {
+      "id": "ref-koto-backmarket",
+      "region": "global",
+      "country": "Global",
+      "category": "Contemporary Studio",
+      "designer": "Koto",
+      "project": "Back Market Brand Identity",
+      "year": "2022",
+      "problem": "Position refurbished tech as high-trust upgrade",
+      "mechanisms": [
+        "editorial-protest-voice",
+        "anti-gloss-honesty"
+      ],
+      "grid": "editorial-asymmetric",
+      "principle": "Invert category visual polish norms when challenging incumbents",
+      "source": "https://the-brandidentity.com/project/kotos-identity-back-market-protest-collective-obsession-new-technology",
+      "evidence": "gemini-imported-lead",
+      "rights": "reference only; no artwork license implied"
+    },
+    {
+      "id": "ref-ogilvy-rolls-royce",
+      "region": "global",
+      "country": "UK/USA",
+      "category": "Advertising Classic",
+      "designer": "David Ogilvy",
+      "project": "Rolls-Royce Electric Clock Ad",
+      "year": "1958",
+      "problem": "Justify $13,995 car on $50k budget",
+      "mechanisms": [
+        "sensory-proof-headline",
+        "editorial-ad-architecture"
+      ],
+      "grid": "classic-editorial-3-column",
+      "principle": "Replace empty adjectives with one verifiable sensory fact",
+      "source": "https://swiped.co/file/rolls-royce-ad-by-david-ogilvy/",
+      "evidence": "gemini-imported-lead",
+      "rights": "reference only; no artwork license implied"
+    },
+    {
+      "id": "ref-ddb-think-small",
+      "region": "global",
+      "country": "USA",
+      "category": "Advertising Classic",
+      "designer": "Koenig & Krone (DDB)",
+      "project": "Volkswagen Beetle — Think Small",
+      "year": "1959",
+      "problem": "Sell small German car in tailfin-obsessed 1950s",
+      "mechanisms": [
+        "radical-honesty",
+        "small-subject-vast-whitespace"
+      ],
+      "grid": "small-subject-field",
+      "principle": "Dramatize your sharpest constraint; let whitespace signal confidence",
+      "source": "https://en.wikipedia.org/wiki/Think_Small",
+      "evidence": "gemini-imported-lead",
+      "rights": "reference only; no artwork license implied"
+    },
+    {
+      "id": "ref-ingo-moldy-whopper",
+      "region": "global",
+      "country": "Global",
+      "category": "Advertising Contemporary",
+      "designer": "INGO / David / Publicis",
+      "project": "Burger King — Moldy Whopper",
+      "year": "2020",
+      "problem": "Prove removal of artificial preservatives",
+      "mechanisms": [
+        "category-taboo-inversion",
+        "causal-visual-proof"
+      ],
+      "grid": "full-bleed-hero-product",
+      "principle": "Visual shock only works when causally tied to product truth",
+      "source": "https://www.dandad.org/work/d-ad-awards-archive/moldy-whopper",
+      "evidence": "gemini-imported-lead",
+      "rights": "reference only; no artwork license implied"
+    },
+    {
+      "id": "ref-ghana-almighty-god",
+      "region": "africa",
+      "country": "Ghana",
+      "category": "African Vernacular",
+      "designer": "Kwame Akoto (Almighty God Art Works)",
+      "project": "Kumasi Hand-Painted Commercial Signage",
+      "year": "1972",
+      "problem": "Communicate business identity across sunny Kumasi streets",
+      "mechanisms": [
+        "street-velocity-legibility",
+        "outlined-display-lettering"
+      ],
+      "grid": "vernacular-framed-panel",
+      "principle": "Design outdoor/retail graphics for 20m moving legibility & UV sun",
+      "source": "https://indigoarts.com/artists/kwame-akoto-aka-almighty-god",
+      "evidence": "gemini-imported-lead",
+      "rights": "reference only; no artwork license implied"
+    },
+    {
+      "id": "ref-ghana-handpainted-posters",
+      "region": "africa",
+      "country": "Ghana",
+      "category": "African Vernacular",
+      "designer": "Heavy J, Joe Mensah, Leonardo",
+      "project": "Mobile Cinema Hand-Painted Flour-Sack Posters",
+      "year": "1990",
+      "problem": "Draw crowds from 50 yards on foldable roadshow canvas",
+      "mechanisms": [
+        "dramatic-scale-escalation",
+        "50-yard-street-hierarchy"
+      ],
+      "grid": "maximalist-kinetic-montage",
+      "principle": "Fearless scale contrast wins in chaotic physical environments",
+      "source": "https://meron.design/blogs/art/ghana-hand-painted-movie-posters",
+      "evidence": "gemini-imported-lead",
+      "rights": "reference only; no artwork license implied"
+    },
+    {
+      "id": "ref-nigeria-ghariokwu-fela",
+      "region": "africa",
+      "country": "Nigeria",
+      "category": "African Music Graphics",
+      "designer": "Lemi Ghariokwu",
+      "project": "Fela Kuti Album Covers",
+      "year": "1976",
+      "problem": "Translate polyrhythmic Afrobeat dissent onto 12-inch LP",
+      "mechanisms": [
+        "polyrhythmic-visual-density",
+        "protest-hand-lettering"
+      ],
+      "grid": "layered-polyrhythmic-frame",
+      "principle": "Match visual density to cultural tempo; controlled maximalism works",
+      "source": "https://www.okayafrica.com/the-incredible-stories-behind-lemi-ghariokwus-iconic-fela-kuti-album-covers/297671",
+      "evidence": "gemini-imported-lead",
+      "rights": "reference only; no artwork license implied"
+    },
+    {
+      "id": "ref-ghana-monday-sankofa-surf",
+      "region": "africa",
+      "country": "Ghana",
+      "category": "African Contemporary Studio",
+      "designer": "Monday Design Ltd (Nana Adwoa Sey)",
+      "project": "Sankofa Surf Club (Busua)",
+      "year": "2024",
+      "problem": "Coastal Ghanaian surf identity without tourist clichés",
+      "mechanisms": [
+        "craft-lineage-abstraction",
+        "community-co-creation"
+      ],
+      "grid": "modern-emblem-and-clean-grid",
+      "principle": "Translate hyper-specific local craft (Asafo flags) structurally",
+      "source": "https://africainternationaldesignawards.com/african-graphic-design-brand-identities-and-packaging-to-know/",
+      "evidence": "gemini-imported-lead",
+      "rights": "reference only; no artwork license implied"
+    },
+    {
+      "id": "ref-nigeria-fourthcanvas",
+      "region": "africa",
+      "country": "Nigeria",
+      "category": "African Contemporary Studio",
+      "designer": "FourthCanvas",
+      "project": "PiggyVest & Pan-African Fintech Systems",
+      "year": "2024",
+      "problem": "Build financial trust among mobile-first African savers",
+      "mechanisms": [
+        "high-trust-clarity",
+        "mobile-first-hierarchy"
+      ],
+      "grid": "modular-digital-first",
+      "principle": "Warm clarity beats dark faux-luxury gradients in emerging fintech",
+      "source": "https://fourthcanvas.co/",
+      "evidence": "gemini-imported-lead",
+      "rights": "reference only; no artwork license implied"
+    },
+    {
+      "id": "ref-kenya-quollective-kenyacane",
+      "region": "africa",
+      "country": "Kenya",
+      "category": "African Packaging",
+      "designer": "The Quollective Africa & Edwin Wainaina",
+      "project": "Kenya Cane — Ikonik Pride",
+      "year": "2024",
+      "problem": "Refresh iconic spirit bottle without tribal clichés",
+      "mechanisms": [
+        "co-created-narrative-wrap",
+        "shelf-distinctiveness"
+      ],
+      "grid": "cylindrical-narrative-panel",
+      "principle": "Fuse contemporary urban culture with heritage craft",
+      "source": "https://africainternationaldesignawards.com/african-graphic-design-brand-identities-and-packaging-to-know/",
+      "evidence": "gemini-imported-lead",
+      "rights": "reference only; no artwork license implied"
+    },
+    {
+      "id": "ref-morocco-souffles",
+      "region": "africa",
+      "country": "Morocco",
+      "category": "African Editorial",
+      "designer": "Mohamed Melehi & Mohamed Chebaa",
+      "project": "Souffles Magazine Covers",
+      "year": "1966",
+      "problem": "Articulate Maghrebi sovereignty on tiny print budget",
+      "mechanisms": [
+        "duotone-budget-mastery",
+        "recurring-masthead"
+      ],
+      "grid": "asymmetric-editorial-grid",
+      "principle": "Disciplined 2-color spot system beats cluttered full-color on tight budgets",
+      "source": "https://www.bauhaus-imaginista.org/articles/1572/don-t-breathe-normal-read-souffles/",
+      "evidence": "gemini-imported-lead",
+      "rights": "reference only; no artwork license implied"
+    },
+    {
+      "id": "ref-sa-ijusi-walker",
+      "region": "africa",
+      "country": "South Africa",
+      "category": "African Editorial",
+      "designer": "Garth Walker",
+      "project": "i-jusi Experimental Magazine",
+      "year": "1995",
+      "problem": "Forge post-Apartheid graphic language free of Western templates",
+      "mechanisms": [
+        "vernacular-field-archiving",
+        "street-to-editorial"
+      ],
+      "grid": "experimental-issue-specific",
+      "principle": "Document real local street lettering when reference libraries feel generic",
+      "source": "https://ijusigraphics.com/",
+      "evidence": "gemini-imported-lead",
+      "rights": "reference only; no artwork license implied"
+    },
+    {
+      "id": "ref-pan-africa-kigelia",
+      "region": "africa",
+      "country": "Pan-African",
+      "category": "African Typography",
+      "designer": "JamraPatel",
+      "project": "Kigelia Multi-Script Type System",
+      "year": "2019",
+      "problem": "Harmonize Latin ARA, Arabic, Ge'ez, Tifinagh, Adlam",
+      "mechanisms": [
+        "multi-script-harmonization",
+        "native-ductus-respect"
+      ],
+      "grid": "typographic-system",
+      "principle": "Audit actual language glyphs (Ɛ, Ɔ, Ŋ, GH₵) before locking brand type",
+      "source": "https://www.kigelia-font.com/",
+      "evidence": "gemini-imported-lead",
+      "rights": "reference only; no artwork license implied"
+    },
+    {
+      "id": "ref-morocco-trilingual-signage",
+      "region": "africa",
+      "country": "Morocco",
+      "category": "African Civic Signage",
+      "designer": "Moroccan IGSR / IRCAM",
+      "project": "Trilingual Highway Signage (Arabic/Tifinagh/French)",
+      "year": "2010",
+      "problem": "Display 3 scripts legibly at 120 km/h",
+      "mechanisms": [
+        "multi-script-hierarchy",
+        "high-speed-optical-calibration"
+      ],
+      "grid": "strict-stacked-civic-grid",
+      "principle": "Balance optical x-height across scripts rather than matching point sizes",
+      "source": "https://www.khtt.net/en/page/26151/dual-script-highway-signage-in-arabic-and-tifinagh-from-marrakech-to-rabat-201",
+      "evidence": "gemini-imported-lead",
+      "rights": "reference only; no artwork license implied"
+    },
+    {
+      "id": "ref-egypt-shehab-no",
+      "region": "africa",
+      "country": "Egypt",
+      "category": "African Typography",
+      "designer": "Bahia Shehab",
+      "project": "A Thousand Times No (Cairo)",
+      "year": "2010",
+      "problem": "Catalog 1,400 years of Arab visual heritage & civic voice",
+      "mechanisms": [
+        "historical-glyph-taxonomy",
+        "single-word-variation"
+      ],
+      "grid": "typographic-taxonomy-wall",
+      "principle": "Explore radical formal variation within one linguistic unit",
+      "source": "https://www.bahiashehab.com/graffiti/a-thousand-times-no",
+      "evidence": "gemini-imported-lead",
+      "rights": "reference only; no artwork license implied"
+    },
+    {
+      "id": "ref-ghana-bog-heritage-2026",
+      "region": "africa",
+      "country": "Ghana",
+      "category": "African Currency",
+      "designer": "Bank of Ghana",
+      "project": "2026 Upgraded Heritage Series Banknotes",
+      "year": "2026",
+      "problem": "Upgrade currency durability & tactile accessibility",
+      "mechanisms": [
+        "tactile-accessibility",
+        "high-contrast-numerals"
+      ],
+      "grid": "structured-security-grid",
+      "principle": "Design physical artifacts for worn, low-light, tactile accessibility",
+      "source": "https://www.bog.gov.gh/bank-notes-coins/upgraded-series-2026/one-cedi/",
+      "evidence": "gemini-imported-lead",
+      "rights": "reference only; no artwork license implied"
+    },
+    {
+      "id": "ref-senegal-black-girl-2025",
+      "region": "africa",
+      "country": "Senegal",
+      "category": "African Cinema Graphics",
+      "designer": "Malmsten Hellberg (ft. Taurai Valerie Mtake)",
+      "project": "Ousmane Sembène — Black Girl 2025 Poster",
+      "year": "2025",
+      "problem": "Honor 1966 Senegalese classic for modern audiences",
+      "mechanisms": [
+        "austere-portrait-dignity",
+        "african-typeface-authorship"
+      ],
+      "grid": "editorial-asymmetric",
+      "principle": "Pair dignified photography with authentic regional type authorship",
+      "source": "https://fontsinuse.com/uses/67893/black-girl-la-noire-de-movie-poster-for-nonst",
+      "evidence": "gemini-imported-lead",
+      "rights": "reference only; no artwork license implied"
+    }
+  ]
+}
