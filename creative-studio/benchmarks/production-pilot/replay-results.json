@@ -1,0 +1,138 @@
+{
+  "scope": "Rebuild with authored fixture inputs. Three concurrent project workers. Prior observed reviews replayed against exact output digests. Stopwatch excludes original authoring, image generation and visual review.",
+  "elapsed_seconds": 34.5,
+  "results": [
+    {
+      "brand": "WEIRLINE",
+      "lock_fingerprint": "425b3d8bf8c6403d69661cb1048627d8334a94fd94f7809aed5013f6a4d31757",
+      "rendered": 8,
+      "same_hash_count": 8,
+      "cached_count": 8,
+      "earlier_application_reused": true,
+      "exported": 8,
+      "seconds": {
+        "lock": 3.101,
+        "first": 0.73,
+        "resume": 3.736,
+        "cached": 0.216,
+        "export": 0.158
+      },
+      "hash_match_by_application": {
+        "campaign": true,
+        "shell-detail": true,
+        "storefront": true,
+        "swing-tag": true,
+        "mailer": true,
+        "transit": true,
+        "phone": true,
+        "repair": true
+      }
+    },
+    {
+      "brand": "Tallyyard",
+      "lock_fingerprint": "1409c83bf385138cbe84d09aa5a2c7ef5cd14e0bdf56f5f5c84841fbc01b4563",
+      "rendered": 9,
+      "same_hash_count": 9,
+      "cached_count": 9,
+      "earlier_application_reused": true,
+      "exported": 9,
+      "seconds": {
+        "lock": 3.712,
+        "first": 0.628,
+        "resume": 12.446,
+        "cached": 0.198,
+        "export": 0.2
+      },
+      "hash_match_by_application": {
+        "street-campaign": true,
+        "mobile-dashboard": true,
+        "debit-card": true,
+        "shop-fascia": true,
+        "savings-envelopes": true,
+        "field-apron": true,
+        "monthly-statement": true,
+        "field-guide": true,
+        "billboard-in-place": true
+      }
+    },
+    {
+      "brand": "Grazework",
+      "lock_fingerprint": "740ec1c85a071e31317366306c66478caaae478b3b98fac8e1f720bcbd0a3f10",
+      "rendered": 9,
+      "same_hash_count": 9,
+      "cached_count": 9,
+      "earlier_application_reused": true,
+      "exported": 9,
+      "seconds": {
+        "lock": 3.422,
+        "first": 0.628,
+        "resume": 11.653,
+        "cached": 0.227,
+        "export": 0.195
+      },
+      "hash_match_by_application": {
+        "launch-ad": true,
+        "specifier-kit": true,
+        "fixture-carton": true,
+        "installer-shirt": true,
+        "technical-detail": true,
+        "blade-sign": true,
+        "product-catalogue": true,
+        "product-website": true,
+        "gallery-campaign": true
+      }
+    },
+    {
+      "brand": "RILLWARD",
+      "lock_fingerprint": "940f7f94f3f78240cd553c3221a5e49826d80fa0969870b434dffe747acbd651",
+      "rendered": 8,
+      "same_hash_count": 8,
+      "cached_count": 8,
+      "earlier_application_reused": true,
+      "exported": 8,
+      "seconds": {
+        "lock": 4.245,
+        "first": 0.727,
+        "resume": 11.988,
+        "cached": 0.198,
+        "export": 0.25
+      },
+      "hash_match_by_application": {
+        "bottle": true,
+        "carton": true,
+        "editorial": true,
+        "backlabel": true,
+        "serves": true,
+        "seal": true,
+        "barcloth": true,
+        "glass": true
+      }
+    },
+    {
+      "brand": "SOFT COAL",
+      "lock_fingerprint": "7e0be010854036f0d0dc743ce8f4eeed0b81f8f24bfad84b7307c941e04b5eb8",
+      "rendered": 8,
+      "same_hash_count": 8,
+      "cached_count": 8,
+      "earlier_application_reused": true,
+      "exported": 8,
+      "seconds": {
+        "lock": 2.636,
+        "first": 0.668,
+        "resume": 11.411,
+        "cached": 0.147,
+        "export": 0.188
+      },
+      "hash_match_by_application": {
+        "menu": true,
+        "exterior": true,
+        "apron": true,
+        "carton": true,
+        "campaign": true,
+        "coaster": true,
+        "reservation": true,
+        "invitation": true
+      }
+    }
+  ]
+}

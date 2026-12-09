@@ -1,0 +1,428 @@
+{
+  "schemaVersion": 1,
+  "name": "Sill",
+  "status": "fictional",
+  "idea": "A small window counter in Kumasi serves seasonal wood-fired plates, built around the few minutes between grill and guest.",
+  "date": "2026-12-09",
+  "markets": [
+    "ghana"
+  ],
+  "facts": [
+    {
+      "id": "service",
+      "fact": "The counter in the fictional brief opens from 5 p.m.",
+      "source": "Synthetic baseline brief",
+      "status": "assumption"
+    },
+    {
+      "id": "place",
+      "fact": "A fictional restaurant in Kumasi serves seasonal food from a narrow window counter.",
+      "source": "Synthetic baseline brief",
+      "status": "assumption"
+    }
+  ],
+  "palette": {
+    "paper": "#F6ECDB",
+    "ink": "#2A1815",
+    "ember": "#E9A752",
+    "leaf": "#275344"
+  },
+  "roles": {
+    "paper": "paper",
+    "ink": "ink",
+    "accent": "ember",
+    "onAccent": "ink"
+  },
+  "pairings": [
+    {
+      "fg": "ink",
+      "bg": "paper",
+      "kind": "normal"
+    },
+    {
+      "fg": "ink",
+      "bg": "ember",
+      "kind": "normal"
+    },
+    {
+      "fg": "paper",
+      "bg": "leaf",
+      "kind": "normal"
+    }
+  ],
+  "concepts": [
+    {
+      "id": "sill",
+      "mechanism": "A serving pass and a bowl reduced to one silhouette",
+      "rationale": "The bar reads as both a ledge and the lip of a bowl. The small left opening lets the shaped void remain legible in one-color printing.",
+      "shapes": [
+        {
+          "type": "path",
+          "d": "M5 42H95V53H86C82 71 68 83 50 83C31 83 17 71 14 53H5Z M26 53C29 65 38 72 50 72C62 72 71 65 74 53Z M46 19H54V32H46Z"
+        }
+      ]
+    },
+    {
+      "id": "ember",
+      "mechanism": "Two coals",
+      "rationale": "Fire alone says little about how customers use the shop.",
+      "shapes": [
+        {
+          "type": "path",
+          "d": "M8 76L36 27L56 76Z M45 76L71 37L92 76Z"
+        }
+      ]
+    },
+    {
+      "id": "window",
+      "mechanism": "Open sash",
+      "rationale": "A narrow rectangle with a lifted corner identifies the shop but could read as a building firm.",
+      "shapes": [
+        {
+          "type": "path",
+          "d": "M8 20H92V70H72V38H28V82H8Z"
+        }
+      ]
+    }
+  ],
+  "selected": "sill",
+  "competitors": [],
+  "applications": [
+    {
+      "id": "menu",
+      "layout": "editorial",
+      "format": "a4",
+      "proofType": "grotesk",
+      "content": {
+        "headline": "Tonight at the Sill",
+        "kicker": "Sill",
+        "sub": "An evening menu",
+        "details": [
+          "Charred garden eggs • millet flatbread"
+        ],
+        "brand": "SILL"
+      },
+      "goal": "inform"
+    },
+    {
+      "id": "window-sign",
+      "layout": "type-image",
+      "format": "x-post",
+      "proofType": "grotesk",
+      "content": {
+        "headline": "Sill",
+        "kicker": "Sill",
+        "sub": "A Kumasi counter",
+        "details": [
+          "Walk in from 5 p.m."
+        ],
+        "brand": "SILL"
+      },
+      "goal": "inform"
+    },
+    {
+      "id": "fabric-apron",
+      "layout": "small-subject",
+      "format": "square",
+      "proofType": "grotesk",
+      "content": {
+        "headline": "Sill",
+        "kicker": "Sill",
+        "sub": "Counter apron",
+        "details": [
+          "One small, durable mark"
+        ],
+        "brand": "SILL"
+      },
+      "goal": "inform"
+    },
+    {
+      "id": "cup-sleeve",
+      "layout": "type-image",
+      "format": "flyer-a5",
+      "proofType": "grotesk",
+      "content": {
+        "headline": "Sill",
+        "kicker": "Sill",
+        "sub": "Cup sleeve",
+        "details": [
+          "Tamarind soda"
+        ],
+        "brand": "SILL"
+      },
+      "goal": "inform"
+    },
+    {
+      "id": "carryout-carton",
+      "layout": "swiss-axis",
+      "format": "a3",
+      "proofType": "grotesk",
+      "content": {
+        "headline": "From the grill",
+        "kicker": "Sill",
+        "sub": "Takeaway carton",
+        "details": [
+          "Sill • Kumasi"
+        ],
+        "brand": "SILL"
+      },
+      "goal": "inform"
+    },
+    {
+      "id": "opening-poster",
+      "layout": "swiss-axis",
+      "format": "ig-portrait",
+      "proofType": "grotesk",
+      "content": {
+        "headline": "At the Sill",
+        "kicker": "Sill",
+        "sub": "Wood-fired plates",
+        "details": [
+          "Dinner from 5 p.m."
+        ],
+        "brand": "SILL"
+      },
+      "goal": "inform"
+    },
+    {
+      "id": "story",
+      "layout": "quote-field",
+      "format": "story",
+      "proofType": "grotesk",
+      "content": {
+        "headline": "Fire is on",
+        "kicker": "Sill",
+        "sub": "Tonight at Sill",
+        "details": [
+          "Walk in from 5 p.m."
+        ],
+        "brand": "SILL"
+      },
+      "goal": "inform"
+    },
+    {
+      "id": "table-card",
+      "layout": "small-subject",
+      "format": "dl-flyer",
+      "proofType": "grotesk",
+      "content": {
+        "headline": "The counter",
+        "kicker": "Sill",
+        "sub": "Seat yourself",
+        "details": [
+          "A menu is on the ledge"
+        ],
+        "brand": "SILL"
+      },
+      "goal": "inform"
+    }
+  ],
+  "tagline": "A seat at the fire.",
+  "directions": [
+    {
+      "name": "At the sill",
+      "idea": "A horizontal edge is the point where food changes hands.",
+      "chosen": true
+    },
+    {
+      "name": "Coal trail",
+      "idea": "Char marks carry the message from grill to print.",
+      "chosen": false
+    },
+    {
+      "name": "Open window",
+      "idea": "The shopfront becomes a directional frame.",
+      "chosen": false
+    }
+  ],
+  "directionReason": "The ledge gives the logo a spatial origin and creates a useful horizontal organizing line.",
+  "craft": {
+    "wordmark": {
+      "height": 100,
+      "glyphs": [
+        {
+          "letter": "S",
+          "advance": 71,
+          "d": "M59 10L54 24C46 20 40 19 34 19C23 19 17 23 17 31C17 38 21 41 35 44C56 49 64 55 64 68C64 84 52 93 32 93C21 93 11 90 3 86L8 72C17 78 23 80 33 80C43 80 49 76 49 69C49 62 44 60 31 57C12 53 3 46 3 32C3 17 14 7 34 7C44 7 53 9 59 10Z"
+        },
+        {
+          "letter": "I",
+          "advance": 32,
+          "d": "M7 8H23V92H7Z"
+        },
+        {
+          "letter": "L",
+          "advance": 59,
+          "d": "M7 8H23V77H54V92H7Z"
+        },
+        {
+          "letter": "L",
+          "advance": 59,
+          "d": "M7 8H23V77H54V92H7Z"
+        }
+      ]
+    },
+    "illustration": {
+      "layers": [
+        {
+          "id": "pot",
+          "role": "ink",
+          "shapes": [
+            {
+              "type": "path",
+              "d": "M9 53H91L86 66C80 80 69 85 50 85C31 85 20 80 14 66Z"
+            }
+          ]
+        },
+        {
+          "id": "ledge",
+          "role": "ground",
+          "shapes": [
+            {
+              "type": "path",
+              "d": "M4 47H96V53H4Z"
+            }
+          ]
+        },
+        {
+          "id": "fire",
+          "role": "ground",
+          "shapes": [
+            {
+              "type": "path",
+              "d": "M31 44C23 30 34 23 41 14C39 30 47 31 47 44Z M49 44C45 33 53 21 61 11C56 27 64 34 60 44Z M63 44C61 33 69 28 74 21C74 32 75 37 71 44Z"
+            }
+          ]
+        },
+        {
+          "id": "feet",
+          "role": "ink",
+          "shapes": [
+            {
+              "type": "path",
+              "d": "M15 87H85V90H15Z"
+            }
+          ]
+        }
+      ]
+    },
+    "carton": {
+      "width": 112,
+      "height": 72,
+      "depth": 49,
+      "glue": 12,
+      "bleed": 3
+    },
+    "motion": {
+      "seconds": 4,
+      "frames": [
+        {
+          "at": 0,
+          "action": "The serving ledge enters."
+        },
+        {
+          "at": 2,
+          "action": "Bowl follows."
+        },
+        {
+          "at": 4,
+          "action": "Hold the Sill wordmark."
+        }
+      ],
+      "reducedMotion": "Show last still.",
+      "audio": "None."
+    },
+    "artDirection": {
+      "signature": "A food pass becomes a single horizontal line.",
+      "headline": "A SEAT AT THE FIRE.",
+      "headlineLines": [
+        "A SEAT AT",
+        "THE FIRE."
+      ],
+      "descriptor": "Seasonal wood-fired plates / Kumasi",
+      "action": "Walk in from 5 p.m.",
+      "notes": "Fictional concept.",
+      "symbolTitle": "The serving ledge",
+      "worldHeadline": "THE COUNTER IS SET."
+    }
+  },
+  "colours": [
+    {
+      "name": "Paper",
+      "hex": "#F6ECDB",
+      "ratio": 44,
+      "role": "Reading ground"
+    },
+    {
+      "name": "Ink",
+      "hex": "#2A1815",
+      "ratio": 32,
+      "role": "Main type and surface"
+    },
+    {
+      "name": "Ember",
+      "hex": "#E9A752",
+      "ratio": 18,
+      "role": "Fire and navigation"
+    },
+    {
+      "name": "Leaf",
+      "hex": "#275344",
+      "ratio": 6,
+      "role": "Herb accent"
+    }
+  ],
+  "symbol": {
+    "meaning": "The serving ledge and bowl",
+    "story": "A bowl crosses the counter from the cook to a guest.",
+    "kind": "abstract",
+    "enclosure": "none",
+    "min_size": "24px trial minimum",
+    "clear_space": "One ledge thickness"
+  },
+  "voice": {
+    "is": [
+      "Warm",
+      "Brief",
+      "Observant"
+    ],
+    "is_not": [
+      "Invented prestige language"
+    ],
+    "lines": [
+      "A seat at the fire.",
+      "Walk in from 5 p.m."
+    ]
+  },
+  "world": {
+    "idea": "The ledge is the horizontal organizing line.",
+    "motifs": [],
+    "rules": [
+      "Keep menu and hours easy to read.",
+      "Use ember for the busy focal surface."
+    ]
+  },
+  "goldweightApplications": [
+    {
+      "kind": "poster",
+      "kicker": "Seasonal wood-fired plates",
+      "headline": "A seat at the fire.",
+      "detail": "Kumasi / from 5 p.m."
+    },
+    {
+      "kind": "story",
+      "kicker": "Sill",
+      "headline": "Fire is on",
+      "detail": "Walk in from 5 p.m."
+    },
+    {
+      "kind": "whatsapp"
+    }
+  ],
+  "colourReason": "Ember and sepia come from a dinner service at a wood-fired counter.",
+  "typeReason": "A condensed independent wordmark for the window. A sturdy sans for copy and directions.",
+  "nativeType": {
+    "display": "DejaVu Sans",
+    "body": "DejaVu Sans"
+  }
+}

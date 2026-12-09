@@ -1,0 +1,69 @@
+{
+  "measurement": "Source comparison at native 1024x1536 with image-space ink bounds. Red channel < 62 on two tight label regions, coordinates [left, top, right, bottom) in pixels. Results include perspective and ink shading; do not generalize this ratio into a fidelity score.",
+  "input_sha256": "cf410de19d8c04ef1034f4c1d5d81a8f83e8b114ce68644f7dd3c944b3d31b1f",
+  "canonical_raster_sha256": "f29e7df2b58ebb7f35c955c90149ef15d02865d59eac66fad60121d7a1dc8c6b",
+  "native_output_png_sha256": "195422f15ac3cebeb98b8acecc5b8d71f3c740d4954751eb038534d389774aa5",
+  "total_pixels_outside_label": 1209831,
+  "locked": {
+    "symbol_bbox": [
+      438,
+      723,
+      553,
+      794
+    ],
+    "wordmark_bbox": [
+      281,
+      821,
+      728,
+      874
+    ],
+    "symbol_to_wordmark_width": 0.2573,
+    "spacing_between_symbol_and_wordmark_pixels": 27,
+    "unchanged_pixels_outside_label": 1209831,
+    "outside_label_rgb_mean_absolute_change": 0.0
+  },
+  "native": {
+    "symbol_bbox": [
+      436,
+      632,
+      572,
+      717
+    ],
+    "wordmark_bbox": [
+      288,
+      744,
+      731,
+      800
+    ],
+    "symbol_to_wordmark_width": 0.307,
+    "spacing_between_symbol_and_wordmark_pixels": 27,
+    "unchanged_pixels_outside_label": 379,
+    "outside_label_rgb_mean_absolute_change": 4.137
+  },
+  "deterministic_receipt": {
+    "solid_pixels": 8874,
+    "median_channel_delta": 0.3412,
+    "visible_alpha_fraction": 1.0,
+    "mode": "ink",
+    "curvature": 0.18,
+    "projected_aspect_ratio": 2.919753086419753,
+    "master_aspect_ratio": 2.9197080291970803,
+    "matrix_output_to_master": [
+      [
+        0.002114164904862579,
+        6.684547558510685e-20,
+        -0.5729386892177588
+      ],
+      [
+        3.182657990199384e-19,
+        0.00617283950617284,
+        -4.438271604938272
+      ],
+      [
+        -1.0398059395010856e-18,
+        4.775810864695076e-19,
+        1.0
+      ]
+    ]
+  }
+}

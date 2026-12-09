@@ -72,6 +72,10 @@ Read [Studio Method](references/studio-method.md) for the full playbook. In shor
 6. **Prove it in the world.** Apply Application Mockup Preflight before accepting any photographic branded mockup. At least eight touchpoints from the business itself, one quiet, one loud, one cheap, with real copy. Draw local objects from reference, not from memory. One launch idea in three executions.
 7. **Tell the story.** Author the book in HTML and CSS with real fonts and vector art, build and check it, look at every page, lint it against the brief (`--brief`), crit it, package the files ([Editorial Brand Book](references/editorial-brand-book.md)).
 
+## Persistent production prototype
+
+For a requested full identity on a host with execution, use the [persistent production workflow](references/persistent-production.md) when testing the prototype. It locks the selected outlined master and application roster, produces separate candidates and resumes outstanding work. Use image generation for clean scenes and place exact assets through the compositor. Record an actual visual review for each output and check the export gate before reporting completion. Partial concepts are still useful when the host lacks production tools. Follow the same truthful status language.
+
 ## Tools (all local, all honest about what they do)
 | Tool | Use |
 |---|---|

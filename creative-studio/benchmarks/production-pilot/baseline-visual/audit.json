@@ -1,0 +1,32 @@
+{
+  "pairings": [
+    {
+      "fg": "ink",
+      "bg": "paper",
+      "kind": "normal",
+      "ratio": 14.4683,
+      "pass": true
+    },
+    {
+      "fg": "ink",
+      "bg": "ember",
+      "kind": "normal",
+      "ratio": 8.157,
+      "pass": true
+    },
+    {
+      "fg": "paper",
+      "bg": "leaf",
+      "kind": "normal",
+      "ratio": 7.453,
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "status": "technical only",
+  "pending": [
+    "visual inspection",
+    "independent review",
+    "rights and physical proof if applicable"
+  ]
+}
