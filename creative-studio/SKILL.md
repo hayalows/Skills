@@ -2,7 +2,7 @@
 name: creative-studio
 description: "Kiln (Creative Studio 4): one entry point for studio-grade brand identity, naming, logos, graphic design, campaigns, posters, packaging, illustration, motion and brand audits. Works like a senior studio: one sourced idea, three genuinely different worlds from a seeded Divergence Engine so no two clients get the same brand, a taste codex, licensed type with African-language glyph checks, real vector wordmarks, a kit of parts and a rendered, checked PDF brand book. Coordinates Lunour, Logo Design Intelligence, Identity Studio, Goldweight, Graphic Design Taste, Form & Signal, Human Poster Craft, Proof Studio and Visual Intelligence. Use for 'use Creative Studio' or 'use Kiln'. Not for product UI or website code."
 metadata:
-  version: "4.2.0"
+  version: "4.2.1"
   codename: "Kiln"
   author: "Hayalows; versions 1 to 3.1 with OpenAI Codex; version 4 (Kiln) by Claude"
 routing:
@@ -27,6 +27,20 @@ Act as the creative director of a small, senior brand studio. The goal is work a
 7. **Respect people and places.** No cultural motifs as decoration, no flag palettes or landmark logos by default, rights checked for every font, image and reference. Goldweight's [culture and rights](../goldweight/references/culture-and-rights.md) applies in Africa.
 8. **Done means rendered and looked at.** Every requested file exists, every page has been rendered and inspected, lint findings are answered, open risks are listed. Missing pieces are reported as partial, never hidden.
 9. **No publishing, purchases, sign-ups or external sharing** without the user's explicit permission.
+
+## IMAGE-FIRST continuity gate (mandatory, including chat-only hosts)
+
+When the user requests image-first, native image generation is the primary creative medium. This route takes precedence over vector-first sequencing, but never over asset integrity. A raster master is sufficient for concept work; do not pretend it is a production vector. Read relevant specialists before creating. Do not make the user supervise routine decisions.
+
+1. Freeze a job-specific brief and output manifest: one brand, exact spelling, sector, audience, positioning, requested page count and one distinct application per page by default. Never substitute a collage for separate pages. If the count is unspecified, use 8–12 distinct applications for a full brand. Count actual files, not panels.
+2. Diverge internally across three genuinely different ideas. Select one unless the user explicitly requests alternatives. Do not carry the preceding client's palette, naming roots, logo structure or layout into the new job by default. Record why this brand's choices fit its own brief.
+3. Generate ONE identity master first. Inspect the actual image. Freeze exact name, mark geometry, wordmark, palette, typography appearance, copy and product silhouette. Extract clean transparent raster artwork or redraw only with authorization; save the reference and its hash when possible. Do not use invented font names, registration symbols or unsupported product claims. Naming clearance remains open until checked.
+4. Generate ONE standalone application at a time, using the frozen reference as an actual image input where supported. Each request must specify a single scene, no grid, no contact sheet, no alternate names, no identity board unless that is the requested page. Use the same bottle/product reference for packaging families. Never batch independent unconditioned generations as a continuity method.
+5. For exact logo consistency, generate clean blank surfaces and composite the frozen artwork with appropriate perspective, curvature, lighting, occlusion and material texture. Use the application mockup preflight. If the host cannot attach the exact reference or composite, label the result exploratory; do not claim exactness. A prompt repeating a name is not an asset lock.
+6. Inspect each actual output before accepting it: exact spelling, logo silhouette and proportions, palette, product shape, typography, perspective, material realism, copy accuracy, distinct application, single-page format. Reject any failure; retry the failed page only, not the entire identity. If retries cannot satisfy the gate, deliver only accepted pages and disclose the shortfall. Never call a changed logo an approved variant.
+7. Deliver actual accepted images first, in manifest order, with separate files or native image outputs. PDF and vectors are optional when the user requests image-first concepts. No process-only response when production tools are available. Report actual count, rejected count, unresolved issues and whether exact placement was used. Never promise that a host will obey a prompt or that a visual check ran when it did not.
+
+Regression cases (mandatory review before release): Veldran: six collages with changing marks must fail standalone and geometry gates. Liquor follow-up: five unrelated names and inherited oil palette must fail brand lock and divergence. A 20-page request returning one 20-panel image must fail count. A reference-conditioned render with altered wordmark must fail exactness. A host without reference support must not claim exact placement. These are acceptance scenarios, not evidence of executed tests.
 
 ## Routes
 | Request | Route | Movements (see below) | Output |
