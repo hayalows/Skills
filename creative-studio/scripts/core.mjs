@@ -79,6 +79,9 @@ async function runStages(request,handlers,verify){
 // Kiln (v4): every route that explores concepts starts from seeded, cliché-aware genomes.
 function planRequest(q){
  const plan=planRequestBase(q);
+ if(plan.owner==="creative-studio"&&!plan.readOnly&&plan.production&&["full-brand","refresh","graphic","campaign","packaging","motion","logo","logo-refine"].includes(plan.mode)){
+  plan.pngFirst={status:"planned-not-executed",reference:"creative-studio/references/png-first-production.md",freeze:"python creative-studio/scripts/png_pipeline.py freeze MASTER.svg VAULT",proof:"inspect transparent PNG on light and dark surfaces",referenceAttachment:"host capability required; never assumed",placement:"verified PNG planar bridge or existing surface-aware mockup preflight",finish:"python creative-studio/scripts/png_finish.py ROOT PLAN.json",handoff:"PNG first; keep SVG source optional for user; complete requested publication after visual inspection",motion:"deterministic overlay or tracked composite; generated video is not exact by default"};
+ }
  if(plan.owner!=="creative-studio")return plan;
  const staticApplication=["full-brand","refresh","graphic","campaign","packaging"].includes(plan.mode);
  const posterAudit=plan.mode==="audit"&&q.posterScope===true;

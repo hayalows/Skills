@@ -1,3 +1,6 @@
+# 4.3.0-experimental.1 (branch only)
+PNG-first asset vault, verified PNG derivatives, planar PNG composition, exact source linkage, deterministic motion and proof publication. Host image generation/reference attachment remains conditional; this is not a new image model or a replacement for V4.1 application preflight. Synthetic proof scenes are not photographic generation. Main unchanged.
+
 # 4.2.0 · Kiln
 Integrates Form & Signal and Human Poster Craft as conditional composition and communication specialists, with a poster-scope audit, specialist inventory, supporting protocols and routing tests. Retains 4.1 surface-aware mockups, logo intelligence, V4 divergence and book production. No independent creative benchmark implied.
 
