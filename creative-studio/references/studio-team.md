@@ -7,12 +7,12 @@ A studio is a small team with clear roles and clean handoffs. This file maps the
 |---|---|---|---|
 | Creative director (lead) | Brief, decisions, quality bar, final say | Creative Studio, Personal Craft | Frozen brief, decision record, final book |
 | Strategist | Facts, proposition, tension, name | Lunour Brand Strategy, Lunour Naming, Visual Intelligence, Goldweight (Africa) | `brief.json`, one sentence, category map, name record |
-| Concept designer A, B, C | One world each, from one genome | Logo Design Intelligence, Taste Codex, Graphic Design Taste | Concept sheet, sketches, rejection notes |
+| Concept designer A, B, C | One world each, from one genome | Logo Design Intelligence (marks), Form & Signal (static composition), Taste Codex, Graphic Design Taste | Concept sheet, sketches, rejection notes |
 | Type and mark designer | Mark refinement, lettering, type system | Logo Design Intelligence, Custom Lettering Lab, Goldweight type | SVG masters, size proofs, type specimen |
 | Systems designer | Kit of parts, device, dial, tokens | Brand World, Identity Studio | Tokens, device rules, grids |
 | Production designer | Applications and the book | Proof Studio, Visual Production Director, Editorial Brand Book | Application files, `book.html`, rendered PDF |
 | Copywriter | Voice and all words | Human Copywriting, Brand World voice section | Copy deck for every application |
-| Critic | Crit Panel, lint, renders | Crit Panel, Taste Codex, Agent Team Architect | Findings, scores, repair list |
+| Critic | Crit Panel, lint, renders | Crit Panel, Human Poster Craft (static communication), Taste Codex, Agent Team Architect | Findings, scores, repair list |
 
 One agent can play several roles in sequence. The handoffs stay the same.
 
@@ -44,3 +44,6 @@ Every role passes a short packet forward. Nothing else travels.
 5. Book rendered, every page looked at, lint findings answered, before calling it done.
 
 Missing evidence leaves a gate open. An open gate is reported, never hidden.
+
+## Static communication handoffs
+At intake freeze the audience decision, verified promise and evidence, exact copy, action (or awareness objective), target surfaces and protected assets using Human Poster Craft. Each concept designer uses Form & Signal with their own genome and produces distinct reading paths, roughs, atlas references if used, one hero render and rationale. Critic receives neutral-labelled renders and frozen brief; use existing rubric and communication findings rather than a second aggregate score. Production recomposes each surface. Checker inspects actual exports, local contrast, phone stress view and relevant crops. Block release for missing facts or action. Preserve V4.1 mockup proofs and the two-round repair cap. One model is self-review, not independent delegation.

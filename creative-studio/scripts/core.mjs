@@ -79,7 +79,16 @@ async function runStages(request,handlers,verify){
 // Kiln (v4): every route that explores concepts starts from seeded, cliché-aware genomes.
 function planRequest(q){
  const plan=planRequestBase(q);
- if(plan.stages&&plan.stages.some(s=>s.id==="concepts"||s.id==="visual-concepts")){
+ if(plan.owner!=="creative-studio")return plan;
+ const staticApplication=["full-brand","refresh","graphic","campaign","packaging"].includes(plan.mode);
+ const posterAudit=plan.mode==="audit"&&q.posterScope===true;
+ const add=(id,...skills)=>{const stage=plan.stages.find(s=>s.id===id);if(stage)stage.skills=[...new Set([...stage.skills,...skills])];};
+ if(staticApplication){add("intake","human-poster-craft");add("art","form-and-signal");add("visual-concepts","form-and-signal");add("assurance","human-poster-craft");}
+ if(posterAudit)add("assurance","form-and-signal","human-poster-craft");
+ plan.modules=[...new Set(plan.stages.flatMap(s=>s.skills))];
+ plan.supportingSkills=(["full-brand","refresh","campaign"].includes(plan.mode)||q.substantial===true)?["personal-craft","agent-team-architect"]:[];
+ if(staticApplication||posterAudit)plan.compositionMethod={status:"planned-not-executed",mode:posterAudit?"audit":"create",atlas:"form-and-signal/assets/layout-atlas.tsv",mechanisms:"form-and-signal/references/workflow.md",critique:"human-poster-craft/references/critique.md",svgCheck:"python3 human-poster-craft/scripts/check_svg.py",rules:posterAudit?["read-only findings","no replacement artwork"]:["freeze message, evidence and action before art","compare three reading paths for substantial briefs","render at actual size and 270px feed width when relevant","recompose failed crops","preserve exact approved assets","block release if required facts or action are missing"],independence:plan.delegation==="authorized-host"?"host-delegation-required":"sequential-self-review"};
+ if(plan.stages&&plan.stages.some(s=>s.id==="concepts"||s.id==="visual-concepts"||(["graphic","campaign"].includes(plan.mode)&&s.id==="art"))){
   plan.divergence={required:true,command:"node creative-studio/scripts/diverge.mjs deal brief.json --md genomes.md --out genomes.json --ledger <workspace>/genome-ledger.jsonl",rule:"Tie every genome axis to a brief fact or reroll it; record the seed.",reference:"creative-studio/references/divergence-engine.md"};
  }
  if(plan.owner==="creative-studio"&&plan.production&&plan.production.mode!=="precision"){

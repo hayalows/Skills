@@ -42,3 +42,6 @@ Self-review is useful and is always labelled self-review. For an independent rev
 
 ## Repairs
 Repair the biggest weakness first, one change at a time, and re-render. If the weakness is the idea, replace the idea; never polish a weak idea. Preserve the version before each repair so the comparison is real.
+
+## Static communication checks
+Use Human Poster Craft for exact facts and approved marks, meaningful first read, reachable action where required, local text contrast, no clipping or missing glyphs, accessible text and surface fit. Use Form & Signal to repair the visual mechanism rather than only recolouring it. Inspect actual 270px-wide social proofs and relevant square crop; a failed crop needs distinct composition. Awareness need not have a CTA. Use existing rubric, no duplicate score or untested conversion claim. Missing required release facts block publication. The SVG checker applies only to appropriate native poster SVG; inspect raster/HTML separately.

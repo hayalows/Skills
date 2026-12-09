@@ -22,3 +22,6 @@ Local full checkout: run native tools after verifying pinned files, permissions,
 
 ## Logo specialist boundary
 Logo Design Intelligence owns logo invention, optical refinement and lettering studies; Identity Studio owns identity system construction; Goldweight and Proof Studio verify relevant production and applications. New/authorized redesign routes load the specialist; preserve-exact skips logo invention and identity. Logo audit gives findings only. Ordinary campaigns use approved assets. One canonical brand spec and protected asset hashes remain authoritative. Attach actual concept, rejection, refinement, vector, and raster evidence to stage receipts; no technical pass implies aesthetic approval.
+
+## Static specialist boundary
+Human Poster Craft owns message/evidence/action at intake and communication critique at assurance; Form & Signal owns original composition at art and visual-concepts. Graphic Design Taste retains art direction; Proof Studio retains render proof; Crit Panel retains the decision rubric. For explicit poster-scope audit load both at assurance only. Do not repeat workflows or replace approved assets. Freeze copy before drawing without altering native stage IDs. Retain Application Mockup Preflight.

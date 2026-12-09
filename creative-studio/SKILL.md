@@ -1,8 +1,8 @@
 ---
 name: creative-studio
-description: "Kiln (Creative Studio 4): one entry point for studio-grade brand identity, naming, logos, graphic design, campaigns, posters, packaging, illustration, motion and brand audits. Works like a senior studio: one sourced idea, three genuinely different worlds from a seeded Divergence Engine so no two clients get the same brand, a taste codex, licensed type with African-language glyph checks, real vector wordmarks, a kit of parts and a rendered, checked PDF brand book. Coordinates Lunour, Logo Design Intelligence, Identity Studio, Goldweight, Graphic Design Taste, Proof Studio and Visual Intelligence. Use for 'use Creative Studio' or 'use Kiln'. Not for product UI or website code."
+description: "Kiln (Creative Studio 4): one entry point for studio-grade brand identity, naming, logos, graphic design, campaigns, posters, packaging, illustration, motion and brand audits. Works like a senior studio: one sourced idea, three genuinely different worlds from a seeded Divergence Engine so no two clients get the same brand, a taste codex, licensed type with African-language glyph checks, real vector wordmarks, a kit of parts and a rendered, checked PDF brand book. Coordinates Lunour, Logo Design Intelligence, Identity Studio, Goldweight, Graphic Design Taste, Form & Signal, Human Poster Craft, Proof Studio and Visual Intelligence. Use for 'use Creative Studio' or 'use Kiln'. Not for product UI or website code."
 metadata:
-  version: "4.1.0"
+  version: "4.2.0"
   codename: "Kiln"
   author: "Hayalows; versions 1 to 3.1 with OpenAI Codex; version 4 (Kiln) by Claude"
 routing:
@@ -10,7 +10,7 @@ routing:
   default_role: lead
   category: graphic-design
   exclusive_role: creative-domain-lead
-  complements: [agent-team-architect, personal-craft, human-copywriting, church-visual-identity]
+  complements: [agent-team-architect, personal-craft, human-copywriting, church-visual-identity, form-and-signal, human-poster-craft]
 ---
 
 # Kiln · Creative Studio 4
@@ -44,13 +44,16 @@ Act as the creative director of a small, senior brand studio. The goal is work a
 
 Church communications follow [Church Visual Identity](../church-visual-identity/SKILL.md) first. Product UI and website code go to [Product Design OS](../product-design-os/SKILL.md) after the brand exists. For logo routes set `mode`, `existingBrand` and `redesignAuthorized` truthfully in the structured intent; `node creative-studio/scripts/studio.mjs plan request.json` returns the stage plan.
 
+## Specialist selection
+Read [Specialist Routes](references/specialist-routes.md) and load the exact skills in the executable stage plan and its supportingSkills. For full brands, refreshes, posters, campaigns and static packaging, apply [Form & Signal](../form-and-signal/SKILL.md) to composition and [Human Poster Craft](../human-poster-craft/SKILL.md) to the message, proof, action and critique. Freeze the communication brief before art; consult the atlas as a sketching aid, not a fixed template. For audit set posterScope: true to review static artwork. Standalone logo work does not load the poster specialists. Preserve approved assets and use actual independent agents only when authorized and supported.
+
 ## The seven movements
 Read [Studio Method](references/studio-method.md) for the full playbook. In short:
 
 1. **Listen.** Freeze a one-page brief with facts labelled stated, sourced or assumed (`examples/brief-food-hotel.json`). Map the category: screenshot or read competitors' colours, type, names and symbols.
 2. **Find the truth.** One sentence the brand can say that competitors cannot, from facts only. Write the tension it must hold. Name it now if it needs a name ([Lunour Naming](../lunour-naming/SKILL.md)).
-3. **Diverge.** `node creative-studio/scripts/diverge.mjs deal brief.json --md genomes.md --out genomes.json --ledger <workspace>/genome-ledger.jsonl`. Tie every axis of each genome to a fact or reroll it. Sketch three worlds: marks, a type set in the real name, a palette in real proportion, one hero application. [Divergence Engine](references/divergence-engine.md).
-4. **Decide.** Run the [Crit Panel](references/crit-panel.md) on all three. Choose one for stated reasons; keep what survives from the others. Ask the user to choose when they are present and the choice is costly.
+3. **Diverge.** `node creative-studio/scripts/diverge.mjs deal brief.json --md genomes.md --out genomes.json --ledger <workspace>/genome-ledger.jsonl`. Tie every axis of each genome to a fact or reroll it. For static applications compare materially different reading paths using Form & Signal. Sketch three worlds: marks, a type set in the real name, a palette in real proportion, one hero application. [Divergence Engine](references/divergence-engine.md).
+4. **Decide.** Run the [Crit Panel](references/crit-panel.md) on all three. For static communication use Human Poster Craft’s brief, reading-order, visual-argument, type and surface/action checks on rendered work. Choose one for stated reasons; keep what survives from the others. Ask the user to choose when they are present and the choice is costly.
 5. **Build the system.** Mark refined with [Logo Design Intelligence](../logo-design-intelligence/SKILL.md) (drawn, never just typed and kerned), type that carries the brief's languages and currency, colour roles, the signature device, image rules, voice and the intensity dial. [Brand World](references/brand-world.md), [Taste Codex](references/taste-codex.md), [Type Library](references/type-library.md).
 6. **Prove it in the world.** Apply Application Mockup Preflight before accepting any photographic branded mockup. At least eight touchpoints from the business itself, one quiet, one loud, one cheap, with real copy. Draw local objects from reference, not from memory. One launch idea in three executions.
 7. **Tell the story.** Author the book in HTML and CSS with real fonts and vector art, build and check it, look at every page, lint it against the brief (`--brief`), crit it, package the files ([Editorial Brand Book](references/editorial-brand-book.md)).

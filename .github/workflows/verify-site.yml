@@ -10,6 +10,8 @@ on:
       - "master-craft/**"
       - "creative-studio/**"
       - "logo-design-intelligence/**"
+      - "form-and-signal/**"
+      - "human-poster-craft/**"
       - "agent-team-architect/**"
       - "identity-studio/**"
       - "model-assurance/**"
@@ -25,6 +27,8 @@ on:
       - "master-craft/**"
       - "creative-studio/**"
       - "logo-design-intelligence/**"
+      - "form-and-signal/**"
+      - "human-poster-craft/**"
       - "agent-team-architect/**"
       - "identity-studio/**"
       - "model-assurance/**"
@@ -64,6 +68,8 @@ jobs:
           test -f dist/skills/identity-studio.json
           test -f dist/skills/creative-studio.json
           test -f dist/skills/logo-design-intelligence.json
+          test -f dist/skills/form-and-signal.json
+          test -f dist/skills/human-poster-craft.json
           node -e "const fs=require('fs'),s=require('./dist/skill-index.json'),m=fs.readFileSync('site/build.mjs','utf8').split('const catalog = {')[1].split('\\n};')[0],expected=[...m.matchAll(/^\\s*\"([^\"]+)\":\\s*\\{/gm)].map(x=>x[1]); if(s.length!==expected.length || new Set(s.map(x=>x.slug)).size!==s.length || expected.some(k=>!s.some(x=>x.slug===k))) process.exit(1);"
       - name: Test Identity Studio toolkit
         run: |
@@ -74,7 +80,11 @@ jobs:
           node creative-studio/tests/e2e.mjs
           node creative-studio/tests/v11-e2e.mjs
           node creative-studio/tests/v12-e2e.mjs
-          node --test creative-studio/tests/dna.test.mjs creative-studio/tests/scene.test.mjs creative-studio/tests/v3.test.mjs creative-studio/tests/shot.test.mjs creative-studio/tests/logo-routing.test.mjs
+          node --test creative-studio/tests/dna.test.mjs creative-studio/tests/scene.test.mjs creative-studio/tests/v3.test.mjs creative-studio/tests/shot.test.mjs creative-studio/tests/logo-routing.test.mjs creative-studio/tests/v4.test.mjs creative-studio/tests/composition-routing.test.mjs
+      - name: Verify composition specialist tools
+        run: |
+          python3 human-poster-craft/tests/test_check_svg.py
+          python3 creative-studio/tests/composition_tools_test.py
       - name: Set up native creative fixture dependencies
         run: python3 -m pip install fonttools brotli pillow numpy playwright opencv-python-headless cairosvg pymupdf
       - name: Test logo vector preflight fixtures
@@ -109,6 +119,7 @@ jobs:
           node master-craft/tests/execution.e2e.mjs
           node master-craft/tests/bundle.e2e.mjs
           node master-craft/tests/logo-specialist.e2e.mjs
+          node master-craft/tests/composition-specialists.e2e.mjs
       - name: Validate Product Design OS checks and starter tokens
         run: node product-design-os/tests/ui-lint.e2e.mjs
       - name: Check deployment audit CLI syntax

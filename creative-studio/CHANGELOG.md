@@ -1,3 +1,6 @@
+# 4.2.0 · Kiln
+Integrates Form & Signal and Human Poster Craft as conditional composition and communication specialists, with a poster-scope audit, specialist inventory, supporting protocols and routing tests. Retains 4.1 surface-aware mockups, logo intelligence, V4 divergence and book production. No independent creative benchmark implied.
+
 # 4.1.0 · Kiln
 Application Mockup Preflight: reference export from locked master, clean scene contract, manually mapped planar perspective, safe-zone and forbidden-mask rejection, bounded paper/paint lighting, separable artwork layer and hash-bound visual review. Newly selected logos protected after selection. Existing flat artwork and V4 creative methodology retained. Complex surfaces require a dedicated external workflow or a new blank scene. No claims of automatic surface detection or exact generative embedding.
 
