@@ -1,0 +1,34 @@
+{
+  "scene": "blank-bag.png",
+  "surface": "planar",
+  "quad": [
+    [
+      120,
+      100
+    ],
+    [
+      700,
+      135
+    ],
+    [
+      660,
+      700
+    ],
+    [
+      150,
+      660
+    ]
+  ],
+  "surfaceAspect": 1,
+  "zone": [
+    0.2,
+    0.2,
+    0.6,
+    0.5
+  ],
+  "material": "kraft",
+  "materialStrength": 0.35,
+  "surfaceInspected": true,
+  "clearSurfaceConfirmed": true,
+  "surfaceObservation": "EXAMPLE ONLY: broad matte panel with no seam through the selected region. Replace after inspecting the real scene."
+}
