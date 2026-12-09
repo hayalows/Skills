@@ -30,6 +30,11 @@ function validateBrand(b){
  if(!Array.isArray(b.concepts)||!b.concepts.length||!b.concepts.some(c=>c.id===b.selected))throw Error("Missing selected concept");
  if(!Array.isArray(b.competitors)||b.competitors.some(c=>!c.source||!c.role||!c.date||!["observed","published","synthetic"].includes(c.status)))throw Error("Missing colour provenance");
  b.competitors.forEach(c=>rgb(c.hex));
+ if(new Set(b.facts.map(f=>f.id)).size!==b.facts.length)throw Error("Duplicate fact ID");
+ if(new Set(b.concepts.map(c=>c.id)).size!==b.concepts.length||b.concepts.some(c=>!validId(c.id)))throw Error("Duplicate or invalid concept ID");
+ if(!b.pairings.some(p=>p.fg===b.roles.onAccent&&p.bg===b.roles.accent&&p.kind==="normal"))throw Error("Declare normal text on accent role");
+ if(b.status==="approved"||(b.protectedAssets||[]).length)throw Error("Approved or protected asset build requires verified baseline adapter; use audit or a new proposal instead");
+ if(b.craft){if(!Array.isArray(b.craft.wordmark?.glyphs)||!b.craft.wordmark.glyphs.length||b.craft.wordmark.glyphs.some(g=>!Number.isFinite(g.advance)||g.advance<=0||g.advance>150||typeof g.d!=="string"||g.d.length>4000||!/^M[0-9eE+.,\sMLHVCSQTAZmlhvcsqtaz-]+$/.test(g.d)))throw Error("Invalid authored glyph geometry");if(b.craft.carton&&["width","height","depth","glue","bleed"].some(k=>!Number.isFinite(b.craft.carton[k])||b.craft.carton[k]<=0||b.craft.carton[k]>1000))throw Error("Invalid conceptual carton dimensions");}
  return b;
 }
 
@@ -40,16 +45,17 @@ function adapters(b){validateBrand(b);const p=b.palette,r=b.roles,verified=b.com
  const goldweight={name:b.name,status:b.status,date:b.date||"not recorded",markets:b.markets||[],sentence:b.idea,facts:b.facts.map(f=>({fact:f.fact,source:f.source})),directions:b.directions||[],direction_reason:b.directionReason||"",symbol:b.symbol||{},logos:b.logos||{},ink:p[r.ink],paper:p[r.paper],accent:p[r.accent],colours:b.colours||[],colour_reason:b.colourReason||"",type:b.type||{},type_reason:b.typeReason||"",voice:b.voice||{},world:b.world||{},applications:b.goldweightApplications||[],cultural:b.cultural||{motifs_used:[]},market:{competitors:verified.map(c=>({name:c.source,hex:[c.hex]}))},tests:{blind:{status:"not-run"},...(b.goldweightTests||{})}};
  const proof=(b.applications||[]).filter(a=>a.layout&&a.format&&a.content).map(a=>({layout:a.layout,format:a.format,palette:{ground:p[r.paper],ink:p[r.ink],accent:p[r.accent],muted:p[r.ink]},type:a.proofType||"editorial",content:a.content,goal:a.goal||"inform"}));
  const tokens=Object.fromEntries(Object.entries(p).map(([k,v])=>[k,{$type:"color",$value:{colorSpace:"srgb",components:rgb(v),alpha:1,hex:v}}]));
- return {identity,goldweight,proof,tokens:{color:tokens},compatibility:{goldweightAccent:contrast(p[r.ink],p[r.accent])>=4.5,proofFontPresetNeedsInspection:true}};
+ return {identity,goldweight,proof,tokens:{color:tokens,semantic:Object.fromEntries(Object.entries(r).map(([k,v])=>[k,{$type:"color",$value:"{color."+v+"}"}]))},compatibility:{goldweightAccent:r.onAccent===r.ink&&contrast(p[r.ink],p[r.accent])>=4.5,proofFontPresetNeedsInspection:true}};
 }
 
-async function runStages(request,handlers){
+async function runStages(request,handlers,verify){
  const plan=planRequest(request),results=[];if(plan.status==="routed-out")return {plan,results,status:"routed-out"};
  for(const stage of plan.stages){
   const h=handlers[stage.id];if(typeof h!=="function")return {plan,results,status:"blocked",blocker:"missing handler: "+stage.id};
   try{const result=await h({stage,request:JSON.parse(JSON.stringify(request)),previous:JSON.parse(JSON.stringify(results))});
    if(!result||result.status!=="done"||!Array.isArray(result.evidence)||!result.evidence.length)return {plan,results,status:"blocked",blocker:"missing stage evidence: "+stage.id};
-   results.push({stage:stage.id,...result});
+   if(typeof verify!=="function"||!(await verify({stage,result,request})))return {plan,results,status:"blocked",blocker:"unverified stage receipt: "+stage.id};
+   results.push({...result,stage:stage.id});
   }catch(e){return {plan,results,status:"blocked",blocker:stage.id+": "+e.message}}
  }
  return {plan,results,status:"stages-complete-review-required"};

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "name": "Relay",
   "status": "fictional",
-  "idea": "A mobile bicycle repair service brings a workshop to riders.",
+  "idea": "A bicycle mechanic comes to the rider, getting the journey moving again.",
   "date": "2026-12-09",
   "markets": [
     "ghana"
@@ -53,12 +53,12 @@
   "concepts": [
     {
       "id": "relay",
-      "mechanism": "repair station",
-      "rationale": "A moving workshop",
+      "mechanism": "splice",
+      "rationale": "The missing segment reconnects the road.",
       "shapes": [
         {
           "type": "path",
-          "d": "M8 16H61Q90 16 90 45Q90 65 72 72L92 88H65L38 64H27V88H8Z M27 34V47H62Q72 47 72 40Q72 34 62 34Z"
+          "d": "M8 14H67L51 30H8Z M8 70H49L33 86H8Z M49 70H92V86H33Z M49 30H92V14H65Z M70 31L83 44L42 85L29 72Z M17 51L58 10L71 23L30 64Z"
         }
       ]
     },
@@ -82,6 +82,138 @@
           "w": 36,
           "h": 58,
           "rx": 13
+        }
+      ]
+    },
+    {
+      "id": "splice-2",
+      "mechanism": "offset lanes",
+      "rationale": "Exploratory offset lanes candidate; not approved.",
+      "shapes": [
+        {
+          "type": "path",
+          "d": "M8 18H62L48 32H8Z M38 68H92V82H24Z M64 20L81 37L36 82L19 65Z"
+        }
+      ]
+    },
+    {
+      "id": "switchback",
+      "mechanism": "route turn",
+      "rationale": "Exploratory route turn candidate; not approved.",
+      "shapes": [
+        {
+          "type": "path",
+          "d": "M10 10H66Q90 10 90 34Q90 58 66 58H39V72H90V90H20V40H65Q72 40 72 34Q72 28 65 28H10Z"
+        }
+      ]
+    },
+    {
+      "id": "tool",
+      "mechanism": "open tool",
+      "rationale": "Exploratory open tool candidate; not approved.",
+      "shapes": [
+        {
+          "type": "path",
+          "d": "M10 10H33L43 26L31 39L59 67L72 54L90 66V90H67L57 79L15 37L10 30Z"
+        }
+      ]
+    },
+    {
+      "id": "chain-open",
+      "mechanism": "link gap",
+      "rationale": "Exploratory link gap candidate; not approved.",
+      "shapes": [
+        {
+          "type": "path",
+          "d": "M10 35Q10 12 33 12H47V28H33Q26 28 26 35V65Q26 72 33 72H47V88H33Q10 88 10 65Z M53 12H67Q90 12 90 35V65Q90 88 67 88H53V72H67Q74 72 74 65V35Q74 28 67 28H53Z M33 42H67V58H33Z"
+        }
+      ]
+    },
+    {
+      "id": "marker",
+      "mechanism": "service point",
+      "rationale": "Exploratory service point candidate; not approved.",
+      "shapes": [
+        {
+          "type": "path",
+          "d": "M50 8Q86 8 86 40Q86 64 50 92Q14 64 14 40Q14 8 50 8Z M50 25A15 15 0 1 0 50 55A15 15 0 1 0 50 25Z"
+        }
+      ]
+    },
+    {
+      "id": "rivet",
+      "mechanism": "repair joint",
+      "rationale": "Exploratory repair joint candidate; not approved.",
+      "shapes": [
+        {
+          "type": "path",
+          "d": "M12 12H88V88H12Z M26 26V74H74V26Z M42 42H58V58H42Z"
+        }
+      ]
+    },
+    {
+      "id": "tread",
+      "mechanism": "tyre tread",
+      "rationale": "Exploratory tyre tread candidate; not approved.",
+      "shapes": [
+        {
+          "type": "path",
+          "d": "M12 10H34L61 50L34 90H12L39 50Z M45 10H67L94 50L67 90H45L72 50Z"
+        }
+      ]
+    },
+    {
+      "id": "workbench",
+      "mechanism": "portable bench",
+      "rationale": "Exploratory portable bench candidate; not approved.",
+      "shapes": [
+        {
+          "type": "path",
+          "d": "M10 12H90V26H10Z M16 30H30V90H16Z M70 30H84V90H70Z M30 52H70V65H30Z"
+        }
+      ]
+    },
+    {
+      "id": "patch",
+      "mechanism": "tyre patch",
+      "rationale": "Exploratory tyre patch candidate; not approved.",
+      "shapes": [
+        {
+          "type": "path",
+          "d": "M50 8L92 50L50 92L8 50Z M50 26L26 50L50 74L74 50Z"
+        }
+      ]
+    },
+    {
+      "id": "route",
+      "mechanism": "open path",
+      "rationale": "Exploratory open path candidate; not approved.",
+      "shapes": [
+        {
+          "type": "path",
+          "d": "M10 10H90V26H26V74H90V90H10Z M38 40H90V56H38Z"
+        }
+      ]
+    },
+    {
+      "id": "crossing",
+      "mechanism": "junction",
+      "rationale": "Exploratory junction candidate; not approved.",
+      "shapes": [
+        {
+          "type": "path",
+          "d": "M10 10H27L90 73V90H73L10 27Z M73 10H90V27L27 90H10V73Z"
+        }
+      ]
+    },
+    {
+      "id": "wordmark-r",
+      "mechanism": "letter study",
+      "rationale": "Exploratory letter study candidate; not approved.",
+      "shapes": [
+        {
+          "type": "path",
+          "d": "M8 12H55Q90 12 90 43Q90 64 69 71L90 88H63L34 66H27V88H8Z M27 30V48H55Q70 48 70 39Q70 30 55 30Z"
         }
       ]
     }
@@ -108,5 +240,154 @@
       },
       "goal": "action"
     }
-  ]
+  ],
+  "tagline": "Back on the road.",
+  "directions": [
+    {
+      "name": "Road splice",
+      "idea": "Two separated lanes join through an offset repair stroke.",
+      "chosen": true
+    },
+    {
+      "name": "Tool roll",
+      "idea": "A compact toolkit unfolds into a mobile workshop.",
+      "chosen": false
+    },
+    {
+      "name": "Route trace",
+      "idea": "A road line becomes a wordmark gesture.",
+      "chosen": false
+    }
+  ],
+  "directionReason": "Road splice makes the act of repair visual without relying on a spanner or wheel cliché.",
+  "craft": {
+    "wordmark": {
+      "height": 100,
+      "glyphs": [
+        {
+          "letter": "R",
+          "advance": 77,
+          "d": "M4 8H42C62 8 73 20 73 38C73 53 65 64 52 67L77 92H52L28 69H23V92H4Z M23 25V51H41C49 51 54 46 54 38C54 30 49 25 41 25Z"
+        },
+        {
+          "letter": "E",
+          "advance": 65,
+          "d": "M4 8H63V25H23V41H56V58H23V75H63V92H4Z"
+        },
+        {
+          "letter": "L",
+          "advance": 61,
+          "d": "M4 8H23V75H60V92H4Z"
+        },
+        {
+          "letter": "A",
+          "advance": 78,
+          "d": "M30 8H49L79 92H59L53 73H25L18 92H0Z M30 57H48L39 30Z"
+        },
+        {
+          "letter": "Y",
+          "advance": 74,
+          "d": "M0 8H22L37 41L52 8H74L47 61V92H27V61Z"
+        }
+      ]
+    },
+    "illustration": {
+      "layers": [
+        {
+          "id": "road",
+          "role": "ground",
+          "shapes": [
+            {
+              "type": "path",
+              "d": "M0 83H100V90H0Z"
+            }
+          ]
+        },
+        {
+          "id": "wheel-left",
+          "role": "ink",
+          "shapes": [
+            {
+              "type": "path",
+              "d": "M8 66A19 19 0 1 1 46 66A19 19 0 1 1 8 66Z M13 66A14 14 0 1 0 41 66A14 14 0 1 0 13 66Z"
+            }
+          ]
+        },
+        {
+          "id": "wheel-right",
+          "role": "ink",
+          "shapes": [
+            {
+              "type": "path",
+              "d": "M54 66A19 19 0 1 1 92 66A19 19 0 1 1 54 66Z M59 66A14 14 0 1 0 87 66A14 14 0 1 0 59 66Z"
+            }
+          ]
+        },
+        {
+          "id": "frame",
+          "role": "accent",
+          "shapes": [
+            {
+              "type": "path",
+              "d": "M24 68L43 35H62L76 65L70 68L59 43L48 69Z M33 62H44L55 43H46Z"
+            }
+          ]
+        },
+        {
+          "id": "rider-detail",
+          "role": "ink",
+          "shapes": [
+            {
+              "type": "rect",
+              "x": 34,
+              "y": 30,
+              "w": 19,
+              "h": 5,
+              "rx": 2
+            },
+            {
+              "type": "path",
+              "d": "M66 33L75 29L82 32L80 37L75 35L70 37Z"
+            }
+          ]
+        }
+      ]
+    },
+    "carton": {
+      "width": 110,
+      "height": 70,
+      "depth": 35,
+      "glue": 12,
+      "bleed": 3
+    },
+    "motion": {
+      "seconds": 5,
+      "frames": [
+        {
+          "at": 0,
+          "action": "Two separated strips at rest."
+        },
+        {
+          "at": 1,
+          "action": "The repair stroke closes the gap."
+        },
+        {
+          "at": 3,
+          "action": "The wordmark resolves."
+        },
+        {
+          "at": 5,
+          "action": "Static logo and booking action."
+        }
+      ],
+      "reducedMotion": "Show the final static frame.",
+      "audio": "None."
+    },
+    "artDirection": {
+      "signature": "A diagonal splice joins interrupted horizontal lanes.",
+      "headline": "BACK ON THE ROAD.",
+      "action": "Book a repair [CONTACT]",
+      "notes": "Fictional concept. No invented prices or performance claims."
+    }
+  }
 }

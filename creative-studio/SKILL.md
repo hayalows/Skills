@@ -2,7 +2,7 @@
 name: creative-studio
 description: "One entry point for professional brand identity, naming, graphic design, art direction, campaigns, posters, packaging, illustration, motion and brand audits. Uses a shared brand specification, specialist stage contracts, native design tools and evidence-led review. Coordinates Lunour, Identity Studio, Goldweight, Graphic Design Taste, Proof Studio and Visual Intelligence. Not a product UI or website implementation skill."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   author: Hayalows / OpenAI
 routing:
   roles: [lead, specialist]
@@ -27,7 +27,7 @@ Read [workflow](references/workflow.md), [craft lab](references/craft-lab.md) an
 - illustration / mascot / packaging / motion: only relevant capability with a real brief; use the brand specification and production rules.
 - audit: inspect only. Church communications use Church Visual Identity's authority and asset rules before production. Product UI and frontend implementation go to their separate owners.
 
-Use the executable entrypoint `node creative-studio/scripts/studio.mjs plan request.json` and `prepare brand.json output-dir` for validated, shared adapter files. The runtime does not itself invent art or run a language model. Actual tool use must be reported by stage; a planned stage is not an executed stage.
+Use the executable entrypoint `node creative-studio/scripts/studio.mjs plan request.json` and `prepare brand.json output-dir` for validated, shared adapter files. Use `build brand.json new-output-dir` with authored craft data to execute the native Identity Studio lab, create outline wordmark, layered illustration, conceptual packaging, ad, board, HTML guidelines and motion storyboard, and run the actual Agent Team Architect evidence gate. It refuses protected/approved asset builds without a verified baseline adapter. The runtime does not itself invent art or run a language model. Actual tool use must be reported by stage; a planned stage is not an executed stage.
 
 ## Creative process
 One sourced proposition. Give naming and strategy one common evidence ledger. Inspect original visuals, annotate a mechanism and what not to borrow. For ambitious identities explore 12–20 materially different silhouettes, wordmark-only and subject-specific alternatives. Develop three distinct visual grammars; not three palettes. Choose on strategic fit, craft, original form and applications. Follow the user's direction-selection checkpoint. Develop custom lettering with actual paths and optical proof; use fontTools only for licensed font work. Build original illustrations in reusable layers; image models may create original photography or illustration when appropriate, not pretend vector or actual client evidence. Design a signature compositional operation, not an arbitrary effect. Use Graphic Design Taste to art-direct, Proof Studio to render/lint, Identity Studio to construct, Goldweight for language, local production and colour diagnostics. Use the craft references for ads, typography, pictorial design, print, packaging, motion, illustration and photography.
