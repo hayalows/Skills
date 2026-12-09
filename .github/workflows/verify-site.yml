@@ -53,7 +53,12 @@ jobs:
           test -f dist/bundles/master-craft.md
           test -f dist/bundles/product-design-os.md
           test -f dist/bundles/product-design-os-full.md
-          node -e "const s=require('./dist/skill-index.json'); if(s.length !== 18) process.exit(1);"
+          test -f dist/skills/identity-studio.json
+          node -e "const s=require('./dist/skill-index.json'); if(s.length !== 22 || new Set(s.map(x=>x.slug)).size !== s.length || !s.some(x=>x.slug==='identity-studio')) process.exit(1);"
+      - name: Test Identity Studio toolkit
+        run: |
+          node --test identity-studio/tests/engine.test.mjs
+          node identity-studio/scripts/studio.mjs build identity-studio/examples/memento.json /tmp/identity-studio-smoke
       - name: Validate Master Craft files and skill routing index
         run: |
           node --check master-craft/scripts/inventory.mjs

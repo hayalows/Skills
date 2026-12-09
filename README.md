@@ -19,6 +19,7 @@ Run `npm test` for every check and `npm run build` for the public directory and 
 - [Graphic Design Taste](graphic-design-taste/SKILL.md) · Design and critique social media graphics, posters, flyers and brand identity visuals using evidence-backed composition, typography, color and visual perception.
 
 - [Proof Studio](proof-studio/SKILL.md) · Made by Claude. Render posters, flyers and social graphics from a short brief, then measure attention, lint against graded evidence and write the rationale. Twelve layouts drawn from measured classics.
+- [Identity Studio](identity-studio/SKILL.md) · Research, construct and test original brand identities with an SVG concept lab, colour audit and blind-review protocol. Alpha release.
 - [Church Visual Identity](church-visual-identity/SKILL.md) · Independent design skill for Christ-centered ward and stake communications, seasonal campaigns, asset provenance and design review.
 
 - [Agent Team Architect](agent-team-architect/SKILL.md) · Design, run and verify agent workflows with bounded repair and human approval.
