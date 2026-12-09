@@ -19,6 +19,7 @@ const catalog = {
   "design-taste-frontend": { category: "Design & Frontend", featured: true, label: "Design Taste: Frontend" },
   "frontend-design": { category: "Design & Frontend", label: "Frontend Design" },
   "creative-studio": { category: "Brand", featured: true, label: "Creative Studio" },
+  "logo-design-intelligence": { category: "Brand", label: "Logo Design Intelligence" },
   "identity-studio": { category: "Brand", featured: true, label: "Identity Studio" },
   "proof-studio": { category: "Design & Frontend", featured: true, label: "Proof Studio" },
   "papa-kojo-writing-style": { category: "Writing", featured: true, label: "Papa Kojo Writing Style" },

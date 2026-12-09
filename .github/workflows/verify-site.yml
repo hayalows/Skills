@@ -9,6 +9,7 @@ on:
       - "vercel-deployment-steward/**"
       - "master-craft/**"
       - "creative-studio/**"
+      - "logo-design-intelligence/**"
       - "agent-team-architect/**"
       - "identity-studio/**"
       - "model-assurance/**"
@@ -23,6 +24,7 @@ on:
     paths:
       - "master-craft/**"
       - "creative-studio/**"
+      - "logo-design-intelligence/**"
       - "agent-team-architect/**"
       - "identity-studio/**"
       - "model-assurance/**"
@@ -61,6 +63,7 @@ jobs:
           test -f dist/bundles/product-design-os-full.md
           test -f dist/skills/identity-studio.json
           test -f dist/skills/creative-studio.json
+          test -f dist/skills/logo-design-intelligence.json
           node -e "const fs=require('fs'),s=require('./dist/skill-index.json'),m=fs.readFileSync('site/build.mjs','utf8').split('const catalog = {')[1].split('\\n};')[0],expected=[...m.matchAll(/^\\s*\"([^\"]+)\":\\s*\\{/gm)].map(x=>x[1]); if(s.length!==expected.length || new Set(s.map(x=>x.slug)).size!==s.length || expected.some(k=>!s.some(x=>x.slug===k))) process.exit(1);"
       - name: Test Identity Studio toolkit
         run: |
@@ -71,9 +74,11 @@ jobs:
           node creative-studio/tests/e2e.mjs
           node creative-studio/tests/v11-e2e.mjs
           node creative-studio/tests/v12-e2e.mjs
-          node --test creative-studio/tests/dna.test.mjs creative-studio/tests/scene.test.mjs creative-studio/tests/v3.test.mjs creative-studio/tests/shot.test.mjs
+          node --test creative-studio/tests/dna.test.mjs creative-studio/tests/scene.test.mjs creative-studio/tests/v3.test.mjs creative-studio/tests/shot.test.mjs creative-studio/tests/logo-routing.test.mjs
       - name: Set up native creative fixture dependencies
         run: python3 -m pip install fonttools brotli pillow numpy playwright opencv-python-headless cairosvg pymupdf
+      - name: Test logo vector preflight fixtures
+        run: python3 logo-design-intelligence/tests/preflight_test.py
       - name: Execute native creative fixture
         run: node creative-studio/scripts/native-smoke.mjs /tmp/creative-native-relay
       - name: Test actual differential render visibility
@@ -102,6 +107,7 @@ jobs:
           node master-craft/tests/plan.e2e.mjs
           node master-craft/tests/execution.e2e.mjs
           node master-craft/tests/bundle.e2e.mjs
+          node master-craft/tests/logo-specialist.e2e.mjs
       - name: Validate Product Design OS checks and starter tokens
         run: node product-design-os/tests/ui-lint.e2e.mjs
       - name: Check deployment audit CLI syntax

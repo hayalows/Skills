@@ -1,0 +1,10 @@
+import assert from "node:assert/strict";
+import {execFileSync} from "node:child_process";
+import {fileURLToPath} from "node:url";
+import {plan} from "../scripts/plan.mjs";
+const inv=JSON.parse(execFileSync(process.execPath,[fileURLToPath(new URL("../scripts/inventory.mjs",import.meta.url)),"--local","--json"],{encoding:"utf8"}));
+const path="logo-design-intelligence/SKILL.md",skill=inv.skills.find(s=>s.path===path);
+assert.ok(skill?.description);assert.equal(skill.routing.default_role,"specialist");
+const intent={mode:"create",host:"none",substantial:true,productDesign:false,measureProduct:false,validateModel:false,hostedBuild:false,releaseAuthorized:false,freshnessRequired:false,releaseToolAvailable:false,creativeStudio:true,specialists:[path]};
+const p=plan(intent,inv);assert.deepEqual(p.blockers,[]);assert.ok(p.skills.includes(path));assert.ok(p.skills.includes("creative-studio/SKILL.md"));assert.equal(p.specialistRoles[path],"specialist");
+console.log("Logo specialist live inventory and Master Craft route passed");

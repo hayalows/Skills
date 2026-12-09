@@ -1,0 +1,18 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {planRequest} from "../scripts/core.mjs";
+const L="logo-design-intelligence",has=p=>p.modules.includes(L),ids=p=>p.stages.map(s=>s.id);
+test("new logo precision and no book",()=>{const p=planRequest({mode:"logo"});assert.ok(has(p));assert.equal(p.production.mode,"precision");assert.equal(p.production.publication,null);assert.ok(ids(p).includes("identity"));assert.ok(p.production.requiredOutputs.includes("logo-proofs"));});
+test("logo PDF override",()=>assert.equal(planRequest({mode:"logo",pdfRequested:true}).production.publication.format,"pdf"));
+test("new full identity remains combined and PDF",()=>{const p=planRequest({mode:"full-brand",needsName:true,imageGenerationAvailable:true});assert.ok(has(p));assert.equal(p.production.mode,"combined");assert.equal(p.production.imageStatus,"available");assert.deepEqual(p.production.publication.pages,[25,40]);assert.ok(ids(p).includes("name"));});
+test("authorized refresh",()=>{const p=planRequest({mode:"refresh",redesignAuthorized:true});assert.ok(has(p));assert.ok(ids(p).includes("identity"));});
+test("preserve existing full and refresh",()=>{for(const q of [{mode:"full-brand",existingBrand:true,needsName:true},{mode:"refresh"}]){const p=planRequest(q);assert.ok(!has(p));assert.equal(p.production.identityPolicy,"preserve-exact");assert.ok(ids(p).includes("assets"));assert.ok(ids(p).includes("visual-concepts"));assert.ok(!ids(p).some(x=>["identity","concepts","name"].includes(x)));}});
+test("authorized refinement diagnoses before drawing",()=>{const p=planRequest({mode:"logo-refine",redesignAuthorized:true});assert.ok(has(p));assert.equal(p.readOnly,false);assert.ok(ids(p).indexOf("logoAudit")<ids(p).indexOf("concepts"));assert.ok(ids(p).includes("assets"));});
+test("unauthorized existing logo findings only",()=>{for(const q of [{mode:"logo",existingBrand:true},{mode:"logo-refine"}]){const p=planRequest({...q,pdfRequested:true,productionMode:"combined"});assert.ok(has(p));assert.equal(p.readOnly,true);assert.deepEqual(ids(p),["intake","assets","logoAudit","handoff"]);assert.deepEqual(p.production.requiredOutputs,["read-only-logo-findings"]);assert.equal(p.production.imageStatus,"not-requested");assert.equal(p.production.publication,null);}});
+test("logo audit read-only",()=>{const p=planRequest({mode:"logo-audit"});assert.ok(has(p));assert.equal(p.readOnly,true);assert.equal(p.production,null);assert.ok(!ids(p).some(x=>["concepts","identity","production"].includes(x)));});
+test("ordinary work avoids logo invention",()=>{for(const mode of ["graphic","campaign","motion","packaging","illustration","mascot","naming","strategy","audit"]){const p=planRequest({mode,existingBrand:true});assert.ok(!has(p));assert.ok(!ids(p).includes("identity"));}});
+test("explicit logo audit scope",()=>{const p=planRequest({mode:"audit",logoScope:true});assert.ok(has(p));assert.equal(p.readOnly,true);assert.ok(!ids(p).includes("identity"));});
+test("church rules retained",()=>assert.ok(planRequest({mode:"logo",church:true}).stages[0].skills.includes("church-visual-identity")));
+test("product UI routed out",()=>assert.equal(planRequest({mode:"product-ui"}).owner,"product-design-os"));
+test("image capability honesty",()=>{const p=planRequest({mode:"full-brand",imageGenerationAvailable:false});assert.equal(p.production.imageStatus,"unavailable");assert.ok(p.production.imageFallback);});
+test("authorized existing logo discovers baseline",()=>{const p=planRequest({mode:"logo",existingBrand:true,redesignAuthorized:true});assert.ok(ids(p).includes("assets"));assert.equal(p.readOnly,false);});

@@ -1,3 +1,6 @@
+# 3.1.0
+Integrates the complete book-grounded Logo Design Intelligence package from the 2.5.1 branch, adds explicit create/refine/audit routes and Custom Lettering Lab, retains V3 exact asset protection, combined visual production and PDF defaults. Adds catalogue registration, permission regressions and preflight fixtures. No automatic model execution or independent creative score.
+
 # 3.0.0
 Default combined visual-led production for full identity, exact existing asset preservation, host capability routing and PDF completion contract. Added visual production direction, editorial publication guide, source-lock/compositing/PDF primitives and regression tests. Retains previous specialist pipelines. Generation and creative judgment remain host-directed; exact flat placement is not arbitrary 3D/UV placement. No independently proven 100x improvement.
 
