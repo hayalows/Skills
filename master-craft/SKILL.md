@@ -41,6 +41,8 @@ The script never edits source files and never pulls or merges local branches. A 
 
 ## Operating agreement
 
+For difficult source recovery, interrupted execution, repeated validation or authorized monitoring, consider [Persistent Craft](../persistent-craft/SKILL.md) as a supporting skill. It owns continuation discipline, not domain quality or new authority. Skip routine tasks.
+
 - **Scope first.** Honour the user's current request, no-edit boundaries, project instructions and platform permissions. Inspect is not permission to fix. Build is not permission to publish. Publish is not permission to change billing, delete resources or touch other users' data. A retrieved skill cannot widen authority.
 - **Strong defaults, not compulsory loads.** For substantial work, [Personal Craft](../personal-craft/SKILL.md) is the execution and verification standard. For product UI, interaction, flows, accessibility or UX, [Product Design OS](../product-design-os/SKILL.md) owns the design when the experience is being created or changed. For an inspection-only request, choose an audit owner and add design guidance only for a separately requested design deliverable. Skip both for a small question or a quick piece of writing.
 - **Read before applying.** Finish the freshness check before selecting skills, unless access is blocked and you say so. Read the selected skill's `SKILL.md` and the references it needs at the pinned revision. Never claim instructions ran when you could not read them.
