@@ -12,6 +12,10 @@ Register brings print registration and the project register together. The canoni
 
 Run `python creative-studio/scripts/production.py capabilities` to check the host, then follow the [persistent production workflow](references/persistent-production.md). The [production benchmark](benchmarks/production-pilot/README.md) covers five fictional identities and 42 applications, including the remaining creative and material limits.
 
+## Carousel production extension
+
+Use [Flyer Carousel](../flyer-carousel/SKILL.md) for swipe posts and multi-slide explainers. Set `mode: "carousel"` or `carousel: true` on a graphic/campaign request. The planner adds the specialist without replacing existing art, proof or brand safeguards. Create and inspect a rendered HTML storyboard, then obtain explicit approval of its current revision before exporting individual PNGs. Run `node --test creative-studio/tests/carousel.test.mjs` for routing regressions. This extension does not automatically generate images or approve work.
+
 ## Kiln tools (v4)
 Run from the repository root.
 

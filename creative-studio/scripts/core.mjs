@@ -78,6 +78,8 @@ async function runStages(request,handlers,verify){
 }
 // Kiln (v4): every route that explores concepts starts from seeded, cliché-aware genomes.
 function planRequest(q){
+ const carousel=q?.mode==="carousel"||(["graphic","campaign"].includes(q?.mode)&&q.carousel===true);
+ if(q?.mode==="carousel")q={...q,mode:"graphic",carousel:true};
  const plan=planRequestBase(q);
  if(plan.owner!=="creative-studio")return plan;
  const staticApplication=["full-brand","refresh","graphic","campaign","packaging"].includes(plan.mode);
@@ -85,6 +87,7 @@ function planRequest(q){
  const add=(id,...skills)=>{const stage=plan.stages.find(s=>s.id===id);if(stage)stage.skills=[...new Set([...stage.skills,...skills])];};
  if(staticApplication){add("intake","human-poster-craft");add("art","form-and-signal");add("visual-concepts","form-and-signal");add("assurance","human-poster-craft");}
  if(posterAudit)add("assurance","form-and-signal","human-poster-craft");
+ if(carousel){for(const id of ["intake","visual-concepts","art","production","assurance"])add(id,"flyer-carousel");plan.carouselMethod={skill:"flyer-carousel/SKILL.md",defaultWidth:1080,defaultHeight:1350,defaultSlides:[5,8],storyboardGate:"render and inspect every slide; show editable storyboard",exportGate:"explicit approval of current storyboard revision",status:"planned-not-executed"};}
  plan.modules=[...new Set(plan.stages.flatMap(s=>s.skills))];
  plan.supportingSkills=(["full-brand","refresh","campaign"].includes(plan.mode)||q.substantial===true)?["personal-craft","agent-team-architect"]:[];
  if(staticApplication||posterAudit)plan.compositionMethod={status:"planned-not-executed",mode:posterAudit?"audit":"create",atlas:"form-and-signal/assets/layout-atlas.tsv",mechanisms:"form-and-signal/references/workflow.md",critique:"human-poster-craft/references/critique.md",svgCheck:"python3 human-poster-craft/scripts/check_svg.py",rules:posterAudit?["read-only findings","no replacement artwork"]:["freeze message, evidence and action before art","compare three reading paths for substantial briefs","render at actual size and 270px feed width when relevant","recompose failed crops","preserve exact approved assets","block release if required facts or action are missing"],independence:plan.delegation==="authorized-host"?"host-delegation-required":"sequential-self-review"};
