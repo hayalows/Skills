@@ -14,6 +14,8 @@ Run `npm test` for every check and `npm run build` for the public directory and 
 
 ## Skill Library
 
+- [Persistent Craft](persistent-craft/SKILL.md) · Objective-driven continuation, reverse evidence tracing, checkpoint recovery and bounded retries.
+
 - [Deep Intelligence](deep-intelligence/SKILL.md) · Investigate public claims, companies and product releases through primary sources, technical evidence, competing hypotheses and independent verification.
 
 - [Graphic Design Taste](graphic-design-taste/SKILL.md) · Design and critique social media graphics, posters, flyers and brand identity visuals using evidence-backed composition, typography, color and visual perception.
