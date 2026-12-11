@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "objective": "Describe the intended outcome",
+  "scope": "Read-only public research",
+  "status": "active",
+  "criteria": [
+    {
+      "id": "C1",
+      "description": "Recover original evidence",
+      "passed": false,
+      "evidence": []
+    }
+  ],
+  "attempts": [],
+  "pendingEffects": [],
+  "nextAction": "Inspect primary source",
+  "stopConditions": [
+    "Verified criteria",
+    "Cancellation",
+    "Resource limit",
+    "Authorization blocker"
+  ],
+  "runtime": "none",
+  "nextCheck": null
+}
