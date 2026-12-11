@@ -54,6 +54,7 @@ Regression cases (mandatory review before release): Veldran: six collages with c
 | Name | `naming` | 1, 2 | Lunour naming record, stop before drawing |
 | Strategy | `strategy` | 1, 2 | proposition, tension, audience, voice, evidence |
 | Campaign, poster, social, ad | `graphic` or `campaign` | 1, 2, 3 (composition and image axes), 4, 6 | three concepts, finished artwork with the approved brand |
+| Social carousel, swipe post, multi-slide explainer | `carousel` (graphic route) | 1, 2, 3, 4, 6 | rendered HTML storyboard; separate ordered PNGs only after approval |
 | Illustration, mascot, packaging, motion | specialty | brief, 3, 6 | real assets with production notes |
 | Audit of brand work | `audit` | Crit Panel | findings only |
 
@@ -61,6 +62,8 @@ Church communications follow [Church Visual Identity](../church-visual-identity/
 
 ## Specialist selection
 Read [Specialist Routes](references/specialist-routes.md) and load the exact skills in the executable stage plan and its supportingSkills. For full brands, refreshes, posters, campaigns and static packaging, apply [Form & Signal](../form-and-signal/SKILL.md) to composition and [Human Poster Craft](../human-poster-craft/SKILL.md) to the message, proof, action and critique. Freeze the communication brief before art; consult the atlas as a sketching aid, not a fixed template. For audit set posterScope: true to review static artwork. Standalone logo work does not load the poster specialists. Preserve approved assets and use actual independent agents only when authorized and supported.
+
+For social carousels, map intent to `mode: "carousel"` (or `mode: "graphic"` / `"campaign"` with `carousel: true`). Read [Flyer Carousel](../flyer-carousel/SKILL.md) alongside the existing stage skills. Kiln owns brand direction and the specialist owns slide construction, storyboard review and approved export. Preserve the exact brand; do not generate final PNGs before explicit approval of the current storyboard revision. The CLI plans the workflow, not the artwork or approval.
 
 ## The seven movements
 Read [Studio Method](references/studio-method.md) for the full playbook. In short:
