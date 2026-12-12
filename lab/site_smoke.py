@@ -17,7 +17,8 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_
         page.goto(f"http://127.0.0.1:{server.server_port}/")
         page.wait_for_selector(".skill-card")
         assert page.locator(".skill-card").count() == 15
-        page.locator(".hero-copy a").click()
+        assert page.get_by_role("link", name="professional installation").get_attribute("href").startswith("https://github.com/hayalows/Skills/")
+        page.get_by_role("link", name="Master Craft", exact=True).click()
         page.wait_for_selector(".skill-document")
         assert page.locator("#skill-detail h1").inner_text() == "Master Craft"
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
