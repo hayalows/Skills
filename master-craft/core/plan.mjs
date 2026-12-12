@@ -67,6 +67,24 @@ export function plan(text, intent = {}) {
     authority:'Advisory only. No side effects or agent dispatch.'}
 }
 
+// Best-effort vetoes only. The host interprets scope, including quotations,
+// language variants and conditions that this English fallback cannot cover.
+const negative = /\b(?:not|don't|never|no|without|cannot|can't|mustn't|shouldn't|avoid|refrain from|hold off|skip|forbid\w*|stop|except)\b/i
+const effect = /\b(?:send|sent|publish|deploy|push|ship|post|delet|remov|commit|releas|sav|shar|upload|merg|edit|modif|chang|writ|fix|touch|run|execut|install|purchas|pay|submit|contact|email|mutat|go live|going live|actions?|side effects?)\w*\b/i
+const delegation = /\b(?:sub[ -]?agents?|agents?|workers?|delegat\w*|parallel\w*)\b/i
+const limited = /\b(?:(?:draft|review|preview|plan|advice|suggestions?|analysis|local|dry[ -]run) only|only (?:draft|review|preview|plan|suggest|inspect)|dry[ -]run)\b/i
+const prohibited = /\b(?:forbidden|prohibited|off limits|not allowed|not authori[sz]ed|disabled|not permitted)\b/i
+const normalized = s => s.normalize('NFKC').replace(/[’‘]/g,"'").replace(/\s+/g,' ')
+function denies(clause,kind) {
+  const start = clause.search(negative)
+  return (start>=0 && kind.test(clause.slice(start))) || (prohibited.test(clause) && kind.test(clause))
+}
+function grantMap(map, allowed) {
+  if (map===undefined) return undefined
+  if (!map || typeof map !== 'object' || Array.isArray(map)) throw Error('invalid job permissions')
+  return Object.fromEntries(Object.entries(map).map(([id,list])=>[id,strings(list).filter(a=>allowed.includes(a))]))
+}
+
 // Host-provided facts and policy travel separately from retrieval input.
 // Automatic tasks are analysis contracts only. Explicit jobs replace them
 // for work with dependencies, side effects, tools or an independent reviewer.
@@ -78,11 +96,16 @@ export function compile(text, intent = {}, env = {}, records = []) {
     id, specialist:id, assignment:id==='lead' ? p.objective : registry[id].summary,
     output:'Advice for the lead', acceptance:id==='lead' ? p.completion : [registry[id].check]
   }))
-  if (!tasks.length) throw Error('empty workflow')
-  const jobs = tasks.map(job=>{
+  if (!Array.isArray(tasks) || !tasks.length) throw Error('empty workflow')
+  const jobs = structuredClone(tasks).map(job=>{
     const specialist = job.specialist ?? 'lead'
     if (specialist!=='lead' && !p.families.includes(specialist)) throw Error('unselected specialist')
-    return {...job,context:{objective:p.objective,constraints:p.constraints,inputs:job.context ?? ''}}
+    const context={objective:p.objective,constraints:p.constraints,inputs:job.context ?? ''}
+    // Bind only the resources this task actually consumes.
+    const versions = intent.inputVersions ?? {}
+    context.inputVersions = Object.fromEntries(strings(job.reads).filter(key=>Object.hasOwn(versions,key))
+      .map(key=>[key,strings([versions[key]])[0]]))
+    return {...job,context}
   })
   if (intent.jobs) {
     for (const id of p.families) if (!jobs.some(j=>j.specialist===id)) throw Error('missing job for '+id)
@@ -90,30 +113,36 @@ export function compile(text, intent = {}, env = {}, records = []) {
   if (jobs.length>1 || intent.jobs || p.families.length)
     jobs.push({id:'$integrate',assignment:'Reconcile inputs and verify final deliverables',needs:jobs.map(j=>j.id),
       acceptance:p.completion,output:p.deliverables,context:p.constraints})
-  // Inventory of host capabilities and task-specific consent are distinct.
-  // Natural-language denials can only narrow their intersection.
   const grants = strings(intent.grants)
-  const restricted = /\b(?:don't|do not|never|no|without|must not|cannot|can't)\b.{0,36}\b(?:send|publish|deploy|push|ship|post|delete|commit|release|save|share|upload|merge)\w*/i
-  const freeze = p.readOnly || restricted.test(text.replaceAll('’', "'"))
-  const {agents,tools,budget,overhead} = env
-  const scope = {agents,tools,budget,overhead,permissions:freeze ? [] : strings(env.permissions).filter(a=>grants.includes(a))}
-  return {...p,revision:intent.revision,jobs,scope,wave:schedule(jobs,scope,records)}
+  const clauses = [text,...p.constraints].flatMap(s=>normalized(s).split(/[.!?;]/))
+  const freeze = p.readOnly || clauses.some(s=>denies(s,effect)||limited.test(s)||inspect.test(s))
+  const agents = clauses.some(s=>denies(s,delegation)||/\b(?:work alone|solo only)\b/i.test(s)) ? 0 : env.agents
+  const {budget,overhead,scheduler} = env
+  const permissions = freeze ? [] : strings(env.permissions).filter(a=>grants.includes(a))
+  const scope = {agents,tools:strings(env.tools),budget,overhead,scheduler,permissions,
+    jobPermissions:grantMap(env.jobPermissions,permissions)}
+  return {...p,revision:intent.revision,jobs,scope,records:structuredClone(records),wave:schedule(jobs,scope,records)}
 }
 
-// Keep independent observations after a bounded correction. Require stable
-// revision, task and authority. A changed write needs human reconciliation.
+// A correction can narrow authority but cannot transfer an effect to another
+// job. A changed write that already ran needs explicit reconciliation.
 export function replan(previous, intent, records, changed, revision) {
-  if (!revision || revision !== previous.revision) throw Error('revision mismatch')
+  if (!revision || revision !== previous.revision || (intent.revision !== undefined && intent.revision !== revision))
+    throw Error('revision mismatch')
   const prior=previous.jobs
   schedule(prior,previous.scope,records)
-  const next=compile(previous.objective,{...intent,inspect:previous.readOnly,
-    constraints:[...previous.constraints,...strings(intent.constraints)],grants:previous.scope.permissions},previous.scope)
+  const jobPermissions=Object.fromEntries(prior.map(job=>[job.id,strings(job.actions).filter(a=>
+    !previous.scope.jobPermissions || (Object.hasOwn(previous.scope.jobPermissions,job.id) && previous.scope.jobPermissions[job.id].includes(a)))]))
+  const next=compile(previous.objective,{...intent,revision,inspect:previous.readOnly||intent.inspect===true,
+    constraints:[...previous.constraints,...strings(intent.constraints)],grants:intent.grants ?? previous.scope.permissions},
+    {...previous.scope,jobPermissions})
   const dirty=new Set(strings(changed))
   const before=new Map(prior.map(job=>[job.id,job]))
   const after=new Map(next.jobs.map(job=>[job.id,job]))
   for(const id of dirty) if (!before.has(id)) throw Error('unknown changed job')
   for(const [id,job] of before)
-    if (JSON.stringify(job)!==JSON.stringify(after.get(id))) dirty.add(id)
+    if (JSON.stringify(job)!==JSON.stringify(after.get(id)) ||
+        job.actions?.some(a=>!next.scope.jobPermissions[id].includes(a))) dirty.add(id)
   for(let size=-1; size!==dirty.size;){
     size=dirty.size
     for(const job of prior)
@@ -122,6 +151,6 @@ export function replan(previous, intent, records, changed, revision) {
   for(const {id} of records)
     if(dirty.has(id) && (before.get(id).actions?.length || before.get(id).writes?.length))
       throw Error('reconcile effects before replanning')
-  const retained=records.filter(r=>!dirty.has(r.id))
-  return {...next,revision,retained,invalidated:[...dirty],wave:schedule(next.jobs,next.scope,retained)}
+  const retained=structuredClone(records.filter(r=>!dirty.has(r.id)))
+  return {...next,records:retained,retained,invalidated:[...dirty],wave:schedule(next.jobs,next.scope,retained)}
 }

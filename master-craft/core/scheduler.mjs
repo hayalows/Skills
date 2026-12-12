@@ -60,7 +60,11 @@ function graph(tasks) {
 function obstacles(task, env, history) {
   const reasons = []
   for (const key of task.tools) if (!env.tools.includes(key)) reasons.push('missing tool: ' + key)
-  for (const key of task.actions) if (!env.permissions.includes(key)) reasons.push('missing permission: ' + key)
+  for (const key of task.actions) {
+    if (!env.permissions.includes(key)) reasons.push('missing permission: ' + key)
+    else if (env.jobPermissions && !env.jobPermissions.get(task.id)?.includes(key))
+      reasons.push('missing job permission: ' + key)
+  }
   for (const key of task.writes)
     if (!task.actions.includes('write:' + key)) reasons.push('undeclared write permission: ' + key)
   if (task.reviewOf && !env.agents) reasons.push('independent reviewer unavailable')
@@ -118,25 +122,102 @@ function overlaps(a, b) {
     b.writes.some(k => a.reads.includes(k))
 }
 
+// Apply the same capacity, budget, coordination and ownership rules to
+// greedy admissions and candidate waves in the bounded search.
+function admits(wave, spent, task, { slots, overhead, budget }) {
+  return wave.length < slots &&
+    (!wave.length || Math.min(task.cost, wave[0].cost) > overhead) &&
+    spent + (task.cost + (wave.length ? overhead : 0)) <= budget &&
+    !wave.some(other => overlaps(task, other))
+}
+
+// Conditional forecast only. Each subsequent wave still requires fresh
+// verified records. Bits mark unfinished jobs, high bit = highest priority.
+function optimize(jobs, blocked, limits) {
+  const n = jobs.length
+  if (blocked.length) return { method: 'greedy', reason: 'blocked jobs' }
+  if (n > 12) return { method: 'greedy', reason: 'over 12 unfinished jobs' }
+  const bit = new Map(jobs.map(({ id }, i) => [id, 1 << (n - i - 1)]))
+  const needs = jobs.map(job => job.needs.reduce((m, id) => m | (bit.get(id) ?? 0), 0))
+  const full = (1 << n) - 1
+  const durations = new Float64Array(full + 1)
+  const costs = new Float64Array(full + 1)
+  const { overhead } = limits
+  candidates: for (let mask = 1; mask <= full; mask++) {
+    const wave = []
+    let spent = 0, longest = 0
+    for (const job of jobs) {
+      if (!(mask & bit.get(job.id))) continue
+      if (!admits(wave, spent, job, limits)) continue candidates
+      spent += job.cost + (wave.length ? overhead : 0)
+      longest = Math.max(longest, job.cost)
+      wave.push(job)
+    }
+    durations[mask] = longest + (wave.length - 1) * overhead
+    costs[mask] = spent
+  }
+
+  // A proper subset always has a smaller index. Minimize remaining
+  // elapsed time, then effort. Descending subsets break ties by rank.
+  const elapsed = new Float64Array(full + 1)
+  const effort = new Float64Array(full + 1)
+  let first = 0
+  for (let left = 1; left <= full; left++) {
+    let ready = left
+    for (let i = 0; i < n; i++)
+      if (needs[i] & left) ready &= ~bit.get(jobs[i].id)
+    elapsed[left] = effort[left] = Infinity
+    for (let wave = ready; wave; wave = (wave - 1) & ready) {
+      if (!durations[wave]) continue
+      const rest = left ^ wave
+      const time = durations[wave] + elapsed[rest]
+      const work = costs[wave] + effort[rest]
+      if (time < elapsed[left] || (time === elapsed[left] && work < effort[left])) {
+        elapsed[left] = time
+        effort[left] = work
+        if (left === full) first = wave
+      }
+    }
+  }
+  if (!Number.isFinite(effort[full]) || !Number.isFinite(elapsed[full]))
+    return { method: 'greedy', reason: 'estimate overflow' }
+  return {
+    method: 'subset-dp', elapsed: elapsed[full], effort: effort[full],
+    selected: jobs.filter(job => first & bit.get(job.id)).map(job => job.id)
+  }
+}
+
 /**
  * env.agents counts authorized worker slots (0 means solo). budget is the
  * remaining work allowance for this wave. Each extra slot costs overhead.
  * Reconcile disputed facts at their primary sources before submitting a
  * corrected ledger. A complete ledger proves structural coverage only.
+ * scheduler: 'optimal' asks for a minimum-time forecast with fixed scope,
+ * per-wave budget and successful outcomes. See result.optimization.method
+ * for bounded fallback. Default 'greedy' has no forecast overhead.
  */
 export function schedule(tasks, env = {}, records = []) {
-  const { agents = 0, overhead = 0, budget = Infinity } = env
+  const { agents = 0, overhead = 0, budget = Infinity, scheduler = 'greedy' } = env
+  check(['greedy', 'optimal'].includes(scheduler), 'invalid scheduler')
   check(Number.isSafeInteger(agents) && agents >= 0, 'invalid worker count')
   check(Number.isFinite(overhead) && overhead >= 0, 'invalid overhead')
   check((Number.isFinite(budget) || budget === Infinity) && budget >= 0, 'invalid budget')
   const scope = { agents, tools: list(env.tools), permissions: list(env.permissions) }
+  if (env.jobPermissions !== undefined) {
+    const grants = env.jobPermissions
+    check(grants && typeof grants === 'object' && !Array.isArray(grants), 'invalid job permissions')
+    scope.jobPermissions = new Map(Object.entries(grants).map(([id, values]) => {
+      check(text(id) && Array.isArray(values), 'invalid job permission entry')
+      return [id, list(values)]
+    }))
+  }
   const { byId, rank } = graph(tasks)
   const { history, conflicts } = replay(records, byId, scope)
   const done = [], ready = [], waiting = [], blocked = []
-  let spent = 0
+  const jobs = []
   const ordered = [...byId.values()].sort((a, b) => rank.get(b.id) - rank.get(a.id))
   for (const task of ordered) {
-    const { id, needs, cost, reviewOf } = task
+    const { id, cost } = task
     const previous = history.get(id)
     if (previous?.status === 'pass') {
       done.push(previous)
@@ -149,15 +230,21 @@ export function schedule(tasks, env = {}, records = []) {
       blocked.push({ id, reasons })
       continue
     }
+    jobs.push(task)
+  }
+  const limits = { slots: Math.max(agents, 1), overhead, budget }
+  const optimization = scheduler === 'optimal' ? optimize(jobs, blocked, limits) : undefined
+  let spent = 0
+  for (const task of jobs) {
+    const { id, needs, cost, reviewOf } = task
+    const previous = history.get(id)
     const pending = needs.filter(key => history.get(key)?.status !== 'pass')
-    const extra = ready.length ? overhead : 0
-    if (pending.length || ready.length >= Math.max(agents, 1) ||
-        ready.some(job => overlaps(task, job)) || spent + cost + extra > budget ||
-        (ready.length && Math.min(cost, ready[0].cost) <= overhead)) {
+    if (pending.length || (optimization?.selected && !optimization.selected.includes(id)) ||
+        !admits(ready, spent, task, limits)) {
       waiting.push({ id, pending })
       continue
     }
-    spent += cost + extra
+    spent += cost + (ready.length ? overhead : 0)
     ready.push({
       ...task, attempt: previous ? 2 : 1,
       strategy: previous ? task.retry : task.assignment,
@@ -169,5 +256,6 @@ export function schedule(tasks, env = {}, records = []) {
   }
   const mode = ready.length > 1 ? 'parallel' : ready[0]?.reviewOf ? 'independent-review' : 'serial'
   return { mode, ready, waiting, blocked, done, conflicts, spent,
+    ...(optimization && { optimization }),
     complete: byId.size > 0 && done.length === byId.size && !conflicts.length }
 }
