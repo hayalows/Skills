@@ -48,6 +48,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -75,6 +77,7 @@ jobs:
         run: |
           python3 -m playwright install --with-deps chromium --only-shell
           python3 lab/site_smoke.py
+          python3 lab/practical/smoke.py
       - name: Test logo vector preflight fixtures
         run: python3 logo-design-intelligence/tests/preflight_test.py
       - name: Execute native creative fixture
