@@ -1,11 +1,9 @@
+import { compatibilityInventory } from "./legacy-inventory.mjs";
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
-import { fileURLToPath } from "node:url";
 import { plan } from "../scripts/plan.mjs";
 import { routingError, parseRoutingBlock } from "../scripts/routing-policy.mjs";
 import { checkExecution } from "../scripts/execution.mjs";
-const file = x => fileURLToPath(new URL(x, import.meta.url));
-const local = JSON.parse(execFileSync(process.execPath, [file("../scripts/inventory.mjs"), "--local", "--json"], {encoding:"utf8"}));
+const local = compatibilityInventory();
 const snapshot = {...local,source:"git-origin-main",verified_latest:true};
 const base = {mode:"create",host:"none",substantial:true,productDesign:false,measureProduct:false,validateModel:false,hostedBuild:false,releaseAuthorized:false,freshnessRequired:false,releaseToolAvailable:false};
 const p = n => snapshot.skills.find(s=>s.name===n).path;

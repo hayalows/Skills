@@ -22,7 +22,7 @@ Skip ordinary informational conversations that do not involve the user's project
 
 ## Working agreement
 
-Use [Personal Craft](../personal-craft/SKILL.md) for execution and evidence, especially its [verification](../personal-craft/references/verification.md) policy. Apply Matt Pocock's [writing-for-agents](../collections/matt-pocock-skills/skills/productivity/writing-for-agents/SKILL.md) structure: ordered steps here, conditional details behind references. Use [diagnosing-bugs](../collections/matt-pocock-skills/skills/engineering/diagnosing-bugs/SKILL.md) for actual failures, the [PR](../collections/matt-pocock-skills/skills/engineering/pr/SKILL.md) evidence/merge-risk shape when useful, and [to-spec](../collections/matt-pocock-skills/skills/engineering/to-spec/SKILL.md) for large release plans. Add Product Design OS only for an interface or dashboard, not for every deployment.
+Use [Personal Craft](../personal-craft/SKILL.md) for execution and evidence, especially its [verification](../personal-craft/references/verification.md) policy. Use [Engineering Workshop](../engineering-workshop/SKILL.md) for diagnosis. Include change evidence and merge risk in pull requests. Write down scope and rollback steps for large releases. Add Product Design OS only for an interface or dashboard, not for every deployment.
 
 ## Main procedure
 

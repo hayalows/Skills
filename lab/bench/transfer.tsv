@@ -1,0 +1,36 @@
+-	What does the word "tentative" mean?
+writing	Make this sound warmer for our church WhatsApp group. "Please come early on Sunday."
+engineering	My Python script drops the last row when the CSV ends without a newline. Can you fix it?
+brand	Our bakery is opening a second branch. Help us settle on a name and a logo that can work for both shops.
+research	Which airlines currently fly directly from Accra to Nairobi? Check their published schedules.
+interface	People keep tapping the order total because it looks clickable. Show me a better layout for the checkout screen.
+quantitative	If 18 of our 120 subscribers cancel and 25 new people join, what’s the net percentage change?
+outreach	Draft a first email to a hotel owner I’ve never met asking for a chance to photograph their rooms.
+release	Publish the approved build to our staging environment and check that the homepage loads.
+reasoning	I can take a shorter commute or keep my flexible hours. Help me weigh the tradeoffs given that I pick my son up twice a week.
+visual	Create a square concert poster using the attached band photo and the dates on the ticket.
+assurance	Before I share these interview transcripts, flag anything that could identify a participant.
+product	We can only tackle one issue this sprint. Should we fix slow search or add saved items? Use the feedback below to rank them.
+reports	Turn these meeting notes into a five-slide briefing for the board.
+coordination	Split the backlog among three independent agents and tell me where their assignments overlap.
+-	Put these names in alphabetical order. Yaa, Abena, Esi, Akosua.
+research,reports	Look up Ghana’s latest census figures and put together a two-page report on how the regions compare. Link the source tables.
+engineering,assurance	Change our logging middleware so passwords and session cookies never appear in the logs. Add regression tests.
+product,quantitative	Design an A/B test for our signup offer and calculate how many visitors we’d need to detect a rise from 4% to 5%.
+interface,writing	Redesign the empty inbox screen and write the line that tells a new user how to get their first message.
+brand,visual	Develop a visual identity for a weekend farmers’ market and apply it to a printable A3 opening day poster.
+engineering,release	Fix the broken redirect in our Next.js app, then roll it out to staging.
+research,outreach	Find three independent bookstores in Kumasi that host readings and draft a personal introduction to each owner.
+reasoning,quantitative	Compare these two equipment leases using discounted cash flows and recommend one given our tight cash position.
+coordination,research	Have two agents independently check the claims in this article against original sources, then reconcile their findings.
+-	How do you pronounce "archive"?
+writing	Trim this paragraph to 70 words and keep the joke at the end.
+interface	My dad gets lost halfway through this booking form. Sketch a simpler sequence of screens he can follow.
+assurance	Can someone with this shared folder link see our payroll files? Review the permissions shown here.
+reports,quantitative	Build a 12-month cash forecast from these invoices and present the likely shortfall in a short slide deck.
+product	How could we find out if customers actually want a weekly delivery option before we build it?
+visual	Cut out the shoes in this photo and give me a transparent PNG for the catalogue.
+engineering,interface	Implement the attached mobile menu in React with keyboard controls and a visible focus state.
+research,reasoning	Check the current baggage rules for these two carriers and help me pick one for a trip with a cello.
+coordination,engineering	Assign separate agents to fix the importer and exporter, then run the round-trip tests on their combined changes.
+-	Convert this list to lowercase and remove duplicate entries.
