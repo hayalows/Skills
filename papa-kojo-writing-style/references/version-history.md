@@ -64,3 +64,7 @@ The user preferred an intellectual-curiosity opening connecting map building wit
 ## 4.0.0 — Living Thought (28 November 2026)
 
 Author-approved stable default promoted from 3.0.7-rc.5. Preserves the 3.0.6 foundation and adds first-principles reasoning, thought-specific depth, genuine variation, and single detached-example review. Earlier versions are retained in Git history and their existing archives. See [release notes](../RELEASE-4.0.0.md). Independent blind comparison and the full 10,000-response benchmark remain outstanding.
+
+## 4.1.0-research.2 — Voice Origin (12 December 2026, research branch)
+
+Evidence-backed research candidate built on a dedicated branch (`research/pkw-4.1-voice-fidelity-20261212`) from the 1,000-prompt Living Thought diagnostic, the 24-pair `candidate-4.0.1-rc1` blind pilot, anonymized stylometric research, and checker/test audits. Compresses hot-path `SKILL.md` by 51% (2,912 to 1,425 words), introduces the Effort Router (Fast/Standard/Deep) to protect casual registers from over-engineering, decouples Pass 1 (Truth & Thought) from Pass 2 (Positive Voice DNA), codifies causal connectives as factual claims, reconciles 3.0.4 vs rc.5 example framing, fixes checker/test regressions, and adds a 12-prompt publish-safe blind evaluation suite. See [RESEARCH-4.1-NOTES.md](../RESEARCH-4.1-NOTES.md). Pending blind author evaluation before any promotion decision.

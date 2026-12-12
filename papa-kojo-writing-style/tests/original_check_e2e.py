@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def run(args, text):
     p = subprocess.run([sys.executable, str(ROOT / "scripts" / "original_check.py"), *args],
-                       input=text, text=True, capture_output=True)
+                       input=text, text=True, encoding="utf-8", capture_output=True)
     if p.returncode != 0:
         raise AssertionError(p.stderr)
     return json.loads(p.stdout) if "--json" in args else p.stdout
@@ -62,7 +62,7 @@ def test_too_fast():
 def test_metrics_and_plain_output():
     data = run(["--register", "message", "--json"], "A fare was GH₵2.50. Another fare was GH₵4.00.")
     check(data["metrics"]["sentences"] == 2, "decimal split wrongly")
-    check(data["version"] == "3.0.1", "version missing")
+    check(data["version"] == "4.1.0-research.2", "version missing")
     out = run(["--register", "chat"], "Congrats, big man!")
     check("ORIGINAL CHECK" in out, "plain output missing")
     empty = run(["--json"], "   ")
@@ -70,13 +70,24 @@ def test_metrics_and_plain_output():
 
 
 def test_skill_links():
-    skill = (ROOT / "SKILL.md").read_text()
+    skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
     for path in ["references/voice-bank.md", "references/register-dial.md", "references/revision-recipes.md",
                  "references/version-history.md", "references/thought-led-composition.md", "scripts/original_check.py", "versions/v1.2.1/README.md"]:
         check(path in skill, f"SKILL.md does not link {path}")
         check((ROOT / path).exists(), f"{path} missing")
-    check("version: 3.0.6" in skill and "codename: Original" in skill, "version label missing")
+    check("version: 4.1.0-research.2" in skill and "codename: Voice Origin" in skill, "version label missing")
     check("—" not in skill, "SKILL.md uses an em dash")
+
+
+def test_v41_voice_origin_checks():
+    check("contrast_flip" in ids(["--register", "post"], "Good design is not decoration. It is clarity."), "noun-subject contrast flip missed")
+    check("formal_transition" in ids(["--register", "post"], "The shop was busy. However, the cash was missing."), "formal transition missed in post")
+    check("formal_transition" not in ids(["--register", "formal"], "The report was late. However, the totals were accurate."), "formal transition wrongly flagged in formal")
+    check("ornate_intensifier" in ids(["--register", "post"], "That meeting was extremely useful for the team."), "ornate intensifier missed")
+    check("avoid_word" not in ids(["--register", "post"], 'He quoted "ensure we unlock a seamless journey" in his slide.'), "quoted avoid words wrongly flagged")
+    approved = (ROOT / "references" / "approved-refined-v12.md").read_text(encoding="utf-8")
+    body = approved.split("## Approved example (full text)")[1].split("## Measurement, not a voice guarantee")[0].strip()
+    check("too_even" not in ids(["--register", "longform"], body), "approved-refined-v12 wrongly flagged as too_even")
 
 
 
@@ -116,7 +127,7 @@ def test_composition_gate_exit():
         for mode in ([], ["--json"]):
             p = subprocess.run([sys.executable, str(ROOT / "scripts" / "original_check.py"),
                                 "--register", "longform", "--composition-gate", *mode],
-                               input=sample, text=True, capture_output=True)
+                               input=sample, text=True, encoding="utf-8", capture_output=True)
             check(p.returncode == expected, f"gate exit {p.returncode}, expected {expected}: {p.stderr}")
             if mode:
                 check("flags" in json.loads(p.stdout), "gate JSON output missing")
@@ -124,7 +135,8 @@ def test_composition_gate_exit():
 
 TESTS = [test_flips_he_rejected, test_labels_and_endings, test_no_false_alarm_on_plain_writing,
          test_register_rules, test_too_fast, test_metrics_and_plain_output, test_skill_links,
-         test_composition_single_and_repeated, test_composition_necessary_and_linked, test_composition_gate_exit]
+         test_v41_voice_origin_checks, test_composition_single_and_repeated,
+         test_composition_necessary_and_linked, test_composition_gate_exit]
 
 if __name__ == "__main__":
     failed = 0

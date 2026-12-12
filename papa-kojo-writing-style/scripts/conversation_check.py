@@ -11,9 +11,9 @@ REGISTERS = ('chat', 'comment', 'message', 'post', 'longform', 'formal')
 PATTERNS = {
     # These are review cues, not bans. Scope is personal essays and posts.
     'detached_take': r'^take\s+(?:the case of\b|(?:a|an|the)\s+[^.!?]{1,65}\b(?:that|who|which|with|for example)\b|(?:a|an)\s+(?:small\s+)?(?:shop|business|company|farmer|customer|student|person)\b)',
-    'detached_say': r'^say\s+(?:that|i|you|we|someone|somebody|a|an|the|there)\b',
+    'detached_say': r'^say\s+(?:that|i|we|someone|somebody|a|an|the|there|you\s+(?:have|buy|earn|pay|spend|walk|get|go|are|need|want\s+to\s+buy))\b',
     'detached_suppose': r'^suppose(?:\s|[,;:])',
-    'formal_setup': r'^(?:consider|imagine|picture)\s+(?:that|i|you|we|someone|somebody|there|a|an|the|your|our)\b',
+    'formal_setup': r'^(?:consider|imagine|picture)\s+(?:that|i|you|we|someone|somebody|there|a|an|the|our)\b',
     'detached_think': r'^think\s+of\s+(?:a|an|the|someone|your|our|it)\b',
     'detached_assume': r'^assume\s+(?:that|i|you|we|someone|there|a|an|the)\b',
 }
@@ -55,6 +55,10 @@ def review(text, register='longform'):
 
 
 def main():
+    if hasattr(sys.stdin, 'reconfigure'):
+        sys.stdin.reconfigure(encoding='utf-8', errors='replace')
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(encoding='utf-8')
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--register', choices=REGISTERS, default='longform')
     p.add_argument('--review-gate', action='store_true', help='Exit 2 when candidates need editorial review')

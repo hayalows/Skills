@@ -31,4 +31,6 @@ class ConversationTests(unittest.TestCase):
     def test_genuine_instruction(self):
         self.assertFalse(review('Take your ID to the bank.')['flags'])
         self.assertFalse(review('Say hello to your neighbour.')['flags'])
+        self.assertFalse(review('Consider your budget before buying.')['flags'])
+        self.assertFalse(review('Say you find that evenings are hard.')['flags'])
 if __name__=='__main__':unittest.main()

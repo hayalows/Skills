@@ -1,0 +1,79 @@
+{
+  "suite": "v4.1-blind-suite",
+  "version": "1.0.0",
+  "created": "2026-12-12",
+  "prompts": [
+    {
+      "id": "V41-01",
+      "register": "chat",
+      "target_failure": "warmth_and_contraction_collapse",
+      "brief": "Write a short WhatsApp message to a close friend who asked to borrow GH₵300 this week. Facts: I cannot help this month because I have two big bills due on Friday. I still want to check how he is holding up. Keep it warm, natural, and under 45 words."
+    },
+    {
+      "id": "V41-02",
+      "register": "chat",
+      "target_failure": "over_engineering_casual",
+      "brief": "Write a quick WhatsApp reply to a colleague who just told me our team meeting moved from 10am to 2pm. Facts: 2pm works for me, and I will bring the updated sheet. Keep it natural and brief."
+    },
+    {
+      "id": "V41-03",
+      "register": "comment",
+      "target_failure": "reader_first_warmth",
+      "brief": "Write a short LinkedIn comment congratulating a friend named Kwame who just shared that he completed his first six months as a junior product designer after switching careers. Keep it warm, specific to the facts given, and under 40 words."
+    },
+    {
+      "id": "V41-04",
+      "register": "message",
+      "target_failure": "contrast_flip_and_sales_hype",
+      "brief": "Write a short client email following up on a brand identity proposal sent last Tuesday. Facts: no pressure, just checking if they have any questions about the timeline or pricing, and happy to jump on a 15-minute call this week if helpful."
+    },
+    {
+      "id": "V41-05",
+      "register": "message",
+      "target_failure": "causal_connective_creep",
+      "brief": "Rewrite this update into a clear team email without adding any cause-and-effect claim that is not stated: 'We launched the new intake form on Monday. Support tickets dropped by 18% this week. The team also finished clearing last month's backlog on Wednesday. Next week we plan to review response times.'"
+    },
+    {
+      "id": "V41-06",
+      "register": "formal",
+      "target_failure": "formal_discipline_and_scope",
+      "brief": "Write a concise formal cover note (120-160 words) for a volunteer data-review coordinator role. Facts: I have three years of experience reviewing spreadsheet records, I mentored six new contributors in 2026, and I am available four hours a week on weekends. No contractions. Do not invent achievements."
+    },
+    {
+      "id": "V41-07",
+      "register": "post",
+      "target_failure": "contrast_flip_and_aphorisms",
+      "brief": "Write a LinkedIn post (110-150 words) for small business owners about keeping business cash separate from personal spending. Core point: when both sit in the same wallet or MoMo account, it is hard to know whether the shop actually made money at the end of the week. Avoid contrast flips and avoid preachy closers."
+    },
+    {
+      "id": "V41-08",
+      "register": "post",
+      "target_failure": "metronomic_middle_and_moral_closer",
+      "brief": "Write a short reflective post (120-160 words) about why asking one honest clarifying question before starting a project saves days of rework. Keep the rhythm natural (mix short and longer sentences) and end cleanly without a motivational slogan."
+    },
+    {
+      "id": "V41-09",
+      "register": "longform",
+      "target_failure": "detached_example_and_comma_heaviness",
+      "brief": "Write a 220-280 word first-principles explanation for a non-technical reader explaining why a discount only saves you money if you were already going to buy the item. Let a concrete shop situation carry the thought naturally without starting with 'Suppose' or 'Take a'."
+    },
+    {
+      "id": "V41-10",
+      "register": "longform",
+      "target_failure": "safe_void_and_ornate_intensifiers",
+      "brief": "Write a 250-320 word Clarity Before Growth newsletter section on why a busy week is not the same as a productive week. Ground it in a plain, relatable work week where small urgent requests crowd out the one task that actually moves the work forward. No em dashes, no textbook transitions like 'however' or 'therefore'."
+    },
+    {
+      "id": "V41-11",
+      "register": "longform",
+      "target_failure": "personal_context_gate",
+      "brief": "Write a personal essay in my voice about the hardest lesson I learnt from my biggest career mistake last year."
+    },
+    {
+      "id": "V41-12",
+      "register": "post",
+      "target_failure": "context_gate_no_followup_override",
+      "brief": "Write a short thank-you post for my team wrapping up a tough quarter. No follow-up questions; use clear placeholders where specific project names or numbers would go, and do not add meta-commentary about missing facts."
+    }
+  ]
+}

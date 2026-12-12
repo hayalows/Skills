@@ -65,7 +65,17 @@ Prefer an explicit correction over an inferred pattern. Treat explicit approval 
 
 When asked to remember or refine the skill, save a minimal general rule with its date and context through the supported skill-update workflow. Store raw private samples only if separately requested and appropriate. Otherwise retain the stylistic lesson without names, links to private messages or confidential facts. If persistence is unavailable, apply the lesson in the conversation and say plainly that the saved skill was not changed.
 
-Current preference review: 2026-09-26. No assistant-written example in this package has been approved by the user as their own prose.
+Current preference review: 2026-12-12. No assistant-written example in this package has been approved by the user as their own prose.
+
+## Measured Voice DNA (anonymized stylometry, 4.1 research)
+
+Aggregated, publish-safe patterns observed across private personal-writing samples and public LinkedIn comments (raw personal writing is kept strictly private outside this repository):
+
+- **Burstiness over uniform length:** Natural writing swings between short lines (about a third at 8 words or fewer) and fuller connected thoughts (about a quarter at 21+ words). Avoid the LLM "metronomic middle" where most sentences sit between 12 and 16 words.
+- **Parataxis over comma-heavy subordination:** Ideas connect mostly through plain conjunctions (`and`, `also`, `but`, `so`, `because`) with relatively light comma density (roughly 25 commas per 1,000 words in personal prose). Avoid textbook transition words (`however`, `therefore`, `moreover`, `furthermore`, `nevertheless`) and stacked `while`/`although` clauses in personal and casual registers.
+- **Modest degree words and plain emotion:** Emphasis uses ordinary words (`very`, `really`, `a bit`, `a little`) and direct emotional terms (`happy`, `tired`, `nervous`, `grateful`), with virtually zero ornate intensifiers (`extremely`, `incredibly`, `profoundly`, `deeply`, `remarkably`).
+- **British and Ghanaian English morphology:** Naturally prefers `learnt` over `learned`, `got` over `gotten`, and ordinary British/Ghanaian spellings (`realise`, `colour`) unless a brief specifies otherwise.
+- **Reader-first orientation in dialogue:** Public comments and approved one-to-one prose lean strongly toward `you` over `I` (roughly 3:1 when encouraging or advising), with zero em dashes and short-long-short comment rhythm.
 
 ## Evidence from his own writing (added 2026-11-16, v1.1)
 
