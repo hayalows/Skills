@@ -1,23 +1,55 @@
-// Install only reviewed public files. Never recursively copy a checkout.
-import {mkdirSync,readFileSync,writeFileSync,lstatSync} from 'node:fs'
+// Install reviewed sources into a fresh directory, without changing the host.
+import {mkdirSync,writeFileSync,rmSync} from 'node:fs'
 import {resolve,dirname} from 'node:path'
 import {registry} from '../master-craft/core/registry.mjs'
-if (process.argv.length!==3) throw Error('Usage: node lab/install.mjs NEW_PARENT_DIRECTORY')
-const out=resolve(process.argv[2],'master-craft')
+import {source,git,hash,professional,mapping} from './deep/pack.mjs'
+const [target,flag,...rest]=process.argv.slice(2)
+if(!target||rest.length||flag && flag!=='--lite')throw Error('Usage: node lab/install.mjs DEST [--lite]')
+const out=resolve(target,'master-craft')
 const files=['SKILL.md','agents/openai.yaml','modules/writing/brief.mjs',
-  ...['registry','plan','scheduler','cli'].map(id=>'core/'+id+'.mjs'),
+  ...['registry','plan','scheduler','cli','methods','library','dispatch'].map(id=>'core/'+id+'.mjs'),
   ...Object.keys(registry).map(id=>'modules/'+id+'/guide.md')]
-const contents=files.map(path=>{
-  const url=new URL('../master-craft/'+path,import.meta.url)
-  if (!lstatSync(url).isFile()) throw Error('Missing regular file '+path)
-  return [path,readFileSync(url)]
+const profile=flag?'lite':'professional'
+if(!flag)for(const title of ['authorship','argument','formats','revision'])files.push('modules/writing/'+title+'.md')
+const content=files.map(path=>({path,data:source('master-craft/'+path)}))
+content.push({path:'LICENSE',data:source('LICENSE')})
+if(!flag)content.push(...professional())
+const notes=new Map(source('lab/preservation/methods.tsv').toString().trim().split('\n').map(row=>{
+  const [key,method,check]=row.split('\t')
+  return [key,{method,check}]
+}))
+const specialists={}
+const entries=content.map(({data,...file})=>{
+  const {path}=file
+  const [,slug]=path.split('/')
+  const record={...file,hash:hash(data),bytes:data.length}
+  if(path.startsWith('library/')){
+    record.family=mapping[slug]
+    if(path.endsWith('/SKILL.md')){
+      if(!notes.has(slug)||/disable-model-invocation:\s*true/.test(data.toString())) throw Error('Review '+slug)
+      specialists[slug]={family:record.family,...notes.get(slug),inspectOnly:slug==='website-ux-audit'}
+    }
+  }else if(path.startsWith('modules/writing/'))record.family='writing'
+  record.kind=path.endsWith('SKILL.md')?'workflow':/\.(mjs|py)$/.test(path)?'tool':path.endsWith('.md')?'reference':'asset'
+  if(record.family&&record.kind!=='asset'){
+    record.sections=[]
+    data.toString().split('\n').forEach((line,i)=>{
+      const match=line.match(/^(?:#{1,4} |(?:export )?(?:async )?(?:def|function|class) )([^({]{2,130})/)
+      if(match)record.sections.push([i+1,match[1].trim()])
+    })
+  }
+  return record
 })
-contents.push(['LICENSE',readFileSync(new URL('../LICENSE',import.meta.url))])
+const revision=git('rev-parse','HEAD')
+const dirty=!!git('status','--porcelain','--','master-craft','lab/install.mjs','lab/deep','lab/preservation/methods.tsv','lab/audit/map.json','LICENSE',...Object.keys(specialists))
+const lock=JSON.stringify({schema:1,profile,revision,dirty,specialists,entries},null,2)+'\n'
 mkdirSync(dirname(out),{recursive:true})
 mkdirSync(out)
-for(const [path,data] of contents){
-  const dest=resolve(out,path)
-  mkdirSync(dirname(dest),{recursive:true})
-  writeFileSync(dest,data,{flag:'wx'})
-}
-console.log('Installed '+contents.length+' files in '+out)
+try{
+  for(const {path,data} of [...content,{path:'pack.json',data:lock}]){
+    const dest=resolve(out,path)
+    mkdirSync(dirname(dest),{recursive:true})
+    writeFileSync(dest,data,{flag:'wx'})
+  }
+}catch(e){rmSync(out,{recursive:true,force:true});throw e}
+console.log(JSON.stringify({profile,revision,dirty,files:content.length,specialists:Object.keys(specialists).length,fingerprint:hash(lock)}))

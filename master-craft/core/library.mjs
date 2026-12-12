@@ -1,0 +1,159 @@
+import {createHash} from 'node:crypto'
+import {readFileSync,lstatSync,existsSync} from 'node:fs'
+import {join} from 'node:path'
+import {fileURLToPath} from 'node:url'
+import {execFileSync} from 'node:child_process'
+import {plan,compile} from './plan.mjs'
+import {registry} from './registry.mjs'
+import {expand,methods,recommend} from './methods.mjs'
+
+const sha=data=>createHash('sha256').update(data).digest('hex')
+const root=fileURLToPath(new URL('../',import.meta.url))
+export function openPack(folder=root, trustedDigest){
+  const lock=join(folder,'pack.json')
+  if(!existsSync(lock)) return null
+  if(!lstatSync(lock).isFile())throw Error('Invalid manifest')
+  const raw=readFileSync(lock),digest=sha(raw)
+  if(trustedDigest && trustedDigest!==digest)throw Error('Unexpected manifest fingerprint')
+  const manifest=JSON.parse(raw)
+  const records=new Map(manifest.entries.map(e=>[e.path,e]))
+  function read(path) {
+    if(!records.has(path))throw Error('Resource unavailable '+path)
+    let p=folder
+    for(const segment of path.split('/')){
+      if(!/^[\w. -]+$/.test(segment)||segment==='..')throw Error('Invalid component')
+      p=join(p,segment)
+      if(lstatSync(p).isSymbolicLink()) throw Error('Unexpected link '+path)
+    }
+    const data=readFileSync(p)
+    if(sha(data)!==records.get(path).hash)throw Error('Changed resource '+path)
+    return data
+  }
+  return {manifest,digest,read,verify:()=>{for(const path of records.keys())read(path);return records.size}}
+}
+export function freshness(pack,branch){
+  const {revision,dirty}=pack.manifest
+  const status={revision,digest:pack.digest,verifiedFiles:pack.verify(),state:dirty?'working-copy':'pinned',latest:'unchecked'}
+  if(!branch)return status
+  if(!['main','research/master-craft-refoundation'].includes(branch))throw Error('Untrusted ref')
+  try{
+    const ref='refs/heads/'+branch
+    const output=execFileSync('git',['ls-remote','--exit-code','https://github.com/hayalows/Skills.git',ref],
+      {encoding:'utf8',timeout:20000,stdio:'pipe',env:{...process.env,GIT_TERMINAL_PROMPT:'0'}}).trim()
+    const [tip,name]=output.split('\t')
+    if(!/^[0-9a-f]{40}$/.test(tip)||name!==ref)throw Error()
+    return {...status,branch,tip,latest:dirty?'unverified':tip===revision?'matches':'different'}
+  }catch{return {...status,branch,latest:'unverified'}}
+}
+const terms=text=>[...new Set(text.toLowerCase().normalize('NFKD').replace(/\p{M}/gu,'')
+  .match(/[\p{L}\d]{2,}/gu)?.filter(t=>!['the','and','for','this','with','from','that','how','what','you'].includes(t)).map(t=>t.replace(/(?:ing|es|s)$/,'')))]
+// Index headings and tool symbols, not a dump of the whole library into context.
+export function index(entries) {
+  const docs=[]
+  for(const record of entries){
+    if(!record.family)continue
+    const {path,family,sections=[],kind}=record
+    const title=path.replace(/^library\//,'').replace(/([a-z])([A-Z])/g,'$1 $2')
+    for(const [line,label] of [[1,''],...sections]){
+      const words=terms(title+' '+label)
+      docs.push({path,line,label,family,kind,words})
+    }
+  }
+  const df=new Map()
+  for(const d of docs)for(const w of d.words)df.set(w,(df.get(w)||0)+1)
+  return (query,k=6)=>{
+    const tokens=terms(query),best=new Map()
+    for(const d of docs){
+      const matches=tokens.filter(t=>d.words.includes(t))
+      if(!matches.length)continue
+      const score=matches.reduce((n,t)=>n+Math.log((docs.length+1)/(1+df.get(t))),0)/(1+d.words.length/24)
+      const {words,...info}=d
+      if(!best.has(d.path)||best.get(d.path).score<score)best.set(d.path,{...info,score,matches})
+    }
+    return [...best.values()].sort((a,b)=>b.score-a.score).slice(0,k)
+  }
+}
+const primary={research:'deep-intelligence',engineering:'engineering-workshop',brand:'lunour-brand-strategy',
+ visual:'creative-studio',interface:'product-design-os',product:'product-evidence',reports:'consulting-grade-reports-decks',
+ quantitative:'model-assurance',writing:'human-copywriting',outreach:'thoughtful-cold-email',coordination:'agent-team-architect',
+ release:'vercel-deployment-steward'}
+export function compose(text,pack,options={},env={}){
+  const p=plan(text,options)
+  if(options.goals && options.families)throw Error('Choose either explicit goals or families')
+  const goals=options.goals?[...options.goals]:(options.families||p.confidence==='direct'?[]:recommend(text))
+  if(goals.some(id=>Object.hasOwn(options.supplied??{},id)))throw Error('Supply evidence only for dependencies')
+  if(p.readOnly&&goals.includes('experience')&&/audit|review|inspect/i.test(text))goals.push('ux-audit')
+  const depth=options.depth??(goals.includes('investigation')?'frontier':goals.length?'advanced':
+    p.tier==='direct'||/\b(simple|brief|quick)\b/i.test(text)?'orientation':'professional')
+  if(!['orientation','professional','advanced','frontier'].includes(depth))throw Error('Invalid depth')
+  if(depth==='orientation') return {depth,plan:p,resources:p.modules,missing:[]}
+  if(!pack||pack.manifest.profile!=='professional')return {depth,plan:p,missing:['Professional library required'],resources:p.modules}
+  const records=new Map(pack.manifest.entries.map(e=>[e.path,e]))
+  const given=options.supplied??{}
+  for(const [id,v] of Object.entries(given))if(!Object.hasOwn(methods,id)||typeof v!=='string'||!v.trim())throw Error('Supply verified evidence IDs')
+  const graph={...methods}
+  if(goals.includes('name'))graph.directions={...methods.directions,needs:[...methods.directions.needs,'name']}
+  if(goals.includes('ux-audit'))graph['ux-audit']={...methods['ux-audit'],needs:['experience']}
+  const order=expand(goals,Object.keys(given),graph), jobs=[],resources=new Set(),missing=[]
+  const meta=pack.manifest.specialists
+  const used=new Set()
+  function add(id,method,family){
+    const {slug,files,assignment,needs}=method
+    if(!Object.hasOwn(meta,slug)) throw Error('Unavailable method owner '+slug)
+    const entry=meta[slug]
+    if(entry.inspectOnly && !p.readOnly) throw Error('Inspection-only specialist')
+    const paths=files.map(file=>'library/'+slug+'/'+file)
+    for(const path of paths){
+      if(!records.has(path))throw Error('Missing dependency '+path)
+      resources.add(path)
+    }
+    const requires=needs.filter(n=>!Object.hasOwn(given,n))
+    jobs.push({id,specialist:family,assignment,needs:requires,reads:paths,
+      output:id,context:{owner:slug,files:paths,priorEvidence:needs.filter(n=>Object.hasOwn(given,n)).map(n=>given[n])},
+      acceptance:[entry.check],evidence:'Inspect the output and record the specific result and source revision.'})
+    used.add(family)
+  }
+  for(const id of order){
+    const method=graph[id]
+    add(id,method,meta[method.slug].family)
+  }
+  for(const family of p.families){
+    if(used.has(family))continue
+    const slug=primary[family]
+    if(slug && jobs.some(job=>job.context.owner===slug))continue
+    if(!slug){missing.push('No full installed owner for '+family);continue}
+    add('apply-'+family,{slug,files:['SKILL.md'],needs:[],assignment:meta[slug].method},family)
+  }
+  if(missing.length||!jobs.length)return {plan:p,depth,resources:p.modules,missing:missing.length?missing:['No method selected. Review the objective.']}
+  if(/independent review/i.test(text)&&goals.includes('review')){
+    const review=jobs.find(j=>j.id==='review')
+    const work=jobs.filter(j=>j!==review)
+    if(!work.length)return {plan:p,depth,resources:p.modules,missing:['Identify the work and verified author to review']}
+    jobs.splice(jobs.indexOf(review),1)
+    for(const target of work) jobs.push({...review,id:'review-'+target.id,reviewOf:target.id,needs:[target.id],
+      assignment:'Independently check '+target.output+' against its acceptance criteria',acceptance:target.acceptance})
+  }
+  if(depth==='frontier') {
+    const check='Compare against a frozen baseline, test a counterexample and report negative results.'
+    jobs.push({id:'challenge',assignment:check,needs:jobs.map(j=>j.id),acceptance:[check]})
+  }
+  if(used.has('writing')){
+    const docs=['formats']
+    if(/voice|personal|like me|author/i.test(text))docs.push('authorship')
+    if(/essay|argument|persua|long.form|editorial/i.test(text))docs.push('argument')
+    if(/edit|rewrite|diagnos|revise/i.test(text))docs.push('revision')
+    const job=jobs.find(j=>j.specialist==='writing')
+    for(const doc of docs){
+      const path='modules/writing/'+doc+'.md'
+      if(!records.has(path))throw Error('Missing method '+path)
+      resources.add(path)
+      job.reads.push(path)
+    }
+  }
+  const paths=[...resources]
+  for(const path of paths)pack.read(path)
+  const workflow=compile(text,{families:[...used],jobs,revision:pack.digest,inspect:p.readOnly,
+    constraints:p.constraints,risks:p.risks,deliverables:p.deliverables,acceptance:options.acceptance,
+    inputVersions:Object.fromEntries(paths.map(path=>[path,records.get(path).hash]))},env)
+  return {depth,plan:p,goals,resources:paths,missing,workflow}
+}

@@ -32,6 +32,12 @@ Choose one lead by **what must be delivered**. Add a helper only for a distinct 
 
 A banking dashboard redesign starts with interface. Add quantitative only if the figures need checking. A scholarship application may require research before writing. Use only the current author's approved examples.
 
+## Specialist depth
+
+In the professional install, use `pack.json` to locate full specialists. Read the selected entry in `library/` and the method or verification references needed for the current stage. Inside a checkout these folders sit alongside master-craft. Do not substitute the short guide for available technical methods. For writing, consult the authorship, revision, formats or argument files in modules/writing as needed. Read only approved author material.
+
+Use `node core/cli.mjs "task" --deep` for an advisory work graph. Use `--find "glyph coverage"` to find a method and `--read PATH` for checked source text. The program can miss implicit needs. Compare its plan with each requested deliverable and correct omissions. Run `--verify` against your trusted installation fingerprint before relying on files. Never claim freshness from a pin alone. A lite installation lacks the library. Identify missing methods and obtain an authorised professional copy before claiming their use.
+
 ## Execute the sequence
 
 With Node, run `node core/cli.mjs "objective"` here for suggestions or add `--bundle` for selected text. Check suggestions against meaning, including exclusions. Override with `--only research,writing` or `--only none`. Missing or conflicting cues call for judgement. No command dispatches workers.

@@ -10,7 +10,9 @@ const read=file=>readFileSync(file,'utf8')
 function scan(path) {
   for(const file of readdirSync(path,{recursive:true})){
     const p=join(path,file)
-    if(statSync(p).isFile()) assert.doesNotMatch(file+' '+read(p),/papa[ -]kojo|springboard-mentor|matt-pocock|collections\/|personal-craft|the-master-prompt|@gmail\.com/i)
+    // Public research citations can legitimately contain /collections/.
+    assert.doesNotMatch(file,/(?:^|[\\/])collections[\\/]/i)
+    if(statSync(p).isFile()) assert.doesNotMatch(file+' '+read(p),/papa[ -]kojo|springboard-mentor|matt-pocock|personal-craft|the-master-prompt|@gmail\.com/i)
   }
 }
 test('portable clean install, refusal to overwrite, bundle parity and migration',()=>{
