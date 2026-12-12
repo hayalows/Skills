@@ -1,8 +1,0 @@
-{
-  "roles": [
-    "specialist",
-    "supporting"
-  ],
-  "default_role": "specialist",
-  "category": "architecture"
-}

@@ -36,6 +36,6 @@ A skill is instructions. It never grants tools, credentials or permission. The u
 | `product-design-os/` | UI and UX design, build-and-look verification, rubric, starter tokens, static checks |
 | `personal-craft/` | Working agreement and verification policy for substantial work |
 | other top-level folders | Specialist skills: writing, brand, reports, audits, evidence, deployment |
-| `collections/matt-pocock-skills/` | Imported engineering and productivity skills (MIT) |
+| [lab/optional](lab/optional/README.md) | Recover the pinned Matt Pocock collection (MIT) on explicit request |
 | `site/` | Source of the public skills directory |
 | `llms.txt` | Machine-readable index of the skills |

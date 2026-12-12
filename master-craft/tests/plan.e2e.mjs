@@ -1,10 +1,11 @@
+import { compatibilityInventory } from "./legacy-inventory.mjs";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const file = (relative) => fileURLToPath(new URL(relative, import.meta.url));
-const inventory = JSON.parse(execFileSync(process.execPath, [file("../scripts/inventory.mjs"), "--local", "--json"]));
+const inventory = compatibilityInventory();
 const current = { ...inventory, source: "git-origin-main", verified_latest: true };
 const cases = fs.readFileSync(file("./plan-cases.tsv"), "utf8").trim().split("\n")
   .filter((line) => !line.startsWith("#"));
