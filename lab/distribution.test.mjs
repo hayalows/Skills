@@ -39,3 +39,9 @@ test('directory and downloads are drawn only from public guides',()=>{
     assert.ok(read('dist/llms.txt').includes('/bundles/'+slug+'.md'))
   }
 })
+test('deep routes exclude private defaults and keep inspect-only policy',()=>{
+  assert.equal(run('lab/depth.mjs','writing','create'),'')
+  assert.match(run('lab/depth.mjs','interface','inspect'),/website-ux-audit/)
+  assert.doesNotMatch(run('lab/depth.mjs','interface','repair'),/website-ux-audit/)
+  assert.match(run('lab/depth.mjs','engineering','repair'),/engineering-workshop/)
+})

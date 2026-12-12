@@ -327,5 +327,179 @@
       "newMean": 4350,
       "fractionSaved": 0.8366
     }
+  },
+  "transfer": {
+    "lexical": {
+      "n": 36,
+      "correct": 6,
+      "exact": 0.1667,
+      "tp": 16,
+      "fp": 30,
+      "fn": 29,
+      "precision": 0.3478,
+      "recall": 0.3556,
+      "f1": 0.3516,
+      "direct": 4,
+      "directHits": 1,
+      "multi": 13,
+      "multiHits": 1,
+      "meanBytes": 31171,
+      "errors": {
+        "transfer-1": [
+          "brand"
+        ],
+        "transfer-2": [
+          "writing",
+          "product"
+        ],
+        "transfer-3": [
+          "writing"
+        ],
+        "transfer-5": [
+          "writing"
+        ],
+        "transfer-6": [
+          "product"
+        ],
+        "transfer-7": [],
+        "transfer-8": [
+          "writing",
+          "outreach"
+        ],
+        "transfer-9": [
+          "product"
+        ],
+        "transfer-10": [
+          "engineering"
+        ],
+        "transfer-11": [],
+        "transfer-12": [
+          "quantitative"
+        ],
+        "transfer-13": [
+          "writing"
+        ],
+        "transfer-14": [
+          "visual"
+        ],
+        "transfer-16": [
+          "visual",
+          "brand"
+        ],
+        "transfer-17": [
+          "interface",
+          "brand"
+        ],
+        "transfer-18": [
+          "engineering"
+        ],
+        "transfer-19": [
+          "product"
+        ],
+        "transfer-20": [
+          "writing"
+        ],
+        "transfer-21": [
+          "visual",
+          "outreach"
+        ],
+        "transfer-22": [
+          "interface",
+          "product"
+        ],
+        "transfer-23": [
+          "reasoning",
+          "outreach"
+        ],
+        "transfer-24": [
+          "visual"
+        ],
+        "transfer-28": [
+          "visual",
+          "product"
+        ],
+        "transfer-29": [],
+        "transfer-30": [
+          "visual",
+          "quantitative"
+        ],
+        "transfer-31": [
+          "quantitative",
+          "engineering"
+        ],
+        "transfer-33": [
+          "interface"
+        ],
+        "transfer-34": [
+          "visual",
+          "interface"
+        ],
+        "transfer-35": [
+          "coordination",
+          "assurance"
+        ],
+        "transfer-36": [
+          "writing",
+          "release"
+        ]
+      }
+    },
+    "current": {
+      "n": 36,
+      "correct": 21,
+      "exact": 0.5833,
+      "tp": 28,
+      "fp": 5,
+      "fn": 17,
+      "precision": 0.8485,
+      "recall": 0.6222,
+      "f1": 0.7179,
+      "direct": 4,
+      "directHits": 4,
+      "multi": 13,
+      "multiHits": 6,
+      "meanBytes": 4386,
+      "errors": {
+        "transfer-2": [],
+        "transfer-5": [],
+        "transfer-7": [],
+        "transfer-8": [
+          "writing",
+          "visual"
+        ],
+        "transfer-12": [],
+        "transfer-13": [
+          "engineering"
+        ],
+        "transfer-18": [
+          "engineering"
+        ],
+        "transfer-19": [
+          "product"
+        ],
+        "transfer-22": [
+          "engineering"
+        ],
+        "transfer-23": [
+          "writing"
+        ],
+        "transfer-24": [],
+        "transfer-25": [
+          "research",
+          "coordination",
+          "writing"
+        ],
+        "transfer-31": [],
+        "transfer-32": [],
+        "transfer-34": []
+      }
+    },
+    "wins": 17,
+    "losses": 2,
+    "matched": {
+      "oldMeanMin": 28074,
+      "newMean": 4451,
+      "fractionSaved": 0.8415
+    }
   }
 }

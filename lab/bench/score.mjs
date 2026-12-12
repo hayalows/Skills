@@ -112,7 +112,7 @@ function matched(rows) {
   return { oldMeanMin: Math.round(oldBytes/rows.length), newMean: Math.round(newBytes/rows.length),
     fractionSaved: ratio(oldBytes - newBytes, oldBytes) }
 }
-for (const rows of [dev, ...(process.argv.includes('--held') ? [prepare('held')] : [])]) {
+for (const rows of [dev, ...(process.argv.includes('--held') ? [prepare('held'),prepare('transfer')] : [])]) {
   const lexical = measure(rows, retrieve(tune.threshold,tune.relative))
   const split = rows[0].id.split('-')[0]
   output[split] = { lexical }
