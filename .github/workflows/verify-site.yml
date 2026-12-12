@@ -117,3 +117,28 @@ jobs:
         run: node --check vercel-deployment-steward/scripts/audit-deployments.mjs
       - name: Run deployment audit CLI end-to-end checks
         run: node vercel-deployment-steward/tests/cli-smoke.mjs
+
+  release-master-craft-3:
+    needs: build
+    if: >-
+      github.repository == 'hayalows/Skills' &&
+      github.event_name == 'push' &&
+      github.ref == 'refs/heads/main' &&
+      github.event.before == '06c98a0959662ed4c60ec212318b8754cef5a2fe' &&
+      startsWith(github.event.head_commit.message, 'Release Master Craft 3.0.0 (#19)')
+    permissions:
+      contents: write
+      pull-requests: read
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish the verified merge once
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -eu
+          test "$(gh pr view 19 --json mergeCommit --jq .mergeCommit.oid)" = "$GITHUB_SHA"
+          test "$(gh api repos/hayalows/Skills/commits/main --jq .sha)" = "$GITHUB_SHA"
+          test "$(gh api repos/hayalows/Skills/contents/package.json?ref=$GITHUB_SHA --jq .content | base64 -d | jq -r .version)" = 3.0.0
+          gh release create v3.0.0 --target "$GITHUB_SHA" --title "Master Craft 3.0.0" \
+            --notes "Professional and lightweight installations, checked local retrieval, specialist work graphs and resumable host execution. Learned routing remains experimental. See https://github.com/hayalows/Skills/blob/$GITHUB_SHA/lab/transfer3/README.md for evidence, limitations and migration."
