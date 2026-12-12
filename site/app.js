@@ -104,6 +104,7 @@ function renderMarkdown(markdown) {
       flushParagraph();
       closeList();
       const level = heading[1].length;
+      if (level === 1) continue; // The detail header already names this guide.
       html.push(`<h${level}>${inlineMarkdown(heading[2])}</h${level}>`);
       continue;
     }
@@ -240,7 +241,6 @@ async function openSkill(slug) {
       const prompt = `Use this guide within my permissions. My task is [describe the result].\n\n${full.markdown}`;
       try {
         await navigator.clipboard.writeText(prompt);
-
         const original = button.textContent;
         button.textContent = "Copied";
         setTimeout(() => button.textContent = original, 1400);

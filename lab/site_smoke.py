@@ -20,6 +20,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_
         page.locator(".hero-copy a").click()
         page.wait_for_selector(".skill-document")
         assert page.locator("#skill-detail h1").inner_text() == "Master Craft"
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         with page.expect_download() as event:
             page.locator("[data-download]").click()
         assert event.value.suggested_filename == "master-craft.md"
