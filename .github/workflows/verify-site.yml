@@ -8,6 +8,7 @@ on:
       - "*/SKILL.md"
       - "vercel-deployment-steward/**"
       - "master-craft/**"
+      - "lab/**"
       - "creative-studio/**"
       - "logo-design-intelligence/**"
       - "form-and-signal/**"
@@ -25,6 +26,7 @@ on:
   pull_request:
     paths:
       - "master-craft/**"
+      - "lab/**"
       - "creative-studio/**"
       - "logo-design-intelligence/**"
       - "form-and-signal/**"
@@ -51,26 +53,8 @@ jobs:
           node-version: 22
       - name: Build public directory
         run: npm run build
-      - name: Verify generated output
-        run: |
-          test -f dist/index.html
-          test -f dist/skill-index.json
-          test -f dist/skills/product-design-os.json
-          test -f dist/skills/papa-kojo-writing-style.json
-          test -f dist/skills/vercel-deployment-steward.json
-          test -f dist/skills/master-craft.json
-          test -f dist/skills/product-evidence.json
-          test -f dist/skills/model-assurance.json
-          test -f dist/llms.txt
-          test -f dist/bundles/master-craft.md
-          test -f dist/bundles/product-design-os.md
-          test -f dist/bundles/product-design-os-full.md
-          test -f dist/skills/identity-studio.json
-          test -f dist/skills/creative-studio.json
-          test -f dist/skills/logo-design-intelligence.json
-          test -f dist/skills/form-and-signal.json
-          test -f dist/skills/human-poster-craft.json
-          node -e "const fs=require('fs'),s=require('./dist/skill-index.json'),m=fs.readFileSync('site/build.mjs','utf8').split('const catalog = {')[1].split('\\n};')[0],expected=[...m.matchAll(/^\\s*\"([^\"]+)\":\\s*\\{/gm)].map(x=>x[1]); if(s.length!==expected.length || new Set(s.map(x=>x.slug)).size!==s.length || expected.some(k=>!s.some(x=>x.slug===k))) process.exit(1);"
+      - name: Verify capability catalogue and execution contracts
+        run: npm run test:core
       - name: Test Identity Studio toolkit
         run: |
           node --test identity-studio/tests/engine.test.mjs
@@ -87,6 +71,10 @@ jobs:
           python3 creative-studio/tests/composition_tools_test.py
       - name: Set up native creative fixture dependencies
         run: python3 -m pip install fonttools brotli pillow numpy playwright opencv-python-headless cairosvg pymupdf
+      - name: Check catalogue on phone and desktop widths
+        run: |
+          python3 -m playwright install --with-deps chromium --only-shell
+          python3 lab/site_smoke.py
       - name: Test logo vector preflight fixtures
         run: python3 logo-design-intelligence/tests/preflight_test.py
       - name: Execute native creative fixture

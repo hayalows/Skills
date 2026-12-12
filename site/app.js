@@ -223,23 +223,24 @@ async function openSkill(slug) {
         <div class="detail-meta">
           <span class="detail-chip primary">${escapeHtml(full.category)}</span>
           <span class="detail-chip">Source-backed</span>
-          <span class="detail-chip">SKILL.md</span>
+          <span class="detail-chip">Guide</span>
         </div>
         <h1>${escapeHtml(full.name)}</h1>
         <p class="detail-description">${escapeHtml(full.description)}</p>
         <div class="detail-actions">
           <button class="button" type="button" data-copy-prompt>Copy use prompt</button>
-          <button class="button secondary" type="button" data-download>Download SKILL.md</button>
+          <button class="button secondary" type="button" data-download>Download Guide</button>
         </div>
       </header>
       <article class="skill-document">${renderMarkdown(full.markdown)}</article>
     `;
 
     detail.querySelector("[data-copy-prompt]").addEventListener("click", async (event) => {
-      const prompt = `Use the ${full.canonicalName} skill for this task. Read its SKILL.md instructions carefully and follow them.`;
+      const button = event.currentTarget;
+      const prompt = `Use this guide within my permissions. My task is [describe the result].\n\n${full.markdown}`;
       try {
         await navigator.clipboard.writeText(prompt);
-        const button = event.currentTarget;
+
         const original = button.textContent;
         button.textContent = "Copied";
         setTimeout(() => button.textContent = original, 1400);
@@ -249,13 +250,11 @@ async function openSkill(slug) {
     });
 
     detail.querySelector("[data-download]").addEventListener("click", () => {
-      const blob = new Blob([full.markdown], { type: "text/markdown;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
       const anchor = document.createElement("a");
-      anchor.href = url;
-      anchor.download = `${full.slug}-SKILL.md`;
+      anchor.href = "/bundles/" + full.slug + ".md";
+      anchor.download = full.slug + ".md";
       anchor.click();
-      URL.revokeObjectURL(url);
+
     });
 
     document.querySelector("#main").focus({ preventScroll: true });
