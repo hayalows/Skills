@@ -1,5 +1,7 @@
 # Architectural audit
 
+Historical baseline. The [collection recovery procedure](../optional/README.md) supersedes the original proposal.
+
 [The inventory](inventory.md) covers all active entries in 06c98a0959662ed4c60ec212318b8754cef5a2fe. Run `python3 lab/audit/measure.py` from a checkout with the baseline commit. Each row records the use worth keeping, required resources, treatment, instruction size, scope of the directory, policy signals, advisory dependencies and closest lexical neighbour. [decisions.tsv](decisions.tsv) contains the editorial judgements. [map.json](map.json) assigns the 42 top-level entries. For imported entries the second column of decisions.tsv supplies the family. Master Craft itself stays the entry point. Coordination is its nearest category.
 
 Files are a maintenance proxy, not hours. UTF-8 bytes are a context proxy, not billed tokens. The comparison uses lowercase body words of at least four characters, log term frequency and inverse document frequency with cosine similarity. Repeated sequences count distinct eight-word runs found in any peer. Both can overstate shared boilerplate and miss paraphrase. No user adoption telemetry was available. No deletion decision relies on a popularity estimate.
@@ -15,7 +17,7 @@ Files are a maintenance proxy, not hours. UTF-8 bytes are a context proxy, not b
 
 ## Provenance and optional sources
 
-Matt Pocock's [upstream snapshot](https://github.com/mattpocock/skills/tree/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d) is MIT licensed. The imported tree came through 93da4e1. The source comparison found 184 matching upstream files plus 39 local routing sidecars and one usage note, 224 files and 803,902 bytes overall. Its [licence](../../collections/matt-pocock-skills/LICENSE) stays intact. Debug minimisation, public-seam testing and domain terminology are useful optional methods. In-progress writing and individual tool configurations are poor mandatory defaults.
+Matt Pocock's [upstream snapshot](https://github.com/mattpocock/skills/tree/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d) is MIT licensed. The imported tree came through 93da4e1. The source comparison found 184 matching upstream files plus 39 local routing sidecars and one usage note, 224 files and 803,902 bytes overall. Its [licence](../optional/LICENSE) stays intact. Debug minimisation, public-seam testing and domain terminology are useful optional methods. In-progress writing and individual tool configurations are poor mandatory defaults.
 
 The new catalogue, installer and depth adapter exclude the collection. The legacy tests, curated map and old direct paths still rely on it. Preserve the copy for compatibility during review. After approval, replace those dependencies with optional fixtures, record the upstream commit and notices in an external-source manifest and fetch only on explicit request. No separate repository is needed. A maintainer can recover the exact adapted snapshot without fetching upstream, in a fresh directory, using the following command from a full checkout.
 

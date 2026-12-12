@@ -75,3 +75,16 @@ test('lite and tampered installations cannot silently provide deep results',()=>
     assert.throws(()=>compose('Improve search engine',altered),/Changed/)
   }finally{writeFileSync(join(root,path),bytes)}
 })
+
+import {changes} from './discover.mjs'
+test('propose unknown material without installing and order interdisciplinary outputs',()=>{
+  const pending=changes(new Map([['new-method/SKILL.md','one'],['new-method/scripts/app.py','two']]),{}, {})
+  assert.equal(pending.length,2)
+  assert.throws(()=>pack.read(pending[0].path))
+  const decision=compose('Compare two leases and report',{...pack},{families:['reasoning','quantitative','reports']})
+  assert.ok(decision.workflow.jobs.find(j=>j.id==='compare').needs.includes('apply-quantitative'))
+  assert.ok(decision.workflow.jobs.find(j=>j.id==='apply-reports').needs.includes('apply-quantitative'))
+  const app=compose('Research a scholarship and draft my application',pack)
+  assert.ok(app.workflow.jobs.find(j=>j.id==='apply-writing').needs.includes('apply-research'))
+  assert.ok(compose('Concevoir une identité visuelle',pack).goals.includes('proof'))
+})

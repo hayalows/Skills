@@ -31,6 +31,7 @@ function run([text,...args]){
   }
   const p=plan(text,options)
   const assembled=['SKILL.md',...p.modules].map(read).join('\n\n')
+  if(options.goals&&options.families)throw Error('Choose either explicit goals or families')
   if(deep&&bundle)throw Error('Choose one stage from --deep and load its files with --read')
   if(bundle)return process.stdout.write(assembled)
   let route=compose(text,pack,options)

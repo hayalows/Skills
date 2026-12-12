@@ -2,6 +2,10 @@
 
 The entry works in plain text. The optional ES modules let a host check a proposed plan and evidence ledger without calling a model. Nothing automatically sends the prompt anywhere.
 
+## Professional installation
+
+Start with [the installation guide](../README.md). Use the [professional graph API](../lab/deep/README.md) to select actual methods. [Dispatch](../lab/execution/README.md) is an optional adapter for trusted Node hosts. The planning commands alone never invoke tools or agents. The public directory provides portable guides only. The following sections describe the lower-level planning API.
+
 ## Host choices
 
 | Environment | Route |

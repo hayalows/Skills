@@ -21,7 +21,20 @@ node lab/install.mjs ../craft-trial
 node ../craft-trial/master-craft/core/cli.mjs "Research a scholarship and draft my application"
 ```
 
-Point your assistant at the resulting master-craft folder or place it in its supported skills directory. The installer refuses to replace an existing folder. It copies one entry, 14 guides, local code, a host configuration and a licence. No account, package download or API key is required to run the planner. A full Git clone still includes historical and optional sources.
+Point your assistant at the resulting master-craft folder or place it in its supported skills directory. The installer refuses to replace an existing folder. The standard pack carries 14 guides and 29 specialist workflows with reviewed references and production tools. Add `--lite` for guides and core code only. Keep your trusted fingerprint. No account, package download or API key is required to run the planner. Use a full Git clone for historical research and [optional collection recovery](lab/optional/README.md).
+
+## Ask for specialist work
+
+Run these from the installed master-craft folder. You can also ask a file-reading assistant to use the entry and consult the selected library files directly.
+
+```sh
+node core/cli.mjs --verify research/master-craft-refoundation
+node core/cli.mjs "Create a full brand identity from scratch" --deep
+node core/cli.mjs --find "differential render audit"
+node core/cli.mjs --read library/creative-studio/references/production-acceptance.md
+```
+
+The first command checks local files and asks GitHub for the branch tip. Omit the branch for offline verification. A professional plan points to full methods, with prerequisites for each step. Inspect its missing list before using it. The downloaded website guides are orientation material. They do not include the professional tools.
 
 ## Three ways to use it
 
@@ -43,9 +56,13 @@ The CLI suggests routes from English cues. An assistant should use the meaning o
 
 ## Explore
 
+- [Intelligence refoundation and experimental findings](lab/deep/README.md)
+- [Capability preservation matrix](lab/preservation/matrix.md)
+- [Neural model evaluation](lab/model/README.md)
+
 - [Using the planner, extensions and migration](master-craft/README.md)
 - [Configure a private writing profile](lab/writing/README.md)
-- [Architecture, evidence and release recommendation](lab/README.md)
+- [Earlier architecture and routing baseline](lab/README.md)
 - [Inventory of all 81 previous entries](lab/audit/inventory.md) and [provenance](lab/audit/README.md)
 
 Run `npm test` for regression and package checks, `npm run build` for the local directory and `npm run benchmark` for the routing comparison. The benchmark needs Git history and tar. Do not publish a full checkout as a public skill pack. Original work uses the [MIT licence](LICENSE). Retained sources carry their own notices and restrictions.

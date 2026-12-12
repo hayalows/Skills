@@ -1,5 +1,7 @@
 # Master Craft refoundation study
 
+Historical first phase at 5e2e0eb. See [the second study](deep/README.md) for the professional pack, execution adapter, optional collection migration and model results.
+
 **Recommendation.** Keep this as a candidate for a major version. Start with the model interpreting the requested outcome using one compact entry. Delegate dependency checks and evidence bookkeeping to software. Keep specialist depth available on demand. Do not promote the deterministic router to autonomous control.
 
 [Inventory and tradeoffs](audit/README.md) · [All 81 entries](audit/inventory.md) · [Host contract](../master-craft/README.md) · [Writing tests](writing/README.md)

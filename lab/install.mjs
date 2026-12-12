@@ -1,6 +1,7 @@
 // Install reviewed sources into a fresh directory, without changing the host.
 import {mkdirSync,writeFileSync,rmSync} from 'node:fs'
 import {resolve,dirname} from 'node:path'
+import {methods} from '../master-craft/core/methods.mjs'
 import {registry} from '../master-craft/core/registry.mjs'
 import {source,git,hash,professional,mapping} from './deep/pack.mjs'
 const [target,flag,...rest]=process.argv.slice(2)
@@ -31,6 +32,10 @@ const entries=content.map(({data,...file})=>{
     }
   }else if(path.startsWith('modules/writing/'))record.family='writing'
   record.kind=path.endsWith('SKILL.md')?'workflow':/\.(mjs|py)$/.test(path)?'tool':path.endsWith('.md')?'reference':'asset'
+  if(record.family){
+    record.methods=Object.entries(methods).filter(([,m])=>m.slug===slug&&m.files.includes(path.slice(('library/'+slug+'/').length))).map(([id])=>id)
+    if(record.kind==='tool')record.runtime=path.endsWith('.py')?'Python with specialist dependencies':'Node'
+  }
   if(record.family&&record.kind!=='asset'){
     record.sections=[]
     data.toString().split('\n').forEach((line,i)=>{
@@ -42,7 +47,7 @@ const entries=content.map(({data,...file})=>{
 })
 const revision=git('rev-parse','HEAD')
 const dirty=!!git('status','--porcelain','--','master-craft','lab/install.mjs','lab/deep','lab/preservation/methods.tsv','lab/audit/map.json','LICENSE',...Object.keys(specialists))
-const lock=JSON.stringify({schema:1,profile,revision,dirty,specialists,entries},null,2)+'\n'
+const lock=JSON.stringify({schema:1,profile,revision,dirty,specialists,methods:flag?{}:methods,entries},null,2)+'\n'
 mkdirSync(dirname(out),{recursive:true})
 mkdirSync(out)
 try{

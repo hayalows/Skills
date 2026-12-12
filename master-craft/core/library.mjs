@@ -110,7 +110,7 @@ export function compose(text,pack,options={},env={}){
     const requires=needs.filter(n=>!Object.hasOwn(given,n))
     jobs.push({id,specialist:family,assignment,needs:requires,reads:paths,
       output:id,context:{owner:slug,files:paths,priorEvidence:needs.filter(n=>Object.hasOwn(given,n)).map(n=>given[n])},
-      acceptance:[entry.check],evidence:'Inspect the output and record the specific result and source revision.'})
+      acceptance:[assignment+' '+entry.check],evidence:'Inspect the output and record the specific result and source revision.'})
     used.add(family)
   }
   for(const id of order){
@@ -121,10 +121,23 @@ export function compose(text,pack,options={},env={}){
     if(used.has(family))continue
     const slug=primary[family]
     if(slug && jobs.some(job=>job.context.owner===slug))continue
+    if(family==='reasoning'){
+      add('compare',{slug:'deep-intelligence',files:['SKILL.md','references/analysis.md'],
+        assignment:'Test rival explanations and identify which observation could change the decision.',
+        needs:[]},family)
+      continue
+    }
     if(!slug){missing.push('No full installed owner for '+family);continue}
     add('apply-'+family,{slug,files:['SKILL.md'],needs:[],assignment:meta[slug].method},family)
   }
   if(missing.length||!jobs.length)return {plan:p,depth,resources:p.modules,missing:missing.length?missing:['No method selected. Review the objective.']}
+  // Compose shared evidence across families without duplicating its owner.
+  const evidence=jobs.filter(j=>['research','quantitative'].includes(j.specialist))
+  for(const job of jobs){
+    if(['reports','writing','outreach','reasoning'].includes(job.specialist)){
+      for(const input of evidence)if(!job.needs.includes(input.id))job.needs.push(input.id)
+    }
+  }
   if(/independent review/i.test(text)&&goals.includes('review')){
     const review=jobs.find(j=>j.id==='review')
     const work=jobs.filter(j=>j!==review)
