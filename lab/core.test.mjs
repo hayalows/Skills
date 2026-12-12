@@ -31,3 +31,18 @@ test('review rejects padded author identity',()=>{
   assert.throws(()=>schedule([{id:'a',assignment:'work'},{id:'b',assignment:'verify',reviewOf:'a'}],env,
     ['a','b'].map((id,i)=>({id,status:'pass',actor:i?'amy ':'amy',evidence:['ref']}))))
 })
+
+import {replan} from '../master-craft/core/plan.mjs'
+test('replan preserves only independent evidence and stays in scope',()=>{
+  const spec={revision:'r1',families:[],jobs:[
+    {id:'a',assignment:'A'},{id:'b',assignment:'B'},{id:'c',assignment:'C',needs:['a']}]}
+  const first=compile('Audit only',spec)
+  const records=['a','b','c'].map(id=>({id,status:'pass',evidence:[id]}))
+  const second=replan(first,{...spec,grants:['send']},records,['a'],'r1')
+  assert.deepEqual(second.retained.map(r=>r.id),['b'])
+  assert.deepEqual(second.wave.ready.map(r=>r.id),['a'])
+  assert.deepEqual(second.scope.permissions,[])
+  assert.throws(()=>replan(first,spec,records,['a'],'r2'))
+  const sent=compile('Send this email',{...intent,revision:'r1'},env)
+  assert.throws(()=>replan(sent,intent,[{id:'draft',status:'pass',evidence:['receipt']}],['draft'],'r1'),/reconcile/)
+})

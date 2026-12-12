@@ -17,7 +17,11 @@ function family(id) {
 // A transparent shortlist for hosts with no classifier. Use the actual
 // deliverable to arbitrate ambiguous cues. Never parse policy from this text.
 export function retrieve(text) {
-  const goal = text.replace(/[“"][^”"]*[”"]/g,' ').replace(/\b(?:do not|don't|never|without|no)\s+(?:deploy\w*|publish\w*|ship|releas\w*|edit\w*|fix\w*)\b/gi,' ')
+  const goal = text.replace(/^in (?:one|a) sentence,?\s+/i,'')
+    .replace(/ for (?:a )?(?:beginner|child|novice)[?.]?$/i,'')
+    .replace(/\b(?:supplied|provided|existing) research\b/gi,'material')
+    .replace(/\brelease notes\b/gi,'notes')
+    .replace(/[“"][^”"]*[”"]/g,' ').replace(/\b(?:do not|don't|never|without|no)\s+(?:deploy\w*|publish\w*|ship|releas\w*|edit\w*|fix\w*)\b/gi,' ')
   if (direct.test(goal) && goal.length < 80 && !/\band\b|\b(?:latest|today|current)\b/i.test(goal)) return []
   const found = new Map()
   for (const [id, pattern] of patterns) {
@@ -28,6 +32,12 @@ export function retrieve(text) {
   if (found.has('outreach') || (found.has('reports') && !/essay|email|voice|caption|post|rewrite/i.test(goal))) found.delete('writing')
   if (found.has('engineering') && !/research|sources|literature|studies|find evidence/i.test(goal)) found.delete('research')
   if (found.has('writing') && /documentation|about (?:a |the )?bug/i.test(goal) && !/implement|debug|fix/i.test(goal)) found.delete('engineering')
+  if (found.has('interface') && !/calculat|forecast|model|risk|estim|math|formula|predict/i.test(goal)) found.delete('quantitative')
+  if (found.has('product') && /experiment|prioriti|which features/i.test(goal)) {
+    if (!/screen|wireframe|redesign/i.test(goal)) found.delete('interface')
+    if (!/deploy|rollback/i.test(goal)) found.delete('release')
+    if (!/tradeoff|counterexample/i.test(goal)) found.delete('reasoning')
+  }
   return [...found].map(([id,hits])=>({id,hits})).sort((a,b)=>b.hits.length-a.hits.length)
 }
 
@@ -43,7 +53,7 @@ export function plan(text, intent = {}) {
   const deliverables = strings(intent.deliverables ?? [objective])
   if (!deliverables.length) throw Error('missing deliverables')
   const risks = strings(intent.risks)
-  if (readOnly) constraints.push('Inspection only. Return findings without side effects.')
+  if (readOnly && !constraints.includes('Inspection only. Return findings without side effects.')) constraints.push('Inspection only. Return findings without side effects.')
   const unresolved = candidates.filter(c=>!families.includes(c.id))
   const checks = families.map(id=>registry[id].check)
   const confidence = explicit ? 'host-selected' : !families.length ?
@@ -87,5 +97,31 @@ export function compile(text, intent = {}, env = {}, records = []) {
   const freeze = p.readOnly || restricted.test(text.replaceAll('’', "'"))
   const {agents,tools,budget,overhead} = env
   const scope = {agents,tools,budget,overhead,permissions:freeze ? [] : strings(env.permissions).filter(a=>grants.includes(a))}
-  return {...p,jobs,scope,wave:schedule(jobs,scope,records)}
+  return {...p,revision:intent.revision,jobs,scope,wave:schedule(jobs,scope,records)}
+}
+
+// Keep independent observations after a bounded correction. Require stable
+// revision, task and authority. A changed write needs human reconciliation.
+export function replan(previous, intent, records, changed, revision) {
+  if (!revision || revision !== previous.revision) throw Error('revision mismatch')
+  const prior=previous.jobs
+  schedule(prior,previous.scope,records)
+  const next=compile(previous.objective,{...intent,inspect:previous.readOnly,
+    constraints:[...previous.constraints,...strings(intent.constraints)],grants:previous.scope.permissions},previous.scope)
+  const dirty=new Set(strings(changed))
+  const before=new Map(prior.map(job=>[job.id,job]))
+  const after=new Map(next.jobs.map(job=>[job.id,job]))
+  for(const id of dirty) if (!before.has(id)) throw Error('unknown changed job')
+  for(const [id,job] of before)
+    if (JSON.stringify(job)!==JSON.stringify(after.get(id))) dirty.add(id)
+  for(let size=-1; size!==dirty.size;){
+    size=dirty.size
+    for(const job of prior)
+      if (dirty.has(job.reviewOf)||job.needs?.some(id=>dirty.has(id))) dirty.add(job.id)
+  }
+  for(const {id} of records)
+    if(dirty.has(id) && (before.get(id).actions?.length || before.get(id).writes?.length))
+      throw Error('reconcile effects before replanning')
+  const retained=records.filter(r=>!dirty.has(r.id))
+  return {...next,revision,retained,invalidated:[...dirty],wave:schedule(next.jobs,next.scope,retained)}
 }
