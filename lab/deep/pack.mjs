@@ -11,10 +11,11 @@ export const hash=b=>createHash('sha256').update(b).digest('hex')
 export function source(path,blob){
   let abs=root
   for(const segment of path.split('/')){
-    if(!/^[\w. -]+$/.test(segment)||segment==='..') throw Error('Unsafe path '+path)
+    if(!/^[\w. -]+$/.test(segment)||segment==='..'||segment==='.') throw Error('Unsafe path '+path)
     abs=join(abs,segment)
     if(lstatSync(abs).isSymbolicLink())throw Error('Unexpected link '+path)
   }
+  if(!lstatSync(abs).isFile())throw Error('Expected regular source '+path)
   const b=readFileSync(abs)
   const id=createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex')
   if(blob && id!==blob) throw Error('Review changed source before packaging '+path)
@@ -33,6 +34,7 @@ function neutral(path,b){
     if(relative.includes(':'))return whole
     const target=posix.join(posix.dirname(path),relative)
     if(Object.hasOwn(approved,target))return whole
+    if(target.startsWith('personal-craft/'))return 'the current project’s execution agreement'
     if(target.includes('offscript'))return label+' (optional example in the full checkout)'
     return '['+label+' (full checkout)](https://github.com/hayalows/Skills/blob/5e2e0eb94ad4a70dcff7d41d6eb918e01163e832/'+target+')'
   })
@@ -41,14 +43,25 @@ function neutral(path,b){
     .replace(/Papa Kojo Mensah \(Iconka\)/g,'the original commissioner')
     .replace(/\[Personal Craft\]\([^)]*\)/g,'the original execution agreement')
     .replace(/personal-craft, |"personal-craft",/g,'')
-    .replace(/personal-craft/g,'optional-author-agreement')
+    .replace(/personal-craft/g,'project agreement')
+    .replace(/Read Personal Craft's Depth Before Execution section when available\. /g,'')
+    .replace(/Personal Craft's four-question depth gate/g,'the four decisions in [Deep Intelligence](../../deep-intelligence/SKILL.md)')
+    .replace(/Personal Craft/g,'the project agreement')
+    .replace(/, as Iconka asked/g,'')
+    .replace(/StigmaClear/g,'support directory')
+    .replace(/examples\/offscript\/brand.json/gi,'brand.json')
+    .replace(/examples\/offscript\/out/gi,'out')
+    .replace(/examples\/offscript\//gi,'examples/ (full checkout)')
+    .replace('A complete example is brand.json (optional example in the full checkout).','Use your own brand.json. See the full checkout for a worked example.')
     .replace(/OffScript|Pitch Night/gi,'sample project')
-  if(/papa[ -]kojo|@gmail\.com|springboard-mentor|pitchnight|matt-pocock|the-master-prompt|voice-profile|\/Users\//i.test(text))
+    .replace(/sample project sample project/g,'sample project')
+  if(/papa[ -]kojo|iconka|@gmail\.com|springboard-mentor|pitchnight|matt-pocock|the-master-prompt|voice-profile|\/Users\//i.test(text))
     throw Error('Manual privacy review needed '+path)
   return Buffer.from(text)
 }
 export function professional(){
   return Object.entries(approved).map(([path,blob])=>{
+    if(!/^[a-f0-9]{40}$/.test(blob)||!Object.hasOwn(mapping,path.split('/')[0]))throw Error('Unreviewed source '+path)
     const raw=source(path,blob)
     const data=neutral(path,raw)
     return {path:'library/'+path,data,sourceBlob:blob,adapted:!raw.equals(data)}

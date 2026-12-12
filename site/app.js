@@ -10,6 +10,7 @@ const detail = document.querySelector("#skill-detail");
 const template = document.querySelector("#skill-card-template");
 
 let skills = [];
+let currentView = 0;
 let activeCategory = "All";
 let query = "";
 
@@ -167,8 +168,8 @@ function renderFilters() {
 
 function matches(skill) {
   const categoryMatch = activeCategory === "All" || skill.category === activeCategory;
-  const needle = query.trim().toLowerCase();
-  const text = `${skill.name} ${skill.description} ${skill.category} ${skill.canonicalName}`.toLowerCase();
+  const needle = query.trim().toLowerCase().replaceAll('-', ' ');
+  const text = `${skill.name} ${skill.description} ${skill.category} ${skill.canonicalName} ${(skill.aliases || []).join(' ').replaceAll('-', ' ')}`.toLowerCase();
   return categoryMatch && (!needle || text.includes(needle));
 }
 
@@ -203,21 +204,27 @@ function clearAll() {
 }
 
 async function openSkill(slug) {
+  const view = ++currentView;
   directoryView.hidden = true;
   detailView.hidden = false;
   detail.innerHTML = '<div class="loading-panel">Loading skill…</div>';
   window.scrollTo(0, 0);
 
-  const skill = skills.find((item) => item.slug === slug);
+  const skill = skills.find((item) => item.slug === slug || item.aliases?.includes(slug));
   if (!skill) {
-    detail.innerHTML = '<div class="loading-panel">That skill could not be found.</div>';
+    detail.innerHTML = '<div class="loading-panel">This guide is unavailable. Return to the directory to choose a public guide.</div>';
     return;
   }
 
+  if (slug !== skill.slug) {
+    slug = skill.slug;
+    history.replaceState(null, "", "#/skill/" + encodeURIComponent(slug));
+  }
   try {
     const response = await fetch(`/skills/${encodeURIComponent(slug)}.json`);
     if (!response.ok) throw new Error("Failed to load skill");
     const full = await response.json();
+    if (view !== currentView) return;
 
     detail.innerHTML = `
       <header class="detail-header">
@@ -259,11 +266,13 @@ async function openSkill(slug) {
 
     document.querySelector("#main").focus({ preventScroll: true });
   } catch {
+    if (view !== currentView) return;
     detail.innerHTML = '<div class="loading-panel">The skill could not be loaded. Please try again.</div>';
   }
 }
 
 function showDirectory() {
+  currentView++;
   detailView.hidden = true;
   directoryView.hidden = false;
   window.scrollTo(0, 0);
@@ -272,8 +281,11 @@ function showDirectory() {
 
 function route() {
   const match = location.hash.match(/^#\/skill\/([^/?#]+)/);
-  if (match) openSkill(decodeURIComponent(match[1]));
-  else showDirectory();
+  if (!match) return showDirectory();
+  let slug;
+  try { slug = decodeURIComponent(match[1]); }
+  catch { return showDirectory(); }
+  openSkill(slug);
 }
 
 async function init() {

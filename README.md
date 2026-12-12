@@ -2,7 +2,7 @@
 
 Tell your assistant what you need. [Master Craft](master-craft/SKILL.md) chooses a method, checks what it can do and asks for evidence before calling the work finished.
 
-**Research preview.** This branch is for evaluation. The [stable version](https://github.com/hayalows/Skills/tree/main) remains separate.
+**Master Craft 3.0.0** · [How it works and what passed](lab/transfer3/README.md) · [Host integration](lab/runtime3/README.md) · [Migration](master-craft/README.md)
 
 ## Start in a minute
 
@@ -15,7 +15,7 @@ With only chat, paste the [entry](master-craft/SKILL.md) or a guide from the [di
 For a local installation, use a trusted checkout, Node 22 or newer and a fresh destination outside the repository.
 
 ```sh
-git clone --branch research/master-craft-refoundation https://github.com/hayalows/Skills.git
+git clone --branch main https://github.com/hayalows/Skills.git
 cd Skills
 node lab/install.mjs ../craft-trial
 node ../craft-trial/master-craft/core/cli.mjs "Research a scholarship and draft my application"
@@ -28,13 +28,16 @@ Point your assistant at the resulting master-craft folder or place it in its sup
 Run these from the installed master-craft folder. You can also ask a file-reading assistant to use the entry and consult the selected library files directly.
 
 ```sh
-node core/cli.mjs --verify research/master-craft-refoundation
+node core/cli.mjs --verify main
 node core/cli.mjs "Create a full brand identity from scratch" --deep
-node core/cli.mjs --find "differential render audit"
+node core/cli.mjs --consult "Will my typeface print the local currency sign?"
+node core/cli.mjs "Check this identity for multilingual use" --focus library/goldweight/scripts/glyph_check.py
 node core/cli.mjs --read library/creative-studio/references/production-acceptance.md
 ```
 
 The first command checks local files and asks GitHub for the branch tip. Omit the branch for offline verification. A professional plan points to full methods, with prerequisites for each step. Inspect its missing list before using it. The downloaded website guides are orientation material. They do not include the professional tools.
+
+For an independent check, run `node lab/deep/verify.mjs ../craft-trial/master-craft FINGERPRINT main` from a trusted checkout, substituting the fingerprint you saved when installing. Keep results outside the installed folder. Use Python with `-B` there. For repeatable work check out an approved commit before installing. A newer remote commit alone does not invalidate a deliberate pin.
 
 ## Three ways to use it
 

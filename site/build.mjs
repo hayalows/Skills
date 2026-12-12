@@ -1,4 +1,7 @@
 import fs from 'node:fs'
+import {createHash} from 'node:crypto'
+import {execFileSync} from 'node:child_process'
+import {source} from '../lab/deep/pack.mjs'
 import {registry} from '../master-craft/core/registry.mjs'
 
 const categories = {
@@ -10,10 +13,16 @@ const categories = {
   'Workflow':['reasoning','coordination','master-craft']
 }
 const read=path=>fs.readFileSync(path,'utf8')
+const license=read('LICENSE')+'\n'+read('lab/deep/NOTICE.txt')
 const items = {
   'master-craft':{title:'Master Craft',summary:'Start here. Describe the result you need and ask for proof of what was checked.'},
   ...registry
 }
+const approved=JSON.parse(read('lab/deep/approved.json'))
+const mapping=JSON.parse(read('lab/audit/map.json'))
+const {version}=JSON.parse(read('package.json'))
+// Expose only reviewed, distributable names for old links and search.
+const aliases=Object.keys(approved).filter(path=>path.endsWith('/SKILL.md')).map(path=>path.split('/')[0])
 const index=[]
 fs.rmSync('dist',{recursive:true,force:true})
 for (const folder of ['skills','bundles']) fs.mkdirSync('dist/'+folder,{recursive:true})
@@ -21,15 +30,40 @@ for (const [slug,{title,summary,check}] of Object.entries(items)) {
   const featured=slug==='master-craft'
   const category=Object.keys(categories).find(c=>categories[c].includes(slug))
   if (!category) throw Error('No category for '+slug)
-  const item={slug,canonicalName:slug,name:title,description:summary,category,featured}
+  const item={slug,canonicalName:slug,name:title,description:summary,category,featured,
+    aliases:aliases.filter(name=>mapping[name]===slug)}
   const guide=featured ? read('master-craft/SKILL.md') :
     read('master-craft/modules/'+slug+'/guide.md').replace(/Optional \[brief\.mjs\].*/,'')+'\n## Check\n\n'+check+'\n'
-  const markdown=guide+'\n<!--\n'+read('LICENSE')+'\n-->\n'
+  const markdown=guide+'\n<!--\n'+license+'\n-->\n'
   index.push(item)
   fs.writeFileSync('dist/skills/'+slug+'.json',JSON.stringify({...item,markdown:guide}))
   fs.writeFileSync('dist/bundles/'+slug+'.md',markdown)
 }
 fs.writeFileSync('dist/skill-index.json',JSON.stringify(index))
 fs.writeFileSync('dist/llms.txt',index.map(i=>'- ['+i.name+'](/bundles/'+i.slug+'.md) '+i.description).join('\n'))
-for (const asset of ['index.html','styles.css','app.js','favicon.svg']) fs.copyFileSync('site/'+asset,'dist/'+asset)
-fs.copyFileSync('LICENSE','dist/LICENSE.txt')
+fs.writeFileSync('dist/index.html',read('site/index.html').replace('{{version}}',version))
+for (const asset of ['styles.css','app.js','favicon.svg']) fs.copyFileSync('site/'+asset,'dist/'+asset)
+fs.writeFileSync('dist/LICENSE.txt',license)
+
+// Keep existing Product Design OS download URLs. Include only approved blobs.
+const productPaths=Object.keys(approved).filter(path=>/^product-design-os\/(SKILL|references\/[^/]+)\.md$/.test(path))
+for (const suffix of ['', '-full']) {
+  const files=productPaths.filter(path=>suffix||/\/(SKILL|visual-direction|build-and-verify|quality-rubric)\.md$/.test(path))
+  if(!files.includes('product-design-os/SKILL.md')||files.length<4)throw Error('Incomplete product bundle')
+  const content=files.map(path=>source(path,approved[path]).toString()).join('\n\n---\n\n')
+  fs.writeFileSync('dist/bundles/product-design-os'+suffix+'.md',content+'\n<!--\n'+license+'\n-->\n')
+}
+
+// The reference identifies source. Compare actual file hashes to a trusted build.
+let revision=process.env.VERCEL_GIT_COMMIT_SHA || process.env.GITHUB_SHA
+if(!revision){
+  try {revision=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8',stdio:'pipe'}).trim()}
+  catch {revision=null}
+}
+if(revision&&!/^[a-f0-9]{40}$/.test(revision))throw Error('Invalid build revision')
+const files={}
+for(const name of fs.readdirSync('dist',{recursive:true}).sort()){
+  const path='dist/'+name
+  if(fs.statSync(path).isFile()) files[name.replaceAll('\\','/')]=createHash('sha256').update(fs.readFileSync(path)).digest('hex')
+}
+fs.writeFileSync('dist/version.json',JSON.stringify({version,revision,files},null,2)+'\n')

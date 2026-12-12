@@ -1,10 +1,12 @@
-# Master Craft preview
+# Master Craft 3.0.0
 
 The entry works in plain text. The optional ES modules let a host check a proposed plan and evidence ledger without calling a model. Nothing automatically sends the prompt anywhere.
 
 ## Professional installation
 
 Start with [the installation guide](../README.md). Use the [professional graph API](../lab/deep/README.md) to select actual methods. [Dispatch](../lab/execution/README.md) is an optional adapter for trusted Node hosts. The planning commands alone never invoke tools or agents. The public directory provides portable guides only. The following sections describe the lower-level planning API.
+
+Read the [3.0 dispatch contract](../lab/runtime3/README.md) before upgrading. Declared effects require live authorization. Reconcile earlier receipts before resuming. The [retrieval guide](../lab/transfer3/README.md) explains how to bring an additional tool into a plan.
 
 ## Host choices
 
@@ -52,7 +54,7 @@ For a failed pure job supply retry as a different approach. For changed evidence
 
 ## Migration and deeper methods
 
-Use `node lab/migrate.mjs` from the root for the complete mapping, or append old names. Names map to equivalent areas, not guaranteed feature parity. The old entry is [preserved](legacy.md) with the previous references and scripts for structured callers. Old commands using --latest may select stable main. Keep this preview pinned. To roll back, point the host to the previous installation.
+Use `node lab/migrate.mjs` from the root for the complete mapping, or append old names. Names map to equivalent areas, not guaranteed feature parity. The old entry is [preserved](legacy.md) with the previous references and scripts for structured callers. Old commands using --latest may select stable main. Keep related methods pinned together. To roll back, point the host to the previous installation.
 
 For specialist work in a full checkout, run `node lab/depth.mjs visual create` or substitute a family and mode (answer, inspect, create, repair, release). Choose one suggested method only if its evidence or tool justifies the extra cost. Read its policy and prerequisites before use. This adapter excludes personal, manual and third-party routes. An owner may explicitly request their existing writing skill in a trusted checkout. Keep approved examples local. Do not auto-install the checkout or recursively scan it for public redistribution.
 

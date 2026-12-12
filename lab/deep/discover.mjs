@@ -5,12 +5,17 @@ import {fileURLToPath,pathToFileURL} from 'node:url'
 export function changes(entries,approved,known){
   const proposed=[]
   for(const [path,blob] of entries){
+    // Check all approved inputs, including fonts, attribution and binary assets.
+    if(Object.hasOwn(approved,path)){
+      if(approved[path]!==blob)proposed.push({path,blob,status:'changed'})
+      continue
+    }
     if(!/^[a-z][a-z0-9-]+\//.test(path)||/\/(versions|tests|examples|assets|agents|benchmarks)\//.test(path))continue
     const [id,sub]=path.split('/')
     if(!['SKILL.md','scripts','references','templates','schemas','research-library'].includes(sub))continue
     if(Object.hasOwn(known,id)&&!Object.keys(approved).some(f=>f.startsWith(id+'/')))continue
     if(/voice-profile|pitchnight-incident|__pycache__|assets\/models|\.pyc$/.test(path))continue
-    if(approved[path]!==blob)proposed.push({path,blob,status:Object.hasOwn(approved,path)?'changed':'unreviewed'})
+    proposed.push({path,blob,status:'unreviewed'})
   }
   for(const path of Object.keys(approved))if(!entries.has(path))proposed.push({path,status:'removed'})
   return proposed

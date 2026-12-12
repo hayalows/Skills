@@ -8,7 +8,7 @@ node lab/optional/restore.mjs ../matt-pocock-skills
 
 The command needs Git, Node and tar. It reads local history, refuses an existing destination and runs no imported scripts. It leaves the index and working tree alone when used with the path above. Read the restored `PKM-USAGE.md` for the original usage notes. Point your agent at a particular file, for example `../matt-pocock-skills/skills/engineering/diagnosing-bugs/SKILL.md`. Restoring the files does not activate a plugin or grant permission to run scripts.
 
-In a shallow clone, fetch the pinned commit from the Skills repository and retry. For an exported ZIP, first get a Git clone of the research branch.
+In a shallow clone, fetch the pinned commit from the Skills repository and retry. For an exported ZIP, first get a full Git clone.
 
 ```sh
 git fetch --no-tags origin 5e2e0eb94ad4a70dcff7d41d6eb918e01163e832

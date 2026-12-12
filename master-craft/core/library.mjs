@@ -1,5 +1,5 @@
 import {createHash} from 'node:crypto'
-import {readFileSync,lstatSync,existsSync} from 'node:fs'
+import {readFileSync,lstatSync,existsSync,readdirSync} from 'node:fs'
 import {join} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {execFileSync} from 'node:child_process'
@@ -11,29 +11,70 @@ const sha=data=>createHash('sha256').update(data).digest('hex')
 const root=fileURLToPath(new URL('../',import.meta.url))
 export function openPack(folder=root, trustedDigest){
   const lock=join(folder,'pack.json')
-  if(!existsSync(lock)) return null
+  if(!existsSync(lock)){
+    if(trustedDigest!==undefined)throw Error('Missing manifest')
+    return null
+  }
+  if(!lstatSync(folder).isDirectory())throw Error('Unexpected pack root')
   if(!lstatSync(lock).isFile())throw Error('Invalid manifest')
   const raw=readFileSync(lock),digest=sha(raw)
-  if(trustedDigest && trustedDigest!==digest)throw Error('Unexpected manifest fingerprint')
-  const manifest=JSON.parse(raw)
-  const records=new Map(manifest.entries.map(e=>[e.path,e]))
+  if(trustedDigest!==undefined && trustedDigest!==digest)throw Error('Unexpected manifest fingerprint')
+  // Keep the checked metadata stable during a run. Older schema 1 packs
+  // predate the release version field and can still be verified by digest.
+  function freeze(value){
+    if(value && typeof value==='object'){
+      for(const item of Object.values(value))freeze(item)
+      Object.freeze(value)
+    }
+    return value
+  }
+  const manifest=freeze(JSON.parse(raw))
+  if(manifest?.schema!==1||!['professional','lite'].includes(manifest.profile)||
+    typeof manifest.dirty!=='boolean'||!/^[a-f0-9]{40}$/.test(manifest.revision)||
+    !Array.isArray(manifest.entries)||!manifest.entries.length)throw Error('Invalid manifest')
+  const records=new Map()
+  for(const e of manifest.entries){
+    if(typeof e.path!=='string'||e.path==='pack.json'||!/^[0-9a-f]{64}$/.test(e.hash)||
+      !Number.isSafeInteger(e.bytes)||e.bytes<0)throw Error('Invalid manifest record')
+    if(records.has(e.path))throw Error('Duplicate resource '+e.path)
+    records.set(e.path,e)
+  }
+  for(const path of ['SKILL.md','LICENSE','core/cli.mjs'])if(!records.has(path))throw Error('Invalid manifest missing '+path)
   function read(path) {
     if(!records.has(path))throw Error('Resource unavailable '+path)
     let p=folder
     for(const segment of path.split('/')){
-      if(!/^[\w. -]+$/.test(segment)||segment==='..')throw Error('Invalid component')
+      if(!/^[\w. -]+$/.test(segment)||segment==='..'||segment==='.')throw Error('Invalid component')
       p=join(p,segment)
       if(lstatSync(p).isSymbolicLink()) throw Error('Unexpected link '+path)
     }
+    const file=lstatSync(p)
+    if(!file.isFile()||file.size!==records.get(path).bytes)throw Error('Changed resource '+path)
     const data=readFileSync(p)
     if(sha(data)!==records.get(path).hash)throw Error('Changed resource '+path)
     return data
   }
-  return {manifest,digest,read,verify:()=>{for(const path of records.keys())read(path);return records.size}}
+  function verify(){
+    if(!lstatSync(folder).isDirectory()||!lstatSync(lock).isFile()||sha(readFileSync(lock))!==digest)
+      throw Error('Changed manifest')
+    // An unlisted script or nested skill can change behaviour without
+    // changing any file listed in the manifest. Reject extras and links.
+    function scan(prefix){
+      for(const entry of readdirSync(join(folder,prefix),{withFileTypes:true})){
+        const path=prefix+entry.name
+        if(entry.isDirectory())scan(path+'/')
+        else if(!entry.isFile()||(path!=='pack.json'&&!records.has(path)))throw Error('Unexpected resource '+path)
+      }
+    }
+    scan('')
+    for(const path of records.keys())read(path)
+    return records.size
+  }
+  return Object.freeze({manifest,digest,read,verify})
 }
 export function freshness(pack,branch){
-  const {revision,dirty}=pack.manifest
-  const status={revision,digest:pack.digest,verifiedFiles:pack.verify(),state:dirty?'working-copy':'pinned',latest:'unchecked'}
+  const {revision,dirty,version,profile}=pack.manifest
+  const status={version,profile,revision,digest:pack.digest,verifiedFiles:pack.verify(),state:dirty?'working-copy':'pinned',latest:'unchecked'}
   if(!branch)return status
   if(!['main','research/master-craft-refoundation'].includes(branch))throw Error('Untrusted ref')
   try{
@@ -83,7 +124,9 @@ export function compose(text,pack,options={},env={}){
   const goals=options.goals?[...options.goals]:(options.families||p.confidence==='direct'?[]:recommend(text))
   if(goals.some(id=>Object.hasOwn(options.supplied??{},id)))throw Error('Supply evidence only for dependencies')
   if(p.readOnly&&goals.includes('experience')&&/audit|review|inspect/i.test(text))goals.push('ux-audit')
-  const depth=options.depth??(goals.includes('investigation')?'frontier':goals.length?'advanced':
+  if(options.focus!==undefined&&(!Array.isArray(options.focus)||!options.focus.length||
+    options.families||options.depth==='orientation'))throw Error('Focus requires deep specialist routing')
+  const depth=options.depth??(goals.includes('investigation')?'frontier':goals.length||options.focus?'advanced':
     p.tier==='direct'||/\b(simple|brief|quick)\b/i.test(text)?'orientation':'professional')
   if(!['orientation','professional','advanced','frontier'].includes(depth))throw Error('Invalid depth')
   if(depth==='orientation') return {depth,plan:p,resources:p.modules,missing:[]}
@@ -116,6 +159,22 @@ export function compose(text,pack,options={},env={}){
   for(const id of order){
     const method=graph[id]
     add(id,method,meta[method.slug].family)
+  }
+  // A trusted host selects a specific reviewed resource after reading the
+  // retrieval evidence. Keep the specialist entry and check with its file.
+  for(const path of new Set(options.focus??[])){
+    const item=records.get(path)
+    const writing=typeof path==='string'&&path.startsWith('modules/writing/')
+    if(!item||(!writing&&!path.startsWith('library/'))||item.kind==='asset')throw Error('Expected reviewed specialist resource')
+    const slug=writing?'human-copywriting':path.split('/')[1]
+    if(!Object.hasOwn(meta,slug))throw Error('Unknown specialist')
+    if(!jobs.some(j=>j.context.owner===slug)){
+      add('focus-'+slug,{slug,files:['SKILL.md'],needs:[],assignment:meta[slug].method},item.family)
+    }
+    for(const job of jobs){
+      if(job.context.owner===slug&&!job.reads.includes(path))job.reads.push(path)
+    }
+    resources.add(path)
   }
   for(const family of p.families){
     if(used.has(family))continue
@@ -160,7 +219,7 @@ export function compose(text,pack,options={},env={}){
       const path='modules/writing/'+doc+'.md'
       if(!records.has(path))throw Error('Missing method '+path)
       resources.add(path)
-      job.reads.push(path)
+      if(!job.reads.includes(path))job.reads.push(path)
     }
   }
   const paths=[...resources]

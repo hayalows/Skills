@@ -8,12 +8,13 @@ const [target,flag,...rest]=process.argv.slice(2)
 if(!target||rest.length||flag && flag!=='--lite')throw Error('Usage: node lab/install.mjs DEST [--lite]')
 const out=resolve(target,'master-craft')
 const files=['SKILL.md','agents/openai.yaml','modules/writing/brief.mjs',
-  ...['registry','plan','scheduler','cli','methods','library','dispatch'].map(id=>'core/'+id+'.mjs'),
+  ...['registry','plan','scheduler','cli','methods','library','dispatch','retrieval'].map(id=>'core/'+id+'.mjs'),
   ...Object.keys(registry).map(id=>'modules/'+id+'/guide.md')]
 const profile=flag?'lite':'professional'
 if(!flag)for(const title of ['authorship','argument','formats','revision'])files.push('modules/writing/'+title+'.md')
 const content=files.map(path=>({path,data:source('master-craft/'+path)}))
-content.push({path:'LICENSE',data:source('LICENSE')})
+const version=JSON.parse(source('package.json')).version
+content.push({path:'LICENSE',data:Buffer.concat([source('LICENSE'),Buffer.from('\n'),source('lab/deep/NOTICE.txt')])})
 if(!flag)content.push(...professional())
 const notes=new Map(source('lab/preservation/methods.tsv').toString().trim().split('\n').map(row=>{
   const [key,method,check]=row.split('\t')
@@ -46,8 +47,8 @@ const entries=content.map(({data,...file})=>{
   return record
 })
 const revision=git('rev-parse','HEAD')
-const dirty=!!git('status','--porcelain','--','master-craft','lab/install.mjs','lab/deep','lab/preservation/methods.tsv','lab/audit/map.json','LICENSE',...Object.keys(specialists))
-const lock=JSON.stringify({schema:1,profile,revision,dirty,specialists,methods:flag?{}:methods,entries},null,2)+'\n'
+const dirty=!!git('status','--porcelain','--','master-craft','lab/install.mjs','lab/deep','lab/preservation/methods.tsv','lab/audit/map.json','LICENSE','package.json',...Object.keys(specialists))
+const lock=JSON.stringify({schema:1,version,profile,revision,dirty,specialists,methods:flag?{}:methods,entries},null,2)+'\n'
 mkdirSync(dirname(out),{recursive:true})
 mkdirSync(out)
 try{
@@ -57,4 +58,4 @@ try{
     writeFileSync(dest,data,{flag:'wx'})
   }
 }catch(e){rmSync(out,{recursive:true,force:true});throw e}
-console.log(JSON.stringify({profile,revision,dirty,files:content.length,specialists:Object.keys(specialists).length,fingerprint:hash(lock)}))
+console.log(JSON.stringify({version,profile,revision,dirty,files:content.length,specialists:Object.keys(specialists).length,fingerprint:hash(lock)}))
