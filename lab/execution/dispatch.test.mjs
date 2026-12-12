@@ -26,7 +26,9 @@ test('two live threads produce distinct artifacts, reviewed and joined after bot
     job('review',{reviewOf:'a',needs:['b']})]
   const grants=['write:a','write:b']
   const p=compile('Calculate the total',{...intent,jobs,grants},{agents:2,permissions:grants,scheduler:'optimal'})
-  const result=await dispatch(p,{...host,async run(task){
+  const result=await dispatch(p,{...host,
+    authorize:t=>t.actions.every(a=>['a','b'].includes(t.id)&&a==='write:'+t.id),
+    async run(task){
     if (task.id==='review' || task.id==='$integrate') {
       const values=await Promise.all(['a','b'].map(name=>readFile(join(root,name),'utf8')))
       return values.reduce((sum,n)=>sum+Number(n),0)
@@ -106,7 +108,7 @@ test('no duplicate side effects on worker failure or reviewer identity failure',
   const p=compile('Save the file',{...intent,grants:['write:x'],jobs:[job('x',{actions:['write:x'],retry:'alternate'})]},
     {permissions:['write:x']})
   let count=0
-  const failed=await dispatch(p,{...host,run:()=>{count++;throw Error('sensitive details')}})
+  const failed=await dispatch(p,{...host,authorize:t=>t.id==='x'&&t.actions[0]==='write:x',run:()=>{count++;throw Error('sensitive details')}})
   assert.equal(count,1)
   assert.doesNotMatch(JSON.stringify(failed),/sensitive details/)
   assert.equal(failed.complete,false)

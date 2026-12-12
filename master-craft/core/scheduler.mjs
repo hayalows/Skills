@@ -27,8 +27,8 @@ function graph(tasks) {
     byId.set(id, {
       id, assignment, reviewOf, retry, cost, needs,
       specialist: input.specialist ?? 'lead',
-      context: input.context ?? '',
-      output: input.output ?? assignment,
+      context: structuredClone(input.context ?? ''),
+      output: structuredClone(input.output ?? assignment),
       acceptance: lines(input.acceptance ?? assignment),
       evidence: lines(input.evidence ?? 'An inspectable observation for each acceptance criterion'),
       actions: list(input.actions), tools: list(input.tools),

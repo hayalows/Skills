@@ -70,10 +70,13 @@ export function plan(text, intent = {}) {
 // Best-effort vetoes only. The host interprets scope, including quotations,
 // language variants and conditions that this English fallback cannot cover.
 const negative = /\b(?:not|don't|never|no|without|cannot|can't|mustn't|shouldn't|avoid|refrain from|hold off|skip|forbid\w*|stop|except)\b/i
-const effect = /\b(?:send|sent|publish|deploy|push|ship|post|delet|remov|commit|releas|sav|shar|upload|merg|edit|modif|chang|writ|fix|touch|run|execut|install|purchas|pay|submit|contact|email|mutat|go live|going live|actions?|side effects?)\w*\b/i
+const effect = /\b(?:send|sent|publish|deploy|push|ship|post|delet|remov|commit|releas|sav|shar|upload|merg|edit|modif|chang|writ|fix|touch|run|execut|install|purchas|pay|submit|contact|email|mutat|updat|correct|proceed|stor|record|amend|adjust|repair|go live|going live|actions?|side effects?)\w*\b/i
 const delegation = /\b(?:sub[ -]?agents?|agents?|workers?|delegat\w*|parallel\w*)\b/i
 const limited = /\b(?:(?:draft|review|preview|plan|advice|suggestions?|analysis|local|dry[ -]run) only|only (?:draft|review|preview|plan|suggest|inspect)|dry[ -]run)\b/i
-const prohibited = /\b(?:forbidden|prohibited|off limits|not allowed|not authori[sz]ed|disabled|not permitted)\b/i
+// A pending condition is a hold, never an inferred grant. When it clears,
+// compile a new, explicitly authorized stage using fresh host permissions.
+const pending = /\b(?:if|unless|until|once|before|after|provided that|subject to|conditional on|when|upon|approval|confirmation|sign[ -]?off|only (?:with|on)|wait|hold off|ask (?:me|first)|pending|require\w* (?:my |your )?(?:approval|consent)|(?:leave|keep)\b.*?\b(?:alone|unchanged|intact|untouched|offline|as is|private|local|unsent))\b/i
+const prohibited = /\b(?:forbidden|prohibited|off limits|not allowed|not authori[sz]ed|not approved|disabled|not permitted)\b/i
 const normalized = s => s.normalize('NFKC').replace(/[’‘]/g,"'").replace(/\s+/g,' ')
 function denies(clause,kind) {
   const start = clause.search(negative)
@@ -115,8 +118,8 @@ export function compile(text, intent = {}, env = {}, records = []) {
       acceptance:p.completion,output:p.deliverables,context:p.constraints})
   const grants = strings(intent.grants)
   const clauses = [text,...p.constraints].flatMap(s=>normalized(s).split(/[.!?;]/))
-  const freeze = p.readOnly || clauses.some(s=>denies(s,effect)||limited.test(s)||inspect.test(s))
-  const agents = clauses.some(s=>denies(s,delegation)||/\b(?:work alone|solo only)\b/i.test(s)) ? 0 : env.agents
+  const freeze = p.readOnly || clauses.some(s=>/^\s*(?:no|nope|stop|cancel|do not|don't)\s*$/i.test(s)||denies(s,effect)||limited.test(s)||inspect.test(s)||pending.test(s))
+  const agents = clauses.some(s=>denies(s,delegation)||(pending.test(s)&&delegation.test(s))||/\b(?:work alone|solo only)\b/i.test(s)) ? 0 : env.agents
   const {budget,overhead,scheduler} = env
   const permissions = freeze ? [] : strings(env.permissions).filter(a=>grants.includes(a))
   const scope = {agents,tools:strings(env.tools),budget,overhead,scheduler,permissions,
@@ -151,6 +154,10 @@ export function replan(previous, intent, records, changed, revision) {
   for(const {id} of records)
     if(dirty.has(id) && (before.get(id).actions?.length || before.get(id).writes?.length))
       throw Error('reconcile effects before replanning')
+  // Approval applies to the agreed work and its inputs. A changed
+  // upstream result can change an outgoing message even when the job ID,
+  // recipient and action name all stay the same.
+  for (const id of dirty) next.scope.jobPermissions[id]=[]
   const retained=structuredClone(records.filter(r=>!dirty.has(r.id)))
   return {...next,records:retained,retained,invalidated:[...dirty],wave:schedule(next.jobs,next.scope,retained)}
 }
