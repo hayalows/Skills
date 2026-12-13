@@ -150,8 +150,8 @@ test('explicit named installed expertise becomes a real reviewed advisory stage'
 test('3.4 receipts cannot downgrade the host validation protocol',async()=>{
   const summary='Audit a website without editing'
   const r=run(summary)
-  const opts={revision:r.revision,summary,deviceId:'fixture',devices:async()=>[{id:'fixture',online:true}],expectedHashes:hashes,expectedVersion:'3.4.0'}
-  assert.equal(r.version,'3.4.0')
+  const opts={revision:r.revision,summary,deviceId:'fixture',devices:async()=>[{id:'fixture',online:true}],expectedHashes:hashes,expectedVersion:'3.4.1'}
+  assert.equal(r.version,'3.4.1')
   assert.equal((await advise({...opts,local:async()=>r})).source,'desktop')
   for(const key of ['partial','consultations','goalStatus','evidence','missing']){
     const forged={...r};delete forged[key]

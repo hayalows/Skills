@@ -50,7 +50,7 @@ export function sourceConsultations(summary,missing,revision){
   }).map(slug=>({path:slug+'/SKILL.md',revision,requiresReview:true,mode:'read-only-guidance'}))
 }
 
-export function responseOK(r,{revision,summary,inspectOnly=false,allowedPaths,expectedHashes,expectedVersion='3.4.0'}){
+export function responseOK(r,{revision,summary,inspectOnly=false,allowedPaths,expectedHashes,expectedVersion='3.4.1'}){
   const allowed=allowedPaths===undefined?null:new Set(allowedPaths)
   const path=p=>pathOK(p)&&(!allowed||allowed.has(p))&&!excludedOwners(summary,[p.startsWith('modules/writing/')?'human-copywriting':p.split('/')[1]],sourceOnly).length
   if(!r||r.revision!==revision||r.version!==expectedVersion||typeof r.degraded!=='boolean'||
@@ -82,7 +82,7 @@ export function responseOK(r,{revision,summary,inspectOnly=false,allowedPaths,ex
   if(r.alternative!==undefined&&!alternative(r.alternative))return false
   if(r.alternatives!==undefined&&(!Array.isArray(r.alternatives)||r.alternatives.length>3||!r.alternatives.every(alternative)))return false
   // 3.4 requires the entire advisory protocol, including empty arrays.
-  if(expectedVersion==='3.4.0'&&(
+  if(['3.4.0','3.4.1'].includes(expectedVersion)&&(
     typeof r.partial!=='boolean'||!Array.isArray(r.consultations)||!Array.isArray(r.goalStatus)||
     !Array.isArray(r.alternatives)||!Array.isArray(r.missing)||r.missing.length>128||
     r.missing.some(s=>typeof s!=='string'||!s.trim()||s.length>2048)))return false

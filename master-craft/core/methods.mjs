@@ -67,7 +67,9 @@ function namedLists(text,slugs,extra=[]){
   // in double quotes remain selectable; no other quoted text is interpreted.
   const clean=raw.replace(/["“]([^"”]+)["”]/g,(_,value)=>names.some(n=>new RegExp('^'+n.name+'$','i').test(value.trim()))?value:' ')
   const requested=new Set(),excluded=new Set()
-  const trigger=/\b(?:(do not|don't|never|must not|should not)\s+(?:(?:use|invoke|call|apply|select|load)\s+)?|(without|exclude|skip|avoid)\s+|(use|using|apply|invoke|call|with)\s+)/gi
+  // Recognise imperative selections and exclusions. The exclusion set
+  // wins regardless of order; this is advisory, never permission parsing.
+  const trigger=/\b(?:(do not|don't|never|must not|should not|mustn't|shouldn't|not)\s+(?:(?:use|invoke|call|apply|select|load|include|involve|consult|read|enable)\s+)?|(without|refrain from|exclude|skip|avoid|no)\s+(?:(?:using|invoking|calling|applying|selecting|loading|including|involving|consulting|reading)\s+)?|(use|using|apply|invoke|call|with|consult|read)\s+)/gi
   for(const m of clean.matchAll(trigger)){
     let rest=clean.slice(m.index+m[0].length)
     const negative=!!(m[1]||m[2])
@@ -80,6 +82,12 @@ function namedLists(text,slugs,extra=[]){
       if(!next)break
       rest=rest.slice(next[0].length)
     }
+  }
+  // Explicit postfix holds: recognise a named skill, not a vague
+  // statement about the task. Quoted examples were removed above.
+  for(const n of names){
+    if(new RegExp('\\bleave\\s+'+n.name+'\\s+out\\b','i').test(clean)||
+       new RegExp('\\b'+n.name+'\\s+(?:is|remains)\\s+off[ -]limits\\b','i').test(clean))excluded.add(n.slug)
   }
   return {requested:[...requested].filter(s=>slugs.includes(s)&&!excluded.has(s)),excluded:[...excluded].filter(s=>slugs.includes(s))}
 }
