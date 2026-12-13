@@ -38,16 +38,20 @@ function jobsOK(jobs,allowed){
 // Source-only skills are not installed, redistributed or silently executed.
 // These are fixed paths, for a trusted host to consult at the same revision.
 // The host must read the source's invocation and privacy policy before use.
+const sourceOnly=['security-audit','personal-craft','the-master-prompt','papa-kojo-writing-style',
+  'humanize-my-writing','luna-astra-behavior','springboard-mentor','ai-ops-team','church-visual-identity','flyer-carousel','frontend-design']
 export function sourceConsultations(summary,missing,revision){
-  const entries=[
-    ['security-audit',Array.isArray(missing)&&missing.some(s=>s==='No full installed owner for assurance')],
-    ['personal-craft',/\b(?:use|apply|invoke|with)\s+personal[ -]craft\b/i.test(summary)],
-    ['the-master-prompt',/\b(?:use|apply|invoke|with)\s+(?:the[ -])?master[ -]prompt\b/i.test(summary)]
-  ]
-  const excluded=excludedOwners(summary,entries.map(e=>e[0]))
-  return entries.filter(([slug,needed])=>needed&&!excluded.includes(slug)).map(([slug])=>({
-    path:slug+'/SKILL.md',revision,requiresReview:true,mode:'read-only-guidance'
-  }))
+  const clean=summary.normalize('NFKC').replace(/[“"][^”"]*[”"]/g,' ')
+  const clauses=[...clean.matchAll(/\b(?:use|apply|invoke|call|with)\s+([^.!?;\n]+)/gi)].map(x=>x[1])
+  const excluded=excludedOwners(summary,sourceOnly)
+  return sourceOnly.filter(slug=>{
+    if(excluded.includes(slug))return false
+    if(slug==='security-audit'&&Array.isArray(missing)&&missing.includes('No full installed owner for assurance'))return true
+    const name=slug==='the-master-prompt'?'(?:the[ -])?master[ -]prompt':slug.replaceAll('-','[ -]')
+    // Do not confuse Gemini Frontend Design with the separate source-only method.
+    const prefix=slug==='frontend-design'?'(?<!gemini[ -])':''
+    return clauses.some(clause=>new RegExp('\\b'+prefix+name+'\\b','i').test(clause))
+  }).map(slug=>({path:slug+'/SKILL.md',revision,requiresReview:true,mode:'read-only-guidance'}))
 }
 
 export function responseOK(r,{revision,summary,inspectOnly=false,allowedPaths,expectedHashes,expectedVersion='3.3.0'}){

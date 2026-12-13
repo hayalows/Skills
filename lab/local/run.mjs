@@ -71,7 +71,7 @@ if(build){
   const results=tasks.map((q,t)=>{
     const indexes=groups[t].map(x=>ids.get(x))
     const excluded=new Set(excludedOwners(q,Object.keys(pack.manifest.specialists)))
-    const allowed=path=>!excluded.has(path.split('/')[1])
+    const allowed=path=>!excluded.has(path.startsWith('modules/writing/')?'human-copywriting':path.split('/')[1])
     const rows=indexes.map(i=>(ranks?ranks[i].map(j=>docs[j].path):lexical[i].slice(0,6).map(x=>x.path)).filter(allowed))
     const selected=new Set()
     for(let i=0;i<rows.length;i+=6)for(const path of optimise(rows.slice(i,i+6)))selected.add(path)

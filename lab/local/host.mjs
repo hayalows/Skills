@@ -1,5 +1,6 @@
 // Host supplies trusted callbacks. No model output may set the device or revision.
-import {obviousDirect,responseOK} from './policy.mjs'
+import {createHash} from 'node:crypto'
+import {obviousDirect,responseOK,sourceConsultations} from './policy.mjs'
 async function bounded(fn,ms){
   if(ms<=0)throw Error('Advisor deadline exceeded')
   let timer
@@ -39,4 +40,19 @@ export async function advise({revision,deviceId,summary,devices,local,github,tim
       return {source:'github',revision,reference:file.text,issues}
   }catch{issues.push('remote unavailable')}
   return {source:'host',issues}
+}
+
+// A source-only skill can be read after the host approves its exact path
+// and supplies a trusted independent digest. The callback never receives
+// the task text, and this function cannot run scripts or grant authority.
+export async function consultSource({summary,missing,revision,proposal,approvedPath,expectedDigest,github,timeout=10000}){
+  if(typeof summary!=='string'||!/^[a-f0-9]{40}$/.test(revision)||!/^[a-f0-9]{64}$/.test(expectedDigest)||
+    !Number.isInteger(timeout)||timeout<1||timeout>35000||typeof github!=='function'||
+    !proposal||proposal.path!==approvedPath||
+    !sourceConsultations(summary,missing,revision).some(p=>JSON.stringify(p)===JSON.stringify(proposal)))throw Error('Source consultation not approved')
+  const file=await bounded(()=>github('hayalows/Skills',revision,approvedPath),timeout)
+  if(file?.revision!==revision||typeof file.text!=='string'||Buffer.byteLength(file.text)>262144)throw Error('Invalid source response')
+  const digest=createHash('sha256').update(file.text,'utf8').digest('hex')
+  if(digest!==expectedDigest)throw Error('Source digest mismatch')
+  return {source:'github',revision,path:approvedPath,sha256:digest,text:file.text}
 }

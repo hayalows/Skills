@@ -53,14 +53,19 @@ export function expand(goals,supplied=[],graph=methods) {
 // exclusions. Names are inventory slugs, never commands. Quoted examples
 // are ignored. This is not a general natural-language permission parser.
 export function excludedOwners(text,slugs=['gemini-frontend-design','product-design-os']){
-  const clean=text.normalize('NFKC').replace(/[’‘]/g,"'").replace(/[“"][^”"]*[”"]/g,' ')
+  const original=text.normalize('NFKC').replace(/[’‘]/g,"'")
   return slugs.filter(slug=>typeof slug==='string'&&/^[a-z0-9-]+$/.test(slug)).filter(slug=>{
     const names=[slug.replaceAll('-','[ -]')]
-    if(slug==='gemini-frontend-design')names.push('gemini[ -]frontend(?:[ -]design)?')
+    if(slug==='gemini-frontend-design')names.push('gemini(?:[ -]frontend(?:[ -]design)?)?')
     const named='(?:'+names.join('|')+')'
+    // Preserve a quoted skill name, but not an entire quoted example.
+    const clean=original.replace(/["“]([^"”]+)["”]/g,(_,value)=>new RegExp('^'+named+'$','i').test(value.trim())?value:' ')
     const negative="(?:do not|don't|never|must not|should not)\\s+(?:(?:use|invoke|call|apply|select|load)\\s+)?|(?:without|exclude|skip|avoid)\\s+"
     return new RegExp('\\b(?:'+negative+')'+named+'\\b','i').test(clean)
   })
+}
+export function explicitFrontend(text){
+  return /\b(?:use|using|apply|with|invoke|call)\s+["“]?gemini[ -]frontend(?:[ -]design)?\b/i.test(text)&&!excludedOwners(text).includes('gemini-frontend-design')
 }
 
 export function recommend(text){

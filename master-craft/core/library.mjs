@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url'
 import {execFileSync} from 'node:child_process'
 import {plan,compile} from './plan.mjs'
 import {registry} from './registry.mjs'
-import {expand,methods,recommend,connect,excludedOwners} from './methods.mjs'
+import {expand,methods,recommend,connect,excludedOwners,explicitFrontend} from './methods.mjs'
 
 const sha=data=>createHash('sha256').update(data).digest('hex')
 const root=fileURLToPath(new URL('../',import.meta.url))
@@ -139,7 +139,7 @@ const primary={research:'deep-intelligence',engineering:'engineering-workshop',b
 export function compose(text,pack,options={},env={}){
   const p=plan(text,options)
   if(options.goals && options.families)throw Error('Choose either explicit goals or families')
-  const goals=options.goals?[...options.goals]:(options.families||p.confidence==='direct'?[]:[...new Set([...recommend(text),...(options.goalLines??[]).flatMap(recommend)].filter(id=>!excludedOwners(text).includes(methods[id].slug)))])
+  const goals=options.goals?[...options.goals]:(options.families||p.confidence==='direct'?[]:[...new Set([...recommend(text),...(options.goalLines??[]).flatMap(recommend)].filter(id=>!excludedOwners(text).includes(methods[id].slug)&&(id!=='frontend-direction'||!p.readOnly||explicitFrontend(text))))])
   if(options.independentReview!==undefined&&typeof options.independentReview!=='boolean')throw Error('Expected independentReview boolean')
   if(options.independentReview){
     if(options.depth==='orientation')throw Error('Independent review requires specialist routing')
