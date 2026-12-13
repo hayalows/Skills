@@ -1,0 +1,572 @@
+[
+  {
+    "query": "Two people joined our mailing list at exactly the same instant using different capitalisation of the same address. How can I force this race in a test?",
+    "paths": [
+      "engineering-workshop/references/field-notes.md"
+    ],
+    "category": "operations"
+  },
+  {
+    "query": "The field team wants to keep working after a laptop restart. What should be saved so the next person knows what was actually done?",
+    "paths": [
+      "persistent-craft/references/continuity.md",
+      "persistent-craft/SKILL.md"
+    ],
+    "category": "operations"
+  },
+  {
+    "query": "Give me the local executable that rejects an incomplete handover JSON before a new session accepts it.",
+    "paths": [
+      "persistent-craft/scripts/validate.mjs"
+    ],
+    "category": "operations"
+  },
+  {
+    "query": "All I have is a public reply quoting a deleted-looking announcement. Is there a legitimate way back to the original post?",
+    "paths": [
+      "persistent-craft/references/reverse-tracing.md"
+    ],
+    "category": "operations"
+  },
+  {
+    "query": "A payment landed with no corresponding order. Which runnable team example demonstrates reconciliation of those two tables?",
+    "paths": [
+      "agent-team-architect/scripts/reference-workflow.mjs"
+    ],
+    "category": "operations"
+  },
+  {
+    "query": "Our assistants work inside different products. Which handoffs still work if one colleague can only paste text and another has a Python runner?",
+    "paths": [
+      "agent-team-architect/references/platform-adapters.md"
+    ],
+    "category": "operations"
+  },
+  {
+    "query": "One agent claims that another passed its checks. Show where a host can plug in its own verifier and what guarantees that interface still cannot give.",
+    "paths": [
+      "agent-team-architect/references/evidence-runtime.md",
+      "agent-team-architect/scripts/evidence-workflow.mjs"
+    ],
+    "category": "operations"
+  },
+  {
+    "query": "We want a nightly job to count deployments across every project and warn us before the next push. Locate the implementation I can invoke without mutating anything.",
+    "paths": [
+      "vercel-deployment-steward/scripts/audit-deployments.mjs",
+      "vercel-deployment-steward/references/cli-usage.md"
+    ],
+    "category": "operations"
+  },
+  {
+    "query": "Was the build rejected because of a provider limit, or did our own cautious release policy merely recommend waiting? What observations separate the two?",
+    "paths": [
+      "vercel-deployment-steward/references/operations.md",
+      "vercel-deployment-steward/references/platform-facts.md"
+    ],
+    "category": "operations"
+  },
+  {
+    "query": "An investment club has a ninety-day bill quoted at a discount and an income fund paying monthly. Check the comparison after fees and different reinvestment dates.",
+    "paths": [
+      "model-assurance/references/checks.md",
+      "model-assurance/SKILL.md"
+    ],
+    "category": "decision"
+  },
+  {
+    "query": "A spreadsheet agrees with itself to six places. How can I construct a tiny worked example that might show the cash flows are in the wrong month?",
+    "paths": [
+      "model-assurance/references/checks.md",
+      "model-assurance/SKILL.md"
+    ],
+    "category": "decision"
+  },
+  {
+    "query": "Five outlets repeat one consultancy's number. I need to record the lineage so the board can tell how many independent sources we really have.",
+    "paths": [
+      "deep-intelligence/references/evidence.md",
+      "deep-intelligence/references/analysis.md",
+      "persistent-craft/references/reverse-tracing.md"
+    ],
+    "category": "decision"
+  },
+  {
+    "query": "We're investigating an unfamiliar supplier and its supposed partnerships. Which sequence of public records would be appropriate for this kind of company enquiry?",
+    "paths": [
+      "deep-intelligence/references/playbooks.md",
+      "deep-intelligence/references/collection.md"
+    ],
+    "category": "decision"
+  },
+  {
+    "query": "Revenue fell as soon as the new checkout went live, but a holiday ended too. Organise rival accounts of the decline and specify what would disprove each.",
+    "paths": [
+      "deep-intelligence/references/analysis.md"
+    ],
+    "category": "decision"
+  },
+  {
+    "query": "Our experiment randomly assigned individual riders, yet everyone in a bus shares the same pickup delay. Check the test design before I interpret the effect.",
+    "paths": [
+      "product-evidence/references/methods.md",
+      "product-evidence/SKILL.md"
+    ],
+    "category": "decision"
+  },
+  {
+    "query": "Trial starts rose after we moved a button. How do I tell if the extra starts were accidental taps rather than useful engagement?",
+    "paths": [
+      "behavioral-interaction-design/references/evaluation.md",
+      "product-evidence/references/methods.md"
+    ],
+    "category": "decision"
+  },
+  {
+    "query": "The scholarship campaign has no paid budget. I need to choose which of three possible career directions is worth trying without risking my rent.",
+    "paths": [
+      "create-opportunities/references/direction-and-decisions.md"
+    ],
+    "category": "decision"
+  },
+  {
+    "query": "Can you suggest a month of drills and feedback for a junior illustrator who can't tell if the practice is paying off?",
+    "paths": [
+      "create-opportunities/references/practice-and-review.md"
+    ],
+    "category": "decision"
+  },
+  {
+    "query": "I have no past clients to cite. Find an example of how a newcomer could show useful work to a prospective employer without making up results.",
+    "paths": [
+      "create-opportunities/references/worked-examples.md",
+      "create-opportunities/references/research-and-proof.md"
+    ],
+    "category": "decision"
+  },
+  {
+    "query": "A hotel chain says our proposed free pilot could take more of their time than it saves. Help me reduce the burden of the offer before we email them.",
+    "paths": [
+      "thoughtful-cold-email/references/offer-design.md"
+    ],
+    "category": "communication"
+  },
+  {
+    "query": "I have one useful fact about the recipient but my subject line sounds like clickbait. Help me turn it into a credible opening.",
+    "paths": [
+      "thoughtful-cold-email/references/hooks-and-subjects.md"
+    ],
+    "category": "communication"
+  },
+  {
+    "query": "I want the email to ask for a career conversation, not pitch a freelance service. Which structure suits this?",
+    "paths": [
+      "thoughtful-cold-email/references/patterns.md"
+    ],
+    "category": "communication"
+  },
+  {
+    "query": "The first paragraph has a personal observation and the last asks readers to sign up. I need a middle that links the two without inventing a moral.",
+    "paths": [
+      "human-copywriting/references/structures.md",
+      "human-copywriting/SKILL.md"
+    ],
+    "category": "communication"
+  },
+  {
+    "query": "Which recommendations on writing ads came from direct viewing, and which rest on weaker evidence about videos I couldn't access?",
+    "paths": [
+      "human-copywriting/references/research-index.md"
+    ],
+    "category": "communication"
+  },
+  {
+    "query": "We have fourteen slides of disconnected charts. Group them into chapters that help the investment committee arrive at a decision.",
+    "paths": [
+      "consulting-grade-reports-decks/references/narrative-and-design.md",
+      "consulting-grade-reports-decks/SKILL.md"
+    ],
+    "category": "communication"
+  },
+  {
+    "query": "I need a consistent specification for chapter openers, running text, captions and folios in a magazine-like annual review.",
+    "paths": [
+      "premium-editorial-report-pdf/references/design-system.md",
+      "creative-studio/references/editorial-brand-book.md"
+    ],
+    "category": "communication"
+  },
+  {
+    "query": "Our old event link is still shared widely. Sales are over but the date hasn't passed. Should the big button show directions, show the deadline or disappear?",
+    "paths": [
+      "interface-workshop/references/field-notes.md"
+    ],
+    "category": "product"
+  },
+  {
+    "query": "Where can I see a worked interaction that helps a learner pick up a course they abandoned halfway through?",
+    "paths": [
+      "behavioral-interaction-design/references/worked-cases.md"
+    ],
+    "category": "product"
+  },
+  {
+    "query": "The app sells funeral cover once a year. The product lead wants a streak. Help me decide if daily return visits make sense at all.",
+    "paths": [
+      "product-design-os/references/behavior-ethics.md",
+      "behavioral-interaction-design/references/mechanisms.md"
+    ],
+    "category": "product"
+  },
+  {
+    "query": "My customers ration mobile data and abandon pages as soon as a large photograph begins to load. How should the design cope with poor connections?",
+    "paths": [
+      "product-design-os/references/constrained-contexts.md"
+    ],
+    "category": "product"
+  },
+  {
+    "query": "The engineers have five incompatible meanings for the same shade of red. Help us name tokens by purpose and document what each component exposes.",
+    "paths": [
+      "product-design-os/references/design-systems-handoff.md"
+    ],
+    "category": "product"
+  },
+  {
+    "query": "I have React source and no browser on this runner. Find a dependency-free tool to flag obvious interface mistakes before visual review.",
+    "paths": [
+      "product-design-os/scripts/ui-lint.mjs"
+    ],
+    "category": "product"
+  },
+  {
+    "query": "I want to compare Carbon with the UK government components using only the maintainers' own documentation. Where is the directory?",
+    "paths": [
+      "design-taste-frontend/references/design-system-sources.md"
+    ],
+    "category": "product"
+  },
+  {
+    "query": "Our portfolio transitions jump on slower phones. How should the frontend degrade when the visitor requests less movement?",
+    "paths": [
+      "design-taste-frontend/references/engineering-and-motion.md",
+      "product-design-os/references/accessibility.md"
+    ],
+    "category": "product"
+  },
+  {
+    "query": "I need to trace which interface advice was actually spoken by the tutorial author and which came from the title alone.",
+    "paths": [
+      "ui-ux-craft/references/transcript-notes.md",
+      "ui-ux-craft/references/source-matrix.md",
+      "ui-ux-craft/references/ui-ux-evidence.md"
+    ],
+    "category": "product"
+  },
+  {
+    "query": "A client paid for a findings-only walkthrough of their admissions portal. Give me the headings for a report they can use to retest the issues.",
+    "paths": [
+      "website-ux-audit/references/report-template.md"
+    ],
+    "category": "product"
+  },
+  {
+    "query": "Only the shop signs look dated. Which evidence should make the owner keep the name and freshen the assets instead of starting from scratch?",
+    "paths": [
+      "lunour-brand-strategy/references/audit-and-rollout.md"
+    ],
+    "category": "brand"
+  },
+  {
+    "query": "Our actual competitor is a notebook and a calculator. Help articulate the promise for a merchant who already manages without software.",
+    "paths": [
+      "lunour-brand-strategy/references/positioning-and-messaging.md"
+    ],
+    "category": "brand"
+  },
+  {
+    "query": "We keep listing combinations of the founders' initials. I need a set of genuinely different ways to coin a company name.",
+    "paths": [
+      "lunour-naming/references/naming-types.md"
+    ],
+    "category": "brand"
+  },
+  {
+    "query": "I'd like to run one-on-one interviews on the final three names. How should I ask for impressions without giving the intended meaning away?",
+    "paths": [
+      "lunour-naming/references/naming-workbook.md"
+    ],
+    "category": "brand"
+  },
+  {
+    "query": "A supplier suggested using a ceremonial textile pattern on takeaway cups. What consent and cultural questions should I raise before approving it?",
+    "paths": [
+      "goldweight/references/culture-and-rights.md",
+      "goldweight/references/african-design-library.md"
+    ],
+    "category": "brand"
+  },
+  {
+    "query": "Can we see the new emblem as a cheap photocopy, a faded roadside banner and a tiny profile picture together on one sheet?",
+    "paths": [
+      "goldweight/scripts/stress_test.py"
+    ],
+    "category": "brand"
+  },
+  {
+    "query": "After removing the wordmark from the packaging, how can we still make each item recognisably ours?",
+    "paths": [
+      "creative-studio/references/brand-world.md",
+      "form-and-signal/references/identity.md",
+      "goldweight/references/brand-world-and-voice.md"
+    ],
+    "category": "brand"
+  },
+  {
+    "query": "The last four briefs all produced the same rounded symbol and type pairing. How do we remember old choices and steer new proposals away from them?",
+    "paths": [
+      "creative-studio/references/divergence-engine.md",
+      "creative-studio/scripts/diverge.mjs"
+    ],
+    "category": "brand"
+  },
+  {
+    "query": "Find the program that compares the locked symbols and colour roles in two different client project folders.",
+    "paths": [
+      "creative-studio/scripts/compare_identity.py"
+    ],
+    "category": "brand"
+  },
+  {
+    "query": "Our capital S looks smaller than its flat-topped neighbours even though the bounding boxes match. Explain the optical corrections to try.",
+    "paths": [
+      "logo-design-intelligence/references/visual-construction.md",
+      "logo-design-intelligence/references/custom-lettering-lab.md"
+    ],
+    "category": "brand"
+  },
+  {
+    "query": "Is there a way to turn my own few hand-drawn letter outlines into a working display font without generating the rest of the alphabet?",
+    "paths": [
+      "creative-studio/scripts/type_lab.py"
+    ],
+    "category": "production"
+  },
+  {
+    "query": "Flatten this typeset name to paths while retaining the joins, ligatures and kerning from the font.",
+    "paths": [
+      "creative-studio/scripts/outline.py"
+    ],
+    "category": "production"
+  },
+  {
+    "query": "Generate a folding box prototype with opposing tuck flaps. I don't need an invented barcode or any compliance claims.",
+    "paths": [
+      "creative-studio/scripts/carton.mjs"
+    ],
+    "category": "production"
+  },
+  {
+    "query": "The photographed menu board is tilted. Which utility can map the finished artwork onto its four corners without redrawing the logo?",
+    "paths": [
+      "creative-studio/scripts/surface_mockup.py"
+    ],
+    "category": "production"
+  },
+  {
+    "query": "Our SVG has every required layer ID but some items appear to sit behind a white rectangle. Which offline check can tell if they contribute any visible pixels?",
+    "paths": [
+      "creative-studio/scripts/render_audit.py"
+    ],
+    "category": "production"
+  },
+  {
+    "query": "Animate several existing vector groups from my keyframes and give me a video plus a still proof.",
+    "paths": [
+      "creative-studio/scripts/motion_lab.py"
+    ],
+    "category": "production"
+  },
+  {
+    "query": "We have a finished fifty-page PDF. I need a command to rasterise every page and confirm that the mandatory wording survived export.",
+    "paths": [
+      "creative-studio/scripts/pdf_proof.py"
+    ],
+    "category": "production"
+  },
+  {
+    "query": "Is there a program which draws the hundred alternative layouts in batches of ten so I can review them on paper?",
+    "paths": [
+      "form-and-signal/scripts/render_atlas.py",
+      "form-and-signal/references/atlas.md"
+    ],
+    "category": "production"
+  },
+  {
+    "query": "Put guides over the finished artwork so the client can see where the diagonal and thirds actually pass.",
+    "paths": [
+      "proof-studio/scripts/overlay.py"
+    ],
+    "category": "production"
+  },
+  {
+    "query": "The team wants numeric checks of gutters, heading sizes and readability from the proposed design specification before drawing the poster.",
+    "paths": [
+      "graphic-design-taste/scripts/design_spec_audit.py"
+    ],
+    "category": "production"
+  },
+  {
+    "query": "In that Swiss poster exhibition, which compositional observations came from actually looking at the work and which were only interpretations?",
+    "paths": [
+      "human-poster-craft/references/field-atlas.md"
+    ],
+    "category": "production"
+  },
+  {
+    "query": "Two visual directions score equally, but one may be impossible to engineer. How can I record unknowns and vetoes so the average doesn't conceal a fatal flaw?",
+    "paths": [
+      "visual-intelligence/references/decision-record.md"
+    ],
+    "category": "production"
+  },
+  {
+    "query": "Le logo disparaît presque une fois brodé sur la chemise. Comment préparer une version simplifiée et indiquer quand changer de variante ?",
+    "paths": [
+      "logo-design-intelligence/references/identity-delivery.md",
+      "logo-design-intelligence/references/quality-gates.md"
+    ],
+    "category": "multilingual"
+  },
+  {
+    "query": "Je veux un tableau des affirmations, de leurs sources et des incertitudes qui restent avant de rédiger le rapport.",
+    "paths": [
+      "deep-intelligence/references/evidence.md"
+    ],
+    "category": "multilingual"
+  },
+  {
+    "query": "Le vendeur nous demande de choisir entre un nouveau nom et une simple retouche de son identité. Comment faire l’inventaire des points de contact ?",
+    "paths": [
+      "lunour-brand-strategy/references/audit-and-rollout.md"
+    ],
+    "category": "multilingual"
+  },
+  {
+    "query": "Comment vérifier si nos boutons restent assez grands pour être utilisés d’une seule main sur Android ?",
+    "paths": [
+      "product-design-os/references/accessibility.md"
+    ],
+    "category": "multilingual"
+  },
+  {
+    "query": "La campagne a déjà obtenu trois réponses négatives. À quel moment doit-on arrêter les relances par courriel ?",
+    "paths": [
+      "thoughtful-cold-email/references/campaigns.md"
+    ],
+    "category": "multilingual"
+  },
+  {
+    "query": "El equipo celebra que los usuarios pasan más tiempo en la pantalla. ¿Cómo averiguamos si están confundidos en vez de interesados?",
+    "paths": [
+      "behavioral-interaction-design/references/evaluation.md",
+      "product-evidence/references/methods.md"
+    ],
+    "category": "multilingual"
+  },
+  {
+    "query": "El texto se corta cuando aparece el teclado del móvil y el mapa tapa las sugerencias de destino. ¿Qué estados dibujo primero?",
+    "paths": [
+      "interface-workshop/references/field-notes.md"
+    ],
+    "category": "multilingual"
+  },
+  {
+    "query": "Quiero justificar al cliente por qué la mirada de la modelo dirige al lector hacia el titular. ¿Cómo redacto esa explicación?",
+    "paths": [
+      "proof-studio/references/rationale.md",
+      "proof-studio/references/perception-and-attention.md"
+    ],
+    "category": "multilingual"
+  },
+  {
+    "query": "El nombre está libre como dominio. ¿Qué otras comprobaciones de marca y registro mercantil faltan?",
+    "paths": [
+      "lunour-naming/references/clearance-and-research.md"
+    ],
+    "category": "multilingual"
+  },
+  {
+    "query": "Não temos acesso ao navegador. Qual ferramenta consegue inspecionar HTML e CSS sem instalar pacotes adicionais?",
+    "paths": [
+      "product-design-os/scripts/ui-lint.mjs"
+    ],
+    "category": "multilingual"
+  },
+  {
+    "query": "Como definir o que fica guardado quando uma tarefa longa é interrompida e outro assistente precisa de continuar?",
+    "paths": [
+      "persistent-craft/references/continuity.md"
+    ],
+    "category": "multilingual"
+  },
+  {
+    "query": "O cliente pediu uma apresentação imparcial das propostas de logótipo. Como impedir que o júri saiba quem criou cada alternativa?",
+    "paths": [
+      "identity-studio/references/jury.md",
+      "goldweight/references/blind-test.md"
+    ],
+    "category": "multilingual"
+  },
+  {
+    "query": "Wie kann ich verhindern, dass eine doppelte Anmeldung nach einem Timeout zwei Begrüßungsmails auslöst?",
+    "paths": [
+      "engineering-workshop/references/field-notes.md"
+    ],
+    "category": "multilingual"
+  },
+  {
+    "query": "Die Marke soll in mehreren Ländern funktionieren. Wie vergleiche ich die Aussprache der vorgeschlagenen Namen mit echten Testpersonen?",
+    "paths": [
+      "lunour-naming/references/naming-workbook.md"
+    ],
+    "category": "multilingual"
+  },
+  {
+    "query": "أريد التحقق من أن جميع الصفحات في ملف بي دي إف تعرض النص المطلوب بعد التصدير. ما الأداة المناسبة؟",
+    "paths": [
+      "creative-studio/scripts/pdf_proof.py"
+    ],
+    "category": "multilingual"
+  },
+  {
+    "query": "كيف أقارن دقة توقعات المبيعات بطريقة بسيطة باستخدام بيانات لم يرها النموذج أثناء التدريب؟",
+    "paths": [
+      "model-assurance/references/checks.md",
+      "model-assurance/SKILL.md"
+    ],
+    "category": "multilingual"
+  },
+  {
+    "query": "Nataka kujua kama wageni wanaweza kukamilisha malipo hata kwa simu ya bei nafuu na mtandao unaokatika mara kwa mara.",
+    "paths": [
+      "product-design-os/references/constrained-contexts.md"
+    ],
+    "category": "multilingual"
+  },
+  {
+    "query": "If I pay twice by mistake because network no show confirmation, how we go stop the second request from creating another order?",
+    "paths": [
+      "engineering-workshop/references/field-notes.md",
+      "product-design-os/references/examples-recipes.md"
+    ],
+    "category": "multilingual"
+  },
+  {
+    "query": "Mepɛ sɛ mehu sɛ yɛn din no bɛyɛ mmerɛw ama nkurɔfoɔ sɛ wɔbɛbɔ. Nsɛmmisa bɛn na memfa mmisa wɔn?",
+    "paths": [
+      "lunour-naming/references/naming-workbook.md"
+    ],
+    "category": "multilingual"
+  }
+]

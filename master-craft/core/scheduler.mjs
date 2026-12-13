@@ -187,6 +187,76 @@ function optimize(jobs, blocked, limits) {
   }
 }
 
+// Unlike optimal's renewable wave budget, horizon uses dispatch's remaining
+// total budget. Each extra worker spends one overhead charge from slack.
+// Try several first waves, then finish each forecast by reserved greedy.
+// Including that policy's own first wave gives a non-worsening bound under
+// fixed costs and successful execution. Only propose the first wave.
+function horizon(jobs, blocked, limits) {
+  const { budget, overhead, slots } = limits
+  const fallback = reason => ({method:'greedy', reason})
+  if (blocked.length) return fallback('blocked jobs')
+  const work = jobs.reduce((sum, j) => sum + j.cost, 0)
+  if (work > budget) return fallback('insufficient total budget')
+  // Fixed-point units keep reservation and dispatch arithmetic identical.
+  const exact = x => Number.isSafeInteger(x * 1024)
+  if (!exact(overhead) || !jobs.every(j => exact(j.cost)) ||
+      !exact(work + jobs.length * overhead) || (budget !== Infinity && !exact(budget)))
+    return fallback('unsupported precision')
+  const slack = budget - work
+  function batch(pool, available, cap=slots) {
+    const wave = []
+    let spent = 0
+    for (const job of pool) {
+      if (wave.length >= cap || wave.length * overhead > available) break
+      if (!admits(wave, spent, job, limits)) continue
+      spent += job.cost + (wave.length ? overhead : 0)
+      wave.push(job)
+    }
+    return wave
+  }
+  const ready = left => [...left.values()].filter(j => !j.needs.some(id => left.has(id)))
+  const pending = new Map(jobs.map(j => [j.id,j]))
+  const pool = ready(pending)
+  const first = batch(pool, slack)
+  if (jobs.length > 64)
+    return {method:'reserve', reason:'over 64 unfinished jobs', selected:first.map(t => t.id)}
+  const candidates = [first]
+  // Compare waiting to spend coordination on later work, pairing similar
+  // durations and grouping long tasks. Preserve critical rank for ties.
+  for (let size = 1; size < first.length; size++) candidates.push(first.slice(0,size))
+  if (pool.length > 1 && slots > 1 && slack >= overhead) {
+    candidates.push(batch([...pool].sort((a,b) => b.cost - a.cost), slack))
+    for (const anchor of pool.slice(0,4)) {
+      const distance = job => Math.abs(job.cost - anchor.cost)
+      candidates.push(batch([...pool].sort((a,b) => distance(a) - distance(b)), slack))
+    }
+  }
+  const seen = new Set()
+  let best
+  for (const candidate of candidates) {
+    // Restore the actual dispatch order before scoring.
+    const wave = pool.filter(j => candidate.includes(j))
+    const selected = wave.map(t => t.id)
+    const key = JSON.stringify(selected)
+    if (seen.has(key)) continue
+    seen.add(key)
+    const left = new Map(pending)
+    let elapsed = 0, extra = 0, next = wave
+    while (left.size) {
+      const charge = (next.length - 1) * overhead
+      elapsed += Math.max(...next.map(t => t.cost)) + charge
+      extra += charge
+      for (const t of next) left.delete(t.id)
+      if (left.size) next = batch(ready(left), slack - extra)
+    }
+    const effort = work + extra
+    if (!best || elapsed < best.elapsed || (elapsed === best.elapsed && effort < best.effort))
+      best = {method:'rollout', selected, elapsed, effort}
+  }
+  return best
+}
+
 /**
  * env.agents counts authorized worker slots (0 means solo). budget is the
  * remaining work allowance for this wave. Each extra slot costs overhead.
@@ -194,11 +264,12 @@ function optimize(jobs, blocked, limits) {
  * corrected ledger. A complete ledger proves structural coverage only.
  * scheduler: 'optimal' asks for a minimum-time forecast with fixed scope,
  * per-wave budget and successful outcomes. See result.optimization.method
- * for bounded fallback. Default 'greedy' has no forecast overhead.
+ * for bounded fallback. 'horizon' reserves the cost of all unfinished
+ * jobs under a total budget. See lab/horizon for assumptions. Default 'greedy' has no forecast overhead.
  */
 export function schedule(tasks, env = {}, records = []) {
   const { agents = 0, overhead = 0, budget = Infinity, scheduler = 'greedy' } = env
-  check(['greedy', 'optimal'].includes(scheduler), 'invalid scheduler')
+  check(['greedy', 'optimal', 'horizon'].includes(scheduler), 'invalid scheduler')
   check(Number.isSafeInteger(agents) && agents >= 0, 'invalid worker count')
   check(Number.isFinite(overhead) && overhead >= 0, 'invalid overhead')
   check((Number.isFinite(budget) || budget === Infinity) && budget >= 0, 'invalid budget')
@@ -233,7 +304,8 @@ export function schedule(tasks, env = {}, records = []) {
     jobs.push(task)
   }
   const limits = { slots: Math.max(agents, 1), overhead, budget }
-  const optimization = scheduler === 'optimal' ? optimize(jobs, blocked, limits) : undefined
+  const optimization = scheduler === 'optimal' ? optimize(jobs, blocked, limits) :
+    scheduler === 'horizon' ? horizon(jobs, blocked, limits) : undefined
   let spent = 0
   for (const task of jobs) {
     const { id, needs, cost, reviewOf } = task

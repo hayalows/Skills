@@ -1,0 +1,307 @@
+[
+  {
+    "query": "The approved brief asks for the feel of a busy market. Show alternative aesthetic worlds that respond to it and tell me how to recreate each one later.",
+    "goals": [
+      "directions"
+    ]
+  },
+  {
+    "query": "Isolate what broke the staging build. In a separate check determine which production alias the next push would affect and how we would reverse it. Don't push.",
+    "goals": [
+      "trace",
+      "preflight"
+    ]
+  },
+  {
+    "query": "Find a defensible trading name for this dairy and flag registration risks. Supply a finished visual kit tested on a yoghurt tub and a refrigerated van.",
+    "goals": [
+      "name",
+      "identity"
+    ]
+  },
+  {
+    "query": "Traduis en anglais la consigne « Vérifie les polices puis prépare le rapport final ». Ne l'exécute pas.",
+    "goals": []
+  },
+  {
+    "query": "Replace all the commas with slashes in “rights, ownership, attribution, licence”.",
+    "goals": []
+  },
+  {
+    "query": "Deux mises en page sont possibles pour la carte des boissons. Compare le parcours du regard sur chacune au format réel de la table.",
+    "goals": [
+      "composition"
+    ]
+  },
+  {
+    "query": "Copy only the text in parentheses. Brand work (build three routes, then develop a symbol) needs approval.",
+    "goals": []
+  },
+  {
+    "query": "The calculation job ended unexpectedly. Account for completed batches before restarting, and independently test the loss formula against a simple comparator and extreme withdrawals.",
+    "goals": [
+      "baseline",
+      "checkpoints"
+    ]
+  },
+  {
+    "query": "I want to learn from these matchbox illustrations without copying them. Explain how the artists suggest motion in a tiny space and flag any licensing limits.",
+    "goals": [
+      "references"
+    ]
+  },
+  {
+    "query": "I'm practising spoken English. How many syllables does the word “typography” have?",
+    "goals": []
+  },
+  {
+    "query": "What is the opposite of “foreground” in an image? One word.",
+    "goals": []
+  },
+  {
+    "query": "Reformat these meeting times as 24-hour times. Design critique at 2 pm, findings review at 5 pm.",
+    "goals": []
+  },
+  {
+    "query": "Inspect the fare purchase site and rank observed usability issues without changing it. Arrange for a second evaluator to grade the findings independently against agreed criteria.",
+    "goals": [
+      "ux-audit",
+      "review"
+    ]
+  },
+  {
+    "query": "No slogans yet. Which type of tenant has the strongest reason to leave a free listing service for our paid one, and what promise could we back up?",
+    "goals": [
+      "position"
+    ]
+  },
+  {
+    "query": "My notes say “a investigator compared primary sources”. Correct the article only.",
+    "goals": []
+  },
+  {
+    "query": "Qual é o primeiro verbo em “compare os preços e prepare uma carta convincente”?",
+    "goals": []
+  },
+  {
+    "query": "Please read my labels “preflight”, “evidence”, “name” and return the one with five or fewer letters.",
+    "goals": []
+  },
+  {
+    "query": "Évalue la facilité de demander un remboursement sur le site actuel. Classe les obstacles observés par gravité et donne les étapes pour les retrouver. Ne modifie rien.",
+    "goals": [
+      "ux-audit"
+    ]
+  },
+  {
+    "query": "Can you tell me what a key cap is? One sentence, no interface work.",
+    "goals": []
+  },
+  {
+    "query": "Choose the sentence in the past tense. “We inspect the portal.” “We inspected the portal.”",
+    "goals": []
+  },
+  {
+    "query": "How many times does the word “colour” occur in “colour choice affects colour perception”? Answer with a digit.",
+    "goals": []
+  },
+  {
+    "query": "Do not analyse these accounts. Just format the figure 1050000 with thousands separators.",
+    "goals": []
+  },
+  {
+    "query": "We made our cancellation button less prominent in a pilot. Use the actual support logs, cancellations and renewals to judge what customers gained or lost and if we should keep it.",
+    "goals": [
+      "rollout"
+    ]
+  },
+  {
+    "query": "Escribe en mayúsculas «probar la navegación con teclado».",
+    "goals": []
+  },
+  {
+    "query": "Is the sentence “The agents have finished grading” a question or a statement?",
+    "goals": []
+  },
+  {
+    "query": "Don't optimize the bus routes yet. Define what counts as a fair journey time, check how transfers are counted and compare the score with a simple circular route under unusually heavy demand.",
+    "goals": [
+      "baseline"
+    ]
+  },
+  {
+    "query": "Our workshop called “Check captions against original figures” lasts 40 minutes. It starts at noon. When does it end?",
+    "goals": []
+  },
+  {
+    "query": "A rubber stamp for the clinic can only use one ink. Refine the emblem for that constraint and check whether the narrow white spaces survive at 12 mm.",
+    "goals": [
+      "mark"
+    ]
+  },
+  {
+    "query": "I only need the initials of the phrase “Mean Reciprocal Rank”.",
+    "goals": []
+  },
+  {
+    "query": "You were halfway through migrating six folders when the disk filled. Verify which copies match the originals, identify any partial copies and carry on from there without duplicating work.",
+    "goals": [
+      "checkpoints"
+    ]
+  },
+  {
+    "query": "Create the finished downloadable performance review. Examine each rendered page to make sure no graph is cut off and all notes refer to the right numbers.",
+    "goals": [
+      "report"
+    ]
+  },
+  {
+    "query": "Which item repeats in this list? Font audit, restored checkpoint, team assignment, font audit.",
+    "goals": []
+  },
+  {
+    "query": "Cria uma variante do sistema que combina produtos com descrições incompletas. Testa-a contra a versão atual em exemplos inéditos e mostra os erros que sobraram.",
+    "goals": [
+      "investigation"
+    ]
+  },
+  {
+    "query": "We need a neutral second opinion on the output. Set common pass criteria first, assign someone who had no part in building it and specify how disagreements get settled.",
+    "goals": [
+      "review"
+    ]
+  },
+  {
+    "query": "Produce an announcement for our blood drive that works in a social feed. Preserve all four eligibility conditions and check they can be read on a narrow phone.",
+    "goals": [
+      "poster"
+    ]
+  },
+  {
+    "query": "I don't want a forced opt-in. Work out why sellers leave their opening hours empty and design a gentle intervention that respects a decision to skip.",
+    "goals": [
+      "behaviour"
+    ]
+  },
+  {
+    "query": "Is 'evidence' usually countable in English?",
+    "goals": []
+  },
+  {
+    "query": "No publiques la web. Confirma qué revisión llegaría al dominio oficial, cuánto margen queda en la cuenta y cómo volveríamos a la versión anterior.",
+    "goals": [
+      "preflight"
+    ]
+  },
+  {
+    "query": "Write a speech asking the residents to back later library hours. Acknowledge the staffing cost, respond fairly to the objections and make the vote request specific.",
+    "goals": [
+      "argument"
+    ]
+  },
+  {
+    "query": "A file is called rollback-checklist.pdf. Tell me its extension.",
+    "goals": []
+  },
+  {
+    "query": "Our totals agree through the preview but split when the user confirms. Give me a reproducible example and locate the operation that introduces the discrepancy. Leave the code alone.",
+    "goals": [
+      "trace"
+    ]
+  },
+  {
+    "query": "Return the last word of this title in lowercase. The Art of Positioning.",
+    "goals": []
+  },
+  {
+    "query": "Give me the singular of “rival explanations”.",
+    "goals": []
+  },
+  {
+    "query": "I'm making a crossword. What five-letter word meaning the front of a book rhymes with “lover”?",
+    "goals": []
+  },
+  {
+    "query": "Las encuestas favorecen el tren, pero la venta de billetes apunta al autobús. Redacta una recomendación para el comité que explique la discrepancia y defienda una elección.",
+    "goals": [
+      "synthesis"
+    ]
+  },
+  {
+    "query": "The transcript reads “We should check our deployment allowance.” Who is the grammatical subject? No checks needed.",
+    "goals": []
+  },
+  {
+    "query": "We wanted the venue to get noticed before the artist. Using the actual event graphics, calculate which area draws the eye first and explain any mismatch.",
+    "goals": [
+      "proof"
+    ]
+  },
+  {
+    "query": "We have no results yet. Design a test of the return policy that keeps members of a household together and spells out how many complaints would make us stop.",
+    "goals": [
+      "experiment"
+    ]
+  },
+  {
+    "query": "Antes de encargar los uniformes, confirma que el alfabeto local se pueda imprimir con estos archivos de letra y que los colores no se confundan con los del otro club.",
+    "goals": [
+      "type"
+    ]
+  },
+  {
+    "query": "Peux-tu retirer le point d'interrogation de « Faut-il reprendre les tâches interrompues ? » ? Réponds uniquement avec la phrase.",
+    "goals": []
+  },
+  {
+    "query": "The bakery needs handover files for its visual system. Fit the approved artwork to greaseproof bags and staff aprons, and check the result before delivery.",
+    "goals": [
+      "identity"
+    ]
+  },
+  {
+    "query": "In “The trial exposed 42 customers to the revised flow”, what is the number? Don't assess the trial.",
+    "goals": []
+  },
+  {
+    "query": "No more work on the experiment. Say “stopped” and wait.",
+    "goals": []
+  },
+  {
+    "query": "Translate this ticket title into Spanish exactly as a title. Investigate why the matcher fails on names with accents.",
+    "goals": []
+  },
+  {
+    "query": "Converte esta lista em uma única linha separada por vírgulas. Auditoria / orçamento / hospedagem.",
+    "goals": []
+  },
+  {
+    "query": "Construct the screen for splitting a bill. Show me a successful keyboard-only payment, an invalid amount and recovery on two screen widths.",
+    "goals": [
+      "experience"
+    ]
+  },
+  {
+    "query": "A rival attributes its shipping delays to a port closure. Distinguish between that and a company-specific backlog using records from the port authority and freight carriers.",
+    "goals": [
+      "sources"
+    ]
+  },
+  {
+    "query": "Verify the city council's stated recycling target against the original minutes, then draft a letter that persuades residents to separate glass.",
+    "goals": [
+      "sources",
+      "argument"
+    ]
+  },
+  {
+    "query": "¿Cuál de estos términos contiene una tilde? Informe, logotipo, evaluación.",
+    "goals": []
+  },
+  {
+    "query": "Our first three proposals for the repair service sound like insurers. Give me alternatives from unrelated word families and identify possible conflicts in the register.",
+    "goals": [
+      "name"
+    ]
+  }
+]

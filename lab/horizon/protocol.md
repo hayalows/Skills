@@ -1,0 +1,7 @@
+# Dispatch horizon acceptance
+
+Question. Does reserving the cost of every unfinished job eliminate preventable failures to integrate, and does evaluating the remaining work reduce elapsed units relative to reservation alone?
+
+Failures to test first include a greedy pair consuming the final verification budget, duplicate or premature work, denied tools or actions admitted by forecast, overlapping reads/writes, non-independent review, a decimal/overflow boundary, exhausted retries and contradictory evidence. Keep all existing scheduler tests. Compare a complete invocation through compile and dispatch with real independent arithmetic checks and an integration step. No side effects. The execution host stays responsible for authorisation.
+
+For exact comparisons enumerate numbered waves for all 64 ordered four-vertex DAGs under three total budgets, locks and positive overhead. Compare elapsed gap from the independent optimum. For simulation, generate 384 unseen variable-size DAGs from a fixed seed over four structures. Vary budgets, overhead, resource conflicts and capacities. Baselines are shipped greedy and greedy with an exact reserve. Time each scheduler separately from estimated job costs. Reject as a candidate on a single feasible but incomplete run, permission failure or a single elapsed regression versus reserving greedy under the fixed integer cost model. Require at least 2% aggregate time reduction versus that comparator. Also simulate inaccurate estimates. Avoid changing defaults without independent real workloads. Record negative results.

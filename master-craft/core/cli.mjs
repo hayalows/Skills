@@ -23,7 +23,14 @@ function run([text,...args]){
     const arg=args.shift()
     if(arg==='--bundle') bundle=true
     else if(arg==='--deep')deep=true
-    else if(arg==='--focus'&&args.length){
+    else if(arg==='--review'){
+      options.independentReview=true
+      deep=true
+    }else if(arg==='--link'&&args.length){
+      options.links??=[]
+      options.links.push(args.shift().split(':'))
+      deep=true
+    }else if(arg==='--focus'&&args.length){
       ;(options.focus??=[]).push(args.shift())
       deep=true
     }else if(arg==='--only'&&args.length){

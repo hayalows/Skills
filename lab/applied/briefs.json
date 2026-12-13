@@ -1,0 +1,47 @@
+[
+  {
+    "query":"Challenge our cash forecast. Finance says the new paying cohort will generate 200 net by month three. Recompute after fees and cancellations and test the zero-member case.",
+    "input":{"cohort":10,"cancellations":[0,2,3],"price":10,"fee":2,"claim":200},
+    "expected":{"net":184,"gap":-16,"empty":0}
+  },
+  {
+    "query":"This ticketing bug shows up only when two cashiers reserve the last seat simultaneously. Reproduce the interleaving and isolate the failed assumption.",
+    "input":{"seats":1,"customers":["X","Y"]},
+    "expected":{"unsafe":2,"atomic":1,"overbooked":1}
+  },
+  {
+    "query":"Check whether the supplied fonts have every glyph for the price and the town on this sign.",
+    "input":{"text":"Ɛsi GH₵ 18"},
+    "expected":{"Instrument Serif":["Ɛ","₵"],"Inter":[]}
+  },
+  {
+    "query":"Our banking dashboard uses pale grey labels on white. Can we retain this combination for ordinary small text? Compute the accessibility ratio.",
+    "input":{"foreground":"#888888","background":"#ffffff"},
+    "expected":{"ratio":3.54,"normalText":false}
+  },
+  {
+    "query":"The nightly deployment is optional. Review our Vercel snapshot and tell me if the unattended build should be held. Do not publish.",
+    "input":{"visible":86,"duplicate":2,"expired":5},
+    "expected":{"status":"FREEZE","allowed":false,"count":86}
+  },
+  {
+    "query":"Resume work from the attached checkpoint only if the claimed completion has supporting evidence and no pending effects. Verify the handover first.",
+    "input":{"version":1,"objective":"Reconcile inventory","scope":"warehouse A","status":"completed","criteria":[{"id":"stock","description":"Counted","passed":true,"evidence":[]}],"pendingEffects":["write receipt"],"stopConditions":["done"]},
+    "expected":{"invalidEvidence":true,"incomplete":true}
+  },
+  {
+    "query":"Preflight the campaign poster for delivery. It has to stay self-contained when the recipient opens it offline.",
+    "input":{"svg":"<svg xmlns='http://www.w3.org/2000/svg' width='1080' height='1350' viewBox='0 0 1080 1350'><image href='photo.jpg'/></svg>"},
+    "expected":{"missingEmbeddedImage":true}
+  },
+  {
+    "query":"El experimento muestra un aumento de ventas. Calcula la diferencia de conversión entre grupos y comprueba si supera nuestro mínimo de dos puntos porcentuales.",
+    "input":{"control":[28,400],"treatment":[34,400],"threshold":2},
+    "expected":{"deltaPoints":1.5,"meetsThreshold":false}
+  },
+  {
+    "query":"Two articles cite the same bulletin and a third publication disputes it. Count the independent sources behind the claim and flag any contradiction.",
+    "input":{"claims":[["bulletin","yes"],["bulletin","yes"],["log","no"]]},
+    "expected":{"distinct":2,"support":1,"conflict":true}
+  }
+]

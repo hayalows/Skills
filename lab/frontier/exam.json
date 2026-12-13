@@ -1,0 +1,470 @@
+[
+  {
+    "query": "Produce the investor briefing as a finished PDF. Inspect the actual pages and trace every chart label back to the supplied workbook.",
+    "goals": [
+      "report"
+    ]
+  },
+  {
+    "query": "Here are six album covers. Explain the device that gives them depth, identify what we can legitimately reuse and leave the new art for later.",
+    "goals": [
+      "references"
+    ]
+  },
+  {
+    "query": "Try two arrangements of price, photograph and fine print on the same menu. Compare where the eye goes at the physical size diners will see.",
+    "goals": [
+      "composition"
+    ]
+  },
+  {
+    "query": "Sur les maquettes finales, mesure si le prix attire le regard avant le produit, comme le prévoyait le brief.",
+    "goals": [
+      "proof"
+    ]
+  },
+  {
+    "query": "Design an ethical way to help more patients confirm appointments, then specify the trial design, success criterion and safety stop before launch.",
+    "goals": [
+      "behaviour",
+      "experiment"
+    ]
+  },
+  {
+    "query": "Trouve un nom distinctif pour la gamme et vérifie les risques de confusion. Sur les emballages finaux, mesure si les yeux suivent le parcours prévu.",
+    "goals": [
+      "name",
+      "proof"
+    ]
+  },
+  {
+    "query": "What does PDF stand for?",
+    "goals": []
+  },
+  {
+    "query": "Our trial users skip setting a budget. Design a timely prompt they can freely dismiss and explain the barrier it addresses. There is no usage data for the change yet.",
+    "goals": [
+      "behaviour"
+    ]
+  },
+  {
+    "query": "Our images come in bursts from a single camera. Specify how to split the benchmark without leakage and decide in advance what constitutes a harmful regression.",
+    "goals": [
+      "experiment"
+    ]
+  },
+  {
+    "query": "We have signed off the emblem, fonts and swatches. Deliver the coordinated asset kit and check the badge and uniforms against the approved masters.",
+    "goals": [
+      "identity"
+    ]
+  },
+  {
+    "query": "Does the proposed face contain every letter we need for Ewe receipts and the cedi sign? Compare our swatches with the rival kiosks across the street.",
+    "goals": [
+      "type"
+    ]
+  },
+  {
+    "query": "Generate three reproducible but genuinely different creative routes for the museum from the agreed strategy. We will commission the final assets separately.",
+    "goals": [
+      "directions"
+    ]
+  },
+  {
+    "query": "Check our seating score against a random allocation and extreme group sizes. Give a second analyst a blind independent verification assignment.",
+    "goals": [
+      "baseline",
+      "review"
+    ]
+  },
+  {
+    "query": "Restart the interrupted import safely, accounting for rows already accepted. Reproduce the duplicate-row defect and identify the first broken step too.",
+    "goals": [
+      "checkpoints",
+      "trace"
+    ]
+  },
+  {
+    "query": "The interviews point towards expansion while the invoices point towards closing a branch. Reconcile the two into a decision memo for the trustees.",
+    "goals": [
+      "synthesis"
+    ]
+  },
+  {
+    "query": "My last run stopped after two files were written and the upload timed out. Determine what actually landed and continue only the outstanding work.",
+    "goals": [
+      "checkpoints"
+    ]
+  },
+  {
+    "query": "Isolate why the cart sometimes forgets the delivery option, then rebuild the checkout interaction and test keyboard-only recovery on small screens.",
+    "goals": [
+      "trace",
+      "experience"
+    ]
+  },
+  {
+    "query": "No work yet. Is the phrase “identity system” singular or plural?",
+    "goals": []
+  },
+  {
+    "query": "Choose the segment we can best serve against the incumbent and write a landing page that asks that audience to request a quote.",
+    "goals": [
+      "position",
+      "argument"
+    ]
+  },
+  {
+    "query": "After a failed card payment our basket doubles. Give me the smallest replay that shows where the stored quantity first goes wrong. No patch yet.",
+    "goals": [
+      "trace"
+    ]
+  },
+  {
+    "query": "O novo aviso aumentou os cliques. Usa os eventos reais e as desistências para decidir se devemos mantê-lo para todos.",
+    "goals": [
+      "rollout"
+    ]
+  },
+  {
+    "query": "What does UX mean?",
+    "goals": []
+  },
+  {
+    "query": "Rediseña la página de reservas. Pruébala en móvil y escritorio, con teclado y al volver de un pago rechazado.",
+    "goals": [
+      "experience"
+    ]
+  },
+  {
+    "query": "The press release calls this the first licensed operator. Trace the claim to regulator records and see if a change of legal name could explain it.",
+    "goals": [
+      "sources"
+    ]
+  },
+  {
+    "query": "Our cooperative is seen as the expensive choice. Pin down the customers for whom paying extra makes sense and the evidence behind our pitch. Leave the visuals alone.",
+    "goals": [
+      "position"
+    ]
+  },
+  {
+    "query": "Two builds render the same query differently. Bisect the transformations until you find the earliest mismatched result, without proposing a new ranker.",
+    "goals": [
+      "trace"
+    ]
+  },
+  {
+    "query": "Finish a square gig announcement for the feed using the exact venue, date and price in the attachment. Verify that they survive phone-size viewing.",
+    "goals": [
+      "poster"
+    ]
+  },
+  {
+    "query": "Assess the real impact and possible harms of last month's consent banner. Reconcile the results with the interviews in a brief recommending the next decision.",
+    "goals": [
+      "rollout",
+      "synthesis"
+    ]
+  },
+  {
+    "query": "Pre-register the evaluation for the new moderation queue and specify how independent reviewers should be assigned and scored without seeing one another's work.",
+    "goals": [
+      "experiment",
+      "review"
+    ]
+  },
+  {
+    "query": "Deliver a clean vector wordmark with a one-ink variant. Check the counters still open when the shop prints it on a till receipt.",
+    "goals": [
+      "mark"
+    ]
+  },
+  {
+    "query": "The art director likes a photographer's treatment of shadows. Work out how the effect is achieved and what rights we'd need to use the original images.",
+    "goals": [
+      "references"
+    ]
+  },
+  {
+    "query": "Before we expose anyone to the reminder, set the outcome, assignment unit and threshold for stopping if complaints increase. Do not interpret results yet.",
+    "goals": [
+      "experiment"
+    ]
+  },
+  {
+    "query": "The faster sign-up flow has run in three districts for two weeks. Use observed completions, cancellations and support calls to decide if the rest should get it.",
+    "goals": [
+      "rollout"
+    ]
+  },
+  {
+    "query": "Quels sont les deux premiers caractères de « Vercel » ?",
+    "goals": []
+  },
+  {
+    "query": "Work out the rights and visual devices behind these old book covers. Compare two arrangements of our own cover at thumbnail size.",
+    "goals": [
+      "references",
+      "composition"
+    ]
+  },
+  {
+    "query": "Deux journaux donnent des chiffres différents pour la même grève. Retrouve les comptages d'origine et explique ce qui pourrait justifier cet écart.",
+    "goals": [
+      "sources"
+    ]
+  },
+  {
+    "query": "Build an alternative matching algorithm for misspelt district names. Show where it beats the current one and inspect unseen addresses where it fails.",
+    "goals": [
+      "investigation"
+    ]
+  },
+  {
+    "query": "Deliver the complete hotel asset kit applied to a key card and reception sign, plus a persuasive opening invitation for former guests.",
+    "goals": [
+      "identity",
+      "argument"
+    ]
+  },
+  {
+    "query": "Comprueba que la fuente incluya los signos monetarios y que el color se distinga del rival. Luego entrega el cartel del concierto legible en redes.",
+    "goals": [
+      "type",
+      "poster"
+    ]
+  },
+  {
+    "query": "Split the investigation among workers with separate responsibilities, then have a fresh evaluator assess their evidence against a locked rubric.",
+    "goals": [
+      "review"
+    ]
+  },
+  {
+    "query": "Our symbol looks like a stain on a 16-pixel tab. Rebuild its contours, then try a black stamp and white vinyl on dark glass.",
+    "goals": [
+      "mark"
+    ]
+  },
+  {
+    "query": "Give two independent graders the same acceptance rules before either sees a submission. Keep the author out of the final decision.",
+    "goals": [
+      "review"
+    ]
+  },
+  {
+    "query": "Which steps of this registration site confuse a first-time visitor? Record what you actually observed and how a colleague can reproduce it. Inspection only.",
+    "goals": [
+      "ux-audit"
+    ]
+  },
+  {
+    "query": "Improve retrieval of abbreviated titles and evaluate unseen queries. Separately confirm the hosting target and rollback route, without deploying anything.",
+    "goals": [
+      "investigation",
+      "preflight"
+    ]
+  },
+  {
+    "query": "Turn this view on grading into a thoughtful essay. Take the opposing view seriously, follow the consequences and keep the writer's uncertainty intact.",
+    "goals": [
+      "argument"
+    ]
+  },
+  {
+    "query": "Turn the chosen visual concept into final artwork and demonstrate it on an actual bottle label, shipping box and storefront. Skip the eye-tracking study.",
+    "goals": [
+      "identity"
+    ]
+  },
+  {
+    "query": "People abandon the insurance form when asked for a beneficiary. Explain the hesitation and design a change that helps without pushing anyone to agree.",
+    "goals": [
+      "behaviour"
+    ]
+  },
+  {
+    "query": "À partir de ce positionnement, propose trois pistes artistiques pour la marque et garde de quoi recréer chaque variante. Arrête-toi avant le dessin définitif.",
+    "goals": [
+      "directions"
+    ]
+  },
+  {
+    "query": "Translate “board deck” into French without preparing slides.",
+    "goals": []
+  },
+  {
+    "query": "Implémente une correction du classement des offres et compare les échecs des deux versions sur des dossiers jamais utilisés pendant le réglage.",
+    "goals": [
+      "investigation"
+    ]
+  },
+  {
+    "query": "In the text “release the logo”, replace the verb with “keep”. Return only the revised text.",
+    "goals": []
+  },
+  {
+    "query": "Give me yesterday's date if today is 8 March 2025.",
+    "goals": []
+  },
+  {
+    "query": "Reply with the number of letters in the word 'dashboard'.",
+    "goals": []
+  },
+  {
+    "query": "What is the difference between a serif and a sans serif in one sentence?",
+    "goals": []
+  },
+  {
+    "query": "Rassemble ces conclusions contradictoires dans une note qui permette au conseil de choisir entre les deux fournisseurs. Pas de mise en page pour l'instant.",
+    "goals": [
+      "synthesis"
+    ]
+  },
+  {
+    "query": "Propose a shortlist of legally plausible trading names and build a tiny monochrome symbol for the strongest one. No complete collateral kit.",
+    "goals": [
+      "name",
+      "mark"
+    ]
+  },
+  {
+    "query": "Our connection dropped during yesterday's release. Confirm which actions already took effect and verify the target revision and costs before any further publication.",
+    "goals": [
+      "checkpoints",
+      "preflight"
+    ]
+  },
+  {
+    "query": "¿Cuántos días tiene una semana?",
+    "goals": []
+  },
+  {
+    "query": "The client says the sponsor is louder than the headline. Quantify what attracts attention on the final artwork and compare that to the intended sequence.",
+    "goals": [
+      "proof"
+    ]
+  },
+  {
+    "query": "Walk our live renewal journey as a returning customer and send the five worst usability problems in severity order. Keep every file as it is.",
+    "goals": [
+      "ux-audit"
+    ]
+  },
+  {
+    "query": "Challenge the model that converts monthly cash inflows to annual yields. Give me a naive comparator, the unit checks and a case where the result breaks.",
+    "goals": [
+      "baseline"
+    ]
+  },
+  {
+    "query": "Faz um cartaz para o festival. Mantém o texto aprovado e confirma se a data e o lugar se leem no telemóvel.",
+    "goals": [
+      "poster"
+    ]
+  },
+  {
+    "query": "The working title is too close to a pharmacy chain. Bring back several naming routes for the clinic and flag candidates that need trademark counsel.",
+    "goals": [
+      "name"
+    ]
+  },
+  {
+    "query": "Don't do the independent review. Just say you received the file.",
+    "goals": []
+  },
+  {
+    "query": "We need the final paginated annual review ready for download. Check the exported tables, captions and page breaks against the approved figures.",
+    "goals": [
+      "report"
+    ]
+  },
+  {
+    "query": "Draft a donor letter that confronts the strongest objection to funding maintenance. Use only the attached figures and ask for a specific commitment.",
+    "goals": [
+      "argument"
+    ]
+  },
+  {
+    "query": "Inspect the admissions portal without editing it. Deliver the observed problems as a polished PDF with checked screenshots and captions.",
+    "goals": [
+      "ux-audit",
+      "report"
+    ]
+  },
+  {
+    "query": "La sesión terminó justo después de pulsar Enviar. Averigua si el mensaje salió antes de continuar para que el cliente no lo reciba dos veces.",
+    "goals": [
+      "checkpoints"
+    ]
+  },
+  {
+    "query": "Sort these words alphabetically. Forecast, experiment, and interface.",
+    "goals": []
+  },
+  {
+    "query": "If our tiler can serve either landlords or first-time home owners, who should hear from us first, what would they buy instead, and what can we credibly promise them?",
+    "goals": [
+      "position"
+    ]
+  },
+  {
+    "query": "Turn 90 minutes into hours.",
+    "goals": []
+  },
+  {
+    "query": "Esta tipografía tiene que imprimir nombres con ñ y ü. Comprueba los archivos y mide cuánto se parece el naranja a los tonos de la competencia.",
+    "goals": [
+      "type"
+    ]
+  },
+  {
+    "query": "The magazine spread has to lead from portrait to pull quote to footnote. Show layout alternatives at print size before we choose one.",
+    "goals": [
+      "composition"
+    ]
+  },
+  {
+    "query": "Verify the statutory cap using primary records and separately stress-test our fee calculator against the zero-volume case.",
+    "goals": [
+      "sources",
+      "baseline"
+    ]
+  },
+  {
+    "query": "Copy the string “improve search performance” exactly, including its spaces.",
+    "goals": []
+  },
+  {
+    "query": "Build the mobile and desktop dispute form. Demonstrate submitting it without a mouse, losing connectivity and successfully resuming the form.",
+    "goals": [
+      "experience"
+    ]
+  },
+  {
+    "query": "Which Vercel project would this push update? Check the commit, current limits and restoration path. Leave production untouched.",
+    "goals": [
+      "preflight"
+    ]
+  },
+  {
+    "query": "Prepare a go or hold decision for publishing the site. Identify the exact target build, remaining hosting allowance and how we could return to the last working build. Don't ship.",
+    "goals": [
+      "preflight"
+    ]
+  },
+  {
+    "query": "Revisa el cálculo de ocupación del autobús. Aclara el denominador, compara con una regla sencilla y prueba qué pasa si nadie viaja.",
+    "goals": [
+      "baseline"
+    ]
+  },
+  {
+    "query": "Necesitamos bautizar un servicio de transporte escolar. Propón opciones que los padres puedan decir por teléfono y señala posibles conflictos de marca.",
+    "goals": [
+      "name"
+    ]
+  }
+]
