@@ -2,13 +2,13 @@
 
 Use only on the device the user designated for this purpose, in a trusted per-user installation. The host must allow process calls. Never install, wake a machine or run setup on a normal request. Skip local processing for sensitive work unless a safe generic description suffices. Respect explicit offline and device restrictions.
 
-1. Resolve the approved 3.3.0 release commit from a trusted pin or GitHub tag v3.3.0. Keep the same revision throughout. List Desktop Commander devices if available. Require one matching online device. Use its exact ID. If ambiguous or offline, follow the GitHub path below.
+1. Resolve the approved 3.3.0 professional-pack revision from a trusted host pin. The current standard installation includes Gemini Frontend Design. The historical v3.3.0 tag is a rollback baseline, not the current default. Keep the same revision throughout. List Desktop Commander devices if available. Require one matching online device. Use its exact ID. If ambiguous or offline, follow the GitHub path below.
 2. Reduce the task to a short nonsensitive description of the deliverable and constraints (up to 512 characters). Commands can appear in logs. Encode UTF-8 as standard Base64 in the host before calling PowerShell. Do not send raw task text, secrets or files. Replace REV with exactly 40 lowercase hex digits and DATA with canonical Base64 only. If unable to encode safely, skip this call.
 3. Run once with Desktop Commander start_process, shell powershell, on the chosen device. Resolve pending tool results and read the same PID to completion. Stop waiting after 35 seconds. Never assume a pending call succeeded.
 
 ```powershell
 $ErrorActionPreference='Stop'
-Set-Location -LiteralPath "$env:LOCALAPPDATA\Hayalows\MasterCraft\3.3.0\source"
+Set-Location -LiteralPath "$env:LOCALAPPDATA\Hayalows\MasterCraft\3.3.0-current\source"
 if ((git rev-parse HEAD) -ne 'REV' -or $LASTEXITCODE) { throw 'Wrong revision' }
 $changes=git --no-optional-locks status --porcelain --untracked-files=all
 if ($LASTEXITCODE -or $changes) { throw 'Unverified source' }

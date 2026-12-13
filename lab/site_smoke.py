@@ -41,7 +41,9 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_
         page.set_default_timeout(15000 if url else 4000)
         page.goto(base + "/")
         page.wait_for_selector(".skill-card")
-        assert page.locator(".skill-card").count() == 15
+        assert page.locator(".skill-card").count() == 42
+        assert page.locator("input[value=specialists]").is_checked()
+        assert page.evaluate("document.querySelector('#search-input').getBoundingClientRect().top < 520")
         page.locator("input[value=specialists]").check()
         assert page.locator(".skill-card").count() == 42
         page.locator("#search-input").fill("gemini frontend")
@@ -49,6 +51,13 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_
         page.wait_for_selector(".skill-document h2")
         assert page.locator("#skill-detail h1").inner_text() == "Gemini Frontend Design"
         assert page.locator(".specialist-download").is_visible()
+        assert page.get_by_role("navigation",name="On this page").is_visible()
+        page.context.grant_permissions(["clipboard-read","clipboard-write"])
+        page.locator("#specialist-task").fill("Redesign a fictional catalogue")
+        page.locator("[data-copy-specialist]").click()
+        page.wait_for_function("document.querySelector('.copy-status').textContent.includes('copied')")
+        assert "Redesign a fictional catalogue" in page.evaluate("navigator.clipboard.readText()")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         page.locator(".back-link").click()
         page.locator("#search-input").fill("")
         page.locator("input[value=guides]").check()
@@ -59,7 +68,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_
         page.keyboard.press("Enter")
         assert page.evaluate("document.activeElement.classList.contains('filter')")
         page.locator("#clear-filters").click()
-        page.locator("[data-search='resume interrupted work']").click()
+        page.locator("#search-input").fill("resume interrupted work")
         assert page.locator('a[href="#/skill/reasoning"]').count() == 1
         page.locator("#search-input").fill("no_matching_zzzz")
         assert page.locator("#empty-state").is_visible()
@@ -90,6 +99,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_
         page.wait_for_selector("#skill-detail h1:text-is('Visual communication')")
         assert page.url.endswith("#/skill/visual")
         page.goto(base + "/#/skill/%")
+        page.locator("input[value=guides]").check()
         page.locator("#search-input").fill("creative studio")
         page.wait_for_selector('a[href="#/skill/visual"]')
         assert not errors, errors
