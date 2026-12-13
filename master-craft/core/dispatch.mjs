@@ -183,12 +183,12 @@ export async function dispatch(compiled,host) {
       if (pending.length && !await save())return {...stop('checkpoint failed cancelling reservation'),pending}
       return stop(blocker)
     }
+    const stale=await staleInputs(tasks)
+    if (stale.length)return {...await cancel('stale evidence requires replanning'),stale}
     if (host.authorize) {
       for (const [i,task] of tasks.entries())
         if (!await approved(()=>host.authorize(structuredClone(task),actors[i]))) return cancel('host authorization required')
     }
-    const stale=await staleInputs(tasks)
-    if (stale.length)return {...await cancel('stale evidence requires replanning'),stale}
     const batch=await Promise.all(tasks.map((task,i)=>attempt(host,task,actors[i])))
     for (const row of batch) {
       const receipt={...row,seal:fingerprint(row)}

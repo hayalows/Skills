@@ -138,3 +138,13 @@ test('withdrawn delegation falls back to serial local computation',async t=>{
   assert.equal(result.complete,true)
   assert.deepEqual(flags,[true,true,true])
 })
+
+test('authority withdrawn while rechecking a source prevents dispatch',async t=>{
+  const {plan,host,path,journal}=scenario(t,[job('read'),job('send',['read'],true)])
+  let permitted=true
+  const result=await dispatch(plan,{...host,authorize:()=>permitted,
+    revalidate(){permitted=false;return true}})
+  assert.equal(result.blocker,'host authorization required')
+  assert.equal(existsSync(path('send')),false)
+  assert.deepEqual(journal().pending,[])
+})
