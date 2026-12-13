@@ -58,7 +58,7 @@ We use the [previous study](../dense/README.md) views and reciprocal rank sum wi
 
 ## Unified intelligence candidate (research branch only)
 
-This patch preserves the 3.3.0 version and installed model. It is not a production release. The host skips a small, anchored class of ordinary direct requests before device discovery. The standalone advisor likewise abstains before model inference. Batch retrieval remains unchanged for comparison with historical benchmarks. Requests with more work or ambiguity still require host judgment.
+The earlier unified-chat patch preserved the 3.2.0 version and installed model. It was not a production release. The host skips a small, anchored class of ordinary direct requests before device discovery. The standalone advisor likewise abstains before model inference. Batch retrieval remains unchanged for comparison with historical benchmarks. Requests with more work or ambiguity still require host judgment.
 
 When the rule plan has no workflow and a request has an explicit task cue, the advisor can offer up to three distinct specialist-owner proposals from checked retrieval. Each includes an explicit review requirement, its source path and whether that path also appears in the lexical shortlist. This is agreement, not calibrated confidence. A proposal is neither an accepted workflow nor proof of relevant coverage; the primary plan is unchanged. The host must read the resources, resolve prerequisites and recompile the selected plan. No new automatic tool execution or authority is introduced.
 
@@ -66,6 +66,8 @@ The host adapter validates job IDs, dependency references, cycles, reviewed-path
 
 Run node --test lab/local/*.test.mjs and npm test in a fresh clone. The new tests cover malformed job contracts, dependency cycles, explicit scope, direct-answer abstention, timeout and fallback, and the installed advisor's alternative routes. These are focused regressions, not a new held-out benchmark of intelligence or a model-training experiment. No model weights, personal profiles or existing release files were changed.
 
-## Unified multi-objective retrieval (3.3 candidate)
+## Unified multi-objective retrieval (3.3)
 
 Use one short host-prepared line per deliverable, not per sentence. Keep constraints in the original request; common standalone negative directives are excluded from retrieval facets but still govern the full plan. Up to six candidate files are selected. The selector preserves Astra's round-robin first choices, then uses bounded swaps to improve minimum per-goal candidate coverage and reciprocal-rank utility. This proxy does not establish actual relevance. Each result links a resource digest to goal ranks. Check the source against the trusted manifest (`expectedHashes` in the host adapter) before using it. For partial workflows, `alternatives` identifies additional owners to review, not approved work or execution instructions. The earlier 3.2 receipt and its model/index remain a separate rollback point. Install 3.3 in a fresh folder; rebuild its index after changing the manifest. No new pretrained weights or paid inference are required.
+
+[Unified 3.3 evidence and reproduction](UNIFIED33.md).

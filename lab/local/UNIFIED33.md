@@ -15,3 +15,20 @@ Run node --test lab/local/coverage33.test.mjs lab/local/unified33.test.mjs lab/l
 Run node lab/local/compare33.mjs ROOT PIN [INDEX] against a verified professional installation. The historical paired retrieval benchmark compares selectors on identical ranked lists with an unchanged library and CPU model. It cannot demonstrate unseen-task generalisation. No model weights are trained or changed. Keep the 3.2 installation unchanged. Record actual results rather than assuming proxy gains improve relevance. If relevance regresses, retain round-robin as the default and make the optimiser opt-in.
 
 Production adoption requires successful full CI on the actual candidate, independent review before merging, real installed entry tests, no material security or scope issues, evidence for any claimed ranking improvements, and a fresh verified 3.3 install and site manifest. No auto-release based on the version string alone.
+
+## Windows replay on ICONKA (Dec 13, 2026)
+
+Read-only run of research checkout 2d5772f against the existing verified 3.2.0 pack and MiniLM index. Raw output saved in the separate research folder. Same rankings, labels and six-slot cap for both allocators. Results:
+
+| Dataset | Pairs | Lexical both goals (old/new) | Hybrid both goals (old/new) | Hybrid individual goals (old/new) |
+|---|---:|---:|---:|---:|
+| transfer3 | 35 | 18/18 | 25/25 | 58/58 |
+| frontier | 38 | 11/11 | 19/19 | 55/55 |
+
+No pair gains or losses for the swap selector relative to Astra's round robin. The earlier single-query 3.2 baseline was 19/73 joint successes across these recombined pairs; both multi-goal selectors achieve 44/73. This replay supports preserving measured retrieval quality on these exposed labels; it establishes no extra relevance gain from the optimisation itself. Hybrid batch durations 3317 and 2935 ms include ranking and comparison, not per-request latency. Lexical batch durations 1484 and 1521 ms. The local 3.2 installation was not replaced.
+
+A V8 harness of the integrated host validation and timeout path passed 14 diagnostic checks, including wrong source digest, missing evidence, invalid goal, cycles, writes, invalid proposal, valid proposal, direct-answer abstention and fallback. A 100 ms deadline returned after 101 ms. Host callbacks were simulated, not live service authentication.
+
+## Combined work acceptance
+
+Run node lab/local/work33.mjs from a clean full checkout after installing fonttools (set PYTHON to the interpreter if needed). The fresh installed advisor must find exact glyph and poster checkers for two explicit goals within six candidates and bind them to trusted file digests. The host then explicitly selects those checked scripts, checks two fonts and external vs self-contained SVG fixtures, confirms the supplied file is unchanged, and revalidates the entire pack. This is a bounded actual execution check, not an autonomous general-purpose agent benchmark. CI records actual results. No production service or user data is touched.
