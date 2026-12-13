@@ -42,6 +42,17 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_
         page.goto(base + "/")
         page.wait_for_selector(".skill-card")
         assert page.locator(".skill-card").count() == 15
+        page.locator("input[value=specialists]").check()
+        assert page.locator(".skill-card").count() == 42
+        page.locator("#search-input").fill("gemini frontend")
+        page.locator('a[href="#/specialist/gemini-frontend-design"]').click()
+        page.wait_for_selector(".skill-document h2")
+        assert page.locator("#skill-detail h1").inner_text() == "Gemini Frontend Design"
+        assert page.locator(".specialist-download").is_visible()
+        page.locator(".back-link").click()
+        page.locator("#search-input").fill("")
+        page.locator("input[value=guides]").check()
+        assert page.locator(".skill-card").count() == 15
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         assert page.evaluate("document.querySelector('#search-input').getBoundingClientRect().top < 800"), width
         page.locator(".filter").nth(1).focus()

@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import {createHash} from 'node:crypto'
 import {execFileSync} from 'node:child_process'
-import {source} from '../lab/deep/pack.mjs'
+import {source,professional} from '../lab/deep/pack.mjs'
 import {registry} from '../master-craft/core/registry.mjs'
 
 const categories = {
@@ -39,6 +39,28 @@ for (const [slug,{title,summary,check}] of Object.entries(items)) {
   fs.writeFileSync('dist/skills/'+slug+'.json',JSON.stringify({...item,markdown:guide}))
   fs.writeFileSync('dist/bundles/'+slug+'.md',markdown)
 }
+// The full public source inventory is distinct from redistributed content.
+const notes=new Map(read('lab/preservation/methods.tsv').trim().split('\n').map(row=>{
+  const [slug,method,check]=row.split('\t');return [slug,{method,check}]
+}))
+const reviewed=professional()
+fs.mkdirSync('dist/specialists',{recursive:true})
+const specialistIndex=Object.keys(mapping).sort().map(slug=>{
+  const family=slug==='master-craft'?'master-craft':mapping[slug]
+  const category=Object.keys(categories).find(c=>categories[c].includes(family))
+  if(!category||!notes.has(slug)&&slug!=='master-craft')throw Error('Missing public catalogue metadata '+slug)
+  const entry=reviewed.find(r=>r.path==='library/'+slug+'/SKILL.md')
+  const status=slug==='master-craft'?'router':entry?'professional':'source-only'
+  const name=slug==='master-craft'?'Master Craft':slug==='gemini-frontend-design'?'Gemini Frontend Design':slug.split('-').map(w=>w==='ui'||w==='ux'||w==='pdf'||w==='ai'||w==='os'?w.toUpperCase():w[0].toUpperCase()+w.slice(1)).join(' ')
+  const item={slug,name,category,family,status,description:notes.get(slug)?.method??items['master-craft'].summary,check:notes.get(slug)?.check??'Verify the delivered result against the objective.',source:'https://github.com/hayalows/Skills/tree/main/'+slug}
+  // Publish only the reviewed, privacy-neutralised entry. Full resources remain in the pack.
+  if(entry){
+    const apache=slug==='gemini-frontend-design'?'\n\n'+source(slug+'/LICENSE',approved[slug+'/LICENSE']).toString():''
+    fs.writeFileSync('dist/specialists/'+slug+'.md',entry.data.toString()+'\n\n<!--\n'+license+apache+'\n-->\n')
+  }
+  return item
+})
+fs.writeFileSync('dist/specialist-index.json',JSON.stringify(specialistIndex))
 fs.writeFileSync('dist/skill-index.json',JSON.stringify(index))
 fs.writeFileSync('dist/llms.txt',index.map(i=>'- ['+i.name+'](/bundles/'+i.slug+'.md) '+i.description).join('\n'))
 fs.writeFileSync('dist/index.html',read('site/index.html').replaceAll('{{version}}',version))
