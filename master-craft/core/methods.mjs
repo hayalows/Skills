@@ -69,10 +69,13 @@ function namedLists(text,slugs,extra=[]){
   const requested=new Set(),excluded=new Set()
   // Recognise imperative selections and exclusions. The exclusion set
   // wins regardless of order; this is advisory, never permission parsing.
-  const trigger=/\b(?:(do not|don't|never|must not|should not|mustn't|shouldn't|not)\s+(?:(?:use|invoke|call|apply|select|load|include|involve|consult|read|enable)\s+)?|(without|refrain from|exclude|skip|avoid|no)\s+(?:(?:using|invoking|calling|applying|selecting|loading|including|involving|consulting|reading)\s+)?|(use|using|apply|invoke|call|with|consult|read)\s+)/gi
+  const trigger=/\b(?:(do not|don't|never|must not|should not|mustn't|shouldn't|not|without|refrain from|exclude|skip|avoid|no)\s+|(use|using|apply|invoke|call|with|consult|read)\s+)/gi
   for(const m of clean.matchAll(trigger)){
     let rest=clean.slice(m.index+m[0].length)
-    const negative=!!(m[1]||m[2])
+    const negative=!!m[1]
+    // A skill name may begin with a verb (e.g. consulting grade).
+    // Match the complete name before removing a command verb.
+    if(negative&&!names.some(n=>n.rx.test(rest)))rest=rest.replace(/^(?:use|using|invoke|invoking|call|calling|apply|applying|select|selecting|load|loading|include|including|involve|involving|consult|consulting|read|reading|enable)\s+/i,'')
     for(let i=0;i<catalogueOwners.length+slugs.length+extra.length;i++){
       const hit=names.find(n=>n.rx.test(rest)&&(!(!negative&&n.slug==='gemini-frontend-design'&&n.name==='gemini')))
       if(!hit)break
