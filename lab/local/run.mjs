@@ -58,7 +58,8 @@ if(build){
     const selected=ranks?ranks[i].map(j=>docs[j]):lexical[i].slice(0,6)
     // Keep a proposed recovery distinct from the authorised plan.
     let alternative
-    if(!route.workflow&&selected.length&&input!=='--bench'){
+    const owner=selected.length?pack.manifest.specialists[selected[0].path.split('/')[1]]:null
+    if(!route.workflow&&owner&&input!=='--bench'&&(route.plan.readOnly||!owner.inspectOnly)){
       const path=selected[0].path
       const proposed=compose(q,pack,{focus:[path]})
       if(proposed.workflow)alternative={path,requiresReview:true,
