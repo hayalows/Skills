@@ -59,7 +59,7 @@ function namedLists(text,slugs,extra=[]){
   const names=[...new Set([...catalogueOwners,...slugs,...extra])].filter(s=>typeof s==='string'&&/^[a-z0-9-]+$/.test(s)).flatMap(slug=>{
     const aliases=[slug.replaceAll('-','[ -]')]
     if(slug==='gemini-frontend-design')aliases.push('gemini[ -]frontend','gemini')
-    if(slug==='the-master-prompt')aliases.push('master[ -]prompt')
+    if(slug.startsWith('the-'))aliases.push(slug.slice(4).replaceAll('-','[ -]'))
     return aliases.map(name=>({slug,name,rx:new RegExp('^'+name+'(?=$|[^a-z0-9-])','i')}))
   }).sort((a,b)=>b.name.length-a.name.length)
   const raw=text.normalize('NFKC').replace(/[’‘]/g,"'")
