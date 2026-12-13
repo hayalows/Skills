@@ -36,3 +36,7 @@ Run node lab/local/work33.mjs from a clean full checkout after installing fontto
 ## Windows portability finding
 
 The fresh specialist-work fixture passed Linux CI but failed on the separate Windows research checkout at 418963c: no type.json was produced. A direct read-only reproduction against the existing 3.2 Goldweight tool showed Python's CP1252 stdout could not encode Ghanaian glyphs (UnicodeEncodeError, exit 1). The harness had mistaken that code for the intended negative glyph check. The fix explicitly selects UTF-8 mode for Python specialist/encoder launches and requires stderr-free expected exit results. No specialist source, pack approval or existing installation is modified. Repeat the Windows fixture before release.
+
+## Independent review correction
+
+Codex identified a state-transition defect: after the first proposal marked a goal `proposal`, subsequent alternatives lost that goal association and the host rejected the whole response. The installed-advisor-to-host regression was added first in b64b7b2. Preserve goal associations for all competing alternatives, exclude only goals with existing primary candidates, and omit empty-goal alternatives. A proposal never means that the objective has been completed.

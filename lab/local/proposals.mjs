@@ -28,7 +28,10 @@ export function proposals(q,pack,route,evidence,facets,rows){
       try{
         const proposed=compose(q,pack,{focus:[path],depth:route.depth==='frontier'?'frontier':'advanced',inspect:route.plan.readOnly})
         if(!proposed.workflow||proposed.workflow.jobs.some(j=>j.actions?.length||j.writes?.length))continue
-        const goals=e.goals.map(g=>g.goal).filter(n=>goalStatus[n-1]?.state==='needs-review')
+        const goals=e.goals.map(g=>g.goal).filter(n=>goalStatus[n-1]&&goalStatus[n-1].state!=='primary-candidate')
+        // A proposal is an alternative, not evidence that a goal has been fulfilled.
+        // Subsequent viable alternatives must retain their original goal association.
+        if(!goals.length)continue
         seen.add(slug)
         alternatives.push({path,requiresReview:true,goals,
           retrievalAgreement:e.goals.some(g=>g.matched.length)?'both':'selected-only',
