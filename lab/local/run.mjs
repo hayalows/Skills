@@ -51,7 +51,7 @@ const scores=lexical.map(row=>{
 })
 const python=join(root,'env',process.platform==='win32'?'Scripts/python.exe':'bin/python')
 function infer(){
-  return JSON.parse(execFileSync(python,['-I','-B',fileURLToPath(new URL('rank.py',import.meta.url)),root],{
+  return JSON.parse(execFileSync(python,['-I','-X','utf8','-B',fileURLToPath(new URL('rank.py',import.meta.url)),root],{
     input:JSON.stringify({pin,build,index,queries,docs,scores}),timeout:build?300000:15000,
     stdio:['pipe','pipe','pipe'],windowsHide:true
   }))

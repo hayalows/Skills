@@ -32,3 +32,7 @@ A V8 harness of the integrated host validation and timeout path passed 14 diagno
 ## Combined work acceptance
 
 Run node lab/local/work33.mjs from a clean full checkout after installing fonttools (set PYTHON to the interpreter if needed). The fresh installed advisor must find exact glyph and poster checkers for two explicit goals within six candidates and bind them to trusted file digests. The host then explicitly selects those checked scripts, checks two fonts and external vs self-contained SVG fixtures, confirms the supplied file is unchanged, and revalidates the entire pack. This is a bounded actual execution check, not an autonomous general-purpose agent benchmark. CI records actual results. No production service or user data is touched.
+
+## Windows portability finding
+
+The fresh specialist-work fixture passed Linux CI but failed on the separate Windows research checkout at 418963c: no type.json was produced. A direct read-only reproduction against the existing 3.2 Goldweight tool showed Python's CP1252 stdout could not encode Ghanaian glyphs (UnicodeEncodeError, exit 1). The harness had mistaken that code for the intended negative glyph check. The fix explicitly selects UTF-8 mode for Python specialist/encoder launches and requires stderr-free expected exit results. No specialist source, pack approval or existing installation is modified. Repeat the Windows fixture before release.

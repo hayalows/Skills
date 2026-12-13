@@ -19,6 +19,8 @@ const objective=goals.join('\n')+'\nDo not edit any supplied source files'
 const read=p=>JSON.parse(readFileSync(p,'utf8'))
 function run(exe,args,code,cwd){
   const r=spawnSync(exe,args,{cwd,encoding:'utf8',timeout:30000})
+  assert.equal(r.error,undefined,r.error?.message)
+  assert.equal(r.stderr.trim(),'','Unexpected specialist runtime error: '+r.stderr)
   assert.equal(r.status,code,r.stderr||r.stdout)
   return r.stdout
 }
@@ -42,7 +44,7 @@ try{
   }
   const fonts=['InstrumentSerif-Regular','Inter-Variable'].map(n=>'library/goldweight/assets/fonts/'+n+'.ttf')
   const json=join(dir,'type.json')
-  run(py,['-B',glyph,...fonts,'--sets','ghana','--text','Ɛsi GH₵ 47','--json',json],1,home)
+  run(py,['-X','utf8','-B',glyph,...fonts,'--sets','ghana','--text','Ɛsi GH₵ 47','--json',json],1,home)
   const [bad,good]=read(json)
   assert.ok(bad.text.missing.includes('Ɛ')&&bad.text.missing.includes('₵'))
   assert.deepEqual(good.text.missing,[])
@@ -51,9 +53,9 @@ try{
   writeFileSync(supplied,prefix+'<image href="photo.jpg"/></svg>')
   writeFileSync(safe,prefix+'<rect width="1080" height="1350" fill="#ffffff"/></svg>')
   const before=hash(readFileSync(supplied))
-  const badPoster=run(py,['-B',poster,supplied],1,home)
+  const badPoster=run(py,['-X','utf8','-B',poster,supplied],1,home)
   assert.ok(badPoster.includes('non-embedded href/src'))
-  assert.ok(run(py,['-B',poster,safe],0,home).includes('PASS'))
+  assert.ok(run(py,['-X','utf8','-B',poster,safe],0,home).includes('PASS'))
   assert.equal(hash(readFileSync(supplied)),before)
   assert.equal(pack.verify(),receipt.files)
   console.log(JSON.stringify({revision:receipt.revision,version:receipt.version,profile:receipt.profile,

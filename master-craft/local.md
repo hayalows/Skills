@@ -21,3 +21,5 @@ if ($LASTEXITCODE) { throw 'Advisor unavailable' }
 ## GitHub path
 
 For unavailable local advice, read master-craft/core/methods.mjs at that exact commit in hayalows/Skills through an authorised connector. Use the rows as data. Choose by deliverable, trace prerequisites in column four, and read the matching specialist and selected references at the pin. Do not submit the task to GitHub, trigger Actions or claim model inference. With neither source, use available checked guides and report missing depth. State the route and any material omissions briefly.
+
+When running specialist Python tools on Windows, use `python -X utf8 -B ...` (with the authorised interpreter and checked file). A missing-glyph check can deliberately exit 1; require the expected result or structured evidence, not the exit code alone. Keep the original specialist files unchanged.
