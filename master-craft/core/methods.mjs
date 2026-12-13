@@ -18,6 +18,7 @@ const rows = [
   ['investigation','engineering-workshop','Implement a falsifiable candidate and compare held-out failures','trace sources experiment','field-notes'],
   ['ux-audit','website-ux-audit','Report usability findings without edits',''],
   ['experience','product-design-os','Test a task across viewports, keyboard and recovery states','','quality-rubric accessibility build-and-verify','ui-lint.mjs'],
+  ['frontend-direction','gemini-frontend-design','Apply page-purpose visual direction and inspect the whole rendered page as a supporting design method','experience'],
   ['behaviour','behavioral-interaction-design','Identify the friction and an ethical intervention','experience'],
   ['rollout','product-evidence','Assess intended benefit and harm against actual behaviour','behaviour','methods'],
   ['argument','human-copywriting','Develop argument and reader action while preserving constraints','','structures research-index'],
@@ -58,6 +59,9 @@ export function recommend(text){
   if(/\bsearch\b|retrieval|ranking|recherche/i.test(text)&&/improv|engine|perform|benchmar|recall|optimis|optimiz|relevan/i.test(text)) goals.push('investigation')
   if(/poster|flyer/i.test(text)&&/professional|render|preflight|campaign/i.test(text)) goals.push('poster')
   if(/dashboard|interface|usability|checkout|website|site web/i.test(text)) goals.push(/retention|conversion|experiment|adoption/i.test(text)?'rollout':'experience')
+  // Gemini supports visual composition, not a second competing UI lead.
+  if(/\bgemini[ -]frontend(?:[ -]design)?\b/i.test(text)||
+     (/\b(?:redesign|design and build|visual design|art direction)\b/i.test(text)&&/\b(?:website|web app|frontend|landing page|web interface)\b/i.test(text)&&!/\b(?:audit only|inspect only|without editing|do not edit)\b/i.test(text)))goals.push('frontend-direction')
   if(/policy brief|research report|board deck/i.test(text)) goals.push(/pdf/i.test(text)?'report':'synthesis')
   if(/forecast|financial model|optimisation|optimization/i.test(text)) goals.push('baseline')
   if(/vercel/i.test(text)) goals.push('preflight')

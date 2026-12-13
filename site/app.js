@@ -10,6 +10,10 @@ const detail = document.querySelector("#skill-detail");
 const template = document.querySelector("#skill-card-template");
 
 let skills = [];
+let specialists = [];
+let libraryMode = 'guides';
+const allItems=()=>libraryMode==='specialists'?specialists:skills;
+function setMode(mode){libraryMode=mode;document.querySelectorAll('[name=library-view]').forEach(i=>i.checked=i.value===mode);activeCategory='All';renderFilters();renderCards();}
 let currentView = 0;
 let activeCategory = "All";
 let query = "";
@@ -177,13 +181,13 @@ function renderMarkdown(markdown) {
 
 function renderFilters() {
   filtersEl.innerHTML = "";
-  const categories = categoryOrder.filter((category) => category === "All" || skills.some((skill) => skill.category === category));
+  const categories = categoryOrder.filter((category) => category === "All" || allItems().some((skill) => skill.category === category));
   for (const category of categories) {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "filter";
     button.dataset.category = category;
-    button.textContent = `${category} ${category === "All" ? skills.length : skills.filter(s=>s.category===category).length}`;
+    button.textContent = `${category} ${category === "All" ? allItems().length : allItems().filter(s=>s.category===category).length}`;
     button.setAttribute("aria-pressed", String(activeCategory === category));
     button.addEventListener("click", () => {
       activeCategory = category;
@@ -197,18 +201,19 @@ function renderFilters() {
 function matches(skill) {
   if(activeCategory!=="All"&&skill.category!==activeCategory)return false;
   const words=tokens(query);
-  const haystack=normalise([skill.name,skill.description,skill.category,skill.canonicalName,...(skill.aliases||[]),taskTerms[skill.slug]||""].join(" "));
+  const haystack=normalise([skill.name,skill.description,skill.category,skill.canonicalName,skill.family,skill.slug,...(skill.aliases||[]),taskTerms[skill.slug]||taskTerms[skill.family]||""].join(" "));
   return words.every(word=>haystack.split(" ").some(term=>term===word||(word.length>=4&&term.startsWith(word))));
 }
 
 function renderCards() {
-  const filtered = skills.filter(matches);
+  const filtered = allItems().filter(matches);
   if(!libraryReady)return;
   grid.innerHTML = "";
 
   for (const skill of filtered) {
     const card = template.content.firstElementChild.cloneNode(true);
-    card.href = `#/skill/${skill.slug}`;
+    card.href = libraryMode==='specialists'&&skill.slug!=='master-craft'?`#/specialist/${skill.slug}`:`#/skill/${skill.slug}`;
+    if(libraryMode==='specialists')card.querySelector(".card-status").textContent=skill.status==='professional'?'Professional pack':skill.status==='source-only'?'Source only':'Start here';
     if (skill.featured) {card.classList.add("is-featured");card.querySelector(".card-status").textContent="Start here";}
     card.querySelector(".card-category").textContent = skill.category;
     card.querySelector(".card-title").textContent = skill.name;
@@ -326,7 +331,37 @@ function showDirectory() {
   if(directoryReturn){const {scroll,element}=directoryReturn;directoryReturn=null;window.scrollTo({top:scroll,behavior:"instant"});if(element instanceof HTMLElement&&element.isConnected)element.focus({preventScroll:true});else searchInput.focus({preventScroll:true});}
 }
 
+async function openSpecialist(slug){
+  const view=++currentView
+  if(!directoryView.hidden)directoryReturn={scroll:window.scrollY,element:document.activeElement}
+  directoryView.hidden=true;detailView.hidden=false
+  const item=specialists.find(s=>s.slug===slug)
+  if(!item){detail.textContent="This specialist is not in the public catalogue.";return}
+  if(item.slug==='master-craft'){openSkill(item.slug);return}
+  window.scrollTo(0,0)
+  const reviewed=item.status==='professional'
+  detail.innerHTML='<header class="detail-header"><p class="detail-description"></p><h1 tabindex="-1"></h1><p class="detail-description specialist-description"></p><p class="specialist-check"></p><div class="detail-actions"><a class="button specialist-source">Read full source on GitHub ↗</a><a class="button secondary specialist-download" hidden>Download reviewed entry</a></div><p class="task-hint specialist-note"></p></header><article class="skill-document" aria-label="Reviewed specialist instructions"></article>'
+  detail.querySelector('h1').textContent=item.name
+  detail.querySelector('.specialist-description').textContent=item.description
+  detail.querySelector('.specialist-check').textContent='Verification: '+item.check
+  detail.querySelector('.specialist-source').href=item.source
+  detail.querySelector('.specialist-note').textContent=reviewed?'Reviewed professional entry. Full references, scripts, assets and their licences are available in the professional installation or source repository.':'Direct invocation / source only. The public catalogue does not copy owner-specific examples, restricted assets or operational instructions.'
+  if(reviewed){
+    const a=detail.querySelector('.specialist-download')
+    a.href='/specialists/'+encodeURIComponent(slug)+'.md';a.download=slug+'.md';a.hidden=false
+    try{
+      const r=await fetch(a.href);if(!r.ok)throw Error('Unavailable')
+      const md=await r.text();if(view!==currentView)return
+      const body=md.replace(/\n<!--[\s\S]*?-->\s*$/,'')
+      detail.querySelector('.skill-document').innerHTML=renderMarkdown(body)
+    }catch{if(view===currentView)detail.querySelector('.skill-document').textContent='The reviewed entry could not load. Read the source link or retry by reopening this skill.'}
+  }
+  if(view===currentView)detail.querySelector('h1').focus({preventScroll:true})
+}
+
 function route() {
+  const specialist=location.hash.match(/^#\/specialist\/([a-z0-9-]+)$/);
+  if(specialist)return openSpecialist(specialist[1]);
   const match = location.hash.match(/^#\/skill\/([^/?#]+)/);
   if (!match) return showDirectory();
   let slug;
@@ -341,11 +376,14 @@ async function init() {
   document.querySelector("#load-error").hidden=true;
   resultsCount.textContent="Loading guides…";
   try {
-    const response = await fetch("/skill-index.json");
+    const [response,fullResponse] = await Promise.all([fetch("/skill-index.json"),fetch("/specialist-index.json")]);
+    if(!fullResponse.ok)throw Error("Specialist catalogue unavailable");
+    specialists=await fullResponse.json();if(!Array.isArray(specialists)||!specialists.length)throw Error("Invalid specialist catalogue");
     if(!response.ok)throw Error("Library unavailable");
     const data=await response.json();if(!Array.isArray(data)||!data.length)throw Error("Invalid library");
     skills=data;libraryReady=true;
-    document.querySelector("#skill-count").textContent = skills.length;
+    document.querySelector("#skill-count").textContent = specialists.length;
+    document.querySelector("#full-count").textContent = specialists.length;
     document.querySelector("#category-count").textContent = new Set(skills.map((skill) => skill.category)).size;
     renderFilters();
     renderCards();
@@ -364,7 +402,8 @@ clearFilters.addEventListener("click", clearAll);
 document.querySelectorAll("[data-clear]").forEach((button) => button.addEventListener("click", clearAll));
 window.addEventListener("hashchange", route);
 
-document.querySelector("#browse-guides").addEventListener("click",focusSearch);
+document.querySelector("#browse-guides").addEventListener("click",()=>{setMode("specialists");focusSearch();});
+document.querySelectorAll("[name=library-view]").forEach(input=>input.addEventListener("change",()=>setMode(input.value)));
 document.querySelector("#retry-library").addEventListener("click",init);
 document.querySelectorAll("[data-search]").forEach(button=>button.addEventListener("click",()=>{activeCategory="All";updateFilterStates();setQuery(button.dataset.search);focusSearch();}));
 init();

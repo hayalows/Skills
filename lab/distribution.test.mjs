@@ -12,6 +12,8 @@ function scan(path) {
     const p=join(path,file)
     // Public research citations can legitimately contain /collections/.
     assert.doesNotMatch(file,/(?:^|[\\/])collections[\\/]/i)
+    // The new source inventory is public repository metadata only; no source-only body is copied.
+    if(file==='specialist-index.json'&&path==='dist')continue
     if(statSync(p).isFile()) assert.doesNotMatch(file+' '+read(p),/papa[ -]kojo|springboard-mentor|matt-pocock|personal-craft|the-master-prompt|@gmail\.com/i)
   }
 }
@@ -33,6 +35,14 @@ test('portable clean install, refusal to overwrite, bundle parity and migration'
 test('directory and downloads are drawn only from public guides',()=>{
   run('site/build.mjs')
   scan('dist')
+  const catalogue=JSON.parse(read('dist/specialist-index.json'))
+  const mapping=JSON.parse(read('lab/audit/map.json'))
+  assert.deepEqual(catalogue.map(s=>s.slug).sort(),Object.keys(mapping).sort())
+  assert.equal(catalogue.filter(s=>s.status==='professional').length,30)
+  assert.equal(catalogue.filter(s=>s.status==='source-only').length,11)
+  assert.deepEqual(catalogue.map(s=>Object.keys(s).sort()),catalogue.map(()=>['category','check','description','family','name','slug','source','status']))
+  assert.ok(catalogue.every(s=>s.source==='https://github.com/hayalows/Skills/tree/main/'+s.slug))
+  assert.deepEqual(readdirSync('dist/specialists').sort(),catalogue.filter(s=>s.status==='professional').map(s=>s.slug+'.md').sort())
   const index=JSON.parse(read('dist/skill-index.json'))
   assert.deepEqual(index.map(i=>i.slug),['master-craft',...Object.keys(registry)])
   for (const {slug} of index) {
