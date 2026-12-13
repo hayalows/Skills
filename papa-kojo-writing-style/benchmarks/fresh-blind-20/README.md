@@ -1,5 +1,7 @@
 # PKW-Fresh-20 Blind Benchmark Suite
 
+Designed & Benchmarked by: **Gemini** (`v4.1.0-research.2` / `.3` "Voice Origin", branch `research/pkw-4.1-voice-fidelity-20261212`)
+
 Publish-safe 20-prompt blind A/B evaluation suite (`F01`–`F20`) with zero overlap against `Kitchen Table` or `v41-blind-suite`.
 
 ## Coverage

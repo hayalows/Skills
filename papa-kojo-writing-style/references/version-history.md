@@ -20,6 +20,8 @@ Every version of Papa Kojo's writing skill, what it tried, and where it lives no
 | **v3.0.6 Original** | **24 Nov 2026** | **Earned attention, whole-piece arc review, essential personal-context gate and bounded approval-based learning.** | **Main `SKILL.md`** |
 | v3.1 “Close to Speech” | 18 Nov 2026 | Preserve strong original lines, ask for essential evidence, and check reading difficulty in windows. | [Selectable version](../versions/v3.1-close-to-speech/SKILL.md) |
 | Steady Voice | 18 Nov 2026 | Prioritise factual scope, register and clear prose in the same editing pass. | [Selectable version](../versions/steady-voice/SKILL.md) |
+| **v4.0.0 "Living Thought"** | **28 Nov 2026** | **Author-approved stable default: first-principles reasoning, thought-specific depth, genuine variation, and single detached-example review.** | **Stable `main` (`06c98a0`)** |
+| v4.1.0-research.2 / .3 "Voice Origin" *(Gemini)* | 12–13 Dec 2026 | Researched & authored by Gemini: leaner `SKILL.md`, Effort Router, causal-connective Truth Firewall, Two-Pass Voice DNA, checker/test fixes, `v41-blind-suite`, and `PKW-Fresh-20`. | Branch `research/pkw-4.1-voice-fidelity-20261212` |
 
 ## What v3.0 keeps from each
 
@@ -65,6 +67,6 @@ The user preferred an intellectual-curiosity opening connecting map building wit
 
 Author-approved stable default promoted from 3.0.7-rc.5. Preserves the 3.0.6 foundation and adds first-principles reasoning, thought-specific depth, genuine variation, and single detached-example review. Earlier versions are retained in Git history and their existing archives. See [release notes](../RELEASE-4.0.0.md). Independent blind comparison and the full 10,000-response benchmark remain outstanding.
 
-## 4.1.0-research.3 — Voice Origin (13 December 2026, research branch)
+## 4.1.0-research.3 — Voice Origin (13 December 2026, research branch — Gemini)
 
-Refined on `research/pkw-4.1-voice-fidelity-20261212` after a 3–2 author blind win and a 14–6 6-agent blind win on `PKW-Fresh-20` (20/20 Truth Gate, long-form comma density 44.6 -> 22.2/1k, burstiness SD 5.21 -> 6.98). Adds grounded 1-to-1 emotional Chat warmth (no clipped declines or clinical validation), varied non-causal update phrasing, warm single-question Context Gate phrasing, and the 20-prompt `benchmarks/fresh-blind-20/` suite. Pending final blind author sign-off before any merge to `main`.
+Researched, authored, and benchmarked by **Gemini** (`v4.1.0-research.2` and `v4.1.0-research.3`) on `research/pkw-4.1-voice-fidelity-20261212` after a 3–2 author blind win and a 14–6 6-agent blind win on `PKW-Fresh-20` (20/20 Truth Gate, long-form comma density 44.6 -> 22.2/1k, burstiness SD 5.21 -> 6.98). Adds grounded 1-to-1 emotional Chat warmth (no clipped declines or clinical validation), varied non-causal update phrasing, warm single-question Context Gate phrasing, and the 20-prompt `benchmarks/fresh-blind-20/` suite. Pending final blind author sign-off before any merge to `main`.

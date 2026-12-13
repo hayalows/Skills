@@ -1,5 +1,7 @@
 # v4.1 Blind Evaluation Suite (12 Fresh Briefs)
 
+Designed & Authored by: **Gemini** (`v4.1.0-research.2` / `.3` "Voice Origin", branch `research/pkw-4.1-voice-fidelity-20261212`)
+
 Publish-safe blind A/B test suite designed to compare `4.0.0` (Living Thought) against `4.1.0-research.2` (Voice Origin) across all six registers and all eight recurring failure modes found in the 1,000-prompt diagnostic and `4.0.1-rc1` pilot.
 
 ## Coverage

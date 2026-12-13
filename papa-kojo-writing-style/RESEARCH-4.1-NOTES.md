@@ -1,7 +1,8 @@
-# Research Notes: v4.1.0-research.2 ("Voice Origin")
+# Research Notes: v4.1.0-research.3 ("Voice Origin")
 
-Date: 2026-12-12
+Date: 2026-12-12 (updated 2026-12-13)
 Branch: `research/pkw-4.1-voice-fidelity-20261212`
+Researched & Authored by: **Gemini** (`v4.1.0-research.2` and `v4.1.0-research.3`, checker/test fixes, `v41-blind-suite`, and `PKW-Fresh-20`)
 Privacy notice: Contains only anonymized stylometric metrics, repo benchmark findings, academic references, and publish-safe synthetic test prompts. Zero raw private writing, diary excerpts, personal dates, or private links are included.
 
 ## 1. Why v4.1.0-research.2 was needed
