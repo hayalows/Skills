@@ -1,0 +1,44 @@
+name: Project Voice independent evaluation
+on:
+  push:
+    branches: [research/project-voice-final-evaluation]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Retrieve frozen source trees
+        run: |
+          git fetch --no-tags origin 279922ce3446fa5b952d7226fd152b28425529aa bb48d7438ccde8f225ac7a8b4149ca9ea97d3ac7
+          mkdir -p /tmp/voice/stable /tmp/voice/gemini
+          git archive 279922ce3446fa5b952d7226fd152b28425529aa papa-kojo-writing-style | tar -x -C /tmp/voice/stable
+          git archive bb48d7438ccde8f225ac7a8b4149ca9ea97d3ac7 papa-kojo-writing-style | tar -x -C /tmp/voice/gemini
+          git rev-parse 279922ce3446fa5b952d7226fd152b28425529aa:papa-kojo-writing-style/SKILL.md
+          git rev-parse bb48d7438ccde8f225ac7a8b4149ca9ea97d3ac7:papa-kojo-writing-style/SKILL.md
+      - name: Reproduce exact hybrid and compare core word counts
+        run: |
+          python lab/research/project-voice-final/build_hybrid.py /tmp/voice/stable/papa-kojo-writing-style/SKILL.md /tmp/voice/hybrid.md
+          wc -w /tmp/voice/stable/papa-kojo-writing-style/SKILL.md /tmp/voice/hybrid.md /tmp/voice/gemini/papa-kojo-writing-style/SKILL.md
+      - name: Execute pinned checkers and existing tests
+        run: python lab/research/project-voice-final/checker_audit.py /tmp/voice/stable/papa-kojo-writing-style /tmp/voice/gemini/papa-kojo-writing-style --out /tmp/voice/results.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice-cli-evidence
+          path: /tmp/voice/results.json
+  repository:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm test
+      - run: npm run build
