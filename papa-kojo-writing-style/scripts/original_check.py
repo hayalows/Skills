@@ -15,7 +15,7 @@ import re
 import statistics
 import sys
 
-VERSION = "4.1.0-research.2"
+VERSION = "4.1.0-research.3"
 REGISTERS = ("chat", "comment", "message", "post", "longform", "formal")
 CASUAL = {"chat", "comment"}
 LONGER = {"post", "longform"}

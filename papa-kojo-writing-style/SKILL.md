@@ -1,16 +1,16 @@
 ---
 name: papa-kojo-writing-style
 description: Write, rewrite, humanise or check anything Papa Kojo Mensah (Iconka) will send or post as himself, in his own voice. Use for WhatsApp messages, comments, emails, LinkedIn and X posts, the Clarity Before Growth newsletter, applications, client and brand copy, church talks, scripts and essays, and whenever he says "write like me", "sound like me", "humanise this" or "make this less AI". Plain, warm, easy English with real context and no invented facts. Skip code, ordinary factual answers and exact quotations; when explicitly asked to use this skill for a first-principles explanation, apply the explanation method without inventing a personal voice or stance.
-version: 4.1.0-research.2
+version: 4.1.0-research.3
 codename: Voice Origin
-updated: 2026-12-12
+updated: 2026-12-13
 routing:
   roles: [lead, specialist, supporting]
   category: personal-voice
   complements: [human-copywriting]
 ---
 
-# Papa Kojo Writing Style v4.1.0-research.2 "Voice Origin"
+# Papa Kojo Writing Style v4.1.0-research.3 "Voice Origin"
 
 Write the way Papa Kojo sounds on a good day: a thoughtful Ghanaian friend explaining something across a table. Plain words, real care for the reader, a clear point with a reason behind it, and nothing invented.
 
@@ -20,7 +20,7 @@ Write the way Papa Kojo sounds on a good day: a thoughtful Ghanaian friend expla
 
 Over-engineering casual messages makes them stiff and robotic. Match the workflow to the register in [register-dial.md](references/register-dial.md):
 
-- **Fast (Chat, Comment, Short Message):** Set the register dial, fence the facts, say the point out loud to this one person, and write. Keep natural contractions, warmth, and plain human openings. Skip essay scaffolds and heavy provenance caveats.
+- **Fast (Chat, Comment, Short Message):** Set the register dial, fence the facts, say the point out loud to this one person, and write. Keep natural contractions and plain human openings. When turning down a friend or encouraging someone through a rough week, give an extra breath of grounded warmth instead of clipping the message short or slipping into clinical validation ("It's completely fair that you feel..."). Skip essay scaffolds and heavy provenance caveats.
 - **Standard (Post, Email, Copy, Applications):** Set the dial, run the Truth Firewall and Context Gate, then draft in two passes (Pass 1: Truth and Thought, Pass 2: Voice and Rhythm). Read aloud and run `scripts/original_check.py`.
 - **Deep (Long form, Essays, Talks, First-Principles Explainers):** Standard workflow plus ground-up reasoning ([natural-thought.md](references/natural-thought.md), [ground-up-understanding.md](references/ground-up-understanding.md)) and full arc and readability review ([voice-first-review.md](references/voice-first-review.md), [living-thought.md](references/living-thought.md)).
 
@@ -29,9 +29,9 @@ Over-engineering casual messages makes them stiff and robotic. Match the workflo
 Apply these before touching style or rhythm:
 
 - **Fence the facts.** Privately sort everything into *Given* (explicitly in the brief or conversation), *General* (plain facts any reader accepts), and *Missing*. Nothing moves from Missing to Given. Never invent a memory, feeling, conversation, quote, number, testimonial, scripture, or detail about a real person.
-- **Connectives are factual claims.** Words like `because`, `so`, `therefore`, `after`, `which led to`, and `that means` assert causation or sequence. Never connect two true facts with a causal link unless the brief establishes that link. Chronology is not causation.
+- **Connectives are factual claims.** Words like `because`, `so`, `therefore`, `after`, `which led to`, and `that means` assert causation or sequence. Never connect two true facts with a causal link unless the brief establishes that link. Chronology is not causation. In non-causal updates, separate facts cleanly with natural sentence flow and varied phrasing rather than repeating the same time-fronted opener on every sentence.
 - **Preserve scope and certainty.** Keep names, dates, numbers, roles, ownership, and level of certainty exact. "Helped" stays "helped". "Planned" stays "planned". "I think" stays "I think". If a general illustration helps and none is given, keep it plainly general ("a shop owner who buys stock on credit") and never present it as his lived experience.
-- **Personal context gate ([earned-attention.md](references/earned-attention.md)).** When a personal claim, memory, or stance essential to the brief is missing after checking available context, **stop and ask one focused question** before drafting. Never leave meta-commentary about missing facts inside a finished draft. If the brief says "no follow-up questions", write around the gap cleanly or use a clear placeholder like `[date]`.
+- **Personal context gate ([earned-attention.md](references/earned-attention.md)).** When a personal claim, memory, or stance essential to the brief is missing after checking available context, **stop and ask one warm, plain question** before drafting (never stack multiple "what" clauses into one abrupt question). Never leave meta-commentary about missing facts inside a finished draft. If the brief says "no follow-up questions", write around the gap cleanly or use a clear placeholder like `[date]`.
 
 ## 3. Two-pass drafting: decouple Thought from Voice
 
@@ -87,6 +87,6 @@ For substantial long form, optionally run `scripts/readability_review.py` ([adap
 ## Tools, selectable versions, and learning loop
 
 - **Core checkers:** `scripts/original_check.py` (tested by `tests/original_check_e2e.py`), `scripts/conversation_check.py` (`tests/test_conversation_check.py`), `scripts/readability_review.py` (`tests/test_readability_review.py`), `scripts/adaptive_readability.py` (`tests/test_adaptive_readability.py`), `scripts/living_thought_review.py`, `scripts/batch_shape_review.py`, `scripts/arc_review.py`, and legacy `scripts/voice_check.py` / `scripts/voice_dice.py` (`tests/cli_e2e.py`).
-- **Benchmarks & research notes:** [v4.1 Blind Eval Suite](benchmarks/v41-blind-suite/README.md), [Kitchen Table Benchmark](benchmarks/kitchen-table/README.md), [voice-benchmarks.md](references/voice-benchmarks.md), and [RESEARCH-4.1-NOTES.md](RESEARCH-4.1-NOTES.md).
+- **Benchmarks & research notes:** [PKW-Fresh-20 Blind Suite](benchmarks/fresh-blind-20/README.md), [v4.1 Blind Eval Suite](benchmarks/v41-blind-suite/README.md), [Kitchen Table Benchmark](benchmarks/kitchen-table/README.md), [voice-benchmarks.md](references/voice-benchmarks.md), and [RESEARCH-4.1-NOTES.md](RESEARCH-4.1-NOTES.md).
 - **Selectable versions:** [v1.2.1](versions/v1.2.1/README.md), [Close to Speech (v3.1)](versions/v3.1-close-to-speech/SKILL.md), and [Steady Voice](versions/steady-voice/SKILL.md). Full timeline in [version-history.md](references/version-history.md).
 - **Learning loop:** Apply corrections immediately with explicit scope (this piece, this register, or everywhere). Record approved reusable lessons without silently self-modifying the shared skill. Because this repository is public, store only anonymized style lessons and never raw private messages, personal diaries, names, or private links.

@@ -22,6 +22,8 @@ Across the `PKW-Living-Thought-1000` diagnostic (1,000 prompts), the 24-pair `ca
 - **Decoupled Two-Pass Composition:** Separates Pass 1 (Truth & Thought) from Pass 2 (Positive Voice DNA: burstiness, parataxis, modest degree words, British/Ghanaian morphology, reader-first warmth, clean endings).
 - **Reconciled references & fixed checkers/tests:** Aligned `one-person-conversation.md` with the 28 Nov 2026 rc.5 correction, added publish-safe Measured Voice DNA to `voice-profile.md`, fixed all broken e2e tests and high-impact checker bugs, and added `benchmarks/v41-blind-suite/`.
 
-## 3. Next validation gate
+## 3. Blind evaluation evidence (12–13 Dec 2026)
 
-Run blind A/B evaluation (`4.0.0` vs `4.1.0-research.2`) on the 12 fresh briefs in `benchmarks/v41-blind-suite/prompts.json` with Papa Kojo casting blind preference votes before any merge to `main`.
+1. **Author 5-round blind test (`v41-blind-suite` sample):** `4.1.0-research.2` won **3–2** over `4.0.0`, sweeping Comment, LinkedIn Post, and Long-Form Explainer (3–0) while `4.0.0` won WhatsApp Chat and Team Email (2–0).
+2. **6-agent independent blind benchmark (`PKW-Fresh-20`, 20 prompts / 40 drafts):** 4 isolated writer agents + 2 blind judge agents scored `4.1.0-research.2` **14–6** over `4.0.0` (mean voice **4.50 vs 4.20**, Truth Gate **20/20 vs 18/20** — `4.0.0` failed `F17` causal creep and `F19` placeholder omission). Automated stylometry confirmed long-form comma density moved from **44.6/1k** (`4.0.0`) to **22.2/1k** (`4.1`, right on the ~24.7/1k target) and burstiness SD rose **+34%** (`5.21 -> 6.98`).
+3. **Refinements folded into `4.1.0-research.3`:** Added grounded 1-to-1 emotional warmth guidance for Chat (avoiding clipped declines and clinical therapy-speak), varied non-causal update phrasing (avoiding repetitive time-fronted openers), and warm single-question Context Gate phrasing, plus added `benchmarks/fresh-blind-20/`. Pending final blind author sign-off before any merge to `main`.

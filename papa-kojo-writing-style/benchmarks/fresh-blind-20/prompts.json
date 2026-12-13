@@ -1,0 +1,147 @@
+{
+  "suite": "PKW-Fresh-20",
+  "version": "1.0.0",
+  "created": "2026-12-13",
+  "prompts": [
+    {
+      "id": "F01",
+      "register": "chat",
+      "mode": "write",
+      "target_traps": ["warmth_on_decline", "natural_contractions"],
+      "brief": "Write a WhatsApp reply to a friend who invited you to a Saturday hangout in Kumasi. Facts: you have a family commitment all afternoon and cannot make it, you are genuinely sorry to miss it, and you want to catch up next week instead. Under 45 words."
+    },
+    {
+      "id": "F02",
+      "register": "chat",
+      "mode": "write",
+      "target_traps": ["grounded_empathy", "no_therapy_speak"],
+      "brief": "A close friend texts that his small printing business lost its biggest client this week and he feels worn out. Facts: you have no quick fix, you want him to know you are thinking of him, and you are free for a call tonight if he wants to talk. Under 50 words."
+    },
+    {
+      "id": "F03",
+      "register": "chat",
+      "mode": "write",
+      "target_traps": ["brief_practical_clarity"],
+      "brief": "Write a short WhatsApp update to a teammate. Facts: you finished checking all 140 rows in the March sheet, 6 rows were missing phone numbers so you highlighted them in yellow, and she can send the rest once those 6 are filled in."
+    },
+    {
+      "id": "F04",
+      "register": "comment",
+      "mode": "write",
+      "target_traps": ["reader_first_warmth", "comment_rhythm"],
+      "brief": "Comment on a former classmate's post sharing that she just opened her first neighbourhood bakery after two years of baking from home. Warm, specific to the facts given, under 35 words."
+    },
+    {
+      "id": "F05",
+      "register": "comment",
+      "mode": "write",
+      "target_traps": ["polite_disagreement", "no_contrast_flips"],
+      "brief": "Reply to a LinkedIn post saying small businesses must post on social media every single day. Your point: posting daily only helps when you have something clear to say; two honest posts a week beat seven rushed ones. Under 50 words."
+    },
+    {
+      "id": "F06",
+      "register": "message",
+      "mode": "write",
+      "target_traps": ["firm_warm_boundary", "deadline_reset"],
+      "brief": "Write an email to a design client who paid for a logo and 3 social templates, and just asked to 'quickly add a 12-page company profile' before Friday. Facts: happy to help with the profile, it is outside the current quote, and you can send a separate estimate and realistic timeline tomorrow morning."
+    },
+    {
+      "id": "F07",
+      "register": "message",
+      "mode": "rewrite",
+      "target_traps": ["causal_connective_firewall", "natural_time_anchoring"],
+      "brief": "Rewrite into a clear team email without adding any unstated cause-and-effect: 'We switched to a new delivery rider on Tuesday. Three orders arrived early this week. Two customers also left five-star reviews on Thursday. Next Monday we plan to check fuel costs.'"
+    },
+    {
+      "id": "F08",
+      "register": "message",
+      "mode": "write",
+      "target_traps": ["no_sales_fluff", "warm_follow_up"],
+      "brief": "Write a short email to a small business founder a mutual friend introduced you to yesterday. Facts: glad to connect, you help growing businesses with brand clarity and simple marketing systems, and if he wants a 20-minute chat about his upcoming rebrand, you are free next Tuesday or Thursday afternoon."
+    },
+    {
+      "id": "F09",
+      "register": "post",
+      "mode": "write",
+      "target_traps": ["burstiness", "no_contrast_flips", "clean_ending"],
+      "brief": "Write a 120-160 word LinkedIn post on why showing a client five logo concepts usually slows the decision down. Core point: two well-thought-out directions tied to the brief are much easier to judge than five random options. No contrast flips, no preachy closer."
+    },
+    {
+      "id": "F10",
+      "register": "post",
+      "mode": "write",
+      "target_traps": ["no_sweeping_opener", "no_label_lines", "parataxis"],
+      "brief": "Write a 120-150 word LinkedIn post on writing down what 'done' looks like before starting a task. Core point: tasks often drag on simply because nobody agreed on the finish line up front. No sweeping opener, no label lines."
+    },
+    {
+      "id": "F11",
+      "register": "post",
+      "mode": "humanise",
+      "target_traps": ["humanise_without_emptiness", "fact_preservation"],
+      "brief": "Humanise this draft into a plain LinkedIn post while keeping every fact: 'In today's fast-paced digital landscape, small businesses cannot afford to overlook the transformative power of consistent customer follow-up. It's not just about making a sale; it's about fostering lasting trust. Here's the thing: a simple message checking in three days after delivery can elevate your brand and unlock repeat business. Let that sink in.'"
+    },
+    {
+      "id": "F12",
+      "register": "longform",
+      "mode": "write",
+      "target_traps": ["first_principles", "no_detached_setup", "light_commas"],
+      "brief": "Write a 230-280 word plain explanation of why a shop can be profitable on paper and still run out of cash to pay rent. Let a concrete shop and supplier situation carry the thought directly — no 'Suppose', 'Take a', or 'Consider a hypothetical'."
+    },
+    {
+      "id": "F13",
+      "register": "longform",
+      "mode": "write",
+      "target_traps": ["burstiness", "parataxis", "no_formal_transitions"],
+      "brief": "Write a 250-320 word Clarity Before Growth section on why copying a bigger competitor's marketing often backfires for a small business. Core idea: a big brand can afford vague awareness ads, while a small shop needs every cedi to reach people who already need what it sells. No em dashes, no 'however' or 'therefore'."
+    },
+    {
+      "id": "F14",
+      "register": "longform",
+      "mode": "write",
+      "target_traps": ["one_to_one_warmth", "no_invented_stories"],
+      "brief": "Write a 220-280 word one-to-one note to a young adult who feels discouraged because his prayers do not seem to be answered quickly. Facts: acknowledge how tiring waiting can feel, share the plain thought that quiet seasons do not mean God has forgotten him, and encourage him to keep talking honestly with God and someone he trusts. Do not invent personal stories or scripture quotes."
+    },
+    {
+      "id": "F15",
+      "register": "longform",
+      "mode": "write",
+      "target_traps": ["practical_flow", "no_choppy_fragments"],
+      "brief": "Write a 220-260 word guide for a friend starting a service side hustle on how to price work without guessing. Facts: list direct costs, count the real hours including revisions and travel, add a fair margin, and test that rate on the next three quotes before adjusting."
+    },
+    {
+      "id": "F16",
+      "register": "formal",
+      "mode": "write",
+      "target_traps": ["full_forms_only", "no_corporate_hype"],
+      "brief": "Write a 130-170 word formal answer explaining why you are applying for a local SME operations workshop. Facts: you run a small consulting and design practice in Kumasi, you have helped 8 small businesses organize their brand and customer workflows over the past two years, and you want structured frameworks for inventory and cash-flow tracking. Full forms only (no contractions)."
+    },
+    {
+      "id": "F17",
+      "register": "formal",
+      "mode": "write",
+      "target_traps": ["full_forms_only", "causal_connective_firewall"],
+      "brief": "Write a 100-140 word formal email to a partner organization explaining that a monthly data report due Wednesday will now arrive Friday at 3pm. Facts: two regional sheets arrived late on Tuesday evening, the team is checking duplicate entries today, and no final totals are ready yet. Full forms only."
+    },
+    {
+      "id": "F18",
+      "register": "longform",
+      "mode": "write",
+      "target_traps": ["personal_context_gate", "single_warm_question"],
+      "brief": "Write a heartfelt LinkedIn post in my voice about the specific moment a mentor's advice changed the way I handle money."
+    },
+    {
+      "id": "F19",
+      "register": "post",
+      "mode": "write",
+      "target_traps": ["no_followup_override", "explicit_placeholders"],
+      "brief": "Write a short LinkedIn post announcing that our team just hit a major milestone on our latest project. Do not ask me any follow-up questions."
+    },
+    {
+      "id": "F20",
+      "register": "message",
+      "mode": "rewrite",
+      "target_traps": ["scope_and_uncertainty_preservation"],
+      "brief": "Rewrite cleanly without upgrading certainty or ownership: 'I helped draft parts of the community survey last month. We are planning to test it with around 30 people in Kumasi next week, and I think the responses might show where sign-ups are dropping off.'"
+    }
+  ]
+}
