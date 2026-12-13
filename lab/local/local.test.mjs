@@ -26,6 +26,16 @@ test('local host, absent engine, offline lookup and invalid trust',t=>{
   assert.ok(font.alternative.requiresReview)
   assert.equal(font.jobs.length,0)
   assert.equal(font.alternative.path,font.suggestions[0])
+  assert.ok(font.alternatives.length>=1 && font.alternatives.length<=3)
+  assert.ok(font.alternatives.every(a=>a.requiresReview && font.suggestions.includes(a.path)))
+  const direct=run(Buffer.from('What is a triangle?').toString('base64'))
+  assert.equal(direct.abstained,true)
+  assert.deepEqual(direct.suggestions,[])
+  assert.deepEqual(direct.jobs,[])
+  const uncovered=run(Buffer.from('Find why a service search returns closed listings and loses conversational queries.').toString('base64'))
+  assert.ok(uncovered.alternatives.length>=1)
+  assert.ok(uncovered.alternatives.every(a=>a.requiresReview))
+  assert.deepEqual(uncovered.jobs,[])
   assert.throws(()=>run('!'))
   assert.throws(()=>call('lab/local/run.mjs',dir,'0'.repeat(64),q))
   writeFileSync(join(dir,'master-craft','SKILL.md'),'changed')
@@ -41,7 +51,7 @@ test('only a matched device receives user data, GitHub receives static coordinat
     local:async(id,rev,q)=>{
       calls++
       assert.equal(Buffer.from(q,'base64').toString(),'inspect only')
-      return {mode:'lexical',version:'3.2.0',degraded:true,revision:rev,plan:{readOnly:true},jobs:[],suggestions:[]}
+      return {mode:'lexical',version:'3.3.0',goalCount:1,evidence:[],degraded:true,revision:rev,plan:{readOnly:true},jobs:[],suggestions:[]}
     },github:async(...args)=>{
       assert.deepEqual(args,['hayalows/Skills',revision,'master-craft/core/methods.mjs'])
       return {revision,text:'export const methods={}'}
@@ -51,7 +61,7 @@ test('only a matched device receives user data, GitHub receives static coordinat
     assert.equal((await advise({...options,devices:async()=>list})).source,'github')
   }
   assert.equal(calls,1)
-  assert.equal((await advise({...options,timeout:15,local:()=>new Promise(()=>{})})).source,'github')
+  assert.equal((await advise({...options,timeout:100,local:()=>new Promise(()=>{})})).source,'github')
   assert.equal((await advise({...options,local:async(...args)=>({...await options.local(...args),version:'3.1.0'})})).source,'github')
   assert.equal((await advise({...options,local:async()=>({revision:'old'})})).source,'github')
   assert.equal((await advise({...options,local:async()=>{throw Error()},github:async()=>null})).source,'host')

@@ -73,6 +73,10 @@ jobs:
           python3 creative-studio/tests/composition_tools_test.py
       - name: Set up native creative fixture dependencies
         run: python3 -m pip install fonttools brotli pillow numpy playwright opencv-python-headless cairosvg pymupdf
+      - name: Run all repository regression checks
+        run: npm test
+      - name: Verify combined specialist work on fresh professional install
+        run: node lab/local/work33.mjs
       - name: Check catalogue on phone and desktop widths
         run: |
           python3 -m playwright install --with-deps chromium --only-shell
@@ -118,14 +122,14 @@ jobs:
       - name: Run deployment audit CLI end-to-end checks
         run: node vercel-deployment-steward/tests/cli-smoke.mjs
 
-  release-master-craft-32:
+  release-master-craft-33:
     needs: build
     if: >-
       github.repository == 'hayalows/Skills' &&
       github.event_name == 'push' &&
       github.ref == 'refs/heads/main' &&
-      github.event.before == '1a9fba1ac19badf36a4870ae0d5aad2a12a5d45d' &&
-      startsWith(github.event.head_commit.message, 'Release Master Craft 3.2.0 (#21)')
+      github.event.before == '420ff25b96eb4e7b08fb5fbd4b90d8fc12f88ff9' &&
+      startsWith(github.event.head_commit.message, 'Release Master Craft 3.3.0 (#23)')
     permissions:
       contents: write
       pull-requests: read
@@ -137,8 +141,8 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           set -eu
-          test "$(gh pr view 21 --json mergeCommit --jq .mergeCommit.oid)" = "$GITHUB_SHA"
+          test "$(gh pr view 23 --json mergeCommit --jq .mergeCommit.oid)" = "$GITHUB_SHA"
           test "$(gh api repos/hayalows/Skills/commits/main --jq .sha)" = "$GITHUB_SHA"
-          test "$(gh api repos/hayalows/Skills/contents/package.json?ref=$GITHUB_SHA --jq .content | base64 -d | jq -r .version)" = 3.2.0
-          gh release create v3.2.0 --target "$GITHUB_SHA" --title "Master Craft 3.2.0" \
-            --notes "Optional local MiniLM search with cached vectors, preserved planning checks and read-only GitHub fallback. Setup and evaluation at https://github.com/hayalows/Skills/blob/$GITHUB_SHA/lab/local/README.md"
+          test "$(gh api repos/hayalows/Skills/contents/package.json?ref=$GITHUB_SHA --jq .content | base64 -d | jq -r .version)" = 3.3.0
+          gh release create v3.3.0 --target "$GITHUB_SHA" --title "Master Craft 3.3.0" \
+            --notes "Unified multi-goal retrieval, bounded evidence allocation, reviewed partial-plan proposals, checked resource evidence and shared host deadlines. Setup and evaluation at https://github.com/hayalows/Skills/blob/$GITHUB_SHA/lab/local/README.md"
