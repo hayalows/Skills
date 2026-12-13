@@ -13,6 +13,33 @@ let skills = [];
 let currentView = 0;
 let activeCategory = "All";
 let query = "";
+let directoryReturn = null;
+let loadingLibrary = false;
+let libraryReady = false;
+const taskTerms = {
+ "master-craft":"combine skills complex interdisciplinary work objective choose methods",
+ research:"fact check investigate verify sources model release latest news evidence",
+ reasoning:"resume interrupted work continue after crash checkpoint recovery persistent craft decisions compare options",
+ engineering:"fix bug debug code slow search engine website performance tests",
+ coordination:"delegate agents coordinate team independent reviewers",
+ product:"customer needs prioritise features metrics experiments conversion",
+ interface:"audit a website redesign mobile app keyboard accessibility user experience ux ui",
+ brand:"design a logo brand name positioning visual identity",
+ visual:"make a flyer poster carousel campaign graphics",
+ writing:"write an email essay letter revise copy personal voice",
+ quantitative:"check a forecast calculate break even mathematical model optimise finance",
+ assurance:"review security privacy permission risks",
+ reports:"make a report presentation powerpoint slides",
+ release:"deploy publish verify release rollback",
+ outreach:"find opportunities contact prospect cold email"
+};
+const normalise = (s) => s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+const stopWords=new Set(["a","an","the","to","for","and","my","our","how","can","i","of","in"]);
+function tokens(value){return normalise(value).split(/\s+/).filter(word=>word&&!stopWords.has(word));}
+function updateFilterStates(){filtersEl.querySelectorAll(".filter").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.category===activeCategory)));}
+function focusSearch(){searchInput.scrollIntoView({block:"center",behavior:"instant"});searchInput.focus({preventScroll:true});}
+function setQuery(value){query=value;searchInput.value=value;renderCards();}
+
 
 const categoryOrder = ["All", "Product & UX", "Design & Frontend", "Engineering", "Writing", "Brand", "Reports & Research", "Workflow"];
 
@@ -155,11 +182,12 @@ function renderFilters() {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "filter";
-    button.textContent = category;
+    button.dataset.category = category;
+    button.textContent = `${category} ${category === "All" ? skills.length : skills.filter(s=>s.category===category).length}`;
     button.setAttribute("aria-pressed", String(activeCategory === category));
     button.addEventListener("click", () => {
       activeCategory = category;
-      renderFilters();
+      updateFilterStates();
       renderCards();
     });
     filtersEl.appendChild(button);
@@ -167,20 +195,21 @@ function renderFilters() {
 }
 
 function matches(skill) {
-  const categoryMatch = activeCategory === "All" || skill.category === activeCategory;
-  const needle = query.trim().toLowerCase().replaceAll('-', ' ');
-  const text = `${skill.name} ${skill.description} ${skill.category} ${skill.canonicalName} ${(skill.aliases || []).join(' ').replaceAll('-', ' ')}`.toLowerCase();
-  return categoryMatch && (!needle || text.includes(needle));
+  if(activeCategory!=="All"&&skill.category!==activeCategory)return false;
+  const words=tokens(query);
+  const haystack=normalise([skill.name,skill.description,skill.category,skill.canonicalName,...(skill.aliases||[]),taskTerms[skill.slug]||""].join(" "));
+  return words.every(word=>haystack.split(" ").some(term=>term===word||(word.length>=4&&term.startsWith(word))));
 }
 
 function renderCards() {
   const filtered = skills.filter(matches);
+  if(!libraryReady)return;
   grid.innerHTML = "";
 
   for (const skill of filtered) {
     const card = template.content.firstElementChild.cloneNode(true);
     card.href = `#/skill/${skill.slug}`;
-    if (skill.featured) card.classList.add("is-featured");
+    if (skill.featured) {card.classList.add("is-featured");card.querySelector(".card-status").textContent="Start here";}
     card.querySelector(".card-category").textContent = skill.category;
     card.querySelector(".card-title").textContent = skill.name;
     card.querySelector(".card-description").textContent = skill.description;
@@ -198,16 +227,17 @@ function clearAll() {
   activeCategory = "All";
   query = "";
   searchInput.value = "";
-  renderFilters();
+  updateFilterStates();
   renderCards();
-  searchInput.focus();
+  focusSearch();
 }
 
 async function openSkill(slug) {
   const view = ++currentView;
+  if(!directoryView.hidden)directoryReturn={scroll:window.scrollY,element:document.activeElement};
   directoryView.hidden = true;
   detailView.hidden = false;
-  detail.innerHTML = '<div class="loading-panel">Loading skill…</div>';
+  detail.innerHTML = '<div class="loading-panel" role="status">Loading guide…</div>';
   window.scrollTo(0, 0);
 
   const skill = skills.find((item) => item.slug === slug || item.aliases?.includes(slug));
@@ -230,29 +260,46 @@ async function openSkill(slug) {
       <header class="detail-header">
         <div class="detail-meta">
           <span class="detail-chip primary">${escapeHtml(full.category)}</span>
-          <span class="detail-chip">Source-backed</span>
-          <span class="detail-chip">Guide</span>
+          <span class="detail-chip">Public guide</span>
         </div>
         <h1>${escapeHtml(full.name)}</h1>
         <p class="detail-description">${escapeHtml(full.description)}</p>
-        <div class="detail-actions">
-          <button class="button" type="button" data-copy-prompt>Copy use prompt</button>
-          <button class="button secondary" type="button" data-download>Download Guide</button>
+        <div class="task-panel">
+          <label for="task-objective">What would you like to accomplish?</label>
+          <textarea id="task-objective" rows="3" placeholder="Describe the result, constraints and what should be verified."></textarea>
+          <p class="task-hint">Optional. Your text stays in this browser. Copy the prompt into your AI assistant; this site does not run the task.</p>
+          <div class="detail-actions">
+            <button class="button" type="button" data-copy-prompt>Copy use prompt</button>
+            <button class="button secondary" type="button" data-download>Download Guide</button>
+          </div>
+          <p class="copy-status" role="status"></p>
+          <textarea id="manual-copy" readonly hidden aria-label="Prompt for manual copying"></textarea>
         </div>
+        <div class="source-links"><a href="https://github.com/hayalows/Skills/tree/main#start-in-a-minute">Full professional installation ↗</a>${full.slug==="master-craft"?' · <a href="https://github.com/hayalows/Skills/blob/main/master-craft/SKILL.md">Master Craft source ↗</a>':''}</div>
       </header>
-      <article class="skill-document">${renderMarkdown(full.markdown)}</article>
+      <article class="skill-document" aria-label="Guide instructions">${renderMarkdown(full.markdown)}</article>
+      <section class="specialist-panel" aria-labelledby="specialist-title" ${full.aliases?.length?'':'hidden'}>
+        <h2 id="specialist-title">Full specialist methods</h2>
+        <p>These are the source methods behind this guide. Read or install them for technical depth.</p>
+        <ul>${(full.aliases||[]).filter(s=>/^[a-z0-9-]+$/.test(s)).map(s=>'<li><a href="https://github.com/hayalows/Skills/tree/main/'+s+'">'+escapeHtml(s.replaceAll('-',' '))+' ↗</a></li>').join('')}</ul>
+      </section>
     `;
 
     detail.querySelector("[data-copy-prompt]").addEventListener("click", async (event) => {
       const button = event.currentTarget;
-      const prompt = `Use this guide within my permissions. My task is [describe the result].\n\n${full.markdown}`;
+      const task=detail.querySelector("#task-objective").value.trim();
+      const prompt = `Use ${full.name} within my permissions. My task is: ${task||"[describe the result]"}.\n\n${full.markdown}`;
+      const status=detail.querySelector(".copy-status");
+      const manual=detail.querySelector("#manual-copy");
       try {
         await navigator.clipboard.writeText(prompt);
-        const original = button.textContent;
-        button.textContent = "Copied";
-        setTimeout(() => button.textContent = original, 1400);
+        manual.hidden=true;
+        status.textContent="Prompt copied. Paste it into your AI assistant.";
       } catch {
-        window.prompt("Copy this prompt:", prompt);
+        manual.hidden=false;
+        manual.value=prompt;
+        manual.focus();manual.select();
+        status.textContent="Automatic copy is unavailable. Select and copy the prompt below.";
       }
     });
 
@@ -264,10 +311,11 @@ async function openSkill(slug) {
 
     });
 
-    document.querySelector("#main").focus({ preventScroll: true });
+    const heading=detail.querySelector("h1");heading.tabIndex=-1;heading.focus({preventScroll:true});
   } catch {
     if (view !== currentView) return;
-    detail.innerHTML = '<div class="loading-panel">The skill could not be loaded. Please try again.</div>';
+    detail.innerHTML = '<div class="loading-panel" role="alert">The guide could not load. <button type="button" class="button secondary" data-retry-guide>Try again</button></div>';
+    detail.querySelector("[data-retry-guide]").addEventListener("click",()=>openSkill(slug));
   }
 }
 
@@ -275,8 +323,7 @@ function showDirectory() {
   currentView++;
   detailView.hidden = true;
   directoryView.hidden = false;
-  window.scrollTo(0, 0);
-  document.querySelector("#main").focus({ preventScroll: true });
+  if(directoryReturn){const {scroll,element}=directoryReturn;directoryReturn=null;window.scrollTo({top:scroll,behavior:"instant"});if(element instanceof HTMLElement&&element.isConnected)element.focus({preventScroll:true});else searchInput.focus({preventScroll:true});}
 }
 
 function route() {
@@ -289,9 +336,15 @@ function route() {
 }
 
 async function init() {
+  if(loadingLibrary)return;
+  loadingLibrary=true;
+  document.querySelector("#load-error").hidden=true;
+  resultsCount.textContent="Loading guides…";
   try {
     const response = await fetch("/skill-index.json");
-    skills = await response.json();
+    if(!response.ok)throw Error("Library unavailable");
+    const data=await response.json();if(!Array.isArray(data)||!data.length)throw Error("Invalid library");
+    skills=data;libraryReady=true;
     document.querySelector("#skill-count").textContent = skills.length;
     document.querySelector("#category-count").textContent = new Set(skills.map((skill) => skill.category)).size;
     renderFilters();
@@ -299,7 +352,8 @@ async function init() {
     route();
   } catch {
     resultsCount.textContent = "The library could not be loaded.";
-  }
+    document.querySelector("#load-error").hidden=false;
+  } finally {loadingLibrary=false;}
 }
 
 searchInput.addEventListener("input", () => {
@@ -310,4 +364,7 @@ clearFilters.addEventListener("click", clearAll);
 document.querySelectorAll("[data-clear]").forEach((button) => button.addEventListener("click", clearAll));
 window.addEventListener("hashchange", route);
 
+document.querySelector("#browse-guides").addEventListener("click",focusSearch);
+document.querySelector("#retry-library").addEventListener("click",init);
+document.querySelectorAll("[data-search]").forEach(button=>button.addEventListener("click",()=>{activeCategory="All";updateFilterStates();setQuery(button.dataset.search);focusSearch();}));
 init();

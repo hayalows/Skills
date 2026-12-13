@@ -34,7 +34,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_
             assert response.ok and hashlib.sha256(response.body()).hexdigest() == digest, name
         print("Verified", len(live["files"]), "live files at", expected)
         client.dispose()
-    for width in [375, 1280]:
+    for width in [320, 375, 768, 1280]:
         page = browser.new_page(viewport={"width": width, "height": 800})
         errors = []
         page.on("pageerror", lambda exc: errors.append(str(exc)))
@@ -42,10 +42,27 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_
         page.goto(base + "/")
         page.wait_for_selector(".skill-card")
         assert page.locator(".skill-card").count() == 15
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        assert page.evaluate("document.querySelector('#search-input').getBoundingClientRect().top < 800"), width
+        page.locator(".filter").nth(1).focus()
+        page.keyboard.press("Enter")
+        assert page.evaluate("document.activeElement.classList.contains('filter')")
+        page.locator("#clear-filters").click()
+        page.locator("[data-search='resume interrupted work']").click()
+        assert page.locator('a[href="#/skill/reasoning"]').count() == 1
+        page.locator("#search-input").fill("no_matching_zzzz")
+        assert page.locator("#empty-state").is_visible()
+        page.locator("[data-clear]").click()
+        assert page.locator(".skill-card").count() == 15
         assert page.get_by_role("link", name="professional installation").get_attribute("href").startswith("https://github.com/hayalows/Skills/")
         page.get_by_role("link", name="Master Craft", exact=True).click()
         page.wait_for_selector(".skill-document")
         assert page.locator("#skill-detail h1").inner_text() == "Master Craft"
+        page.locator("#task-objective").fill("Verify a fictional project")
+        page.context.grant_permissions(["clipboard-read", "clipboard-write"])
+        page.locator("[data-copy-prompt]").click()
+        page.wait_for_function("document.querySelector('.copy-status').textContent.includes('copied')")
+        assert "Verify a fictional project" in page.evaluate("navigator.clipboard.readText()")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         with page.expect_download() as event:
             page.locator("[data-download]").click()
@@ -55,6 +72,9 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_
         page.locator('a[href="#/skill/writing"]').click()
         page.wait_for_selector("#skill-detail h1:text-is('Writing and editing')")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.goto(base + "/#/skill/persistent-craft")
+        page.wait_for_selector("#skill-detail h1:text-is('Decisions and arguments')")
+        assert page.locator("a[href='https://github.com/hayalows/Skills/tree/main/persistent-craft']").is_visible()
         page.goto(base + "/#/skill/creative-studio")
         page.wait_for_selector("#skill-detail h1:text-is('Visual communication')")
         assert page.url.endswith("#/skill/visual")

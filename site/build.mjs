@@ -41,7 +41,7 @@ for (const [slug,{title,summary,check}] of Object.entries(items)) {
 }
 fs.writeFileSync('dist/skill-index.json',JSON.stringify(index))
 fs.writeFileSync('dist/llms.txt',index.map(i=>'- ['+i.name+'](/bundles/'+i.slug+'.md) '+i.description).join('\n'))
-fs.writeFileSync('dist/index.html',read('site/index.html').replace('{{version}}',version))
+fs.writeFileSync('dist/index.html',read('site/index.html').replaceAll('{{version}}',version))
 for (const asset of ['styles.css','app.js','favicon.svg']) fs.copyFileSync('site/'+asset,'dist/'+asset)
 fs.writeFileSync('dist/LICENSE.txt',license)
 
