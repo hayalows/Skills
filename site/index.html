@@ -17,15 +17,16 @@
       <span class="brand-mark" aria-hidden="true">H</span>
       <span class="brand-copy"><strong>Hayalows</strong><span>Skills</span></span>
     </a>
-    <span class="header-note">Reusable systems for thoughtful work.</span>
+    <a class="header-version" href="/version.json">Master Craft {{version}}</a>
   </header>
 
   <main id="main" tabindex="-1">
     <section id="directory-view">
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-kicker">OPEN SKILL LIBRARY</div>
-        <h1 id="hero-title">What are you trying to do?</h1>
-        <p class="hero-copy">Start with <a href="#/skill/master-craft">Master Craft</a> or choose a guide below. Copy a prompt and add your task. For full methods and tools, use the <a href="https://github.com/hayalows/Skills/tree/main#start-in-a-minute">professional installation</a>.</p>
+        <h1 id="hero-title">Better work starts with the right method.</h1>
+        <p class="hero-copy">Give Master Craft an objective, or choose a focused guide. Use the <a href="https://github.com/hayalows/Skills/tree/main#start-in-a-minute">professional installation</a> for the full methods, tools and local advisor.</p>
+        <div class="hero-actions"><a class="button" href="#/skill/master-craft" aria-label="Master Craft">Start with Master Craft <span aria-hidden="true">↗</span></a><button type="button" class="button secondary" id="browse-guides">Browse guides</button></div>
         <div class="hero-meta" aria-label="Library statistics">
           <span><strong id="skill-count">15</strong> skills</span>
           <span><strong id="category-count">6</strong> disciplines</span>
@@ -37,17 +38,18 @@
         <div class="catalog-head">
           <div>
             <p class="eyebrow">THE LIBRARY</p>
-            <h2 id="catalog-heading">Find the right skill for the work.</h2>
+            <h2 id="catalog-heading">The skill library</h2>
           </div>
-          <p class="catalog-intro">Search by what you want to make, improve or understand.</p>
+          <p class="catalog-intro">15 public guides. Full specialist methods remain in the repository and professional pack.</p>
         </div>
 
         <div class="controls" aria-label="Skill filters">
           <label class="search-field">
             <span class="sr-only">Search skills</span>
             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m21 21-4.35-4.35m1.35-5.65a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg>
-            <input id="search-input" type="search" placeholder="Search skills, tasks or disciplines…" autocomplete="off">
+            <input id="search-input" type="search" placeholder="Try a task, skill or specialist…" aria-describedby="search-hint" autocomplete="off">
           </label>
+          <div class="search-examples" id="search-hint"><span>Try:</span> <button type="button" data-search="audit a website">Audit a website</button><button type="button" data-search="resume interrupted work">Resume work</button><button type="button" data-search="write an email">Write an email</button><button type="button" data-search="check a forecast">Check a forecast</button></div>
           <div id="filters" class="filters" role="group" aria-label="Filter by discipline"></div>
         </div>
 
@@ -56,7 +58,8 @@
           <button id="clear-filters" class="text-button" type="button" hidden>Clear filters</button>
         </div>
 
-        <div id="skill-grid" class="skill-grid" aria-live="polite"></div>
+        <div id="load-error" class="empty-state" hidden><h3>The library could not load.</h3><p>Check your connection and try again. Your search is kept.</p><button type="button" class="button secondary" id="retry-library">Try again</button></div>
+        <div id="skill-grid" class="skill-grid"></div>
 
         <div id="empty-state" class="empty-state" hidden>
           <p class="eyebrow">NO MATCHES</p>
@@ -91,7 +94,7 @@
         <p class="card-description"></p>
       </div>
       <div class="card-footer">
-        <span>Open skill</span>
+        <span>Open guide</span>
         <span aria-hidden="true">↗</span>
       </div>
     </a>

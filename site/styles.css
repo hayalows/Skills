@@ -558,3 +558,69 @@ button, input { font: inherit; }
 .skill-document tbody tr:last-child td { border-bottom: 0; }
 
 .skill-document, .detail-header { overflow-wrap: anywhere; }
+
+/* Compact, task-first library. Keep the established editorial type and palette. */
+[hidden]{display:none!important}
+html{scroll-padding-top:86px}
+.header-version{color:var(--muted);font-size:12px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.header-version:hover{text-decoration:underline}
+.hero{padding:clamp(30px,5vw,62px) 0 clamp(24px,4vw,42px)}
+.hero h1{font-size:clamp(36px,5.2vw,65px);line-height:1.02;max-width:900px}
+.hero-copy{margin-top:16px;font-size:clamp(16px,1.7vw,19px);max-width:780px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.hero-actions .button{gap:12px}
+.hero-meta{margin-top:16px}
+.catalog-shell{padding:clamp(16px,3vw,30px);margin-bottom:52px;border-radius:var(--radius-md)}
+.catalog-head{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center}
+.catalog-head .eyebrow{margin:0 0 6px}
+.catalog-head h2{font-size:clamp(27px,3.4vw,39px)}
+.catalog-intro{font-size:14px}
+.controls{gap:12px;margin-top:18px;padding-top:18px}
+.search-field{min-height:52px;border-color:var(--border-strong)}
+.search-field input::placeholder{color:var(--muted)}
+.search-examples{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.search-examples button{min-height:34px;border:0;padding:3px 0;background:transparent;color:var(--accent);cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:3px}
+.filter{min-height:44px;font-size:13px}
+.results-row{margin:18px 0 12px;align-items:center;min-height:28px}
+.text-button{min-height:32px}
+.skill-card{min-height:190px;padding:18px}
+.card-title{margin:18px 0 8px;font-size:25px;line-height:1.1}
+.card-description{display:block;overflow:visible}
+.card-footer{margin-top:18px;padding-top:12px}
+.skill-card.is-featured{border-color:#92a2ef}
+.detail-shell{padding-top:32px}
+.back-link{margin-bottom:20px;min-height:44px;align-items:center}
+.detail-header h1{font-size:clamp(36px,5.7vw,60px);line-height:1.05}
+.detail-description{margin-top:14px}
+.task-panel{margin-top:22px;padding:20px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md)}
+.task-panel label{display:block;font-size:16px;font-weight:650;margin-bottom:8px}
+.task-panel textarea{display:block;width:100%;font:inherit;resize:vertical;padding:12px;border:1px solid var(--border-strong);border-radius:var(--radius-sm);color:var(--text);background:var(--bg);min-height:80px}
+.task-hint,.copy-status{font-size:13px;color:var(--muted);margin:8px 0 0}
+.copy-status:empty{display:none}
+.task-panel .detail-actions{margin-top:14px}
+.source-links{font-size:14px;line-height:1.7;margin-top:16px;color:var(--accent)}
+.skill-document{margin-top:32px}
+.specialist-panel{border-top:1px solid var(--border);margin-top:36px;padding-top:20px}
+.specialist-panel h2{font-size:24px;margin:0}
+.specialist-panel p{color:var(--muted)}
+.specialist-panel ul{display:flex;gap:8px;flex-wrap:wrap;list-style:none;padding:0}
+.specialist-panel li a{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);text-decoration:none;text-transform:capitalize}
+.specialist-panel li a:hover{background:var(--surface)}
+a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+@media(max-width:640px){
+ .hero{width:calc(100% - 32px);padding:24px 0}
+ .hero h1{font-size:clamp(34px,9vw,48px)}
+ .hero-meta{gap:6px 14px;font-size:12px}
+ .hero-actions .button{flex:1;min-width:0}
+ .catalog-head{grid-template-columns:1fr;gap:6px}
+ .catalog-intro{justify-self:start}
+ .catalog-shell{padding:16px;margin-bottom:36px}
+ .controls{margin-top:14px;padding-top:14px}
+ .search-examples{gap:2px 10px}
+ .skill-card{min-height:0;padding:16px}
+ .card-title{margin:16px 0 8px}
+ .task-panel{padding:14px}
+ .detail-shell{padding-top:16px}
+ .detail-header h1{font-size:36px}
+ .detail-header{padding-bottom:22px}
+}
