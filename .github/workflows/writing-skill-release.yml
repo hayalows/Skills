@@ -5,6 +5,11 @@ on:
     paths:
       - 'papa-kojo-writing-style/**'
       - '.github/workflows/writing-skill-release.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'papa-kojo-writing-style/**'
+      - '.github/workflows/writing-skill-release.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,13 +27,13 @@ jobs:
       - name: Verify frozen workflow and exact checker corrections
         run: |
           git fetch --no-tags origin 279922ce3446fa5b952d7226fd152b28425529aa d864c40dcaf1b71b9af74ee4388a8d6e048ff5f9 11a9e817f716bf173b6a6cf1cbd290dced356e64
-          mkdir -p /tmp/pkw/stable /tmp/pkw/nominee
+          mkdir -p /tmp/pkw/stable /tmp/pkw/nominee /tmp/pkw/lab/research/project-voice-final
           git archive 279922ce3446fa5b952d7226fd152b28425529aa papa-kojo-writing-style | tar -x -C /tmp/pkw/stable
           git archive d864c40dcaf1b71b9af74ee4388a8d6e048ff5f9 papa-kojo-writing-style | tar -x -C /tmp/pkw/nominee
           for f in checker_audit.py boundary_audit.py build_nominee_overlay.py; do
-            git show 11a9e817f716bf173b6a6cf1cbd290dced356e64:lab/research/project-voice-final/$f > /tmp/pkw/$f
+            git show 11a9e817f716bf173b6a6cf1cbd290dced356e64:lab/research/project-voice-final/$f > /tmp/pkw/lab/research/project-voice-final/$f
           done
-          python /tmp/pkw/build_nominee_overlay.py /tmp/pkw/nominee/papa-kojo-writing-style /tmp/pkw/overlay
+          python /tmp/pkw/lab/research/project-voice-final/build_nominee_overlay.py /tmp/pkw/nominee/papa-kojo-writing-style /tmp/pkw/overlay
           python - <<'PY'
           from pathlib import Path
           expected = Path('/tmp/pkw/overlay')
@@ -47,8 +52,8 @@ jobs:
           PY
       - name: Execute independent diagnostic sets and all existing Python tests
         run: |
-          python /tmp/pkw/checker_audit.py /tmp/pkw/stable/papa-kojo-writing-style papa-kojo-writing-style --out /tmp/pkw/checker-results.json
-          python /tmp/pkw/boundary_audit.py /tmp/pkw/nominee/papa-kojo-writing-style papa-kojo-writing-style /tmp/pkw/boundary-results.json
+          python /tmp/pkw/lab/research/project-voice-final/checker_audit.py /tmp/pkw/stable/papa-kojo-writing-style papa-kojo-writing-style --out /tmp/pkw/checker-results.json
+          python /tmp/pkw/lab/research/project-voice-final/boundary_audit.py /tmp/pkw/nominee/papa-kojo-writing-style papa-kojo-writing-style /tmp/pkw/boundary-results.json
           python - <<'PY'
           import json
           a=json.load(open('/tmp/pkw/checker-results.json'))['gemini']
