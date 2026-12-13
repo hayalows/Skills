@@ -1,7 +1,7 @@
 name: Writing skill release verification
 on:
   push:
-    branches: [release/pkw-4.1.0-living-thought-refined, maintenance/pkw-4.1.1, main]
+    branches: [release/pkw-4.1.0-living-thought-refined, maintenance/pkw-4.1.1, maintenance/pkw-4.1.2, main]
     paths:
       - 'papa-kojo-writing-style/**'
       - '.github/workflows/writing-skill-release.yml'
@@ -26,11 +26,12 @@ jobs:
           python-version: '3.12'
       - name: Verify frozen workflow and exact checker corrections
         run: |
-          git fetch --no-tags origin 279922ce3446fa5b952d7226fd152b28425529aa d864c40dcaf1b71b9af74ee4388a8d6e048ff5f9 11a9e817f716bf173b6a6cf1cbd290dced356e64 15fa872bd05c45f5fa6eb1d2843bb4b173f075f1
-          mkdir -p /tmp/pkw/stable /tmp/pkw/nominee /tmp/pkw/live /tmp/pkw/lab/research/project-voice-final
+          git fetch --no-tags origin 279922ce3446fa5b952d7226fd152b28425529aa d864c40dcaf1b71b9af74ee4388a8d6e048ff5f9 11a9e817f716bf173b6a6cf1cbd290dced356e64 15fa872bd05c45f5fa6eb1d2843bb4b173f075f1 d4f428566b68613ae40eb4735341d8e9ccfee6ae
+          mkdir -p /tmp/pkw/stable /tmp/pkw/nominee /tmp/pkw/live /tmp/pkw/previous /tmp/pkw/lab/research/project-voice-final
           git archive 279922ce3446fa5b952d7226fd152b28425529aa papa-kojo-writing-style | tar -x -C /tmp/pkw/stable
           git archive d864c40dcaf1b71b9af74ee4388a8d6e048ff5f9 papa-kojo-writing-style | tar -x -C /tmp/pkw/nominee
           git archive 15fa872bd05c45f5fa6eb1d2843bb4b173f075f1 papa-kojo-writing-style | tar -x -C /tmp/pkw/live
+          git archive d4f428566b68613ae40eb4735341d8e9ccfee6ae papa-kojo-writing-style | tar -x -C /tmp/pkw/previous
           for f in checker_audit.py boundary_audit.py build_nominee_overlay.py; do
             git show 11a9e817f716bf173b6a6cf1cbd290dced356e64:lab/research/project-voice-final/$f > /tmp/pkw/lab/research/project-voice-final/$f
           done
@@ -64,9 +65,9 @@ jobs:
           b=json.load(open('/tmp/pkw/boundary-results.json'))['overlay']
           assert a['matches']==a['total']==24
           assert b['matches']==b['total']==20
-          assert len(a['existing_tests'])==12
+          assert len(a['existing_tests'])==13
           assert all(t['status']=='pass' for t in a['existing_tests'])
-          print('24/24 diagnostic, 20/20 boundary, 12/12 Python programs')
+          print('24/24 diagnostic, 20/20 boundary, 13/13 Python programs')
           PY
           python papa-kojo-writing-style/tests/maintenance_cli_e2e.py /tmp/pkw/live/papa-kojo-writing-style papa-kojo-writing-style > /tmp/pkw/maintenance-results.json
           python - <<'PY'
@@ -75,6 +76,14 @@ jobs:
           print('Maintenance baseline',data['baseline']['matches'],'/',data['baseline']['total'])
           print('Maintenance candidate',data['candidate']['matches'],'/',data['candidate']['total'])
           assert data['baseline']['matches']==21 and data['candidate']['matches']==40
+          PY
+          python papa-kojo-writing-style/tests/frontier_cli_e2e.py /tmp/pkw/previous/papa-kojo-writing-style papa-kojo-writing-style > /tmp/pkw/frontier-results.json
+          python - <<'PY'
+          import json
+          data=json.load(open('/tmp/pkw/frontier-results.json'))
+          print('Frontier baseline',data['baseline']['matches'],'/',data['baseline']['total'])
+          print('Frontier candidate',data['candidate']['matches'],'/',data['candidate']['total'])
+          assert data['baseline']['matches']==117 and data['candidate']['matches']==142
           PY
           cd papa-kojo-writing-style
           python -m unittest discover -s tests -v
