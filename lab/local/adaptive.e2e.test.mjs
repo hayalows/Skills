@@ -99,3 +99,39 @@ test('explicit goals feed planning, not only retrieval',()=>{
   assert.ok(r.plan.readOnly)
   assert.ok(r.missing.some(x=>x.includes('assurance')))
 })
+
+test('global exclusions and inspection holds survive per-line planning',()=>{
+  const r=run('Redesign a website\nVerify keyboard accessibility\nDo not edit any files')
+  assert.ok(r.plan.readOnly)
+  assert.ok(!uses(r,'gemini-frontend-design'))
+  for(const q of ['Redesign a website. Do not use "Gemini Frontend Design".','Redesign a website without Gemini.']){
+    const x=run(q)
+    assert.ok(!uses(x,'gemini-frontend-design'),q)
+    assert.ok(!x.suggestions.some(p=>p.includes('/gemini-frontend-design/')),q)
+  }
+  const w=run('Write an essay. Do not use Human Copywriting.')
+  assert.ok(!w.suggestions.some(p=>p.startsWith('modules/writing/')||p.includes('/human-copywriting/')))
+  assert.ok(!uses(w,'human-copywriting'))
+})
+test('explicit source-only consultation reads the pinned source through a checked host boundary',async()=>{
+  const summary='Use Persistent Craft and Personal Craft to review our interrupted work. Use The Master Prompt.'
+  const r=run(summary)
+  const item=r.consultations.find(c=>c.path==='personal-craft/SKILL.md')
+  assert.ok(item)
+  const text=readFileSync('personal-craft/SKILL.md','utf8')
+  const {createHash}=await import('node:crypto')
+  const digest=createHash('sha256').update(text).digest('hex')
+  const {consultSource}=await import('./host.mjs')
+  let calls=0
+  const opts={summary,missing:r.missing,revision:receipt.revision,proposal:item,approvedPath:item.path,expectedDigest:digest,
+    github:async(...args)=>{calls++;assert.deepEqual(args,['hayalows/Skills',receipt.revision,item.path]);return {revision:receipt.revision,text}}}
+  const accepted=await consultSource(opts)
+  assert.equal(accepted.sha256,digest)
+  assert.equal(accepted.text,text)
+  await assert.rejects(consultSource({...opts,approvedPath:'unrelated'}))
+  await assert.rejects(consultSource({...opts,proposal:{...item,path:'../../private'}}))
+  assert.equal(calls,1)
+  await assert.rejects(consultSource({...opts,github:async()=>({revision:receipt.revision,text:text+'changed'})}))
+  const all=run('Apply Church Visual Identity and Flyer Carousel. Use Frontend Design. Use Papa Kojo Writing Style.')
+  for(const slug of ['church-visual-identity','flyer-carousel','frontend-design','papa-kojo-writing-style'])assert.ok(all.consultations.some(c=>c.path===slug+'/SKILL.md'),slug)
+})
