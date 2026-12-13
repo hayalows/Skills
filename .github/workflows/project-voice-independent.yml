@@ -40,5 +40,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - name: Fetch pinned historical collection for existing recovery test
+        run: git fetch --no-tags origin 5e2e0eb94ad4a70dcff7d41d6eb918e01163e832
       - run: npm test
       - run: npm run build
