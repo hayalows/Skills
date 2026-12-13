@@ -57,6 +57,26 @@ jobs:
         run: npm run build
       - name: Verify capability catalogue and execution contracts
         run: npm run test:core
+      - name: Replay frozen adaptive planning challenges
+        run: |
+          set -eu
+          tmp="$(mktemp -d)"
+          trap 'git worktree remove --force "$tmp/base" 2>/dev/null || true; git worktree remove --force "$tmp/prior" 2>/dev/null || true; rm -rf "$tmp"' EXIT
+          git worktree add --detach "$tmp/base" e2e316eac7d53ff8bc0e67a7357c0e5e91527445
+          git worktree add --detach "$tmp/prior" 54e8f2975cf3ca9dc5965a2ff9d4956e0dcd47e4
+          (cd "$tmp/base"; node lab/install.mjs "$tmp/base-pack") > "$tmp/base.json"
+          (cd "$tmp/prior"; node lab/install.mjs "$tmp/prior-pack") > "$tmp/prior.json"
+          node lab/install.mjs "$tmp/current-pack" > "$tmp/current.json"
+          b=$(jq -r .fingerprint "$tmp/base.json")
+          p=$(jq -r .fingerprint "$tmp/prior.json")
+          c=$(jq -r .fingerprint "$tmp/current.json")
+          node lab/local/stress34.mjs "$tmp/base" "$tmp/base-pack/master-craft" "$b" "$PWD" "$tmp/current-pack/master-craft" "$c" > "$tmp/stress.json"
+          node lab/local/stress34b.mjs "$tmp/prior" "$tmp/prior-pack/master-craft" "$p" "$PWD" "$tmp/current-pack/master-craft" "$c" > "$tmp/challenge.json"
+          for f in "$tmp/stress.json" "$tmp/challenge.json"; do
+            jq '{method,earlier:(.earlier|del(.failed)),later:(.later|del(.failed)),sampleFailures:.later.failed[:12]}' "$f"
+          done
+          jq -e '.later.total == 1024 and .later.pass == 1024' "$tmp/stress.json"
+          jq -e '.later.total == 333 and .later.pass == 333' "$tmp/challenge.json"
       - name: Test Identity Studio toolkit
         run: |
           node --test identity-studio/tests/engine.test.mjs
@@ -146,3 +166,28 @@ jobs:
           test "$(gh api repos/hayalows/Skills/contents/package.json?ref=$GITHUB_SHA --jq .content | base64 -d | jq -r .version)" = 3.3.0
           gh release create v3.3.0 --target "$GITHUB_SHA" --title "Master Craft 3.3.0" \
             --notes "Unified multi-goal retrieval, bounded evidence allocation, reviewed partial-plan proposals, checked resource evidence and shared host deadlines. Setup and evaluation at https://github.com/hayalows/Skills/blob/$GITHUB_SHA/lab/local/README.md"
+
+  release-master-craft-341:
+    needs: build
+    if: >-
+      github.repository == 'hayalows/Skills' &&
+      github.event_name == 'push' &&
+      github.ref == 'refs/heads/main' &&
+      github.event.before == 'e2e316eac7d53ff8bc0e67a7357c0e5e91527445' &&
+      startsWith(github.event.head_commit.message, 'Release Master Craft 3.4.1 (#31)')
+    permissions:
+      contents: write
+      pull-requests: read
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish the verified merge once
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -eu
+          test "$(gh pr view 31 --json mergeCommit --jq .mergeCommit.oid)" = "$GITHUB_SHA"
+          test "$(gh api repos/hayalows/Skills/commits/main --jq .sha)" = "$GITHUB_SHA"
+          test "$(gh api repos/hayalows/Skills/contents/package.json?ref=$GITHUB_SHA --jq .content | base64 -d | jq -r .version)" = 3.4.1
+          gh release create v3.4.1 --target "$GITHUB_SHA" --title "Master Craft 3.4.1" \
+            --notes "Resilient advisory plans, explicit installed and source-only skill consultation, broader exclusion wording and strict versioned evidence receipts. The two frozen planning-contract suites must pass before publication. See https://github.com/hayalows/Skills/blob/$GITHUB_SHA/lab/local/ADAPTIVE34.md. Host permissions and verified task execution remain separate."
