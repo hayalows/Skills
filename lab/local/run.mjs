@@ -1,4 +1,5 @@
 // Trusted checkout and private per-version root. Only the last argument is user data.
+import {facets,cover} from './coverage.mjs'
 import {resolve,join} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {execFileSync} from 'node:child_process'
@@ -21,9 +22,13 @@ function decode(s){
   if(raw.toString('base64')!==s)throw Error('Expected canonical base64')
   return new TextDecoder('utf8',{fatal:true}).decode(raw)
 }
-const queries=build?[]:input==='--bench'?JSON.parse(readFileSync(0,'utf8')):[decode(input)]
-if(!build&&(!Array.isArray(queries)||!queries.length||queries.length>256||
-  queries.some(q=>typeof q!=='string'||!q.trim()||q.length>4096)))throw Error('Invalid objective')
+const tasks=build?[]:input==='--bench'?JSON.parse(readFileSync(0,'utf8')):[decode(input)]
+if(!build&&(!Array.isArray(tasks)||!tasks.length||tasks.length>256||
+  tasks.some(q=>typeof q!=='string'||!q.trim()||q.length>4096)))throw Error('Invalid objective')
+const groups=tasks.map(facets)
+const queries=[...new Set(groups.flat())]
+if(queries.length>256)throw Error('Split batch into smaller requests')
+const ids=new Map(queries.map((q,i)=>[q,i]))
 const docs=entries.filter(e=>e.family&&e.kind!=='asset').map(e=>({
   path:e.path,hash:e.hash,title:e.path.replace(/^library\//,'').replace(/\.[^.]+$/,'').replace(/[_/-]/g,' '),
   headings:e.sections.map(([,title])=>title).join('. '),body:pack.read(e.path).toString()
@@ -52,14 +57,26 @@ if(build){
     if(rows.length===queries.length&&rows.every(row=>row.length===6&&new Set(row).size===6&&
       row.every(i=>Number.isInteger(i)&&docs[i])))ranks=rows
   }catch{/* The verified lexical planner works independently. */}
-  const results=queries.map((q,i)=>{
+  const results=tasks.map((q,t)=>{
+    const indexes=groups[t].map(x=>ids.get(x))
+    const rows=indexes.map(i=>ranks?ranks[i].map(j=>docs[j].path):lexical[i].slice(0,6).map(x=>x.path))
+    const suggestions=cover(rows)
+    const evidence=suggestions.map(path=>{
+      const doc=docs.find(d=>d.path===path)
+      return {path,sha256:doc.hash,goals:rows.flatMap((row,k)=>{
+        const rank=row.indexOf(path)+1
+        if(!rank)return []
+        const hit=lexical[indexes[k]].find(x=>x.path===path)
+        return [{goal:k+1,rank,matched:hit?.matches.slice(0,6)??[],line:hit?.line??null}]
+      })}
+    })
     let route=compose(q,pack)
     if(route.depth==='orientation')route=compose(q,pack,{depth:'advanced'})
-    const selected=ranks?ranks[i].map(j=>docs[j]):lexical[i].slice(0,6)
+    const selected=evidence
     // Keep a proposed recovery distinct from the authorised plan.
     let alternative
     const owner=selected.length?pack.manifest.specialists[selected[0].path.split('/')[1]]:null
-    if(!route.workflow&&owner&&input!=='--bench'&&(route.plan.readOnly||!owner.inspectOnly)){
+    if(rows.length===1&&!route.workflow&&owner&&input!=='--bench'&&(route.plan.readOnly||!owner.inspectOnly)){
       const path=selected[0].path
       const proposed=compose(q,pack,{focus:[path]})
       if(proposed.workflow)alternative={path,requiresReview:true,
@@ -67,9 +84,9 @@ if(build){
     }
     const {families,readOnly,constraints,checks}=route.plan
     return {version,revision,mode:ranks?'mini+lexical':'lexical',degraded:!!index&&!ranks,
-      alternative,depth:route.depth,lexicalHits:lexical[i].length,plan:{families,readOnly,constraints,checks},missing:route.missing,
+      alternative,depth:route.depth,lexicalHits:new Set(indexes.flatMap(i=>lexical[i].map(x=>x.path))).size,plan:{families,readOnly,constraints,checks},missing:route.missing,
       jobs:(route.workflow?.jobs??[]).map(({id,needs,assignment,reads,acceptance})=>({id,needs,assignment,reads,acceptance})),
-      suggestions:selected.map(({path})=>path)}
+      suggestions,evidence,goalCount:rows.length}
   })
   console.log(JSON.stringify(input==='--bench'?results:results[0]))
 }
