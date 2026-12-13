@@ -52,6 +52,10 @@ def run(root):
         rows.append({**case,'observed':got,'match':got==case['want']})
     return {'matches':sum(r['match'] for r in rows),'total':len(rows),'rows':rows}
 if __name__=='__main__':
+    if len(sys.argv)==1:
+        candidate=run(pathlib.Path(__file__).resolve().parents[1])
+        print(json.dumps(candidate,ensure_ascii=False,indent=2))
+        sys.exit(candidate['matches']!=candidate['total'])
     baseline=run(sys.argv[1]); candidate=run(sys.argv[2]) if len(sys.argv)>2 else None
     print(json.dumps({'baseline':baseline,'candidate':candidate},ensure_ascii=False,indent=2))
     if candidate and (candidate['matches']!=candidate['total'] or any(a['match'] and not b['match'] for a,b in zip(baseline['rows'],candidate['rows']))):sys.exit(1)
