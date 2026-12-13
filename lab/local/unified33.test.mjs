@@ -4,7 +4,8 @@ import {mkdtempSync,rmSync,readFileSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {execFileSync} from 'node:child_process'
-test('fresh installed advisor: evidence, partial routes, policy and degraded recovery',t=>{
+import {advise} from './host.mjs'
+test('fresh installed advisor: evidence, partial routes, policy and degraded recovery',async t=>{
   const dir=mkdtempSync(join(tmpdir(),'craft33-'))
   t.after(()=>rmSync(dir,{recursive:true,force:true}))
   const call=(...args)=>JSON.parse(execFileSync(process.execPath,args,{stdio:['ignore','pipe','pipe']}))
@@ -24,6 +25,15 @@ test('fresh installed advisor: evidence, partial routes, policy and degraded rec
   assert.ok(pair.alternatives.some(p=>p.requiresReview&&p.goals?.includes(2)))
   assert.equal(pair.alternative,undefined)
   assert.ok(pair.jobs.length)
+  const summary='Check font glyph coverage for Ghanaian names'
+  const single=run(summary)
+  assert.ok(single.alternatives.length>=2,'Fixture must exercise competing owners')
+  assert.ok(single.alternatives.every(a=>a.goals.includes(1)),'Every alternative retains its objective')
+  const accepted=await advise({revision:single.revision,summary,deviceId:'fixture',
+    allowedPaths:[...hashes.keys()],expectedHashes:Object.fromEntries(hashes),
+    devices:async()=>[{id:'fixture',online:true}],local:async()=>single,
+    github:async()=>assert.fail('Valid installed advice must not fall back')})
+  assert.equal(accepted.source,'desktop')
   const q=run('What is a triangle?')
   assert.equal(q.abstained,true)
   assert.deepEqual(q.suggestions,[])
