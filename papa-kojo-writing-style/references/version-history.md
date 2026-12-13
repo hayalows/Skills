@@ -74,3 +74,8 @@ Conservative engineering release. Keeps the author-approved 4.0.0 composition wo
 ## 4.1.1: Living Thought Refined maintenance (13 December 2026)
 
 Preserve the 4.1.0 composition workflow. Narrow factual-correction exceptions to paired value shapes, share complete-literal masking across three advisory reviewers, and recognise additional detached examples. Keep readability estimates and meaning-based editorial review unchanged. See [maintenance evidence](maintenance-4.1.1.md). This maintenance candidate does not establish improved voice fidelity.
+
+
+## 4.1.2: Living Thought Refined maintenance (13 December 2026)
+
+Keep the original composition workflow and advisory review policy. Replace repeated quotation searches with a shared delimiter scan covering complete fences, multi-backtick code, escaped quotes and multiline quotations. Recognise paired bare numbers when the subject names a numeric field. Preserve other review tools and the prior release as a fallback. See [maintenance evidence](maintenance-4.1.2.md). Targeted regression results do not establish voice superiority.
