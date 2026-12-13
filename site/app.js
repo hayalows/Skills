@@ -11,7 +11,7 @@ const template = document.querySelector("#skill-card-template");
 
 let skills = [];
 let specialists = [];
-let libraryMode = 'guides';
+let libraryMode = 'specialists';
 const allItems=()=>libraryMode==='specialists'?specialists:skills;
 function setMode(mode){libraryMode=mode;document.querySelectorAll('[name=library-view]').forEach(i=>i.checked=i.value===mode);activeCategory='All';renderFilters();renderCards();}
 let currentView = 0;
@@ -198,15 +198,20 @@ function renderFilters() {
   }
 }
 
-function matches(skill) {
-  if(activeCategory!=="All"&&skill.category!==activeCategory)return false;
+function score(skill) {
+  if(activeCategory!=="All"&&skill.category!==activeCategory)return -1;
   const words=tokens(query);
   const haystack=normalise([skill.name,skill.description,skill.category,skill.canonicalName,skill.family,skill.slug,...(skill.aliases||[]),taskTerms[skill.slug]||taskTerms[skill.family]||""].join(" "));
-  return words.every(word=>haystack.split(" ").some(term=>term===word||(word.length>=4&&term.startsWith(word))));
+  if(!words.length)return skill.slug==="master-craft"?100:0;
+  const name=normalise(skill.name+" "+skill.slug),description=normalise(skill.description||"");
+  const terms=haystack.split(" ");
+  if(!words.every(word=>terms.some(term=>term===word||(word.length>=4&&term.startsWith(word)))))return -1;
+  const phrase=words.join(" ");
+  return (name===phrase?200:0)+(name.includes(phrase)?80:0)+words.reduce((n,w)=>n+(name.split(" ").includes(w)?12:description.split(" ").includes(w)?4:1),0);
 }
 
 function renderCards() {
-  const filtered = allItems().filter(matches);
+  const filtered = allItems().map(skill=>({skill,score:score(skill)})).filter(x=>x.score>=0).sort((a,b)=>b.score-a.score||a.skill.name.localeCompare(b.skill.name)).map(x=>x.skill);
   if(!libraryReady)return;
   grid.innerHTML = "";
 
@@ -214,10 +219,11 @@ function renderCards() {
     const card = template.content.firstElementChild.cloneNode(true);
     card.href = libraryMode==='specialists'&&skill.slug!=='master-craft'?`#/specialist/${skill.slug}`:`#/skill/${skill.slug}`;
     if(libraryMode==='specialists')card.querySelector(".card-status").textContent=skill.status==='professional'?'Professional pack':skill.status==='source-only'?'Source only':'Start here';
-    if (skill.featured) {card.classList.add("is-featured");card.querySelector(".card-status").textContent="Start here";}
+    if (skill.featured||skill.slug==="master-craft") {card.classList.add("is-featured");card.querySelector(".card-status").textContent="Start here";}
     card.querySelector(".card-category").textContent = skill.category;
     card.querySelector(".card-title").textContent = skill.name;
     card.querySelector(".card-description").textContent = skill.description;
+    card.querySelector(".card-action").textContent=libraryMode==="guides"?"Open guide":skill.status==="source-only"?"View source details":"Read skill";
     card.setAttribute("aria-label", `Open ${skill.name}`);
     grid.appendChild(card);
   }
@@ -316,12 +322,38 @@ async function openSkill(slug) {
 
     });
 
+    addContents();
     const heading=detail.querySelector("h1");heading.tabIndex=-1;heading.focus({preventScroll:true});
   } catch {
     if (view !== currentView) return;
     detail.innerHTML = '<div class="loading-panel" role="alert">The guide could not load. <button type="button" class="button secondary" data-retry-guide>Try again</button></div>';
     detail.querySelector("[data-retry-guide]").addEventListener("click",()=>openSkill(slug));
   }
+}
+
+function addContents(){
+  const doc=detail.querySelector('.skill-document'),headings=[...doc.querySelectorAll('h2')];
+  if(headings.length<2)return;
+  const nav=document.createElement('nav');nav.className='contents';nav.setAttribute('aria-label','On this page');
+  const label=document.createElement('h2');label.textContent='On this page';nav.append(label);
+  const list=document.createElement('ul');
+  headings.forEach((h,i)=>{const li=document.createElement('li'),b=document.createElement('button');
+    b.type='button';b.textContent=h.textContent;h.tabIndex=-1;h.id='section-'+i;
+    b.addEventListener('click',()=>{h.scrollIntoView({block:'start',behavior:'instant'});h.focus({preventScroll:true})});
+    li.append(b);list.append(li)});
+  nav.append(list);doc.before(nav);
+}
+function addSpecialistPrompt(item,body,view){
+  const panel=document.createElement('section');panel.className='task-panel';
+  panel.innerHTML='<label for="specialist-task">Use this skill for a task</label><textarea id="specialist-task" rows="3" placeholder="Describe the outcome and constraints."></textarea><p class="task-hint">Copy the instructions into your assistant. Your task stays in this browser.</p><button class="button" type="button" data-copy-specialist>Copy task prompt</button><p class="copy-status" role="status"></p><textarea readonly hidden class="specialist-manual" aria-label="Prompt for manual copying"></textarea>';
+  detail.querySelector('.detail-header').append(panel);
+  panel.querySelector('[data-copy-specialist]').addEventListener('click',async()=>{
+    const task=panel.querySelector('#specialist-task').value.trim();
+    const prompt='Use '+item.name+' within my permissions. Task: '+(task||'[describe the result]')+'\n\n'+body;
+    const status=panel.querySelector('.copy-status'),manual=panel.querySelector('.specialist-manual');
+    try{await navigator.clipboard.writeText(prompt);if(view!==currentView)return;manual.hidden=true;status.textContent='Prompt copied.'}
+    catch{if(view!==currentView)return;manual.hidden=false;manual.value=prompt;manual.focus();manual.select();status.textContent='Select and copy the prompt below.'}
+  });
 }
 
 function showDirectory() {
@@ -335,13 +367,15 @@ async function openSpecialist(slug){
   const view=++currentView
   if(!directoryView.hidden)directoryReturn={scroll:window.scrollY,element:document.activeElement}
   directoryView.hidden=true;detailView.hidden=false
+  detail.innerHTML='<div class="loading-panel" role="status">Loading skill…</div>'
   const item=specialists.find(s=>s.slug===slug)
   if(!item){detail.textContent="This specialist is not in the public catalogue.";return}
   if(item.slug==='master-craft'){openSkill(item.slug);return}
   window.scrollTo(0,0)
   const reviewed=item.status==='professional'
-  detail.innerHTML='<header class="detail-header"><p class="detail-description"></p><h1 tabindex="-1"></h1><p class="detail-description specialist-description"></p><p class="specialist-check"></p><div class="detail-actions"><a class="button specialist-source">Read full source on GitHub ↗</a><a class="button secondary specialist-download" hidden>Download reviewed entry</a></div><p class="task-hint specialist-note"></p></header><article class="skill-document" aria-label="Reviewed specialist instructions"></article>'
+  detail.innerHTML='<header class="detail-header"><p class="detail-description specialist-type"></p><h1 tabindex="-1"></h1><p class="detail-description specialist-description"></p><p class="specialist-check"></p><div class="detail-actions"><a class="button specialist-source">Read full source on GitHub ↗</a><a class="button secondary specialist-download" hidden>Download reviewed entry</a></div><p class="task-hint specialist-note"></p></header><article class="skill-document" aria-label="Reviewed specialist instructions"></article>'
   detail.querySelector('h1').textContent=item.name
+  detail.querySelector('.specialist-type').textContent=item.category+' · '+(reviewed?'Reviewed specialist':'Source only')
   detail.querySelector('.specialist-description').textContent=item.description
   detail.querySelector('.specialist-check').textContent='Verification: '+item.check
   detail.querySelector('.specialist-source').href=item.source
@@ -354,12 +388,15 @@ async function openSpecialist(slug){
       const md=await r.text();if(view!==currentView)return
       const body=md.replace(/\n<!--[\s\S]*?-->\s*$/,'')
       detail.querySelector('.skill-document').innerHTML=renderMarkdown(body)
+      addContents();
+      addSpecialistPrompt(item,body,view);
     }catch{if(view===currentView)detail.querySelector('.skill-document').textContent='The reviewed entry could not load. Read the source link or retry by reopening this skill.'}
   }
   if(view===currentView)detail.querySelector('h1').focus({preventScroll:true})
 }
 
 function route() {
+  if(!libraryReady)return;
   const specialist=location.hash.match(/^#\/specialist\/([a-z0-9-]+)$/);
   if(specialist)return openSpecialist(specialist[1]);
   const match = location.hash.match(/^#\/skill\/([^/?#]+)/);

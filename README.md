@@ -21,7 +21,11 @@ node lab/install.mjs ../craft-trial
 node ../craft-trial/master-craft/core/cli.mjs "Research a scholarship and draft my application"
 ```
 
-Point your assistant at the resulting master-craft folder or place it in its supported skills directory. The installer refuses to replace an existing folder. The standard pack carries 14 guides and 29 specialist workflows with reviewed references and production tools. Add `--lite` for guides and core code only. Keep your trusted fingerprint. No account, package download or API key is required to run the planner. Use a full Git clone for historical research and [optional collection recovery](lab/optional/README.md).
+Point your assistant at the resulting master-craft folder or place it in its supported skills directory. The installer refuses to replace an existing folder. The standard pack carries 14 guides and 30 specialist workflows with reviewed references and production tools. Add `--lite` for guides and core code only. Keep your trusted fingerprint. No account, package download or API key is required to run the planner. Use a full Git clone for historical research and [optional collection recovery](lab/optional/README.md).
+
+## Current 3.3 professional pack
+
+Gemini Frontend Design is a reviewed supporting method for visual website design and full-page critique, alongside Product Design OS. The public catalogue lists all 42 original skills; 30 reviewed specialist entries are downloadable and the other direct-only sources are linked without repackaging their contents. The original v3.3.0 tag remains the rollback baseline. The current optional Windows advisor uses the separately verified `3.3.0-current` installation.
 
 ## What changed in 3.2
 

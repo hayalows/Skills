@@ -17,17 +17,17 @@ Use PowerShell, Git, Node 22+ and Python 3.13. Review the source and verify the 
 
 ```powershell
 $ErrorActionPreference='Stop'
-$d="$env:LOCALAPPDATA\Hayalows\MasterCraft\3.3.0"
+$d="$env:LOCALAPPDATA\Hayalows\MasterCraft\3.3.0-current"
 if(Test-Path $d){throw 'Use a fresh destination'}
 New-Item -ItemType Directory "$d\mini" | Out-Null
 Set-Location $d
-git -c core.autocrlf=false clone --depth 1 --branch v3.3.0 https://github.com/hayalows/Skills.git source
+git -c core.autocrlf=false clone --depth 1 --branch main https://github.com/hayalows/Skills.git source
 if($LASTEXITCODE){throw 'Clone failed'}
 git -C source config core.autocrlf false
 git -C source rev-parse HEAD
 ```
 
-Compare that SHA with the approved release. Stop on mismatch.
+Compare that SHA with the independently approved full commit before proceeding. Stop on mismatch. The current standard pack includes Gemini Frontend Design; preserve v3.3.0 and earlier installs as rollback points.
 
 ```powershell
 py -3.13 -m venv env
@@ -56,7 +56,7 @@ On a Windows CPU with Python 3.13 at 9f62f5c, 242 approved documents produced a 
 
 We use the [previous study](../dense/README.md) views and reciprocal rank sum with offset 10, ignoring lexical zero scores. Removing zero-score votes left first and top-six counts unchanged here. The earlier Linux result of 60/77 did not fully reproduce. Runtime, hardware and installed versions differ. Cause unconfirmed. These reused queries measure file selection, not overall task quality or independent generalisation. English-biased retrieval can miss needs. A low-quality first result can produce an irrelevant alternative, which always requires host review. The optional engine does not dispatch workers or infer authority.
 
-## Unified intelligence candidate (research branch only)
+## Unified intelligence (3.3 production baseline)
 
 The earlier unified-chat patch preserved the 3.2.0 version and installed model. It was not a production release. The host skips a small, anchored class of ordinary direct requests before device discovery. The standalone advisor likewise abstains before model inference. Batch retrieval remains unchanged for comparison with historical benchmarks. Requests with more work or ambiguity still require host judgment.
 
