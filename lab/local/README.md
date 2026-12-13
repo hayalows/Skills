@@ -1,5 +1,7 @@
 # Master Craft 3.2 local search
 
+[Research branch experiment for multiple deliverables](RESEARCH.md). Use a separate checkout. The published installation below remains the control.
+
 Ask “Use Master Craft to check whether this font covers Ghanaian names.” The assistant needs the updated [entry](../../master-craft/SKILL.md), [device instructions](../../master-craft/local.md), a permitted process tool and a designated computer. The model finds candidate files. The host must inspect them, run permitted checks and report evidence. A connected plugin alone cannot load a skill or wake an offline PC.
 
 | Available | What happens |

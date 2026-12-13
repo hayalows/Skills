@@ -19,6 +19,12 @@ test('local host, absent engine, offline lookup and invalid trust',t=>{
   const deep=run(Buffer.from('Improve our search engine').toString('base64'))
   assert.equal(deep.depth,'frontier')
   assert.ok(deep.jobs.some(j=>j.id==='challenge'))
+  const pair=run(Buffer.from('Audit a dashboard without editing\nCheck font glyph coverage').toString('base64'))
+  assert.equal(pair.goalCount,2)
+  assert.ok(pair.plan.readOnly)
+  assert.equal(pair.alternative,undefined)
+  assert.equal(new Set(pair.suggestions).size,6)
+  for(const goal of [1,2])assert.ok(pair.evidence.some(e=>e.goals.some(g=>g.goal===goal&&g.rank===1)))
   const ambiguous=run(Buffer.from('Baymard').toString('base64'))
   assert.ok(ambiguous.suggestions.length)
   assert.equal(ambiguous.alternative,undefined)
@@ -55,4 +61,11 @@ test('only a matched device receives user data, GitHub receives static coordinat
   assert.equal((await advise({...options,local:async(...args)=>({...await options.local(...args),version:'3.1.0'})})).source,'github')
   assert.equal((await advise({...options,local:async()=>({revision:'old'})})).source,'github')
   assert.equal((await advise({...options,local:async()=>{throw Error()},github:async()=>null})).source,'host')
+})
+
+import {cover,facets} from './coverage.mjs'
+test('shared evidence costs one slot, never overwrites a separate goal',()=>{
+  assert.deepEqual(cover([['a','b'],['a','c'],['d','e']],4),['a','d','b','c'])
+  assert.deepEqual(facets('abc\r\nabc\n\ndef'),['abc','def'])
+  assert.equal(facets('1\n2\n3\n4\n5\n6\n7').length,1)
 })
