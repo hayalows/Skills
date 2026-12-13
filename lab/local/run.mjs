@@ -53,12 +53,13 @@ if(build){
       row.every(i=>Number.isInteger(i)&&docs[i])))ranks=rows
   }catch{/* The verified lexical planner works independently. */}
   const results=queries.map((q,i)=>{
-    const route=compose(q,pack,{depth:'advanced'})
+    let route=compose(q,pack)
+    if(route.depth==='orientation')route=compose(q,pack,{depth:'advanced'})
     const selected=ranks?ranks[i].map(j=>docs[j]):lexical[i].slice(0,6)
     const {families,readOnly,constraints,checks}=route.plan
     return {version,revision,mode:ranks?'mini+lexical':'lexical',degraded:!!index&&!ranks,
-      plan:{families,readOnly,constraints,checks},missing:route.missing,
-      jobs:(route.workflow?.jobs??[]).map(({id,needs,assignment,reads})=>({id,needs,assignment,reads})),
+      depth:route.depth,lexicalHits:lexical[i].length,plan:{families,readOnly,constraints,checks},missing:route.missing,
+      jobs:(route.workflow?.jobs??[]).map(({id,needs,assignment,reads,acceptance})=>({id,needs,assignment,reads,acceptance})),
       suggestions:selected.map(({path})=>path)}
   })
   console.log(JSON.stringify(input==='--bench'?results:results[0]))

@@ -15,8 +15,35 @@ test('local host, absent engine, offline lookup and invalid trust',t=>{
   assert.equal(r.mode,'lexical')
   assert.ok(r.suggestions.length && r.jobs.length)
   assert.ok(r.plan.readOnly)
+  assert.equal(run(q,'0'.repeat(64)).degraded,true)
+  const deep=run(Buffer.from('Improve our search engine').toString('base64'))
+  assert.equal(deep.depth,'frontier')
+  assert.ok(deep.jobs.some(j=>j.id==='challenge'))
   assert.throws(()=>run('!'))
   assert.throws(()=>call('lab/local/run.mjs',dir,'0'.repeat(64),q))
   writeFileSync(join(dir,'master-craft','SKILL.md'),'changed')
   assert.throws(()=>run(q))
+})
+
+import {advise} from './host.mjs'
+test('only a matched device receives user data, GitHub receives static coordinates',async()=>{
+  const revision='a'.repeat(40)
+  const active={id:'one',online:true}
+  let calls=0
+  const options={revision,deviceId:'one',summary:'inspect only',devices:async()=>[active],
+    local:async(id,rev,q)=>{
+      calls++
+      assert.equal(Buffer.from(q,'base64').toString(),'inspect only')
+      return {mode:'lexical',revision:rev,plan:{},jobs:[],suggestions:[]}
+    },github:async(...args)=>{
+      assert.deepEqual(args,['hayalows/Skills',revision,'master-craft/core/methods.mjs'])
+      return {revision,text:'export const methods={}'}
+    }}
+  assert.equal((await advise(options)).source,'desktop')
+  for(const list of [[],[active,active],[{...active,online:false}],[{...active,id:'two'}]]){
+    assert.equal((await advise({...options,devices:async()=>list})).source,'github')
+  }
+  assert.equal(calls,1)
+  assert.equal((await advise({...options,local:async()=>({revision:'old'})})).source,'github')
+  assert.equal((await advise({...options,local:async()=>{throw Error()},github:async()=>null})).source,'host')
 })

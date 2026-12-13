@@ -43,5 +43,6 @@ else:
     vectors = np.frombuffer(raw, dtype='<f4').reshape(-1, 384)
     offsets = np.cumsum([0]+counts[:-1])
     sims = np.maximum.reduceat(model.encode(data['queries'], query=True) @ vectors.T, offsets, axis=1)
-    scores = rr(np.asarray(data['scores'])) + rr(sims)
+    sparse = np.asarray(data['scores'])
+    scores = (sparse > 0) * rr(sparse) + rr(sims)
     print(json.dumps(np.argsort(-scores, kind='stable')[:, :6].tolist()))

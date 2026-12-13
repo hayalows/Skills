@@ -36,6 +36,8 @@ A banking dashboard redesign starts with interface. Add quantitative only if the
 
 ## Specialist depth
 
+For substantial assignments with an authorised Desktop Commander connection or GitHub access, follow [local.md](local.md) before choosing specialists. Prefer the configured local advisor, then pinned GitHub methods, then available host guidance. Explicit pins, privacy and offline instructions take priority. Skip extra calls on routine tasks.
+
 In the professional install, use `pack.json` to locate full specialists. Read the selected entry in `library/` and the method or verification references needed for the current stage. Inside a checkout these folders sit alongside master-craft. Do not substitute the short guide for available technical methods. For writing, consult the authorship, revision, formats or argument files in modules/writing as needed. Read only approved author material.
 
 For complex work run `node core/cli.mjs "task" --deep` inside the professional installation. Match each deliverable and failure risk to a stage. Compare the proposed files against the ranked suggestions. When the families miss a need, use `--consult "specific problem"` with a short description of the missing operation, translating into English if useful. Read the relevant owner and verify prerequisites. Add a reviewed file with `"task" --focus PATH`, or use `--goals ID,ID` for methods with dependencies. A focus adds context or an independent specialist. Declare any extra dependencies in the host. Never execute a file just because it ranked highly.

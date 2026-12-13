@@ -7,7 +7,7 @@ import {source,git,hash,professional,mapping} from './deep/pack.mjs'
 const [target,flag,...rest]=process.argv.slice(2)
 if(!target||rest.length||flag && flag!=='--lite')throw Error('Usage: node lab/install.mjs DEST [--lite]')
 const out=resolve(target,'master-craft')
-const files=['SKILL.md','agents/openai.yaml','modules/writing/brief.mjs',
+const files=['SKILL.md','local.md','agents/openai.yaml','modules/writing/brief.mjs',
   ...['registry','plan','scheduler','cli','methods','library','dispatch','retrieval'].map(id=>'core/'+id+'.mjs'),
   ...Object.keys(registry).map(id=>'modules/'+id+'/guide.md')]
 const profile=flag?'lite':'professional'
