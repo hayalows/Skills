@@ -67,3 +67,7 @@ Give the result, meaningful checks, unresolved risk and actual release state. If
 ## Standalone mode
 
 Without files or shell, follow the table and checks directly. Without workers, run stages serially and disclose missing independence. Without web, storage, rendering or deployment, use supplied material, return a copyable checkpoint or draft and identify what could not be verified.
+
+## Partial advice and exclusions
+
+A partial workflow preserves independent advisory stages and lists blocked methods and missing owners. It grants no execution, write or completion authority. Resolve every relevant gap before claiming a completed deliverable. Respect exclusions even in dependencies and retrieval; use host-approved explicit exclusions when text is ambiguous. Review each objective, including beyond six lines (up to 24 explicit goals; split larger requests). Check each suggested or read file against a trusted manifest, then read the verified bytes. If no independent manifest is available, use pinned source consultation instead of trusting the local response.

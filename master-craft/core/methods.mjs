@@ -1,5 +1,6 @@
 // Edges are required work products. A supplied, verified input can satisfy
 // an edge without loading another owner. All outputs are proposals until checked.
+import {inspect} from './plan.mjs'
 const rows = [
   ['sources','deep-intelligence','Compare primary sources and rival explanations','', 'analysis evidence'],
   ['position','lunour-brand-strategy','State audience, alternatives and defensible promise','sources','positioning-and-messaging'],
@@ -48,6 +49,20 @@ export function expand(goals,supplied=[],graph=methods) {
   goals.forEach(visit)
   return order
 }
+// Conservative best-effort interpretation; a trusted host can add explicit
+// exclusions. Names are inventory slugs, never commands. Quoted examples
+// are ignored. This is not a general natural-language permission parser.
+export function excludedOwners(text,slugs=['gemini-frontend-design','product-design-os']){
+  const clean=text.normalize('NFKC').replace(/[’‘]/g,"'").replace(/[“"][^”"]*[”"]/g,' ')
+  return slugs.filter(slug=>{
+    const names=[slug.replaceAll('-','[ -]')]
+    if(slug==='gemini-frontend-design')names.push('gemini[ -]frontend(?:[ -]design)?')
+    const named='(?:'+names.join('|')+')'
+    const negative="(?:do not|don't|never|must not|should not)\\s+(?:(?:use|invoke|call|apply|select|load)\\s+)?|(?:without|exclude|skip|avoid)\\s+"
+    return new RegExp('\\b(?:'+negative+')'+named+'\\b','i').test(clean)
+  })
+}
+
 export function recommend(text){
   text=text.replace(/[“"][^”"]*[”"]/g,' ')
   const goals=[]
@@ -60,13 +75,14 @@ export function recommend(text){
   if(/poster|flyer/i.test(text)&&/professional|render|preflight|campaign/i.test(text)) goals.push('poster')
   if(/dashboard|interface|usability|checkout|website|site web/i.test(text)) goals.push(/retention|conversion|experiment|adoption/i.test(text)?'rollout':'experience')
   // Gemini supports visual composition, not a second competing UI lead.
-  if(/\bgemini[ -]frontend(?:[ -]design)?\b/i.test(text)||
-     (/\b(?:redesign|design and build|visual design|art direction)\b/i.test(text)&&/\b(?:website|web app|frontend|landing page|web interface)\b/i.test(text)&&!/\b(?:audit only|inspect only|without editing|do not edit)\b/i.test(text)))goals.push('frontend-direction')
+  if(!excludedOwners(text).includes('gemini-frontend-design')&&(
+    /\b(?:use|using|apply|with|invoke|call)\s+gemini[ -]frontend(?:[ -]design)?\b/i.test(text)||
+    (!inspect.test(text)&&/\b(?:redesign|design|create|build|visual design|art direction)\b/i.test(text)&&/\b(?:website|web app|frontend|landing page|web interface)\b/i.test(text))))goals.push('frontend-direction')
   if(/policy brief|research report|board deck/i.test(text)) goals.push(/pdf/i.test(text)?'report':'synthesis')
   if(/forecast|financial model|optimisation|optimization/i.test(text)) goals.push('baseline')
   if(/vercel/i.test(text)) goals.push('preflight')
   if(/independent review|multi.agent|orchestrat/i.test(text)) goals.push('review')
-  if(/resume (?:work|the)|partial failure|checkpoint/i.test(text)) goals.push('checkpoints')
+  if(/resume (?:work|the)|partial failure|failure recovery|interrupted work|checkpoint/i.test(text)) goals.push('checkpoints')
   if(/essay|persua|statement|rédige/i.test(text)) goals.push('argument')
   return goals
 }

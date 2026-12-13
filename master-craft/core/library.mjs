@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url'
 import {execFileSync} from 'node:child_process'
 import {plan,compile} from './plan.mjs'
 import {registry} from './registry.mjs'
-import {expand,methods,recommend,connect} from './methods.mjs'
+import {expand,methods,recommend,connect,excludedOwners} from './methods.mjs'
 
 const sha=data=>createHash('sha256').update(data).digest('hex')
 const root=fileURLToPath(new URL('../',import.meta.url))
@@ -165,11 +165,24 @@ export function compose(text,pack,options={},env={}){
   const order=expand(goals,Object.keys(given),graph), jobs=[],resources=new Set(),missing=[]
   const meta=pack.manifest.specialists
   const used=new Set()
+  if(options.excludeOwners!==undefined&&(!Array.isArray(options.excludeOwners)||options.excludeOwners.some(s=>typeof s!=='string'||!Object.hasOwn(meta,s))))throw Error('Expected known excluded owners')
+  const excluded=new Set([...excludedOwners(text,Object.keys(meta)),...(options.excludeOwners??[])])
+  const blocked=new Set()
+  function unavailable(method){
+    if(excluded.has(method.slug))return 'Excluded specialist '+method.slug
+    if(!Object.hasOwn(meta,method.slug))return 'Unavailable method owner '+method.slug
+    if(meta[method.slug].inspectOnly&&!p.readOnly)return 'Inspection-only specialist '+method.slug
+    const absent=method.files.find(file=>!records.has('library/'+method.slug+'/'+file))
+    if(absent)return 'Missing dependency library/'+method.slug+'/'+absent
+    const dependency=method.needs.find(id=>blocked.has(id))
+    if(dependency)return 'Blocked prerequisite '+dependency
+    return null
+  }
   function add(id,method,family){
     const {slug,files,assignment,needs}=method
-    if(!Object.hasOwn(meta,slug)) throw Error('Unavailable method owner '+slug)
+    const reason=unavailable(method)
+    if(reason){blocked.add(id);missing.push(id+': '+reason);return false}
     const entry=meta[slug]
-    if(entry.inspectOnly && !p.readOnly) throw Error('Inspection-only specialist')
     const paths=files.map(file=>'library/'+slug+'/'+file)
     for(const path of paths){
       if(!records.has(path))throw Error('Missing dependency '+path)
@@ -180,10 +193,11 @@ export function compose(text,pack,options={},env={}){
       output:id,context:{owner:slug,files:paths,priorEvidence:needs.filter(n=>Object.hasOwn(given,n)).map(n=>given[n])},
       acceptance:[assignment+' '+entry.check],evidence:'Inspect the output and record the specific result and source revision.'})
     used.add(family)
+    return true
   }
   for(const id of order){
     const method=graph[id]
-    add(id,method,meta[method.slug].family)
+    add(id,method,meta[method.slug]?.family)
   }
   // A trusted host selects a specific reviewed resource after reading the
   // retrieval evidence. Keep the specialist entry and check with its file.
@@ -193,8 +207,9 @@ export function compose(text,pack,options={},env={}){
     if(!item||(!writing&&!path.startsWith('library/'))||item.kind==='asset')throw Error('Expected reviewed specialist resource')
     const slug=writing?'human-copywriting':path.split('/')[1]
     if(!Object.hasOwn(meta,slug))throw Error('Unknown specialist')
+    if(excluded.has(slug))throw Error('Excluded specialist '+slug)
     if(!jobs.some(j=>j.context.owner===slug)){
-      add('focus-'+slug,{slug,files:['SKILL.md'],needs:[],assignment:meta[slug].method},item.family)
+      if(!add('focus-'+slug,{slug,files:['SKILL.md'],needs:[],assignment:meta[slug].method},item.family))continue
     }
     for(const job of jobs){
       if(job.context.owner===slug&&!job.reads.includes(path))job.reads.push(path)
@@ -212,10 +227,13 @@ export function compose(text,pack,options={},env={}){
       continue
     }
     if(!slug){missing.push('No full installed owner for '+family);continue}
-    add('apply-'+family,{slug,files:['SKILL.md'],needs:[],assignment:meta[slug].method},family)
+    add('apply-'+family,{slug,files:['SKILL.md'],needs:[],assignment:meta[slug]?.method??'Consult reviewed specialist'},family)
   }
   if(options.links&&!jobs.length)throw Error('Cannot link absent jobs')
-  if(missing.length||!jobs.length)return {plan:p,depth,resources:p.modules,missing:missing.length?missing:['No method selected. Review the objective.']}
+  if(!jobs.length||(missing.length&&!p.readOnly&&options.allowPartial!==true))return {plan:p,depth,resources:p.modules,missing:missing.length?missing:['No method selected. Review the objective.']}
+  const partial=missing.length>0;
+  // Preserve independent advice, never grant partial execution or silently declare completion.
+  if(partial){p.readOnly=true;p.constraints.push('Partial advisory workflow only; unresolved: '+missing.join('; '))}
   // Compose shared evidence across families without duplicating its owner.
   const evidence=jobs.filter(j=>['research','quantitative'].includes(j.specialist))
   for(const job of jobs){
@@ -227,7 +245,7 @@ export function compose(text,pack,options={},env={}){
   if((options.independentReview||/independent review/i.test(text))&&goals.includes('review')){
     const review=jobs.find(j=>j.id==='review')
     const work=jobs.filter(j=>j!==review)
-    if(!work.length)return {plan:p,depth,resources:p.modules,missing:['Identify the work and verified author to review']}
+    if(!review||!work.length)return {plan:p,depth,resources:p.modules,missing:['Identify the work and verified author to review']}
     jobs.splice(jobs.indexOf(review),1)
     for(const target of work) jobs.push({...review,id:'review-'+target.id,reviewOf:target.id,needs:[target.id],
       assignment:'Independently check '+target.output+' against its acceptance criteria',acceptance:target.acceptance})
@@ -251,8 +269,9 @@ export function compose(text,pack,options={},env={}){
   }
   const paths=[...resources]
   for(const path of paths)pack.read(path)
-  const workflow=compile(text,{families:[...used],jobs,revision:pack.digest,inspect:p.readOnly,
-    constraints:p.constraints,risks:p.risks,deliverables:p.deliverables,acceptance:options.acceptance,
+  if(p.readOnly)for(const job of jobs)if(job.id==='investigation'){job.assignment='Inspect the proposed investigation and specify a falsifiable comparison without editing.';job.acceptance=[job.assignment]}
+  const workflow=compile(text,{families:[...used],jobs,revision:pack.digest,inspect:p.readOnly,partial,
+    constraints:p.constraints,risks:p.risks,deliverables:partial?['Partial advisory findings; unresolved: '+missing.join('; ')]:p.deliverables,acceptance:partial?[]:options.acceptance,
     inputVersions:Object.fromEntries(paths.map(path=>[path,records.get(path).hash]))},env)
-  return {depth,plan:p,goals,resources:paths,missing,workflow}
+  return {depth,plan:p,goals,resources:paths,missing,partial,workflow}
 }

@@ -2,6 +2,7 @@
 import {facets,optimise} from './coverage.mjs'
 import {obviousDirect} from './policy.mjs'
 import {proposals} from './proposals.mjs'
+import {excludedOwners} from '../../master-craft/core/methods.mjs'
 import {resolve,join} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {execFileSync} from 'node:child_process'
@@ -69,8 +70,12 @@ if(build){
   }catch{/* The verified lexical planner works independently. */}
   const results=tasks.map((q,t)=>{
     const indexes=groups[t].map(x=>ids.get(x))
-    const rows=indexes.map(i=>ranks?ranks[i].map(j=>docs[j].path):lexical[i].slice(0,6).map(x=>x.path))
-    const suggestions=optimise(rows)
+    const excluded=new Set(excludedOwners(q,Object.keys(pack.manifest.specialists)))
+    const allowed=path=>!excluded.has(path.split('/')[1])
+    const rows=indexes.map(i=>(ranks?ranks[i].map(j=>docs[j].path):lexical[i].slice(0,6).map(x=>x.path)).filter(allowed))
+    const selected=new Set()
+    for(let i=0;i<rows.length;i+=6)for(const path of optimise(rows.slice(i,i+6)))selected.add(path)
+    const suggestions=[...selected]
     const evidence=suggestions.map(path=>{
       const doc=docs.find(d=>d.path===path)
       return {path,sha256:doc.hash,goals:rows.flatMap((row,k)=>{
@@ -80,14 +85,14 @@ if(build){
         return [{goal:k+1,rank,matched:hit?.matches.slice(0,6)??[],line:hit?.line??null}]
       })}
     })
-    let route=compose(q,pack)
-    if(route.depth==='orientation')route=compose(q,pack,{depth:'advanced'})
+    let route=compose(q,pack,{allowPartial:true})
+    if(route.depth==='orientation')route=compose(q,pack,{depth:'advanced',allowPartial:true})
     const {alternatives,goalStatus}=input==='--bench'?{alternatives:[],goalStatus:[]}:
       proposals(q,pack,route,evidence,groups[t],rows)
     const alternative=rows.length===1&&!route.workflow?alternatives[0]:undefined
     const {families,readOnly,constraints,checks}=route.plan
     return {version,revision,mode:ranks?'mini+lexical':'lexical',degraded:!!index&&!ranks,
-      alternative,alternatives,goalStatus,depth:route.depth,lexicalHits:new Set(indexes.flatMap(i=>lexical[i].map(x=>x.path))).size,plan:{families,readOnly,constraints,checks},missing:route.missing,
+      alternative,alternatives,goalStatus,depth:route.depth,lexicalHits:new Set(indexes.flatMap(i=>lexical[i].map(x=>x.path))).size,plan:{families,readOnly,constraints,checks},missing:route.missing,partial:route.partial??false,
       jobs:(route.workflow?.jobs??[]).map(({id,needs,assignment,reads,acceptance})=>({id,needs,assignment,reads,acceptance})),
       suggestions,evidence,goalCount:rows.length}
   })

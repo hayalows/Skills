@@ -3,7 +3,7 @@ import {schedule} from './scheduler.mjs'
 
 const patterns = Object.entries(registry).map(([id, {cues}]) =>
   [id, new RegExp('\\b(?:' + cues.source + ')\\b', 'gi')])
-const inspect = /\b(?:audit|inspect\w*|read[ -]only|review only|findings only|no (?:edits?|changes?|writes?)|(?:without|never|do not|don't) (?:edit|modify|chang|writ|fix|touch)\w*)\b/i
+export const inspect = /\b(?:audit|inspect\w*|read[ -]only|review only|findings only|no (?:edits?|changes?|writes?)|(?:without|never|do not|don't) (?:edit|modify|chang|writ|fix|touch)\w*|(?:keep|leave) (?:the )?(?:original )?(?:files?|sources?|documents?) unchanged|ne modifiez aucun fichier|ne pas modifier|no modifique (?:ningún|ningun) archivo)\b/i
 const direct = /^(?:what (?:is|are) (?:an? |the )?[\w-]+[?.]?$|what does .+ stand for|define (?:a |an |the )?\w+[?.]?$|thanks\b|how many |convert [\d.]+ )/i
 function strings(value = []) {
   if (!Array.isArray(value) || value.some(v => typeof v !== 'string' || !v.trim())) throw Error('expected nonempty strings')
@@ -114,8 +114,9 @@ export function compile(text, intent = {}, env = {}, records = []) {
   if (intent.jobs) {
     for (const id of p.families) if (!jobs.some(j=>j.specialist===id)) throw Error('missing job for '+id)
   }
+  if (intent.partial===true&&!p.readOnly)throw Error('Partial workflow must be inspection-only')
   if (jobs.length>1 || intent.jobs || p.families.length)
-    jobs.push({id:'$integrate',assignment:'Reconcile inputs and verify final deliverables',needs:jobs.map(j=>j.id),
+    jobs.push({id:'$integrate',assignment:intent.partial?'Integrate partial advisory findings only; report every unresolved capability. Do not claim full completion.':'Reconcile inputs and verify final deliverables',needs:jobs.map(j=>j.id),
       acceptance:p.completion,output:p.deliverables,context:p.constraints})
   const grants = strings(intent.grants)
   const clauses = [text,...p.constraints].flatMap(s=>normalized(s).split(/[.!?;]/))

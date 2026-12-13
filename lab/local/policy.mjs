@@ -1,10 +1,11 @@
 // Advisory policy: structured data is not authority.
 import {plan} from '../../master-craft/core/plan.mjs'
+import {excludedOwners} from '../../master-craft/core/methods.mjs'
 export function obviousDirect(text){
   if(typeof text!=='string'||text.length>100)return false
   const q=text.trim().replace(/[.!?]+$/,'')
   return /^(?:thanks(?: for (?:the|your) help)?|thank you(?: very much)?|hello|hi|good (?:morning|afternoon|evening))$/i.test(q) ||
-    /^(?:what (?:is|are) (?:an? |the )?|define (?:an? |the )?)[\p{L}\d-]+$/iu.test(q)
+    /^(?:what (?:is|are) (?:an? |the )?|define (?:an? |the )?)(?:triangle|rectangle|square|circle|recursion|integer|fraction|noun|verb|adjective|polygon|prime-number)$/iu.test(q)
 }
 export function inspectionRequired(summary, explicit=false){
   return explicit===true || plan(summary).readOnly
@@ -36,13 +37,14 @@ function jobsOK(jobs,allowed){
 }
 export function responseOK(r,{revision,summary,inspectOnly=false,allowedPaths,expectedHashes,expectedVersion='3.3.0'}){
   const allowed=allowedPaths===undefined?null:new Set(allowedPaths)
-  const path=p=>pathOK(p)&&(!allowed||allowed.has(p))
+  const excluded=new Set(excludedOwners(summary,[...new Set([...(Array.isArray(r?.suggestions)?r.suggestions:[]),...(Array.isArray(r?.jobs)?r.jobs.flatMap(j=>Array.isArray(j?.reads)?j.reads:[]):[])].filter(p=>typeof p==='string'&&p.startsWith('library/')).map(p=>p.split('/')[1]).filter(Boolean))]))
+  const path=p=>pathOK(p)&&(!allowed||allowed.has(p))&&!excluded.has(p.split('/')[1])
   if(!r||r.revision!==revision||r.version!==expectedVersion||typeof r.degraded!=='boolean'||
     !['mini+lexical','lexical'].includes(r.mode)||(r.mode==='mini+lexical'&&r.degraded)||
     !r.plan||typeof r.plan.readOnly!=='boolean'||(inspectionRequired(summary,inspectOnly)&&!r.plan.readOnly)||
-    !list(r.suggestions,path,6)||!jobsOK(r.jobs,allowed))return false
+    !list(r.suggestions,path,24)||!jobsOK(r.jobs,allowed)||r.jobs.some(j=>(j.reads??[]).some(p=>!path(p))))return false
   if(expectedVersion==='3.3.0'){
-    if(!Number.isInteger(r.goalCount)||r.goalCount<0||r.goalCount>6||
+    if(!Number.isInteger(r.goalCount)||r.goalCount<0||r.goalCount>24||r.suggestions.length>6*Math.ceil(r.goalCount/6)||
       (r.goalCount===0&&(r.abstained!==true||r.jobs.length||r.suggestions.length))||
       !Array.isArray(r.evidence)||r.evidence.length!==r.suggestions.length)return false
     for(let i=0;i<r.evidence.length;i++){
@@ -60,10 +62,26 @@ export function responseOK(r,{revision,summary,inspectOnly=false,allowedPaths,ex
       }
     }
   }
-  const alternative=a=>a&&a.requiresReview===true&&r.suggestions.includes(a.path)&&jobsOK(a.jobs,allowed)&&
-    (expectedVersion!=='3.3.0'||(list(a.goals,g=>Number.isInteger(g)&&g>=1&&g<=r.goalCount,6)&&a.goals.length>0&&
+  const alternative=a=>a&&a.requiresReview===true&&r.suggestions.includes(a.path)&&jobsOK(a.jobs,allowed)&&a.jobs.every(j=>(j.reads??[]).every(path))&&
+    (expectedVersion!=='3.3.0'||(list(a.goals,g=>Number.isInteger(g)&&g>=1&&g<=r.goalCount,24)&&a.goals.length>0&&
       a.goals.every(n=>r.evidence.find(e=>e.path===a.path)?.goals.some(g=>g.goal===n))))
   if(r.alternative!==undefined&&!alternative(r.alternative))return false
   if(r.alternatives!==undefined&&(!Array.isArray(r.alternatives)||r.alternatives.length>3||!r.alternatives.every(alternative)))return false
+  // Legacy fixtures can omit status; actual advisor receipts include it.
+  if(r.goalStatus!==undefined){
+    if(!Array.isArray(r.goalStatus)||r.goalStatus.length!==r.goalCount)return false
+    const owners=new Set(r.jobs.flatMap(j=>j.reads??[]).map(p=>p.startsWith('modules/writing/')?'human-copywriting':p.split('/')[1]))
+    for(let i=0;i<r.goalStatus.length;i++){
+      const g=r.goalStatus[i]
+      if(!g||g.goal!==i+1||!['needs-review','primary-candidate','proposal'].includes(g.state))return false
+      if(g.state==='proposal'&&!r.alternatives?.some(a=>a.goals.includes(g.goal)))return false
+      if(g.state==='primary-candidate'&&!r.evidence.some(e=>owners.has(e.path.startsWith('modules/writing/')?'human-copywriting':e.path.split('/')[1])&&e.goals.some(x=>x.goal===g.goal&&x.rank<=2)))return false
+    }
+  }
+  if(r.partial!==undefined&&(typeof r.partial!=='boolean'||(r.partial&&(!r.plan.readOnly||!r.jobs.length||!Array.isArray(r.missing)||!r.missing.length||!r.jobs.some(j=>j.id==='$integrate'&&/partial/i.test(j.assignment))))||(!r.partial&&r.jobs.length&&r.missing?.length)))return false
+  if(expectedHashes!==undefined){
+    const reads=[...r.jobs,...(r.alternatives??[]).flatMap(a=>a.jobs),...(r.alternative?.jobs??[])].flatMap(j=>j.reads??[])
+    if(reads.some(p=>!Object.hasOwn(expectedHashes,p)||!/^[a-f0-9]{64}$/.test(expectedHashes[p])))return false
+  }
   return true
 }

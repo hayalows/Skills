@@ -3,8 +3,10 @@
 const restriction=/^(?:do not|don't|never|please do not|without)\s+(?:edit|modify|change|write|delete|deploy|publish|send|install|upload|commit|merge|touch|run|execute|contact)\b|^(?:no (?:edits?|changes?|writes?|deployment|publication|uploads?)|read[ -]only|inspection only|audit only|draft only|review only)(?:[.!]|\s|$)/i
 export function facets(text){
   const parts=[...new Set(text.split(/\r?\n/).map(x=>x.trim()).filter(Boolean))]
-  if(parts.length<2||parts.length>6)return [text]
-  const goals=parts.filter(x=>!restriction.test(x))
+  if(parts.length<2)return [text]
+  const hold=/^(?:(?:keep|leave) (?:the )?(?:original )?(?:files?|sources?|documents?) unchanged|ne modifiez aucun fichier|ne pas modifier|no modifique (?:ningún|ningun) archivo|(?:do not|don't|never) (?:use|invoke|call|apply|select|load)\b)/i
+  const goals=parts.filter(x=>!restriction.test(x)&&!hold.test(x))
+  if(goals.length>24)throw Error('Split more than 24 explicit objectives into separate requests')
   return goals.length?goals:[text]
 }
 // Astra's original baseline, retained for reproducibility.

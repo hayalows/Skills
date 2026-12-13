@@ -25,9 +25,11 @@ export async function advise({revision,deviceId,summary,devices,local,github,tim
       const active=(await bounded(devices,localDeadline-performance.now())).filter(d=>d.id===deviceId&&d.online===true)
       if(active.length===1){
         const result=await bounded(()=>local(deviceId,revision,Buffer.from(summary).toString('base64')),localDeadline-performance.now())
-        if(responseOK(result,{revision,summary,inspectOnly,allowedPaths,expectedHashes,expectedVersion}))
-          return {source:'desktop',result}
-        issues.push('invalid local response')
+        if(responseOK(result,{revision,summary,inspectOnly,allowedPaths,expectedHashes,expectedVersion})){
+          const hasResources=result.suggestions.length||[...result.jobs,...(result.alternatives??[]).flatMap(a=>a.jobs),...(result.alternative?.jobs??[])].some(j=>j.reads?.length)
+          if(!hasResources||expectedHashes)return {source:'desktop',result,evidenceTrust:hasResources?'verified-manifest':'no-resources'}
+          issues.push('trusted manifest required for local resources')
+        }else issues.push('invalid local response')
       }else issues.push('device unavailable or ambiguous')
     }catch{issues.push('local unavailable')}
   }
