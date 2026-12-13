@@ -69,3 +69,8 @@ Author-approved stable default promoted from 3.0.7-rc.5. Preserves the 3.0.6 fou
 ## 4.1.0: Living Thought Refined (13 December 2026)
 
 Conservative engineering release. Keeps the author-approved 4.0.0 composition workflow, truth firewall and register dial. Integrates Gemini's frozen Frontier nominee checker changes and the independently tested corrections for numeric punctuation, example openings and the scope of factual-reversal suppression. Historical diary observations remain exploratory, not writing quotas. No claim of demonstrated voice superiority. See [release evidence and fallback](release-4.1.0.md).
+
+
+## 4.1.1: Living Thought Refined maintenance (13 December 2026)
+
+Preserve the 4.1.0 composition workflow. Narrow factual-correction exceptions to paired value shapes, share complete-literal masking across three advisory reviewers, and recognise additional detached examples. Keep readability estimates and meaning-based editorial review unchanged. See [maintenance evidence](maintenance-4.1.1.md). This maintenance candidate does not establish improved voice fidelity.

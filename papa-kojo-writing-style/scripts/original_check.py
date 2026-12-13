@@ -15,7 +15,7 @@ import re
 import statistics
 import sys
 
-VERSION = "4.1.0"
+VERSION = "4.1.1"
 REGISTERS = ("chat", "comment", "message", "post", "longform", "formal")
 CASUAL = {"chat", "comment"}
 LONGER = {"post", "longform"}
@@ -153,22 +153,23 @@ def composition_review(ss):
 
 
 
-FACTUAL_TIME_OR_NUM = re.compile(
-    r"\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|"
-    r"january|february|march|april|may|june|july|august|september|october|november|december|"
-    r"today|tomorrow|yesterday|tonight|\d{1,2}:\d{2}|a\.m\.|p\.m\.)\b"
-    r"|(?:GH[₵c]|GHS|\$|€|£)\s*\d|\b\d+(?:\.\d+)?(?:%|\s*(?:cedis?|pesewas?|dollars?|hours?|days?|weeks?|months?|years?))\b",
-    re.I,
-)
-FACTUAL_PLACE_REVERSAL = re.compile(
-    r"\b(?:not|n['’]t)\s+(?:in|at|on|from|to)\s+[A-Z][A-Za-z-]+[^.?!;]{0,40}[.;]\s*"
-    r"(?:[Ii]t|[Tt]his|[Tt]hat|[Tt]hey|[Hh]e|[Ss]he|[Ww]e)(?:['’]s| is| are| was| were)\s+(?:in|at|on|from|to)\s+[A-Z][A-Za-z-]+",
-)
-FACTUAL_LOGISTICS_VERB = re.compile(
-    r"\b(?:arriv(?:e|es|ed)|start(?:s|ed)?|open(?:s|ed)?|clos(?:e|es|ed)|"
-    r"scheduled|located|due|deliver(?:s|ed)?|ship(?:s|ped)?|paid|sent)\b",
-    re.I,
-)
+# Narrow, paired factual-value shapes. These are conservative editorial cues,
+# not a claim that the text is factually true or that intent can be inferred.
+DAY = r"(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|today|tomorrow|yesterday|tonight)"
+MONTH = r"(?:january|february|march|april|may|june|july|august|september|october|november|december)"
+CLOCK = r"(?:\d{1,2}(?::\d{2})?\s*(?:a\.m\.?|p\.m\.?|am|pm)|\d{1,2}:\d{2})"
+DATE_VALUE = re.compile(r"(?:on\s+|at\s+)?(?:" + DAY + r"|\d{1,2}\s+" + MONTH + r"(?:\s+\d{4})?|" + CLOCK + r")(?:\s+at\s+" + CLOCK + r")?", re.I)
+AMOUNT_VALUE = re.compile(r"(?:(?:GH[₵c]|GHS|[$€£])\s*\d[\d,]*(?:\.\d+)?|\d[\d,]*(?:\.\d+)?\s*(?:%|cedis?|pesewas?|dollars?|hours?|days?|weeks?|months?|years?))", re.I)
+PLACE_VALUE = re.compile(r"(?:in|at|on|from|to)\s+[A-Z][A-Za-z-]+(?:\s+[A-Z][A-Za-z-]+){0,3}")
+POSSESSION = {"mine", "yours", "his", "hers", "ours", "theirs"}
+COLOURS = {"black", "white", "red", "blue", "green", "yellow", "brown", "grey", "gray", "orange", "purple", "pink"}
+STATUS_VALUE = re.compile(r"(?:paid|unpaid|open|closed|locked(?:\s+until\s+(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|" + CLOCK + r"))?|sent|unsent|approved|pending|cancelled|canceled|scheduled|due(?:\s+(?:on\s+)?" + DAY + r")?)", re.I)
+# An action correction must repeat the same inflection family and two time values.
+ACTION_TIME = re.compile(r"(arriv(?:e|es|ed)|start(?:s|ed)?|open(?:s|ed)?|clos(?:e|es|ed)|deliver(?:s|ed)?|ship(?:s|ped)?)\s+(.+)", re.I)
+ACTION_ROOT = re.compile(r"^(arriv|start|open|clos|deliver|ship)", re.I)
+PAIR = re.compile(r"(?P<subject>\b[\w’'-]+(?:\s+[\w’'-]+){0,5})\s+(?:(?:is|are|was|were|did|do|does)\s+not|(?:isn|aren|wasn|weren|didn|don|doesn)['’]t)\s+(?P<old>.+?)[.;]\s*(?:it|this|that|they|he|she|we|you)(?:['’]s\s+|\s+(?:(?:is|are|was|were)\s+)?)(?P<new>.+)", re.I | re.S)
+# Avoid excusing abstract maxims just because both predicates contain a date.
+ABSTRACT_SUBJECT = re.compile(r"\b(?:success|love|leadership|trust|faith|courage|wisdom|happiness|life|growth|freedom)\b", re.I)
 DATE_OR_PLACE_COMMA = re.compile(
     r"\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|"
     r"january|february|march|april|may|june|july|august|september|october|november|december)"
@@ -180,23 +181,38 @@ DATE_OR_PLACE_COMMA = re.compile(
 
 
 def is_factual_reversal(snippet):
-    if FACTUAL_PLACE_REVERSAL.search(snippet):
+    pair = PAIR.search(snippet.strip().rstrip(".!?; "))
+    if not pair:
+        return False
+    old, new = (pair.group(k).strip() for k in ("old", "new"))
+    lo, hi = old.casefold(), new.casefold()
+    if ABSTRACT_SUBJECT.search(pair.group("subject")):
+        return False
+    if (lo in POSSESSION and hi in POSSESSION) or (lo in COLOURS and hi in COLOURS):
         return True
-    if FACTUAL_TIME_OR_NUM.search(snippet):
-        return True
-    if FACTUAL_LOGISTICS_VERB.search(snippet):
-        return True
-    return False
+    for shape in (DATE_VALUE, AMOUNT_VALUE, PLACE_VALUE, STATUS_VALUE):
+        if shape.fullmatch(old) and shape.fullmatch(new):
+            return True
+    left, right = ACTION_TIME.fullmatch(old), ACTION_TIME.fullmatch(new)
+    return bool(left and right and ACTION_ROOT.match(left[1])[0].casefold() == ACTION_ROOT.match(right[1])[0].casefold()
+                and DATE_VALUE.fullmatch(left[2]) and DATE_VALUE.fullmatch(right[2]))
 
 
 def strip_literals(text):
-    """Mask fenced code, inline code, blockquotes, and single/multi-line quoted spans before style scans."""
-    cleaned = re.sub(r"(?ms)^\s*```[^\n]*\n.*?^\s*```[^\n]*", "\n", text)
-    cleaned = re.sub(r"(?m)^[ \t]*>[^\n]*", "\n", cleaned)
-    cleaned = re.sub(r"`[^`\n]+`", " ", cleaned)
-    cleaned = re.sub(r'“[^”]{1,1200}”|"[^"]{1,1200}"', " ", cleaned)
-    cleaned = re.sub(r"(?<!\w)‘(?:[^’]|’(?=\w)){1,600}’(?!\w)", " ", cleaned)
-    cleaned = re.sub(r"(?<!\w)'(?:[^'\n]|'(?=\w)){1,600}'(?!\w)", " ", cleaned)
+    """Mask complete literal spans before style review, preserving line breaks.
+
+    Quote pairs have no arbitrary character limit. Unclosed spans remain prose.
+    Apostrophes inside words are not opening/closing delimiters. This is a
+    surface heuristic; ambiguous apostrophes and malformed markup need review.
+    """
+    def mask(match):
+        return " " + "\n" * match.group().count("\n") + " "
+    cleaned = re.sub(r"(?ms)^[ \t]*```[^\n]*\n.*?^[ \t]*```[^\n]*", mask, text)
+    cleaned = re.sub(r"(?m)^[ \t]*>[^\n]*", mask, cleaned)
+    cleaned = re.sub(r"`[^`\n]+`", mask, cleaned)
+    cleaned = re.sub(r'“[^”]*”|"[^"]*"', mask, cleaned)
+    cleaned = re.sub(r"(?<!\w)‘(?:[^’]|’(?=\w))*’(?!\w)", mask, cleaned)
+    cleaned = re.sub(r"(?<!\w)'(?:[^'\n]|'(?=\w))*'(?!\w)", mask, cleaned)
     return cleaned
 
 
@@ -239,7 +255,14 @@ def scan(text, register):
     for fid, rx, advice in PATTERNS:
         matches = list(re.finditer(rx, prose_text, flags=re.I | re.M))
         if fid == "contrast_flip":
-            matches = [m for m in matches if not is_factual_reversal(prose_text[m.start():m.end()] + re.split(r"(?<=[.!?;])\s+", prose_text[m.end():m.end() + 80], maxsplit=1)[0])]
+            kept = []
+            for m in matches:
+                # The negated-action pattern starts at "did not", not its subject.
+                start = max(prose_text.rfind(ch, 0, m.start()) for ch in ".!?;\n") + 1
+                tail = re.split(r"(?<=[.!?;])\s+", prose_text[m.end():m.end() + 80], maxsplit=1)[0]
+                if not is_factual_reversal(prose_text[start:m.end()] + tail):
+                    kept.append(m)
+            matches = kept
         if matches:
             add(fid, matches[0].group(0), advice, len(matches))
     if register != "formal":
