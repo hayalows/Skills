@@ -64,3 +64,8 @@ The user preferred an intellectual-curiosity opening connecting map building wit
 ## 4.0.0 — Living Thought (28 November 2026)
 
 Author-approved stable default promoted from 3.0.7-rc.5. Preserves the 3.0.6 foundation and adds first-principles reasoning, thought-specific depth, genuine variation, and single detached-example review. Earlier versions are retained in Git history and their existing archives. See [release notes](../RELEASE-4.0.0.md). Independent blind comparison and the full 10,000-response benchmark remain outstanding.
+
+
+## 4.1.0: Living Thought Refined (13 December 2026)
+
+Conservative engineering release. Keeps the author-approved 4.0.0 composition workflow, truth firewall and register dial. Integrates Gemini's frozen Frontier nominee checker changes and the independently tested corrections for numeric punctuation, example openings and the scope of factual-reversal suppression. Historical diary observations remain exploratory, not writing quotas. No claim of demonstrated voice superiority. See [release evidence and fallback](release-4.1.0.md).
