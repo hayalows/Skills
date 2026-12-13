@@ -5,6 +5,8 @@ import {execFileSync} from 'node:child_process'
 import {readFileSync} from 'node:fs'
 import {openPack,compose} from '../../master-craft/core/library.mjs'
 import {retrieval} from '../../master-craft/core/retrieval.mjs'
+import {obviousDirect} from './policy.mjs'
+import {proposals} from './proposals.mjs'
 
 const [folder,pin,input,index,...extra]=process.argv.slice(2)
 const digest=x=>/^[a-f0-9]{64}$/.test(x??'')
@@ -24,6 +26,13 @@ function decode(s){
 const queries=build?[]:input==='--bench'?JSON.parse(readFileSync(0,'utf8')):[decode(input)]
 if(!build&&(!Array.isArray(queries)||!queries.length||queries.length>256||
   queries.some(q=>typeof q!=='string'||!q.trim()||q.length>4096)))throw Error('Invalid objective')
+if(!build&&input!=='--bench'&&obviousDirect(queries[0])){
+  const route=compose(queries[0],pack,{families:[],depth:'orientation'})
+  const {families,readOnly,constraints,checks}=route.plan
+  console.log(JSON.stringify({version,revision,mode:'lexical',degraded:false,abstained:true,
+    depth:'orientation',lexicalHits:0,plan:{families,readOnly,constraints,checks},missing:[],jobs:[],suggestions:[]}))
+  process.exit(0)
+}
 const docs=entries.filter(e=>e.family&&e.kind!=='asset').map(e=>({
   path:e.path,hash:e.hash,title:e.path.replace(/^library\//,'').replace(/\.[^.]+$/,'').replace(/[_/-]/g,' '),
   headings:e.sections.map(([,title])=>title).join('. '),body:pack.read(e.path).toString()
@@ -56,18 +65,12 @@ if(build){
     let route=compose(q,pack)
     if(route.depth==='orientation')route=compose(q,pack,{depth:'advanced'})
     const selected=ranks?ranks[i].map(j=>docs[j]):lexical[i].slice(0,6)
-    // Keep a proposed recovery distinct from the authorised plan.
-    let alternative
-    const owner=selected.length?pack.manifest.specialists[selected[0].path.split('/')[1]]:null
-    if(!route.workflow&&owner&&input!=='--bench'&&(route.plan.readOnly||!owner.inspectOnly)){
-      const path=selected[0].path
-      const proposed=compose(q,pack,{focus:[path]})
-      if(proposed.workflow)alternative={path,requiresReview:true,
-        jobs:proposed.workflow.jobs.map(({id,needs,assignment,reads})=>({id,needs,assignment,reads}))}
-    }
+    // Keep reviewed alternatives separate from the primary plan.
+    const alternatives=input==='--bench'?[]:proposals(q,pack,route,selected,lexical[i])
+    const alternative=alternatives[0]
     const {families,readOnly,constraints,checks}=route.plan
     return {version,revision,mode:ranks?'mini+lexical':'lexical',degraded:!!index&&!ranks,
-      alternative,depth:route.depth,lexicalHits:lexical[i].length,plan:{families,readOnly,constraints,checks},missing:route.missing,
+      alternative,alternatives,depth:route.depth,lexicalHits:lexical[i].length,plan:{families,readOnly,constraints,checks},missing:route.missing,
       jobs:(route.workflow?.jobs??[]).map(({id,needs,assignment,reads,acceptance})=>({id,needs,assignment,reads,acceptance})),
       suggestions:selected.map(({path})=>path)}
   })
