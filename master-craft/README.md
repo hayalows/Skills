@@ -1,5 +1,7 @@
 # Master Craft 3.2.0
 
+See [local search and offline fallback](../lab/local/README.md) for optional Windows setup and measured results.
+
 The entry works in plain text. The optional ES modules let a host check a proposed plan and evidence ledger without calling a model. Nothing automatically sends the prompt anywhere.
 
 ## Professional installation

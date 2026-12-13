@@ -56,9 +56,17 @@ if(build){
     let route=compose(q,pack)
     if(route.depth==='orientation')route=compose(q,pack,{depth:'advanced'})
     const selected=ranks?ranks[i].map(j=>docs[j]):lexical[i].slice(0,6)
+    // Keep a proposed recovery distinct from the authorised plan.
+    let alternative
+    if(!route.workflow&&selected.length&&input!=='--bench'){
+      const path=selected[0].path
+      const proposed=compose(q,pack,{focus:[path]})
+      if(proposed.workflow)alternative={path,requiresReview:true,
+        jobs:proposed.workflow.jobs.map(({id,needs,assignment,reads})=>({id,needs,assignment,reads}))}
+    }
     const {families,readOnly,constraints,checks}=route.plan
     return {version,revision,mode:ranks?'mini+lexical':'lexical',degraded:!!index&&!ranks,
-      depth:route.depth,lexicalHits:lexical[i].length,plan:{families,readOnly,constraints,checks},missing:route.missing,
+      alternative,depth:route.depth,lexicalHits:lexical[i].length,plan:{families,readOnly,constraints,checks},missing:route.missing,
       jobs:(route.workflow?.jobs??[]).map(({id,needs,assignment,reads,acceptance})=>({id,needs,assignment,reads,acceptance})),
       suggestions:selected.map(({path})=>path)}
   })
