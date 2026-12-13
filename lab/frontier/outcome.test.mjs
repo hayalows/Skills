@@ -60,3 +60,17 @@ test('host connects complementary methods without introducing new authorities',(
     assert.throws(()=>compose('Check typography on a mobile form',pack,{...options,links}))
   }
 })
+
+test('installed CLI links work, preserves explicit review and reports model advice separately',()=>{
+  const cli=(...args)=>JSON.parse(execFileSync(process.execPath,[join(installed,'core/cli.mjs'),...args],{stdio:'pipe'}))
+  const p=cli('Check these screens','--goals','type,experience','--link','type:experience','--review')
+  assert.ok(p.workflow.jobs.find(j=>j.id==='experience').needs.includes('type'))
+  assert.ok(p.workflow.jobs.some(j=>j.reviewOf==='experience'))
+  assert.throws(()=>cli('Read','--link','unknown:target'),/link/i)
+  const advise=(pin)=>JSON.parse(execFileSync(process.execPath,['lab/frontier/advise.mjs',installed,pin],
+    {input:'Check font glyph coverage for multilingual text',stdio:'pipe'}))
+  const a=advise(pack.digest)
+  assert.ok(a.suggestions.some(s=>s.id==='type'&&s.files.some(f=>f.path.endsWith('glyph_check.py'))))
+  assert.ok(!a.workflow)
+  assert.throws(()=>advise('0'.repeat(64)),/fingerprint/i)
+})

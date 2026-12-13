@@ -2,7 +2,7 @@
 
 Tell your assistant what you need. [Master Craft](master-craft/SKILL.md) chooses a method, checks what it can do and asks for evidence before calling the work finished.
 
-**Master Craft 3.0.0** · [How it works and what passed](lab/transfer3/README.md) · [Host integration](lab/runtime3/README.md) · [Migration](master-craft/README.md)
+**Master Craft 3.1.0** · [How it works and what passed](lab/frontier/README.md) · [Host integration](lab/guard4/README.md) · [Migration](master-craft/README.md)
 
 ## Start in a minute
 
@@ -22,6 +22,10 @@ node ../craft-trial/master-craft/core/cli.mjs "Research a scholarship and draft 
 ```
 
 Point your assistant at the resulting master-craft folder or place it in its supported skills directory. The installer refuses to replace an existing folder. The standard pack carries 14 guides and 29 specialist workflows with reviewed references and production tools. Add `--lite` for guides and core code only. Keep your trusted fingerprint. No account, package download or API key is required to run the planner. Use a full Git clone for historical research and [optional collection recovery](lab/optional/README.md).
+
+## What changed in 3.1
+
+The planner passes trial and audit results to the people preparing reports. A host can reserve work for final checks, ask for an independent reviewer and stop a delivery if its evidence changes. [Local model experiments](lab/frontier/README.md) offer a second opinion when ordinary search misses a method. They are optional. The default installation needs no model download.
 
 ## Ask for specialist work
 

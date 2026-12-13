@@ -5,7 +5,7 @@ description: "Choose and combine capabilities for substantial work, including re
 
 # Master Craft
 
-Version 3.0.0
+Version 3.1.0
 
 ## Choose the route
 
@@ -43,6 +43,8 @@ For complex work run `node core/cli.mjs "task" --deep` inside the professional i
 If ordinary fixes keep failing, state what limits the result and what must remain true. Compare the unchanged approach, a small correction and a different mechanism against the same acceptance test. Save the failed cases. For long tasks checkpoint verified outputs, input revisions, unresolved effects and the next test. Reopen only work affected by a change.
 
 Use `--find "glyph coverage"` to find a method and `--read PATH` for checked source text. The program can miss implicit needs. Compare its plan with each requested deliverable and correct omissions. Run `--verify` against your trusted installation fingerprint before relying on files. Never claim freshness from a pin alone. A lite installation lacks the library. Identify missing methods and obtain an authorised professional copy before claiming their use.
+
+When one result changes another, require the producing job’s verified evidence before the next job starts. Add `--link producer:consumer` for selected jobs when needed. For independent review add `--review` even when overriding goals. Check that each review has a different actual worker. If retrieval misses a necessary method and the host has a trusted local advisor, compare its suggestions with the objective before selecting anything. Never infer consent from predictions.
 
 ## Execute the sequence
 

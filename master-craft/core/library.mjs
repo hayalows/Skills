@@ -149,7 +149,9 @@ export function compose(text,pack,options={},env={}){
   if(p.readOnly&&goals.includes('experience')&&/audit|review|inspect/i.test(text))goals.push('ux-audit')
   if(options.focus!==undefined&&(!Array.isArray(options.focus)||!options.focus.length||
     options.families||options.depth==='orientation'))throw Error('Focus requires deep specialist routing')
-  const depth=options.depth??(goals.includes('investigation')?'frontier':goals.length||options.focus?'advanced':
+  if(options.links!==undefined&&(!Array.isArray(options.links)||!options.links.length||
+      options.depth==='orientation'))throw Error('Expected links between selected jobs')
+  const depth=options.depth??(goals.includes('investigation')?'frontier':goals.length||options.focus||options.links?'advanced':
     p.tier==='direct'||/\b(simple|brief|quick)\b/i.test(text)?'orientation':'professional')
   if(!['orientation','professional','advanced','frontier'].includes(depth))throw Error('Invalid depth')
   if(depth==='orientation') return {depth,plan:p,resources:p.modules,missing:[]}
@@ -212,6 +214,7 @@ export function compose(text,pack,options={},env={}){
     if(!slug){missing.push('No full installed owner for '+family);continue}
     add('apply-'+family,{slug,files:['SKILL.md'],needs:[],assignment:meta[slug].method},family)
   }
+  if(options.links&&!jobs.length)throw Error('Cannot link absent jobs')
   if(missing.length||!jobs.length)return {plan:p,depth,resources:p.modules,missing:missing.length?missing:['No method selected. Review the objective.']}
   // Compose shared evidence across families without duplicating its owner.
   const evidence=jobs.filter(j=>['research','quantitative'].includes(j.specialist))

@@ -28,3 +28,5 @@ node --test lab/guard4/*.test.mjs lab/runtime3/*.test.mjs lab/execution/*.test.m
 ```
 
 To repeat the historical control, use a new temporary directory, clone with `git clone --local --no-hardlinks --branch v3.0.0 . DEST`, copy only lab/guard4 into DEST/lab/guard4, then run the 12-case command there. Remove the temporary copy afterward.
+
+A thirteenth release-review case withdrew authority inside the evidence callback. The candidate still started an action. The final adapter checks authority after revalidation. All thirteen now pass. Run the same command above to include that correction.

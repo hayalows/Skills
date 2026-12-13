@@ -1,4 +1,4 @@
-# Master Craft 3.0.0
+# Master Craft 3.1.0
 
 The entry works in plain text. The optional ES modules let a host check a proposed plan and evidence ledger without calling a model. Nothing automatically sends the prompt anywhere.
 
@@ -7,6 +7,16 @@ The entry works in plain text. The optional ES modules let a host check a propos
 Start with [the installation guide](../README.md). Use the [professional graph API](../lab/deep/README.md) to select actual methods. [Dispatch](../lab/execution/README.md) is an optional adapter for trusted Node hosts. The planning commands alone never invoke tools or agents. The public directory provides portable guides only. The following sections describe the lower-level planning API.
 
 Read the [3.0 dispatch contract](../lab/runtime3/README.md) before upgrading. Declared effects require live authorization. Reconcile earlier receipts before resuming. The [retrieval guide](../lab/transfer3/README.md) explains how to bring an additional tool into a plan.
+
+## Upgrading from 3.0
+
+Read [the 3.1 safeguards](../lab/guard4/README.md) before resuming. Keep an earlier install for old receipts and reconcile outstanding effects before starting a new revision. For total work budgets, use [horizon](../lab/horizon/README.md). Carry only the remaining budget across a new plan. Successful callbacks must represent actual observations. Allow for repeated checks.
+
+In compose options, use `links: [['type','experience']]` when an interface task needs the typography result. Both jobs must be selected. Direction runs producer to consumer. Automatic reporting edges already include selected trials, audits and other findings. With explicit goals or families, request independent review explicitly via `independentReview: true`. Neither selection nor scheduling creates a worker.
+
+```sh
+node core/cli.mjs "Check an interface with multilingual prices" --goals type,experience --link type:experience --review
+```
 
 ## Host choices
 
