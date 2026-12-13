@@ -17,8 +17,10 @@ function jobsOK(jobs,allowed){
   if(!Array.isArray(jobs)||jobs.length>128)return false
   const ids=new Map()
   for(const j of jobs){
-    if(!j||!idOK(j.id)||ids.has(j.id)||typeof j.assignment!=='string'||!j.assignment.trim()||
-      !list(j.needs,idOK,128)||j.actions!==undefined||j.writes!==undefined||
+    if(!j||typeof j!=='object'||Array.isArray(j)||Object.keys(j).some(k=>!['id','needs','assignment','reads','acceptance'].includes(k))||
+      !idOK(j.id)||ids.has(j.id)||typeof j.assignment!=='string'||!j.assignment.trim()||j.assignment.length>16384||
+      !list(j.needs,idOK,128)||
+      (j.acceptance!==undefined&&(!Array.isArray(j.acceptance)||j.acceptance.length>128||j.acceptance.some(a=>typeof a!=='string'||!a.trim()||a.length>16384)))||
       (j.reads!==undefined&&!list(j.reads,p=>pathOK(p)&&(!allowed||allowed.has(p)),128)))return false
     ids.set(j.id,j)
   }
