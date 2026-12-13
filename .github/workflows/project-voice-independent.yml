@@ -16,10 +16,11 @@ jobs:
           python-version: '3.12'
       - name: Retrieve frozen source trees
         run: |
-          git fetch --no-tags origin 279922ce3446fa5b952d7226fd152b28425529aa bb48d7438ccde8f225ac7a8b4149ca9ea97d3ac7
-          mkdir -p /tmp/voice/stable /tmp/voice/gemini
+          git fetch --no-tags origin 279922ce3446fa5b952d7226fd152b28425529aa bb48d7438ccde8f225ac7a8b4149ca9ea97d3ac7 d864c40dcaf1b71b9af74ee4388a8d6e048ff5f9
+          mkdir -p /tmp/voice/stable /tmp/voice/gemini /tmp/voice/nominee
           git archive 279922ce3446fa5b952d7226fd152b28425529aa papa-kojo-writing-style | tar -x -C /tmp/voice/stable
           git archive bb48d7438ccde8f225ac7a8b4149ca9ea97d3ac7 papa-kojo-writing-style | tar -x -C /tmp/voice/gemini
+          git archive d864c40dcaf1b71b9af74ee4388a8d6e048ff5f9 papa-kojo-writing-style | tar -x -C /tmp/voice/nominee
           git rev-parse 279922ce3446fa5b952d7226fd152b28425529aa:papa-kojo-writing-style/SKILL.md
           git rev-parse bb48d7438ccde8f225ac7a8b4149ca9ea97d3ac7:papa-kojo-writing-style/SKILL.md
       - name: Reproduce exact hybrid and compare core word counts
@@ -28,10 +29,19 @@ jobs:
           wc -w /tmp/voice/stable/papa-kojo-writing-style/SKILL.md /tmp/voice/hybrid.md /tmp/voice/gemini/papa-kojo-writing-style/SKILL.md
       - name: Execute pinned checkers and existing tests
         run: python lab/research/project-voice-final/checker_audit.py /tmp/voice/stable/papa-kojo-writing-style /tmp/voice/gemini/papa-kojo-writing-style --out /tmp/voice/results.json
+      - name: Independently test final nominee
+        run: |
+          python lab/research/project-voice-final/checker_audit.py /tmp/voice/stable/papa-kojo-writing-style /tmp/voice/nominee/papa-kojo-writing-style --out /tmp/voice/nominee-results.json
+          cd /tmp/voice/nominee/papa-kojo-writing-style
+          python -m unittest discover -s tests -v
+          python benchmarks/frontier-14/analyze.py > /tmp/voice/recomputed-summary.json
       - uses: actions/upload-artifact@v4
         with:
           name: voice-cli-evidence
-          path: /tmp/voice/results.json
+          path: |
+            /tmp/voice/results.json
+            /tmp/voice/nominee-results.json
+            /tmp/voice/recomputed-summary.json
   repository:
     runs-on: ubuntu-latest
     timeout-minutes: 15
