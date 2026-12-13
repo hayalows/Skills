@@ -1,11 +1,9 @@
+import { compatibilityInventory } from "./legacy-inventory.mjs";
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
-import { fileURLToPath } from "node:url";
 import { plan } from "../scripts/plan.mjs";
 import { routingError } from "../scripts/routing-policy.mjs";
 
-const file = (relative) => fileURLToPath(new URL(relative, import.meta.url));
-const inventory = JSON.parse(execFileSync(process.execPath, [file("../scripts/inventory.mjs"), "--local", "--json"], { encoding: "utf8" }));
+const inventory = compatibilityInventory();
 const current = { ...inventory, source: "git-origin-main", verified_latest: true };
 
 const selectable = inventory.skills.filter((s) => s.path !== "master-craft/SKILL.md");
@@ -149,4 +147,4 @@ assert.deepEqual(heavyOverride.blockers, []);
 assert.equal(routingError({ roles: ["lead"], complements: ["../secret"] }), "invalid complements list");
 assert.equal(routingError({ roles: ["lead"], complements: ["tdd", "tdd"] }), "invalid complements list");
 
-console.log(`PASS: All ${selectable.length} skills individually verified, 6 cross-domain combos passed with zero false rejections, and V2.2 metadata validated`);
+console.log(`PASS: All ${selectable.length} compatibility policies individually verified, 6 cross-domain combos passed with zero false rejections, and V2.2 metadata validated`);

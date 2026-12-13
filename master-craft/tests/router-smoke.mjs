@@ -1,3 +1,4 @@
+import { legacy } from "./legacy-inventory.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -15,15 +16,6 @@ function discover() {
   for (const item of fs.readdirSync(root, { withFileTypes: true })) {
     if (!item.isDirectory() || item.name === "master-craft" || item.name.startsWith(".")) continue;
     if (fs.existsSync(path.join(root, item.name, "SKILL.md"))) paths.push(item.name + "/SKILL.md");
-  }
-  const mattRoot = path.join(root, "collections/matt-pocock-skills/skills");
-  for (const group of fs.readdirSync(mattRoot, { withFileTypes: true })) {
-    if (!group.isDirectory()) continue;
-    for (const item of fs.readdirSync(path.join(mattRoot, group.name), { withFileTypes: true })) {
-      if (!item.isDirectory()) continue;
-      const skillPath = "collections/matt-pocock-skills/skills/" + group.name + "/" + item.name + "/SKILL.md";
-      if (fs.existsSync(path.join(root, skillPath))) paths.push(skillPath);
-    }
   }
   return paths.sort();
 }
@@ -45,9 +37,11 @@ assert.ok(map.includes("personal-craft/SKILL.md"), "Missing execution standard")
 assert.ok(map.includes("product-design-os/SKILL.md"), "Missing product design standard");
 assert.ok(map.includes("security-audit/SKILL.md"), "Missing security branch");
 assert.ok(map.includes("vercel-deployment-steward/SKILL.md"), "Missing Vercel release gate");
-assert.ok(map.includes("collections/matt-pocock-skills/skills/engineering/diagnosing-bugs/SKILL.md"), "Missing engineering bug flow");
+assert.ok(map.includes("engineering-workshop/SKILL.md"), "Missing local engineering flow");
+assert.ok(legacy.some(s => s.path.endsWith("/engineering/diagnosing-bugs/SKILL.md")), "Missing optional bug flow");
 assert.ok(scenarios.length >= 12, "Provide at least 12 routing examples");
 const indexedNames = new Set(installedPaths.map((p) => p.split("/").at(-2)));
+for (const item of legacy) indexedNames.add(item.name);
 for (const scenario of scenarios) {
   assert.ok(scenario.request?.length > 12, "Scenario missing request");
   assert.ok(scenario.expected?.length, "Scenario missing expected skills");

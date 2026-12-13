@@ -556,3 +556,5 @@ button, input { font: inherit; }
 }
 .skill-document th { background: var(--surface-soft); color: var(--text); font-weight: 650; white-space: nowrap; }
 .skill-document tbody tr:last-child td { border-bottom: 0; }
+
+.skill-document, .detail-header { overflow-wrap: anywhere; }

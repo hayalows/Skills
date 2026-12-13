@@ -1,9 +1,0 @@
-{
-  "minimum_complexity": "substantial",
-  "explicit_override": true,
-  "roles": [
-    "lead",
-    "specialist"
-  ],
-  "category": "orchestration"
-}

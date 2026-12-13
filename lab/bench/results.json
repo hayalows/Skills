@@ -1,0 +1,372 @@
+{
+  "legacy": {
+    "revision": "06c98a0959662ed4c60ec212318b8754cef5a2fe",
+    "control": "PASS: 55 structured scenario plans and release/extension edge cases",
+    "master": 20282,
+    "cases": 55,
+    "meanEntryBytes": 38354,
+    "meanSkills": 1.71
+  },
+  "lexicalDevFit": {
+    "threshold": 3.5,
+    "relative": 0.65,
+    "f1": 0.6433,
+    "exact": 0.4815
+  },
+  "dev": {
+    "lexical": {
+      "n": 81,
+      "correct": 39,
+      "exact": 0.4815,
+      "tp": 55,
+      "fp": 31,
+      "fn": 30,
+      "precision": 0.6395,
+      "recall": 0.6471,
+      "f1": 0.6433,
+      "direct": 8,
+      "directHits": 6,
+      "multi": 12,
+      "multiHits": 2,
+      "meanBytes": 29132,
+      "errors": {
+        "dev-6": [
+          "brand"
+        ],
+        "dev-7": [
+          "writing"
+        ],
+        "dev-11": [],
+        "dev-13": [
+          "quantitative"
+        ],
+        "dev-14": [
+          "brand"
+        ],
+        "dev-15": [],
+        "dev-16": [
+          "engineering",
+          "release"
+        ],
+        "dev-17": [],
+        "dev-18": [],
+        "dev-19": [],
+        "dev-21": [
+          "coordination",
+          "engineering"
+        ],
+        "dev-22": [
+          "visual",
+          "research"
+        ],
+        "dev-27": [
+          "interface"
+        ],
+        "dev-28": [
+          "product",
+          "interface"
+        ],
+        "dev-30": [
+          "product",
+          "brand"
+        ],
+        "dev-31": [
+          "interface",
+          "product"
+        ],
+        "dev-32": [
+          "interface",
+          "visual"
+        ],
+        "dev-42": [
+          "outreach",
+          "writing"
+        ],
+        "dev-44": [],
+        "dev-45": [],
+        "dev-47": [
+          "writing",
+          "visual"
+        ],
+        "dev-49": [
+          "reasoning"
+        ],
+        "dev-50": [
+          "brand",
+          "quantitative"
+        ],
+        "dev-52": [],
+        "dev-54": [
+          "research"
+        ],
+        "dev-55": [
+          "product"
+        ],
+        "dev-56": [],
+        "dev-57": [
+          "visual",
+          "reports"
+        ],
+        "dev-65": [
+          "writing"
+        ],
+        "dev-66": [
+          "writing"
+        ],
+        "dev-67": [
+          "outreach",
+          "visual"
+        ],
+        "dev-68": [
+          "research",
+          "engineering"
+        ],
+        "dev-69": [
+          "reports"
+        ],
+        "dev-70": [
+          "interface",
+          "product"
+        ],
+        "dev-72": [
+          "coordination",
+          "reasoning"
+        ],
+        "dev-73": [
+          "reports"
+        ],
+        "dev-74": [
+          "brand"
+        ],
+        "dev-75": [
+          "assurance"
+        ],
+        "dev-77": [
+          "quantitative"
+        ],
+        "dev-78": [
+          "interface",
+          "writing"
+        ],
+        "dev-79": [
+          "outreach",
+          "writing"
+        ],
+        "dev-80": [
+          "engineering",
+          "writing"
+        ]
+      }
+    },
+    "current": {
+      "n": 81,
+      "correct": 81,
+      "exact": 1,
+      "tp": 85,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "direct": 8,
+      "directHits": 8,
+      "multi": 12,
+      "multiHits": 12,
+      "meanBytes": 4426,
+      "errors": {}
+    },
+    "wins": 42,
+    "losses": 0,
+    "matched": {
+      "oldMeanMin": 26996,
+      "newMean": 4426,
+      "fractionSaved": 0.8361
+    }
+  },
+  "held": {
+    "lexical": {
+      "n": 44,
+      "correct": 12,
+      "exact": 0.2727,
+      "tp": 20,
+      "fp": 29,
+      "fn": 26,
+      "precision": 0.4082,
+      "recall": 0.4348,
+      "f1": 0.4211,
+      "direct": 6,
+      "directHits": 4,
+      "multi": 8,
+      "multiHits": 0,
+      "meanBytes": 29824,
+      "errors": {
+        "held-2": [
+          "brand"
+        ],
+        "held-6": [
+          "release"
+        ],
+        "held-7": [
+          "outreach"
+        ],
+        "held-8": [],
+        "held-9": [
+          "engineering"
+        ],
+        "held-10": [
+          "quantitative"
+        ],
+        "held-11": [
+          "brand"
+        ],
+        "held-12": [
+          "engineering",
+          "release"
+        ],
+        "held-13": [],
+        "held-15": [],
+        "held-16": [
+          "brand",
+          "research"
+        ],
+        "held-17": [
+          "interface",
+          "product"
+        ],
+        "held-18": [
+          "interface",
+          "visual"
+        ],
+        "held-19": [
+          "writing"
+        ],
+        "held-20": [
+          "brand",
+          "release"
+        ],
+        "held-21": [
+          "brand",
+          "visual"
+        ],
+        "held-25": [
+          "outreach"
+        ],
+        "held-26": [
+          "interface"
+        ],
+        "held-29": [],
+        "held-30": [
+          "assurance",
+          "visual"
+        ],
+        "held-31": [
+          "reports",
+          "visual"
+        ],
+        "held-32": [
+          "visual",
+          "brand"
+        ],
+        "held-33": [
+          "product",
+          "release"
+        ],
+        "held-36": [
+          "writing"
+        ],
+        "held-37": [
+          "interface"
+        ],
+        "held-38": [
+          "brand"
+        ],
+        "held-39": [
+          "quantitative",
+          "interface"
+        ],
+        "held-40": [
+          "brand"
+        ],
+        "held-41": [
+          "product",
+          "interface"
+        ],
+        "held-42": [
+          "visual"
+        ],
+        "held-43": [
+          "coordination"
+        ],
+        "held-44": [
+          "visual",
+          "reports"
+        ]
+      }
+    },
+    "current": {
+      "n": 44,
+      "correct": 28,
+      "exact": 0.6364,
+      "tp": 35,
+      "fp": 11,
+      "fn": 11,
+      "precision": 0.7609,
+      "recall": 0.7609,
+      "f1": 0.7609,
+      "direct": 6,
+      "directHits": 4,
+      "multi": 8,
+      "multiHits": 8,
+      "meanBytes": 4406,
+      "errors": {
+        "held-2": [
+          "interface"
+        ],
+        "held-6": [
+          "release"
+        ],
+        "held-7": [
+          "research",
+          "quantitative"
+        ],
+        "held-8": [],
+        "held-11": [],
+        "held-13": [],
+        "held-15": [],
+        "held-16": [
+          "reasoning",
+          "release"
+        ],
+        "held-17": [
+          "interface"
+        ],
+        "held-19": [
+          "interface",
+          "quantitative"
+        ],
+        "held-26": [
+          "release"
+        ],
+        "held-28": [],
+        "held-31": [
+          "reports",
+          "research"
+        ],
+        "held-33": [],
+        "held-35": [
+          "writing"
+        ],
+        "held-36": [
+          "writing"
+        ]
+      }
+    },
+    "wins": 18,
+    "losses": 2,
+    "matched": {
+      "oldMeanMin": 26617,
+      "newMean": 4350,
+      "fractionSaved": 0.8366
+    }
+  }
+}

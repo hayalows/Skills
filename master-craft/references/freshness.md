@@ -44,7 +44,7 @@ After choosing a skill, load the pinned version using the revision returned by t
 
 To load a supporting skill with a potentially duplicated name, supply the exact relative path ending in `SKILL.md`:
 
-    node master-craft/scripts/inventory.mjs --at COMMIT_SHA --read collections/matt-pocock-skills/skills/engineering/code-review/SKILL.md
+    node master-craft/scripts/inventory.mjs --at COMMIT_SHA --read engineering-workshop/SKILL.md
 
 For a raw current read without a separately recorded SHA (suitable for a quick one-skill task):
 

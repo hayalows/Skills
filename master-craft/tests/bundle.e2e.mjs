@@ -54,7 +54,8 @@ assert.equal(run().status, 2);
 // Every reference linked from the two entrypoints exists, and every reference file is linked.
 for (const skill of ["master-craft", "product-design-os"]) {
   const entry = read(skill + "/SKILL.md");
-  const linked = new Set([...entry.matchAll(/(?:\(|`)(references\/[a-z0-9-]+\.md)/g)].map((m) => m[1]));
+  const referenceIndex = skill === "master-craft" ? read("master-craft/legacy.md") : entry;
+  const linked = new Set([...referenceIndex.matchAll(/(?:\(|`)(references\/[a-z0-9-]+\.md)/g)].map((m) => m[1]));
   for (const file of linked) assert.ok(fs.existsSync(path.join(root, skill, file)), skill + " links a missing file: " + file);
   for (const file of fs.readdirSync(path.join(root, skill, "references"))) {
     if (file === "research-notes.md") continue; // design history, intentionally not loaded during tasks

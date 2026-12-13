@@ -1,0 +1,81 @@
+agent-team-architect	retain	Freeze rubric and evidence floors for independent review	Host adapters for real agents
+ai-ops-team	opt-in	Fixed approval graph for recurring one-page briefs	ADK, credentials and human approval
+behavioral-interaction-design	merge	Diagnose a single behaviour and test an ethical intervention	User goal and observable outcome
+church-visual-identity	opt-in	Apply institutional identity and approval constraints	Current official guide and authorized assets
+consulting-grade-reports-decks	retain	Build a decision narrative from an evidence ledger	Decision owner and sources
+create-opportunities	retain	Turn opportunities into a useful work sample	Real audience and constraints
+creative-studio	retain	Coordinate visual production and preserve exact approved assets	Image tools, selected Node and Python workflows
+deep-intelligence	retain	Compare competing explanations against source provenance	Source access for independent checks
+design-taste-frontend	merge	Compose a content-led marketing page	Brief and rendered viewport for review
+engineering-workshop	retain	Locate the rule owner and test one working slice	Source and test runtime for proof
+flyer-carousel	merge	Gate carousel export on storyboard approval	Approved frames and export tools
+form-and-signal	merge	Use layout studies to vary hierarchy	Real copy and composition references
+frontend-design	opt-in	Explore an intentional visual system before styling	Design brief and rendering
+gemini-frontend-design	opt-in	Select visual direction and motion by page purpose	Browser and asset access for full checks
+goldweight	merge	Check heritage rights and language coverage on identity work	Local expertise, fonts and Python for tooling
+graphic-design-taste	merge	Explain print and social hierarchy choices	Visual references and rendered proof
+human-copywriting	transform	Separate message design and persuasion from personal defaults	Audience, goal and supported claims
+human-poster-craft	merge	Compare silhouettes against one communication goal	Exact copy and render for inspection
+humanize-my-writing	personal	Compare revisions for meaning and voice drift	Owner-approved examples
+identity-studio	opt-in	Prototype SVG concepts and prepare blind tests	Alpha tools and independent reviewers
+interface-workshop	merge	Practise responsive composition through a working interaction	Render and input tools for testing
+logo-design-intelligence	merge	Assess mark geometry and responsive variants	Authorized mark or brief and vector tools
+luna-astra-behavior	opt-in	Apply explicit high-effort decision review	Named request and project evidence
+lunour-brand-strategy	merge	Distinguish a positioning problem from a visual refresh	Customer evidence and brief
+lunour-naming	merge	Screen candidate names by linguistic and market criteria	Search for live availability claims
+master-craft	transform	Resolve one owner per deliverable and verify scope	Markdown or optional local planner
+model-assurance	retain	Challenge assumptions and test sensitivity	Inputs, formulas and reproducible calculations
+papa-kojo-writing-style	personal	Reconstruct an individual voice and learn from approved edits	Owner consent and private samples
+persistent-craft	transform	Resume unfinished evidence chains from checkpoints	Storage for resume, scheduler for monitoring
+personal-craft	personal	Challenge assumptions under a specific working agreement	Owner preferences and selected references
+premium-editorial-report-pdf	merge	Turn a verified narrative into readable pages	PDF renderer or slide software for inspection
+product-design-os	retain	Own the user flow and test states across screens	Task, audience and browser for assurance
+product-evidence	merge	Design a rollout experiment with decision criteria	Instrumentation or study data for outcomes
+proof-studio	merge	Measure a rendered graphic and flag weak hierarchy	Python and render dependencies
+security-audit	opt-in	Keep a bounded defensive review separate from full assurance	Explicit scope and isolation for full workflow
+springboard-mentor	personal	Apply specific mentoring rules and document follow-up	Authorized policy and private records
+the-master-prompt	opt-in	Challenge inherited scope and demand outcome evidence	Explicit invocation and available history
+thoughtful-cold-email	merge	Tie a relevant observation to a proportionate request	Verified recipient context, separate send permission
+ui-ux-craft	merge	Check hierarchy and evidence behind UI decisions	Task and inspectable design
+vercel-deployment-steward	opt-in	Review target, limits and rollback before a hosted release	Project access and separate release authority
+visual-intelligence	merge	Trace references and translate them into original directions	Attributable examples
+website-ux-audit	retain	Review a user task without editing it	Inspectable screens, browser for live evidence
+ask-matt	coordination	Select a route inside the imported collection	Imported skill catalogue
+code-review	engineering	Review changes against a stable base and stated intent	Diff and base revision
+codebase-design	engineering	Define seams and depth for module design	Architecture context
+diagnosing-bugs	engineering	Minimize a failing case before instrumenting it	Reproduction environment
+domain-modeling	engineering	Capture agreed domain terms and decisions	Project documentation
+grill-with-docs	reasoning	Combine an interview with domain notes	grilling, domain-modeling and write scope
+implement	engineering	Work through one ticket with tests and review	Spec, tests, review, explicit commit scope
+implement-spec	engineering	Sequence ticket work against a specification	Spec and ticket access
+improve-codebase-architecture	engineering	Show candidates for deeper modules in an HTML review	Source and rendering
+pr	engineering	Report merge risks and proof in a PR body	Diff and test evidence
+prototype	product	Answer one design question with disposable work	Prototype workspace
+research	research	Record a technical finding with primary sources	Source access
+retro	reasoning	Learn from a completed coding session	Session records
+setup-matt-pocock-skills	engineering	Configure tracker and project vocabulary	Repository write permission
+tdd	engineering	Grow tests and behavior at public seams	Test runner
+to-spec	engineering	Derive scope and user stories for a tracker	Setup mapping and publishing permission
+to-tickets	engineering	Split a plan into dependency-aware slices	Setup mapping and publishing permission
+triage	engineering	Move a tracked issue through explicit review states	Setup mapping and tracker authorization
+wayfinder	coordination	Map unresolved decisions across sessions	Durable workspace
+wizard	engineering	Guide a human through manual operations	Bash and a terminal
+chief-of-staff	coordination	Track a multi-agent goal in one session	Subagents and workspace
+claude-handoff	coordination	Transfer state into a fresh background session	Claude host capabilities
+loop-me	reasoning	Elicit workflow completion criteria	Dialogue and workspace
+setup-ts-deep-modules	engineering	Restrict TypeScript module imports	TypeScript and dependency-cruiser
+software-factory	coordination	Outline tasks and supporting services	Workflow requirements
+writing-beats	writing	Arrange source fragments in a readable sequence	Collected material
+writing-fragments	writing	Collect raw passages before organizing them	User source material
+writing-shape	writing	Develop article flow paragraph by paragraph	Collected material
+git-guardrails-claude-code	assurance	Configure Git command protections in one host	Claude Code hooks
+migrate-to-shoehorn	engineering	Replace test fixture type assertions	TypeScript and package tooling
+scaffold-exercises	engineering	Create structured problem and solution folders	Writable exercise repository
+setup-pre-commit	engineering	Run project checks before commits	JavaScript toolchain and hook permissions
+grill-me	reasoning	Provide a short interview alias	grilling
+grilling	reasoning	Resolve decision branches through questions	Interactive responses
+handoff	coordination	Compress context for another worker	Relevant session history
+teach	reasoning	Build lessons around current ability	Learner feedback and workspace
+to-questionnaire	reasoning	Collect missing decisions asynchronously	Named respondent and context
+wait-what	writing	Rephrase a confusing explanation	Previous exchange
+writing-for-agents	writing	Reduce instruction and lookup cost for agents	Target document and task context

@@ -1,0 +1,48 @@
+research	Two bulletins give different dates for the reopening of a bridge. Track down the signed notice and explain which date governs freight traffic.
+research	The conference organiser says every prior fellow received a travel grant. Check past calls and award lists for exceptions.
+reasoning	Should our print shop lease its spare room or keep it free for seasonal orders? Use the attached facts. Explain what would change your mind.
+reasoning	The manager thinks silence in meetings implies agreement. Give the strongest competing account and a way to tell the two apart.
+engineering	An order appears twice only after a timeout. Reproduce it from the attached queue logs, correct the retry path and cover it with a failing test first.
+engineering	Cuando dos cajeros guardan a la vez, se pierde una venta. Reproduce el fallo y corrige la función en esta copia local.
+coordination	Three analysts can work today. Split the evidence packets, keep the grader blind to authorship and flag disputed findings for me.
+coordination	The second worker stopped halfway and the third used an obsolete input. Recover only affected assignments and avoid paying twice for the same work.
+product	Pick a way to learn if weekly reminders help new tenants return without increasing opt-outs. Specify who counts and how long to observe them.
+product	La mitad de los alumnos abandona la inscripción. Prepara entrevistas para entender por qué y elige qué hipótesis probar primero.
+interface	Our dispatchers lose unfinished entries when they go back one step. Redesign the flow for small phones, including recovery after an interruption. No implementation.
+interface	Le bouton de paiement disparaît quand on agrandit le texte. Propose une nouvelle maquette et vérifie le parcours sans souris.
+brand	Make a recognisable stamp for a cooperative of potters. It needs to work in wet clay and on the side of a van.
+brand	Propose trois noms pour une librairie itinérante et une promesse qui la distingue des vendeurs en ligne.
+visual	The price is getting lost on the market-day handbill. Recompose it for a bus shelter and check the date is readable from across the street.
+visual	Design a six-frame sequence for a museum display using these archival stills. Preserve the credit strip in every crop.
+writing	Make this note to an old teacher sound grateful without suggesting that we kept in touch. Hold off on sending it.
+writing	Reescribe mi discurso para que suene cercano, sin cambiar lo que dije sobre mi familia.
+quantitative	The model counts overdue invoices as collected. Rebuild the monthly forecast under three collection delays and show where the balance first goes negative.
+quantitative	Find the smallest number of vans that can serve all these routes with overlapping time windows. Give a lower bound and a feasible assignment.
+assurance	Check the supplied staff role matrix for paths where a cashier can approve their own refund. Make no changes to accounts.
+assurance	Audit these redacted event logs for fields that could identify children and propose a retention rule. No live access.
+reports	Turn the signed quarterly findings into five slides for trustees. Keep the maps legible when projected, and check every chart against the attached table.
+reports	À partir de ces chiffres déjà validés, prépare un dossier PDF de deux pages pour le conseil et vérifie le rendu final.
+release	The preview looks right, but I need proof the intended revision is queued for the correct domain and that we can revert. Keep it offline until I approve.
+release	Compare the running build ID with the approved tag and record any mismatch. Leave production unchanged.
+outreach	I have never met the curator. Use her exhibition notes to draft a first approach offering to digitise one small collection. Do not send.
+outreach	Choose the best contact from these fellowship alumni and prepare a short request for a fifteen-minute introductory conversation.
+research,writing	Confirm the programme rules from the university itself, then adapt my application essay without adding any achievements.
+engineering,quantitative	Our assignment solver leaves half-empty tables. Formulate a fairer objective, implement it locally and compare against the old solver on unseen cases.
+brand,visual	Develop a name and symbol for a night market, then produce the opening-night poster with the approved venue and price.
+product,interface	Redesign the new-member welcome screens and specify an experiment to see if the change improves first-week participation.
+assurance,engineering	In the local fixture, review who can export personal records, correct the role check and add regression tests. No live data.
+engineering,release	Repair the failed import in the plugin and prepare its release with a tested rollback. Wait for approval before publishing anything.
+research,reports	Reconcile conflicting figures in the two port authorities’ annual returns. Produce a printable briefing with links to the exact tables.
+quantitative,reports	Calcule les intervalles de confiance et prépare une présentation de trois diapositives avec les limites des résultats.
+coordination,research	Have two independent researchers verify the provenance of the museum catalogue against different archives. Reconcile their findings.
+assurance,release	Inspect permission boundaries in the proposed build and verify rollback readiness. Keep the site offline.
+outreach,research	Find which foundations currently fund mobile libraries in Ghana. Check each primary call and draft a first approach to the best fit.
+reasoning,quantitative	Estimate the break-even volume for each workshop from the supplied costs, then weigh the result against the risk of losing trained staff.
+interface,writing	Revise the wording of these error messages and sketch how the form should keep a user’s place after a failed submission.
+coordination,engineering	Divide the failing test suite across separate workers. Repair the failures locally and rerun the combined suite after integrating their patches.
+-	What is half of 78?
+-	Translate “ready for release” into French. I only need the phrase.
+-	I pasted the wrong attachment. Please wait.
+-	Return just the third item from this list of strings. “research”, “build”, “publish”.
+-	Can you make it better? I have not attached the work yet.
+-	¿Cuántos días hay en una semana?

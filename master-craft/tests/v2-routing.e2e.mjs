@@ -1,11 +1,9 @@
+import { compatibilityInventory } from "./legacy-inventory.mjs";
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
-import { fileURLToPath } from "node:url";
 import { plan } from "../scripts/plan.mjs";
 import { checkExecution } from "../scripts/execution.mjs";
 
-const file = (relative) => fileURLToPath(new URL(relative, import.meta.url));
-const inventory = JSON.parse(execFileSync(process.execPath, [file("../scripts/inventory.mjs"), "--local", "--json"], { encoding: "utf8" }));
+const inventory = compatibilityInventory();
 const current = { ...inventory, source: "git-origin-main", verified_latest: true };
 
 const base = {

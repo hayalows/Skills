@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Directory search comparison</title>
+<style>
+:root { --ink:#182e32; --paper:#faf9f4; --accent:#09614e; --warning:#963a16; --rule:#b7c2be }
+body { margin:0; color:var(--ink); background:var(--paper); font:1rem/1.5 system-ui,sans-serif }
+main { width:min(90%,50rem); margin:clamp(2rem,7vw,5rem) auto }
+header { border-top:4px solid var(--ink); padding-top:1rem }
+small { color:var(--accent); font:bold .875rem/1.5 monospace; text-transform:uppercase; letter-spacing:.09em }
+h1 { font:normal clamp(2.25rem,6vw,4rem)/1.05 Georgia,serif; margin:1rem 0 }
+label,h2 { font-size:1rem; font-weight:650 }
+select { display:block; margin:.5rem 0 0; width:100%; font:inherit; background:white; color:inherit; border:1px solid var(--ink); border-radius:.25rem; padding:.75rem }
+select:focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+select:hover { border-color:var(--accent) }
+#pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap:1rem }
+article { border-top:1px solid var(--ink); padding-bottom:.5rem }
+strong { font:normal 1.625rem/1.25 Georgia,serif }
+p { margin:.5rem 0 1rem }
+.good { color:var(--accent) }
+.bad { color:var(--warning) }
+footer { border-top:1px solid var(--rule); padding-top:1rem }
+</style>
+<main>
+  <header>
+    <small>Search lab / fictional services</small>
+    <h1>Compare first results</h1>
+    <p id="summary">Loading examples. If they don’t appear, check the local server and reload.</p>
+  </header>
+  <label for="case">Test query</label>
+  <select id="case" disabled></select>
+  <section aria-live="polite" aria-atomic="true">
+    <p id="expected"></p>
+    <div id="pair"></div>
+  </section>
+  <footer>Try “grief in West” to see where the candidate misses a useful result.</footer>
+</main>
+<script type="module">
+import {held} from './cases.mjs'
+import {search,directory} from './search.mjs'
+const picker = document.querySelector('select')
+const choices = held.map(([segment,q,ids],i) => {
+  picker.add(new Option(q,i))
+  const results = ['baseline','candidate'].map(mode => {
+    const row = search(q,mode)[0]
+    return {row, correct:row ? ids.includes(row.id) : ids.length === 0}
+  })
+  return {ids, results}
+})
+const score = i => choices.filter(c => c.results[i].correct).length
+document.querySelector('#summary').textContent =
+  `Out of ${held.length} queries, the baseline got ${score(0)} right and the candidate got ${score(1)} right. Returning no result counts when no service fits.`
+function show() {
+  const {ids,results} = choices[picker.selectedIndex]
+  const names = ids.map(id => directory.find(row => row.id === id).name)
+  document.querySelector('#expected').textContent = 'Expected: ' + (names.join(' or ') || 'No result')
+  document.querySelector('#pair').replaceChildren(...results.map(({row,correct},i) => {
+    const article = document.createElement('article')
+    function add(tag,text) {
+      const el = document.createElement(tag)
+      el.textContent = text
+      article.append(el)
+      return el
+    }
+    add('h2',i ? 'Candidate' : 'Baseline')
+    add('strong', row?.name ?? 'No result')
+    if (row) add('p',[row.area,row.service,row.channel,row.open ? 'active' : 'closed'].join(' · '))
+    add('p',correct ? 'Correct' : row ? 'Wrong result' : 'Missed service').className = correct ? 'good' : 'bad'
+    return article
+  }))
+}
+picker.disabled = false
+picker.addEventListener('change',show)
+show()
+</script>
+</html>

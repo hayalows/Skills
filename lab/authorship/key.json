@@ -1,0 +1,11 @@
+{
+  "sha256": "7f586934090a0b84c3125715da75e339c398253efad1c473903487b38da3f47b",
+  "orderABC": [
+    ["plain", "deep", "previous"],
+    ["previous", "plain", "deep"],
+    ["deep", "previous", "plain"],
+    ["previous", "deep", "plain"],
+    ["deep", "plain", "previous"],
+    ["plain", "previous", "deep"]
+  ]
+}
