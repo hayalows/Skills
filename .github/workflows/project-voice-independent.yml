@@ -35,6 +35,13 @@ jobs:
           cd /tmp/voice/nominee/papa-kojo-writing-style
           python -m unittest discover -s tests -v
           python benchmarks/frontier-14/analyze.py > /tmp/voice/recomputed-summary.json
+      - name: Compare conservative overlay against unchanged nominee
+        run: |
+          python lab/research/project-voice-final/build_nominee_overlay.py /tmp/voice/nominee/papa-kojo-writing-style /tmp/voice/overlay
+          python lab/research/project-voice-final/boundary_audit.py /tmp/voice/nominee/papa-kojo-writing-style /tmp/voice/overlay /tmp/voice/boundary-results.json
+          python lab/research/project-voice-final/checker_audit.py /tmp/voice/nominee/papa-kojo-writing-style /tmp/voice/overlay --out /tmp/voice/overlay-results.json
+          cd /tmp/voice/overlay
+          python -m unittest discover -s tests -v
       - uses: actions/upload-artifact@v4
         with:
           name: voice-cli-evidence
@@ -42,6 +49,8 @@ jobs:
             /tmp/voice/results.json
             /tmp/voice/nominee-results.json
             /tmp/voice/recomputed-summary.json
+            /tmp/voice/boundary-results.json
+            /tmp/voice/overlay-results.json
   repository:
     runs-on: ubuntu-latest
     timeout-minutes: 15
