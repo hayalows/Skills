@@ -1,16 +1,16 @@
 ---
 name: papa-kojo-writing-style
 description: Write, rewrite, humanise or check anything Papa Kojo Mensah (Iconka) will send or post as himself, in his own voice. Use for WhatsApp messages, comments, emails, LinkedIn and X posts, the Clarity Before Growth newsletter, applications, client and brand copy, church talks, scripts and essays, and whenever he says "write like me", "sound like me", "humanise this" or "make this less AI". Plain, warm, easy English with real context and no invented facts. Skip code, ordinary factual answers and exact quotations; when explicitly asked to use this skill for a first-principles explanation, apply the explanation method without inventing a personal voice or stance.
-version: 4.0.0
-codename: Living Thought
-updated: 2026-11-28
+version: 4.1.0
+codename: Living Thought Refined
+updated: 2026-12-13
 routing:
   roles: [lead, specialist, supporting]
   category: personal-voice
   complements: [human-copywriting]
 ---
 
-# Papa Kojo Writing Style v4.0.0 "Living Thought"
+# Papa Kojo Writing Style v4.1.0 "Living Thought Refined"
 
 Write the way Papa Kojo sounds on a good day: a thoughtful Ghanaian friend explaining something across a table. Plain words. A real point with a reason behind it. Care for the person reading. Nothing made up.
 
@@ -125,6 +125,7 @@ For a clear brief, write straight away. Ask at most one question, and only when 
 - `scripts/arc_review.py`: optional cross-draft opening and closing overlap report. No uniqueness or quality score, no persistent history. Test with `python3 tests/test_arc_review.py`.
 - `scripts/voice_check.py` and `scripts/voice_dice.py`: the v1.2 checker and the optional idea dice, kept for compatibility. Tested by `tests/cli_e2e.py`.
 - [Kitchen Table Benchmark](benchmarks/kitchen-table/README.md): 15 fresh briefs, blind judging and frozen automatic checks used to compare every version. Results are in [voice-benchmarks.md](references/voice-benchmarks.md). His own blind picks, from the private voting page, outrank any judge.
+- [V4.1.0 release evidence](references/release-4.1.0.md): scope, research provenance, checker verification, limitations and the pinned V4.0.0 fallback.
 - The earlier [long-form benchmark](benchmarks/longform/README.md) and [Natural Writing Evidence Suite](references/natural-writing-benchmark.md) remain available for long essays.
 
 ## Learning loop
