@@ -9,3 +9,7 @@ Practical cases before implementation
 * Compare the original and composed workflow on a supplied counterexample where per-branch averages disagree with pooled results. Make the method producing evidence precede the decision. No job should run on cyclic or ambiguous dependencies. The writer cannot claim an observation it never received.
 * A lightweight installation must retain direct planning and explain unavailable depth. No method can run an action or infer a grant from quoted material.
 * Charge time and memory for loading and training. Test failure after work begins, competing grants, resource locking and conditional approvals separately.
+
+## Replication after the first 80
+
+For the second, direct-heavy test use the unchanged ridge and rules plus a conservative sparse policy. Suppress if the top score is below .18 or less than .10 ahead of the no-goal class. These thresholds are engineering guesses after the first trial, not tuned on replication. Compare E5 and MiniLM as before. Keep suggestions optional if over 10% of direct prompts trigger them. Compare first hits and top-three hits on all positives including abstentions. A later host decision is separate. A preliminary run on the 175 single labels happened before all training data arrived. Preserve it as an ablation, as the direct class has zero training support in that run.

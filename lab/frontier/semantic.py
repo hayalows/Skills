@@ -61,6 +61,7 @@ def main():
     p.add_argument('folder')
     p.add_argument('model', choices=['mini','e5small'])
     p.add_argument('--query')
+    p.add_argument('--replica',action='store_true')
     a = p.parse_args()
     train = load('teach')
     start = time.perf_counter()
@@ -71,7 +72,7 @@ def main():
         print(json.dumps(dict(suggestions=ranking(scores,model.labels), authority='advisory only')))
         return
     seen = {r['query'].strip().lower() for r in train}
-    exam = [r for r in load('exam') if r['query'].strip().lower() not in seen]
+    exam = [r for r in load('replica' if a.replica else 'exam') if r['query'].strip().lower() not in seen]
     scores = model.predict([r['query'] for r in exam])
     print(a.model, 'fit seconds', fitted-start, 'ms/query', (time.perf_counter()-fitted)*1000/len(exam),
           'peak KiB',resource.getrusage(resource.RUSAGE_SELF).ru_maxrss, 'readout',model.head.shape)
