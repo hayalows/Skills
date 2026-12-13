@@ -1,6 +1,6 @@
 // Advisory policy: structured data is not authority.
 import {plan} from '../../master-craft/core/plan.mjs'
-import {excludedOwners} from '../../master-craft/core/methods.mjs'
+import {excludedOwners,requestedOwners} from '../../master-craft/core/methods.mjs'
 export function obviousDirect(text){
   if(typeof text!=='string'||text.length>100)return false
   const q=text.trim().replace(/[.!?]+$/,'')
@@ -41,27 +41,23 @@ function jobsOK(jobs,allowed){
 const sourceOnly=['security-audit','personal-craft','the-master-prompt','papa-kojo-writing-style',
   'humanize-my-writing','luna-astra-behavior','springboard-mentor','ai-ops-team','church-visual-identity','flyer-carousel','frontend-design']
 export function sourceConsultations(summary,missing,revision){
-  const clean=summary.normalize('NFKC').replace(/[“"][^”"]*[”"]/g,' ')
-  const clauses=[...clean.matchAll(/\b(?:use|apply|invoke|call|with)\s+([^.!?;\n]+)/gi)].map(x=>x[1])
   const excluded=excludedOwners(summary,sourceOnly)
+  const requested=requestedOwners(summary,[...sourceOnly,'gemini-frontend-design'])
   return sourceOnly.filter(slug=>{
     if(excluded.includes(slug))return false
     if(slug==='security-audit'&&Array.isArray(missing)&&missing.includes('No full installed owner for assurance'))return true
-    const name=slug==='the-master-prompt'?'(?:the[ -])?master[ -]prompt':slug.replaceAll('-','[ -]')
-    // Do not confuse Gemini Frontend Design with the separate source-only method.
-    const prefix=slug==='frontend-design'?'(?<!gemini[ -])':''
-    return clauses.some(clause=>new RegExp('\\b'+prefix+name+'\\b','i').test(clause))
+    return requested.includes(slug)
   }).map(slug=>({path:slug+'/SKILL.md',revision,requiresReview:true,mode:'read-only-guidance'}))
 }
 
-export function responseOK(r,{revision,summary,inspectOnly=false,allowedPaths,expectedHashes,expectedVersion='3.3.0'}){
+export function responseOK(r,{revision,summary,inspectOnly=false,allowedPaths,expectedHashes,expectedVersion='3.4.0'}){
   const allowed=allowedPaths===undefined?null:new Set(allowedPaths)
   const path=p=>pathOK(p)&&(!allowed||allowed.has(p))&&!excludedOwners(summary,[p.startsWith('modules/writing/')?'human-copywriting':p.split('/')[1]]).length
   if(!r||r.revision!==revision||r.version!==expectedVersion||typeof r.degraded!=='boolean'||
     !['mini+lexical','lexical'].includes(r.mode)||(r.mode==='mini+lexical'&&r.degraded)||
     !r.plan||typeof r.plan.readOnly!=='boolean'||(inspectionRequired(summary,inspectOnly)&&!r.plan.readOnly)||
     !list(r.suggestions,path,24)||!jobsOK(r.jobs,allowed)||r.jobs.some(j=>(j.reads??[]).some(p=>!path(p))))return false
-  if(expectedVersion==='3.3.0'){
+  if(expectedVersion!=='3.2.0'){
     if(!Number.isInteger(r.goalCount)||r.goalCount<0||r.goalCount>24||r.suggestions.length>6*Math.ceil(r.goalCount/6)||
       (r.goalCount===0&&(r.abstained!==true||r.jobs.length||r.suggestions.length))||
       !Array.isArray(r.evidence)||r.evidence.length!==r.suggestions.length)return false
@@ -81,10 +77,15 @@ export function responseOK(r,{revision,summary,inspectOnly=false,allowedPaths,ex
     }
   }
   const alternative=a=>a&&a.requiresReview===true&&r.suggestions.includes(a.path)&&jobsOK(a.jobs,allowed)&&a.jobs.every(j=>(j.reads??[]).every(path))&&
-    (expectedVersion!=='3.3.0'||(list(a.goals,g=>Number.isInteger(g)&&g>=1&&g<=r.goalCount,24)&&a.goals.length>0&&
+    (expectedVersion==='3.2.0'||(list(a.goals,g=>Number.isInteger(g)&&g>=1&&g<=r.goalCount,24)&&a.goals.length>0&&
       a.goals.every(n=>r.evidence.find(e=>e.path===a.path)?.goals.some(g=>g.goal===n))))
   if(r.alternative!==undefined&&!alternative(r.alternative))return false
   if(r.alternatives!==undefined&&(!Array.isArray(r.alternatives)||r.alternatives.length>3||!r.alternatives.every(alternative)))return false
+  // 3.4 requires the entire advisory protocol, including empty arrays.
+  if(expectedVersion==='3.4.0'&&(
+    typeof r.partial!=='boolean'||!Array.isArray(r.consultations)||!Array.isArray(r.goalStatus)||
+    !Array.isArray(r.alternatives)||!Array.isArray(r.missing)||r.missing.length>128||
+    r.missing.some(s=>typeof s!=='string'||!s.trim()||s.length>2048)))return false
   // Legacy fixtures can omit status; actual advisor receipts include it.
   if(r.partial!==undefined&&r.goalStatus===undefined)return false
   if(r.goalStatus!==undefined){

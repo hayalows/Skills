@@ -9,7 +9,7 @@ const base=()=>({revision,version:'3.3.0',goalCount:1,evidence:[{path,sha256:'b'
   plan:{readOnly:true},suggestions:[path],
   jobs:[{id:'check',needs:[],assignment:'Check glyphs',reads:[path]},
     {id:'$integrate',needs:['check'],assignment:'Verify'}]})
-const policy={revision,summary:'Inspect the font without editing',allowedPaths:[path]}
+const policy={revision,expectedVersion:'3.3.0',summary:'Inspect the font without editing',allowedPaths:[path]}
 test('reject malformed responses and preserve host inspection policy',()=>{
   assert.ok(responseOK(base(),policy))
   for(const change of [

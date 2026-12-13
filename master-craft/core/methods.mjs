@@ -52,23 +52,48 @@ export function expand(goals,supplied=[],graph=methods) {
 // Conservative best-effort interpretation; a trusted host can add explicit
 // exclusions. Names are inventory slugs, never commands. Quoted examples
 // are ignored. This is not a general natural-language permission parser.
+// Recognise explicitly named skills in short imperative lists. This is a
+// conservative English cue parser, not an authority or general NLU system.
+function namedLists(text,slugs){
+  const names=slugs.filter(s=>typeof s==='string'&&/^[a-z0-9-]+$/.test(s)).flatMap(slug=>{
+    const aliases=[slug.replaceAll('-','[ -]')]
+    if(slug==='gemini-frontend-design')aliases.push('gemini[ -]frontend','gemini')
+    if(slug==='the-master-prompt')aliases.push('master[ -]prompt')
+    return aliases.map(name=>({slug,name,rx:new RegExp('^'+name+'(?=$|[^a-z0-9-])','i')}))
+  }).sort((a,b)=>b.name.length-a.name.length)
+  const raw=text.normalize('NFKC').replace(/[’‘]/g,"'")
+  // Quotes containing a whole example are not commands. Exact skill names
+  // in double quotes remain selectable; no other quoted text is interpreted.
+  const clean=raw.replace(/["“]([^"”]+)["”]/g,(_,value)=>names.some(n=>new RegExp('^'+n.name+'$','i').test(value.trim()))?value:' ')
+  const requested=new Set(),excluded=new Set()
+  const trigger=/\b(?:(do not|don't|never|must not|should not)\s+(?:(?:use|invoke|call|apply|select|load)\s+)?|(without|exclude|skip|avoid)\s+|(use|using|apply|invoke|call|with)\s+)/gi
+  for(const m of clean.matchAll(trigger)){
+    let rest=clean.slice(m.index+m[0].length)
+    const negative=!!(m[1]||m[2])
+    for(let i=0;i<slugs.length;i++){
+      const hit=names.find(n=>n.rx.test(rest)&&(!(!negative&&n.slug==='gemini-frontend-design'&&n.name==='gemini')))
+      if(!hit)break
+      ;(negative?excluded:requested).add(hit.slug)
+      rest=rest.slice(rest.match(hit.rx)[0].length)
+      const next=rest.match(/^\s*(?:,\s*(?:and\s+|or\s+)?|(?:and|or|&)\s+)/i)
+      if(!next)break
+      rest=rest.slice(next[0].length)
+    }
+  }
+  return {requested:[...requested].filter(s=>!excluded.has(s)),excluded:[...excluded]}
+}
 export function excludedOwners(text,slugs=['gemini-frontend-design','product-design-os']){
-  const original=text.normalize('NFKC').replace(/[’‘]/g,"'")
-  return slugs.filter(slug=>typeof slug==='string'&&/^[a-z0-9-]+$/.test(slug)).filter(slug=>{
-    const names=[slug.replaceAll('-','[ -]')]
-    if(slug==='gemini-frontend-design')names.push('gemini(?:[ -]frontend(?:[ -]design)?)?')
-    const named='(?:'+names.join('|')+')'
-    // Preserve a quoted skill name, but not an entire quoted example.
-    const clean=original.replace(/["“]([^"”]+)["”]/g,(_,value)=>new RegExp('^'+named+'$','i').test(value.trim())?value:' ')
-    const negative="(?:do not|don't|never|must not|should not)\\s+(?:(?:use|invoke|call|apply|select|load)\\s+)?|(?:without|exclude|skip|avoid)\\s+"
-    return new RegExp('\\b(?:'+negative+')'+named+'\\b','i').test(clean)
-  })
+  return namedLists(text,slugs).excluded
+}
+export function requestedOwners(text,slugs){
+  return namedLists(text,slugs).requested
 }
 export function explicitFrontend(text){
-  return /\b(?:use|using|apply|with|invoke|call)\s+["“]?gemini[ -]frontend(?:[ -]design)?\b/i.test(text)&&!excludedOwners(text).includes('gemini-frontend-design')
+  return requestedOwners(text,['gemini-frontend-design']).includes('gemini-frontend-design')
 }
 
 export function recommend(text){
+  const frontend=explicitFrontend(text)
   text=text.replace(/[“"][^”"]*[”"]/g,' ')
   const goals=[]
   if(/brand identity|visual identity|identity system|full brand|identité visuelle/i.test(text)){
@@ -81,7 +106,7 @@ export function recommend(text){
   if(/dashboard|interface|usability|checkout|website|site web/i.test(text)) goals.push(/retention|conversion|experiment|adoption/i.test(text)?'rollout':'experience')
   // Gemini supports visual composition, not a second competing UI lead.
   if(!excludedOwners(text).includes('gemini-frontend-design')&&(
-    /\b(?:use|using|apply|with|invoke|call)\s+gemini[ -]frontend(?:[ -]design)?\b/i.test(text)||
+    frontend||
     (!inspect.test(text)&&/\b(?:redesign|design|create|build|visual design|art direction)\b/i.test(text)&&/\b(?:website|web app|frontend|landing page|web interface)\b/i.test(text))))goals.push('frontend-direction')
   if(/policy brief|research report|board deck/i.test(text)) goals.push(/pdf/i.test(text)?'report':'synthesis')
   if(/forecast|financial model|optimisation|optimization/i.test(text)) goals.push('baseline')

@@ -33,7 +33,7 @@ if(!build&&input!=='--bench'&&obviousDirect(tasks[0])){
   const {families,readOnly,constraints,checks}=route.plan
   console.log(JSON.stringify({version,revision,mode:'lexical',degraded:false,abstained:true,
     depth:'orientation',lexicalHits:0,plan:{families,readOnly,constraints,checks},missing:[],jobs:[],
-    suggestions:[],evidence:[],goalCount:0,goalStatus:[],alternatives:[]}))
+    suggestions:[],evidence:[],goalCount:0,goalStatus:[],alternatives:[],partial:false,consultations:[]}))
   process.exit(0)
 }
 const groups=tasks.map(facets)

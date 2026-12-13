@@ -47,7 +47,7 @@ test('only a matched device receives user data, GitHub receives static coordinat
   const revision='a'.repeat(40)
   const active={id:'one',online:true}
   let calls=0
-  const options={revision,deviceId:'one',summary:'inspect only',devices:async()=>[active],
+  const options={revision,expectedVersion:'3.3.0',deviceId:'one',summary:'inspect only',devices:async()=>[active],
     local:async(id,rev,q)=>{
       calls++
       assert.equal(Buffer.from(q,'base64').toString(),'inspect only')

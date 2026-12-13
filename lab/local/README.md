@@ -1,10 +1,10 @@
-# Master Craft 3.3 local search
+# Master Craft 3.4 local search
 
 Ask “Use Master Craft to check whether this font covers Ghanaian names.” The assistant needs the updated [entry](../../master-craft/SKILL.md), [device instructions](../../master-craft/local.md), a permitted process tool and a designated computer. The model finds candidate files. The host must inspect them, run permitted checks and report evidence. A connected plugin alone cannot load a skill or wake an offline PC.
 
 | Available | What happens |
 | --- | --- |
-| Verified pack and local model | Plan dependencies and rank six files by meaning and keyword evidence |
+| Verified pack and local model | Plan dependencies and rank up to six files per group of six explicit objectives by meaning and keyword evidence |
 | Verified pack but broken model or index | Keep the plan, flag degraded mode and rank with lexical search |
 | No trusted local result | Read pinned methods and selected sources from GitHub when permitted |
 | Neither | Use available guides and report missing evidence |
@@ -17,7 +17,7 @@ Use PowerShell, Git, Node 22+ and Python 3.13. Review the source and verify the 
 
 ```powershell
 $ErrorActionPreference='Stop'
-$d="$env:LOCALAPPDATA\Hayalows\MasterCraft\3.3.0-current"
+$d="$env:LOCALAPPDATA\Hayalows\MasterCraft\3.4.0-current"
 if(Test-Path $d){throw 'Use a fresh destination'}
 New-Item -ItemType Directory "$d\mini" | Out-Null
 Set-Location $d
@@ -71,3 +71,6 @@ Run node --test lab/local/*.test.mjs and npm test in a fresh clone. The new test
 Use one short host-prepared line per deliverable, not per sentence. Keep constraints in the original request; common standalone negative directives are excluded from retrieval facets but still govern the full plan. Up to six candidate files are selected. The selector preserves Astra's round-robin first choices, then uses bounded swaps to improve minimum per-goal candidate coverage and reciprocal-rank utility. This proxy does not establish actual relevance. Each result links a resource digest to goal ranks. Check the source against the trusted manifest (`expectedHashes` in the host adapter) before using it. For partial workflows, `alternatives` identifies additional owners to review, not approved work or execution instructions. The earlier 3.2 receipt and its model/index remain a separate rollback point. Install 3.3 in a fresh folder; rebuild its index after changing the manifest. No new pretrained weights or paid inference are required.
 
 [Unified 3.3 evidence and reproduction](UNIFIED33.md).
+## 3.4 adaptive orchestration
+
+See [release evidence](ADAPTIVE34.md). Preserve incomplete advisory stages, respect explicit named selections and exclusions, and require trusted manifest hashes. Up to 24 explicit objectives can be processed in groups of six; no additional model weights or background training.

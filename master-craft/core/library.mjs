@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url'
 import {execFileSync} from 'node:child_process'
 import {plan,compile} from './plan.mjs'
 import {registry} from './registry.mjs'
-import {expand,methods,recommend,connect,excludedOwners,explicitFrontend} from './methods.mjs'
+import {expand,methods,recommend,connect,excludedOwners,explicitFrontend,requestedOwners} from './methods.mjs'
 
 const sha=data=>createHash('sha256').update(data).digest('hex')
 const root=fileURLToPath(new URL('../',import.meta.url))
@@ -139,7 +139,13 @@ const primary={research:'deep-intelligence',engineering:'engineering-workshop',b
 export function compose(text,pack,options={},env={}){
   const p=plan(text,options)
   if(options.goals && options.families)throw Error('Choose either explicit goals or families')
+  const named=pack?.manifest.profile==='professional'&&!options.goals&&!options.families?requestedOwners(text,Object.keys(pack.manifest.specialists)):[]
   const goals=options.goals?[...options.goals]:(options.families||p.confidence==='direct'?[]:[...new Set([...recommend(text),...(options.goalLines??[]).flatMap(recommend)].filter(id=>!excludedOwners(text).includes(methods[id].slug)&&(id!=='frontend-direction'||!p.readOnly||explicitFrontend(text))))])
+  // Only the known supporting methods require a particular prerequisite
+  // chain. Other explicitly selected owners receive a checked entry stage,
+  // not an automatic invocation of every tool in the skill.
+  const namedMethods={'persistent-craft':'checkpoints','gemini-frontend-design':'frontend-direction'}
+  for(const slug of named)if(namedMethods[slug]&&!goals.includes(namedMethods[slug]))goals.push(namedMethods[slug])
   if(options.independentReview!==undefined&&typeof options.independentReview!=='boolean')throw Error('Expected independentReview boolean')
   if(options.independentReview){
     if(options.depth==='orientation')throw Error('Independent review requires specialist routing')
@@ -151,7 +157,7 @@ export function compose(text,pack,options={},env={}){
     options.families||options.depth==='orientation'))throw Error('Focus requires deep specialist routing')
   if(options.links!==undefined&&(!Array.isArray(options.links)||!options.links.length||
       options.depth==='orientation'))throw Error('Expected links between selected jobs')
-  const depth=options.depth??(goals.includes('investigation')?'frontier':goals.length||options.focus||options.links?'advanced':
+  const depth=options.depth??(goals.includes('investigation')?'frontier':goals.length||named.length||options.focus||options.links?'advanced':
     p.tier==='direct'||/\b(simple|brief|quick)\b/i.test(text)?'orientation':'professional')
   if(!['orientation','professional','advanced','frontier'].includes(depth))throw Error('Invalid depth')
   if(depth==='orientation') return {depth,plan:p,resources:p.modules,missing:[]}
@@ -199,6 +205,10 @@ export function compose(text,pack,options={},env={}){
     const method=graph[id]
     add(id,method,meta[method.slug]?.family)
   }
+  for(const slug of named){
+    if(namedMethods[slug]||jobs.some(j=>j.context.owner===slug)||order.some(id=>graph[id].slug===slug))continue
+    add('consult-'+slug,{slug,files:['SKILL.md'],needs:[],assignment:meta[slug].method},meta[slug].family)
+  }
   // A trusted host selects a specific reviewed resource after reading the
   // retrieval evidence. Keep the specialist entry and check with its file.
   for(const path of new Set(options.focus??[])){
@@ -210,6 +220,7 @@ export function compose(text,pack,options={},env={}){
     if(excluded.has(slug))throw Error('Excluded specialist '+slug)
     if(meta[slug].inspectOnly&&!p.readOnly)throw Error('Inspection-only specialist')
     if(!jobs.some(j=>j.context.owner===slug)){
+      if(order.some(id=>graph[id].slug===slug&&blocked.has(id)))continue
       if(!add('focus-'+slug,{slug,files:['SKILL.md'],needs:[],assignment:meta[slug].method},item.family))continue
     }
     for(const job of jobs){
