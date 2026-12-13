@@ -54,9 +54,9 @@ export function expand(goals,supplied=[],graph=methods) {
 // are ignored. This is not a general natural-language permission parser.
 // Recognise explicitly named skills in short imperative lists. This is a
 // conservative English cue parser, not an authority or general NLU system.
-const catalogueOwners=["agent-team-architect","ai-ops-team","behavioral-interaction-design","church-visual-identity","consulting-grade-reports-decks","create-opportunities","creative-studio","deep-intelligence","design-taste-frontend","engineering-workshop","flyer-carousel","form-and-signal","frontend-design","gemini-frontend-design","goldweight","graphic-design-taste","human-copywriting","human-poster-craft","humanize-my-writing","identity-studio","interface-workshop","logo-design-intelligence","luna-astra-behavior","lunour-brand-strategy","lunour-naming","master-craft","model-assurance","papa-kojo-writing-style","persistent-craft","personal-craft","premium-editorial-report-pdf","product-design-os","product-evidence","proof-studio","security-audit","springboard-mentor","the-master-prompt","thoughtful-cold-email","ui-ux-craft","vercel-deployment-steward","visual-intelligence","website-ux-audit"]
-function namedLists(text,slugs){
-  const names=[...new Set([...catalogueOwners,...slugs])].filter(s=>typeof s==='string'&&/^[a-z0-9-]+$/.test(s)).flatMap(slug=>{
+const catalogueOwners=["agent-team-architect","behavioral-interaction-design","consulting-grade-reports-decks","create-opportunities","creative-studio","deep-intelligence","design-taste-frontend","engineering-workshop","form-and-signal","gemini-frontend-design","goldweight","graphic-design-taste","human-copywriting","human-poster-craft","identity-studio","interface-workshop","logo-design-intelligence","lunour-brand-strategy","lunour-naming","model-assurance","persistent-craft","premium-editorial-report-pdf","product-design-os","product-evidence","proof-studio","thoughtful-cold-email","ui-ux-craft","vercel-deployment-steward","visual-intelligence","website-ux-audit"]
+function namedLists(text,slugs,extra=[]){
+  const names=[...new Set([...catalogueOwners,...slugs,...extra])].filter(s=>typeof s==='string'&&/^[a-z0-9-]+$/.test(s)).flatMap(slug=>{
     const aliases=[slug.replaceAll('-','[ -]')]
     if(slug==='gemini-frontend-design')aliases.push('gemini[ -]frontend','gemini')
     if(slug==='the-master-prompt')aliases.push('master[ -]prompt')
@@ -71,7 +71,7 @@ function namedLists(text,slugs){
   for(const m of clean.matchAll(trigger)){
     let rest=clean.slice(m.index+m[0].length)
     const negative=!!(m[1]||m[2])
-    for(let i=0;i<catalogueOwners.length+slugs.length;i++){
+    for(let i=0;i<catalogueOwners.length+slugs.length+extra.length;i++){
       const hit=names.find(n=>n.rx.test(rest)&&(!(!negative&&n.slug==='gemini-frontend-design'&&n.name==='gemini')))
       if(!hit)break
       ;(negative?excluded:requested).add(hit.slug)
@@ -83,11 +83,11 @@ function namedLists(text,slugs){
   }
   return {requested:[...requested].filter(s=>slugs.includes(s)&&!excluded.has(s)),excluded:[...excluded].filter(s=>slugs.includes(s))}
 }
-export function excludedOwners(text,slugs=['gemini-frontend-design','product-design-os']){
-  return namedLists(text,slugs).excluded
+export function excludedOwners(text,slugs=['gemini-frontend-design','product-design-os'],extra=[]){
+  return namedLists(text,slugs,extra).excluded
 }
-export function requestedOwners(text,slugs){
-  return namedLists(text,slugs).requested
+export function requestedOwners(text,slugs,extra=[]){
+  return namedLists(text,slugs,extra).requested
 }
 export function explicitFrontend(text){
   return requestedOwners(text,['gemini-frontend-design']).includes('gemini-frontend-design')

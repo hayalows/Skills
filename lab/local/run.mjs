@@ -1,6 +1,6 @@
 // Trusted checkout and private per-version root. Only the last argument is user data.
 import {facets,optimise} from './coverage.mjs'
-import {obviousDirect,sourceConsultations} from './policy.mjs'
+import {obviousDirect,sourceConsultations,sourceOnly} from './policy.mjs'
 import {proposals} from './proposals.mjs'
 import {excludedOwners} from '../../master-craft/core/methods.mjs'
 import {resolve,join} from 'node:path'
@@ -70,7 +70,7 @@ if(build){
   }catch{/* The verified lexical planner works independently. */}
   const results=tasks.map((q,t)=>{
     const indexes=groups[t].map(x=>ids.get(x))
-    const excluded=new Set(excludedOwners(q,Object.keys(pack.manifest.specialists)))
+    const excluded=new Set(excludedOwners(q,Object.keys(pack.manifest.specialists),sourceOnly))
     const allowed=path=>!excluded.has(path.startsWith('modules/writing/')?'human-copywriting':path.split('/')[1])
     const rows=indexes.map(i=>(ranks?ranks[i].map(j=>docs[j].path):lexical[i].slice(0,6).map(x=>x.path)).filter(allowed))
     const selected=new Set()
@@ -85,7 +85,7 @@ if(build){
         return [{goal:k+1,rank,matched:hit?.matches.slice(0,6)??[],line:hit?.line??null}]
       })}
     })
-    const intent={allowPartial:true,goalLines:groups[t]}
+    const intent={allowPartial:true,goalLines:groups[t],knownOwners:sourceOnly}
     let route=compose(q,pack,intent)
     if(route.depth==='orientation')route=compose(q,pack,{...intent,depth:'advanced'})
     const consultations=sourceConsultations(q,route.missing,revision)

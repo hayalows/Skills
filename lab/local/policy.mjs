@@ -38,7 +38,7 @@ function jobsOK(jobs,allowed){
 // Source-only skills are not installed, redistributed or silently executed.
 // These are fixed paths, for a trusted host to consult at the same revision.
 // The host must read the source's invocation and privacy policy before use.
-const sourceOnly=['security-audit','personal-craft','the-master-prompt','papa-kojo-writing-style',
+export const sourceOnly=['security-audit','personal-craft','the-master-prompt','papa-kojo-writing-style',
   'humanize-my-writing','luna-astra-behavior','springboard-mentor','ai-ops-team','church-visual-identity','flyer-carousel','frontend-design']
 export function sourceConsultations(summary,missing,revision){
   const excluded=excludedOwners(summary,sourceOnly)
@@ -52,7 +52,7 @@ export function sourceConsultations(summary,missing,revision){
 
 export function responseOK(r,{revision,summary,inspectOnly=false,allowedPaths,expectedHashes,expectedVersion='3.4.0'}){
   const allowed=allowedPaths===undefined?null:new Set(allowedPaths)
-  const path=p=>pathOK(p)&&(!allowed||allowed.has(p))&&!excludedOwners(summary,[p.startsWith('modules/writing/')?'human-copywriting':p.split('/')[1]]).length
+  const path=p=>pathOK(p)&&(!allowed||allowed.has(p))&&!excludedOwners(summary,[p.startsWith('modules/writing/')?'human-copywriting':p.split('/')[1]],sourceOnly).length
   if(!r||r.revision!==revision||r.version!==expectedVersion||typeof r.degraded!=='boolean'||
     !['mini+lexical','lexical'].includes(r.mode)||(r.mode==='mini+lexical'&&r.degraded)||
     !r.plan||typeof r.plan.readOnly!=='boolean'||(inspectionRequired(summary,inspectOnly)&&!r.plan.readOnly)||

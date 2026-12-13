@@ -139,7 +139,7 @@ const primary={research:'deep-intelligence',engineering:'engineering-workshop',b
 export function compose(text,pack,options={},env={}){
   const p=plan(text,options)
   if(options.goals && options.families)throw Error('Choose either explicit goals or families')
-  const named=pack?.manifest.profile==='professional'&&!options.goals&&!options.families?requestedOwners(text,Object.keys(pack.manifest.specialists)):[]
+  const named=pack?.manifest.profile==='professional'&&!options.goals&&!options.families?requestedOwners(text,Object.keys(pack.manifest.specialists),options.knownOwners??[]):[]
   const goals=options.goals?[...options.goals]:(options.families||p.confidence==='direct'?[]:[...new Set([...recommend(text),...(options.goalLines??[]).flatMap(recommend)].filter(id=>!excludedOwners(text).includes(methods[id].slug)&&(id!=='frontend-direction'||!p.readOnly||explicitFrontend(text))))])
   // Only the known supporting methods require a particular prerequisite
   // chain. Other explicitly selected owners receive a checked entry stage,
@@ -172,7 +172,7 @@ export function compose(text,pack,options={},env={}){
   const meta=pack.manifest.specialists
   const used=new Set()
   if(options.excludeOwners!==undefined&&(!Array.isArray(options.excludeOwners)||options.excludeOwners.some(s=>typeof s!=='string'||!Object.hasOwn(meta,s))))throw Error('Expected known excluded owners')
-  const excluded=new Set([...excludedOwners(text,Object.keys(meta)),...(options.excludeOwners??[])])
+  const excluded=new Set([...excludedOwners(text,Object.keys(meta),options.knownOwners??[]),...(options.excludeOwners??[])])
   const blocked=new Set()
   function unavailable(method){
     if(excluded.has(method.slug))return 'Excluded specialist '+method.slug

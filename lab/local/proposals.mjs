@@ -1,7 +1,7 @@
 // Retrieval-guided proposals remain advisory. The original objective is
 // always passed to compose; never replace scope with a facet or model output.
 import {compose} from '../../master-craft/core/library.mjs'
-import {obviousDirect} from './policy.mjs'
+import {obviousDirect,sourceOnly} from './policy.mjs'
 import {excludedOwners} from '../../master-craft/core/methods.mjs'
 function actionable(q){
   return !obviousDirect(q)&&q.trim().split(/\s+/).length>=4&&
@@ -16,7 +16,7 @@ export function proposals(q,pack,route,evidence,facets,rows){
     goal:i+1,
     state:evidence.some(e=>current.has(ownerOf(e.path))&&e.goals.some(g=>g.goal===i+1&&g.rank<=2))?'primary-candidate':'needs-review'
   }))
-  const alternatives=[],seen=new Set(),excluded=new Set(excludedOwners(q,Object.keys(pack.manifest.specialists)))
+  const alternatives=[],seen=new Set(),excluded=new Set(excludedOwners(q,Object.keys(pack.manifest.specialists),sourceOnly))
   // For a multi-objective plan, look for omitted owners, not merely an empty plan.
   for(let i=0;i<facets.length;i++){
     if(goalStatus[i].state==='primary-candidate'||!actionable(facets[i])||(facets.length===1&&route.workflow))continue
@@ -27,7 +27,7 @@ export function proposals(q,pack,route,evidence,facets,rows){
       const owner=slug&&pack.manifest.specialists[slug]
       if(!entry||entry.kind==='asset'||!owner||excluded.has(slug)||current.has(slug)||seen.has(slug)||(owner.inspectOnly&&!route.plan.readOnly))continue
       try{
-        const proposed=compose(q,pack,{focus:[path],depth:route.depth==='frontier'?'frontier':'advanced',inspect:route.plan.readOnly,allowPartial:true,goalLines:facets})
+        const proposed=compose(q,pack,{focus:[path],depth:route.depth==='frontier'?'frontier':'advanced',inspect:route.plan.readOnly,allowPartial:true,goalLines:facets,knownOwners:sourceOnly})
         if(!proposed.workflow||proposed.workflow.jobs.some(j=>j.actions?.length||j.writes?.length))continue
         const goals=e.goals.map(g=>g.goal).filter(n=>goalStatus[n-1]&&goalStatus[n-1].state!=='primary-candidate')
         // A proposal is an alternative, not evidence that a goal has been fulfilled.
