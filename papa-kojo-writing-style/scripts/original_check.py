@@ -15,7 +15,7 @@ import re
 import statistics
 import sys
 
-VERSION = "4.1.1"
+VERSION = "4.1.2"
 REGISTERS = ("chat", "comment", "message", "post", "longform", "formal")
 CASUAL = {"chat", "comment"}
 LONGER = {"post", "longform"}
@@ -161,6 +161,8 @@ CLOCK = r"(?:\d{1,2}(?::\d{2})?\s*(?:a\.m\.?|p\.m\.?|am|pm)|\d{1,2}:\d{2})"
 DATE_VALUE = re.compile(r"(?:on\s+|at\s+)?(?:" + DAY + r"|\d{1,2}\s+" + MONTH + r"(?:\s+\d{4})?|" + CLOCK + r")(?:\s+at\s+" + CLOCK + r")?", re.I)
 AMOUNT_VALUE = re.compile(r"(?:(?:GH[₵c]|GHS|[$€£])\s*\d[\d,]*(?:\.\d+)?|\d[\d,]*(?:\.\d+)?\s*(?:%|cedis?|pesewas?|dollars?|hours?|days?|weeks?|months?|years?))", re.I)
 PLACE_VALUE = re.compile(r"(?:in|at|on|from|to)\s+[A-Z][A-Za-z-]+(?:\s+[A-Z][A-Za-z-]+){0,3}")
+NUMBER_VALUE = re.compile(r"[+-]?\d+(?:,\d{3})*(?:\.\d+)?")
+NUMBER_SUBJECT = re.compile(r"\b(?:count|score|quantity|page|number|total|age|version|balance|size|height|width|length|weight)\s*$", re.I)
 POSSESSION = {"mine", "yours", "his", "hers", "ours", "theirs"}
 COLOURS = {"black", "white", "red", "blue", "green", "yellow", "brown", "grey", "gray", "orange", "purple", "pink"}
 STATUS_VALUE = re.compile(r"(?:paid|unpaid|open|closed|locked(?:\s+until\s+(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|" + CLOCK + r"))?|sent|unsent|approved|pending|cancelled|canceled|scheduled|due(?:\s+(?:on\s+)?" + DAY + r")?)", re.I)
@@ -190,6 +192,8 @@ def is_factual_reversal(snippet):
         return False
     if (lo in POSSESSION and hi in POSSESSION) or (lo in COLOURS and hi in COLOURS):
         return True
+    if NUMBER_SUBJECT.search(pair.group("subject")) and NUMBER_VALUE.fullmatch(old) and NUMBER_VALUE.fullmatch(new):
+        return True
     for shape in (DATE_VALUE, AMOUNT_VALUE, PLACE_VALUE, STATUS_VALUE):
         if shape.fullmatch(old) and shape.fullmatch(new):
             return True
@@ -198,22 +202,72 @@ def is_factual_reversal(snippet):
                 and DATE_VALUE.fullmatch(left[2]) and DATE_VALUE.fullmatch(right[2]))
 
 
-def strip_literals(text):
-    """Mask complete literal spans before style review, preserving line breaks.
+# Explicit delimiters and their matched spans. No arbitrary length caps or
+# repeated searches from each unmatched opener. This is not a full Markdown parser.
+FENCE = re.compile(r"^[ \t]*(`{3,}|~{3,})([^\n\r]*)$")
+LITERAL_TOKEN = re.compile(r"\\[\s\S]|`+|[\"'“”‘’]")
+QUOTE_CLOSE = {'"':'"', "'":"'", '“':'”', '‘':'’'}
 
-    Quote pairs have no arbitrary character limit. Unclosed spans remain prose.
-    Apostrophes inside words are not opening/closing delimiters. This is a
-    surface heuristic; ambiguous apostrophes and malformed markup need review.
+
+def _masked(value):
+    return " " + "\n" * value.count("\n") + " "
+
+
+def strip_literals(text):
+    """Mask complete fenced blocks, inline code and quoted spans before review.
+
+    Fence closers must match the delimiter and be at least as long. The token
+    pass respects escaped quotes and intraword apostrophes. Unmatched delimiters
+    stay visible. Ambiguous apostrophes and complex Markdown still need review.
     """
-    def mask(match):
-        return " " + "\n" * match.group().count("\n") + " "
-    cleaned = re.sub(r"(?ms)^[ \t]*```[^\n]*\n.*?^[ \t]*```[^\n]*", mask, text)
-    cleaned = re.sub(r"(?m)^[ \t]*>[^\n]*", mask, cleaned)
-    cleaned = re.sub(r"`[^`\n]+`", mask, cleaned)
-    cleaned = re.sub(r'“[^”]*”|"[^"]*"', mask, cleaned)
-    cleaned = re.sub(r"(?<!\w)‘(?:[^’]|’(?=\w))*’(?!\w)", mask, cleaned)
-    cleaned = re.sub(r"(?<!\w)'(?:[^'\n]|'(?=\w))*'(?!\w)", mask, cleaned)
-    return cleaned
+    pieces = []
+    pending = []
+    fence = None
+    for line in text.splitlines(keepends=True):
+        m = FENCE.fullmatch(line.rstrip("\r\n"))
+        if fence is not None:
+            pending.append(line)
+            if m and m[1][0] == fence[0] and len(m[1]) >= len(fence) and not m[2].strip():
+                pieces.append(_masked(''.join(pending)))
+                fence, pending = None, []
+        elif m:
+            fence, pending = m[1], [line]
+        else:
+            pieces.append(line)
+    if pending:
+        pieces.extend(pending)
+    text = re.sub(r"(?m)^[ \t]*>[^\n]*", lambda m: _masked(m.group()), ''.join(pieces))
+    tokens = list(LITERAL_TOKEN.finditer(text))
+    # Record the next eligible close for every delimiter by a reverse pass.
+    next_close = [None] * len(tokens)
+    last = {}
+    for i in range(len(tokens)-1,-1,-1):
+        token = tokens[i]
+        value = token.group()
+        if value.startswith('\\'):
+            continue
+        key = QUOTE_CLOSE.get(value, value)
+        next_close[i] = last.get(key)
+        # A single apostrophe next to a following word is not a closing quote.
+        if value in ("'", '’') and token.end() < len(text) and (text[token.end()].isalnum() or text[token.end()] == '_'):
+            continue
+        last[value] = i
+    output, cursor, i = [], 0, 0
+    while i < len(tokens):
+        token = tokens[i]
+        value = token.group()
+        end = next_close[i]
+        opening = value.startswith('`') or value in QUOTE_CLOSE
+        if value in ("'", '‘') and token.start() and (text[token.start()-1].isalnum() or text[token.start()-1] == '_'):
+            opening = False
+        if opening and end is not None:
+            stop = tokens[end].end()
+            output.extend((text[cursor:token.start()], _masked(text[token.start():stop])))
+            cursor, i = stop, end + 1
+        else:
+            i += 1
+    output.append(text[cursor:])
+    return ''.join(output)
 
 
 def scan(text, register):
