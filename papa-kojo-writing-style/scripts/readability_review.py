@@ -77,9 +77,9 @@ def dual(text, profile='longform', protected=(), mode='auto'):
 def review(before, after, profile='longform', protected=(), mode='auto', required=()):
     a, b = dual(before, profile, protected, mode), dual(after, profile, protected, mode)
     literal = base.compare(before, after, profile, protected, 'heuristic')
-    missing = [term for term in required if term not in after]
-    # Exact cues are advisory: changed negation/hedging can be legitimate.
     import re
+    missing = [term for term in required if not re.search(r'(?<!\w)' + re.escape(term) + r'(?!\w)', after)]
+    # Exact cues are advisory: changed negation/hedging can be legitimate.
     pattern = r"\b(?:not|never|no|cannot|can't|may|might|could|possibly|probably|only|unless|if|must|should|planned|approved|helped|led)\b"
     old, new = (Counter(re.findall(pattern, t.lower().replace('’', "'"))) for t in (before, after))
     x, y = a['primary']['ease_estimate'], b['primary']['ease_estimate']
