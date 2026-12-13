@@ -5,15 +5,16 @@ import json
 import re
 import sys
 from adaptive_readability import sentences
+from original_check import strip_literals
 
 VERSION = '1.1.0'
 REGISTERS = ('chat', 'comment', 'message', 'post', 'longform', 'formal')
 PATTERNS = {
     # These are review cues, not bans. Scope is personal essays and posts.
     'detached_take': r'^take\s+(?:the case of\b|(?:a|an|the)\s+[^.!?]{1,65}\b(?:that|who|which|with|for example)\b|(?:a|an)\s+(?:small\s+)?(?:shop|business|company|farmer|customer|student|person)\b)',
-    'detached_say': r"^(?:let['’]s\s+say|let\s+us\s+say|say)\s+(?:that|i|we|someone|somebody|a|an|the|there|you\s+(?:have|buy|earn|pay|spend|walk|get|go|are|need|run|sell|sold|borrow|borrowed|owe|owed|receive|received|lend|lent|save|saved|charge|charged|want\s+to\s+buy))\b",
+    'detached_say': r"^(?:let['’]s\s+say|let\s+us\s+say|say)\s+(?:that|i|we|someone|somebody|a|an|the|there|you\s+(?:have|buy|earn|pay|spend|walk|get|go|are|need|run|own|lose|lost|forget|forgot|miss|missed|open|opened|sell|sold|borrow|borrowed|owe|owed|receive|received|lend|lent|save|saved|charge|charged|want\s+to\s+buy))\b",
     'detached_suppose': r'^suppose(?:\s|[,;:])',
-    'formal_setup': r'^(?:consider\s+(?:what\s+happens|that|i|you|we|someone|somebody|there|a|an|the|our)\b|imagine\s+(?:that|i|you|we|someone|somebody|there|a|an|the|our)\b|picture\s+(?:this(?:\s*[:,])?|that|i|you|we|someone|somebody|there|a|an|the|our)\b)',
+    'formal_setup': r'^(?:consider\s+(?:what\s+happens|that|i|you|we|someone|somebody|there|a|an|the|our)\b|imagine\s+(?:that|i|you|we|someone|somebody|there|a|an|the|our|your\s+(?:shop|business|company|computer|laptop)\s+(?:has|had|loses|lost|stops|breaks|runs|receives|needs))\b|picture\s+(?:this(?:\s*[:,])?|that|i|you|we|someone|somebody|there|a|an|the|our)\b)',
     'detached_think': r'^think\s+(?:of|about)\s+(?:a|an|someone|somebody|the\s+(?:case|example|situation)\s+of)\b',
     'detached_assume': r'^assume\s+(?:that|i|you|we|someone|there|a|an|the)\b',
 }
@@ -21,14 +22,8 @@ INVITE = re.compile(r"^(?:so[, ]+)?(?:let us|let['’]s)\b", re.I)
 
 
 def prose(text):
-    # Remove common literal spans, not the surrounding original prose.
-    text = re.sub(r'(?ms)^\s*```[^\n]*\n.*?^\s*```[^\n]*', '\n', text)
-    text = re.sub(r'(?m)^[ \t]*(?:>|#{1,6}[ \t])[^\n]*', '\n', text)
-    text = re.sub(r'`[^`\n]+`', ' ', text)
-    text = re.sub(r'“[^”]{1,1200}”|"[^"]{1,1200}"', ' ', text)
-    text = re.sub(r"(?<!\w)‘(?:[^’]|’(?=\w)){1,600}’(?!\w)", ' ', text)
-    text = re.sub(r"(?<!\w)'(?:[^'\n]|'(?=\w)){1,600}'(?!\w)", ' ', text)
-    return text
+    # Shared literal boundary; headings are not prose in this review.
+    return re.sub(r"(?m)^[ \t]*#{1,6}[ \t][^\n]*", "\n", strip_literals(text))
 
 
 def review(text, register='longform'):
