@@ -75,3 +75,27 @@ test('actual advisor receipts require trusted path hashes and valid goal states 
   assert.notEqual((await advise({...opts,expectedHashes:{}})).source,'desktop')
   assert.notEqual((await advise({...opts,expectedHashes:hashes,local:async()=>({...result,goalStatus:[{goal:99,state:'complete'}]})})).source,'desktop')
 })
+
+test('source-only expertise is offered for consultation, never silently installed or executed',async()=>{
+  const summary='Audit Master Craft orchestration and permission boundaries without editing. Use Personal Craft.'
+  const r=run(summary)
+  assert.ok(r.consultations.some(c=>c.path==='security-audit/SKILL.md'&&c.requiresReview===true))
+  assert.ok(r.consultations.some(c=>c.path==='personal-craft/SKILL.md'&&c.requiresReview===true))
+  assert.ok(r.consultations.every(c=>c.revision===receipt.revision&&c.mode==='read-only-guidance'))
+  assert.ok(!uses(r,'security-audit')&&!uses(r,'personal-craft'))
+  const excluded=run(summary+' Do not use Security Audit. Do not use Personal Craft.')
+  assert.ok(excluded.consultations.every(c=>!['security-audit/SKILL.md','personal-craft/SKILL.md'].includes(c.path)))
+  const opts={revision:receipt.revision,summary,deviceId:'fixture',devices:async()=>[{id:'fixture',online:true}],expectedHashes:hashes}
+  assert.equal((await advise({...opts,local:async()=>r})).source,'desktop')
+  assert.notEqual((await advise({...opts,local:async()=>({...r,consultations:[{...r.consultations[0],path:'../../private'}]})})).source,'desktop')
+})
+test('explicit goals feed planning, not only retrieval',()=>{
+  const r=run(['Research official sources','Verify a financial forecast','Prepare a presentation','Design a website','Check release rollback readiness','Review permission boundaries','Coordinate independent reviewers'].join('\n'))
+  assert.ok(r.plan.families.includes('quantitative'))
+  assert.ok(r.plan.families.includes('reports'))
+  assert.ok(r.plan.families.includes('release'))
+  assert.ok(r.plan.families.includes('assurance'))
+  assert.ok(r.jobs.length>1&&r.partial)
+  assert.ok(r.plan.readOnly)
+  assert.ok(r.missing.some(x=>x.includes('assurance')))
+})
