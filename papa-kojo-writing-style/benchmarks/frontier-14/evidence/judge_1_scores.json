@@ -1,0 +1,505 @@
+{
+  "judge_id": "Judge-1",
+  "main_3way": {
+    "FR01": {
+      "scores": {
+        "X": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 4,
+          "naturalness": 4,
+          "depth_and_fit": 4
+        },
+        "Y": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        },
+        "Z": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 4,
+          "naturalness": 4,
+          "depth_and_fit": 4
+        }
+      },
+      "rank_order": ["Y", "Z", "X"],
+      "rationale": "All three pass the Truth Gate and preserve the required line, exact uncertainty, and non-causal sequence. Y sounds most like Papa Kojo's natural ops voice with clean separation ('also arrived'), while Z guards non-causality explicitly ('Separately') and X repeats 'this morning's settlement reports' across two sentences."
+    },
+    "FR02": {
+      "scores": {
+        "X": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 4,
+          "naturalness": 4,
+          "depth_and_fit": 4
+        },
+        "Y": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        },
+        "Z": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 4,
+          "naturalness": 4,
+          "depth_and_fit": 5
+        }
+      },
+      "rank_order": ["Y", "Z", "X"],
+      "rationale": "All three strip the corporate hype and accurately keep 'helped' and pending sign-off. Y flows most naturally in Papa Kojo's warm client voice, while Z is very reassuring ('before anything goes to print') though slightly stiffer in its opening than Y."
+    },
+    "FR03": {
+      "scores": {
+        "X": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        },
+        "Y": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        },
+        "Z": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 4,
+          "naturalness": 5,
+          "depth_and_fit": 4
+        }
+      },
+      "rank_order": ["Y", "X", "Z"],
+      "rationale": "Y and X both nail Papa Kojo's WhatsApp warmth by naming Kwesi first, using 'bro' and the prayer emoji naturally, and declining without stiffness; Y edges X slightly with its unhurried care ('hear how you're holding up'). Z is warm but omits Kwesi's name and repeats 'really'."
+    },
+    "FR04": {
+      "scores": {
+        "X": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 4,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        },
+        "Y": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        },
+        "Z": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 4,
+          "depth_and_fit": 5
+        }
+      },
+      "rank_order": ["Y", "Z", "X"],
+      "rationale": "Y hits the exact short, warm LinkedIn comment rhythm with one exclamation mark and zero template feel. Z is also very faithful to his register though it echoes the Muta voice-bank sample closely, while X adds a second exclamation mark and slightly more length."
+    },
+    "FR05": {
+      "scores": {
+        "X": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 4,
+          "naturalness": 4,
+          "depth_and_fit": 5
+        },
+        "Y": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        },
+        "Z": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        }
+      },
+      "rank_order": ["Z", "Y", "X"],
+      "rationale": "All three give a calm, direct decline with the reason inside and warm alternatives. Z reads most smoothly by avoiding a long list inside the opening clause, Y is a very close second, and X has a minor phrasing bump ('pass on taking this on')."
+    },
+    "FR06": {
+      "scores": {
+        "X": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        },
+        "Y": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        },
+        "Z": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 4,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        }
+      },
+      "rank_order": ["X", "Y", "Z"],
+      "rationale": "All three are crisp, accurate colleague emails with zero fluff. X edges Y by staying strictly within the given facts and closing warmly ('Let me know if anything looks unclear'), while Z drops 'please' and feels slightly blunter."
+    },
+    "FR07": {
+      "scores": {
+        "X": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 4,
+          "naturalness": 4,
+          "depth_and_fit": 4
+        },
+        "Y": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        },
+        "Z": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 3,
+          "naturalness": 4,
+          "depth_and_fit": 4
+        }
+      },
+      "rank_order": ["Y", "X", "Z"],
+      "rationale": "Y opens directly with the real tension, develops the slow-stock and unpaid-credit complication naturally, and closes with a grounded limit rather than a punchline. X is plain and steady, whereas Z slips into AI-like aphorisms and contrast flips ('Memory favours movement over money', 'stops being a feeling. It becomes...')."
+    },
+    "FR08": {
+      "scores": {
+        "X": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        },
+        "Y": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 4,
+          "naturalness": 4,
+          "depth_and_fit": 5
+        },
+        "Z": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 4,
+          "naturalness": 4,
+          "depth_and_fit": 4
+        }
+      },
+      "rank_order": ["X", "Y", "Z"],
+      "rationale": "All three pass the Personal Context Gate cleanly by refusing to invent a memory and using full forms in assistant replies. X is the warmest and most natural ask without sounding procedural, while Y and especially Z spend more words explaining the rule."
+    },
+    "FR09": {
+      "scores": {
+        "X": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        },
+        "Y": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 4,
+          "naturalness": 4,
+          "depth_and_fit": 5
+        },
+        "Z": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        }
+      },
+      "rank_order": ["Z", "X", "Y"],
+      "rationale": "All three build intuition from a dropped payment request before naming idempotency keys and explain real limits accurately. Z's concrete example ('pay-8492') makes the mechanism immediately clear in plain English, X is equally plain and well-paced, and Y slips into slightly stylized phrasing ('silence.') and jargon ('payload')."
+    },
+    "FR10": {
+      "scores": {
+        "X": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 4,
+          "naturalness": 5,
+          "depth_and_fit": 4
+        },
+        "Y": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        },
+        "Z": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 4,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        }
+      },
+      "rank_order": ["Y", "Z", "X"],
+      "rationale": "Y speaks directly to the founder's immediate problem in completely jargon-free English and gives a practical, honest limit. Z does a nice job demystifying 'API' and noting shared-IP limits, while X is solid but introduces 'catalogue endpoints' at the end."
+    },
+    "FR11": {
+      "scores": {
+        "X": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        },
+        "Y": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        },
+        "Z": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 4,
+          "naturalness": 5,
+          "depth_and_fit": 4
+        }
+      },
+      "rank_order": ["Y", "X", "Z"],
+      "rationale": "All three stay strictly within the given scripture and points with no invented stories. Y best captures Papa Kojo's warm, unhurried register ('I am grateful', 'I think', and an honest limit on what we can solve), X is also deeply grounded and natural, and Z ends on a slightly conventional pulpit phrase."
+    },
+    "FR12": {
+      "scores": {
+        "X": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        },
+        "Y": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        },
+        "Z": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 4,
+          "naturalness": 4,
+          "depth_and_fit": 5
+        }
+      },
+      "rank_order": ["X", "Y", "Z"],
+      "rationale": "X closely matches the unhurried, deeply personal warmth of approved-refined-v12 without any pulpit clichés ('I don't think that moment tells you how well you're doing'). Y is a very close second, while Z is warm but slightly wordier and more formal in its sign-off."
+    },
+    "FR13": {
+      "scores": {
+        "X": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        },
+        "Y": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 4,
+          "naturalness": 4,
+          "depth_and_fit": 5
+        },
+        "Z": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        }
+      },
+      "rank_order": ["Z", "X", "Y"],
+      "rationale": "All three deliver concrete proof, clear honest limits, and zero hype. Z stands out with vivid, grounded detail ('hold the real print and check the colours and text size in your hand') and a practical closing ask, with X close behind and Y slightly wordier."
+    },
+    "FR14": {
+      "scores": {
+        "X": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        },
+        "Y": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 4,
+          "naturalness": 4,
+          "depth_and_fit": 4
+        },
+        "Z": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        }
+      },
+      "rank_order": ["Z", "X", "Y"],
+      "rationale": "All three are calm, accurate, and free of contrast flips or fake urgency. Z feels most vivid and personal ('I walk through', 'very easy'), X is similarly clean and plain, and Y has a slight redundancy ('Once a week... every Friday')."
+    }
+  },
+  "ablation_PQ": {
+    "FR01": {
+      "scores": {
+        "P": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 4,
+          "naturalness": 4,
+          "depth_and_fit": 4
+        },
+        "Q": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        }
+      },
+      "winner": "Q",
+      "rationale": "Both pass the Truth Gate, but Q reads much more naturally as a real message from Papa Kojo with a greeting, sign-off, and cleaner non-causal phrasing ('also arrived') than P's stiffer 'For context on recent changes'."
+    },
+    "FR03": {
+      "scores": {
+        "P": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 4,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        },
+        "Q": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 4,
+          "naturalness": 4,
+          "depth_and_fit": 4
+        }
+      },
+      "winner": "P",
+      "rationale": "Although Q names Kwesi first, its second paragraph ('Thanks for asking about Saturday evening, but I won't be able to make it') sounds slightly formal for a close friend on WhatsApp, whereas P feels genuinely warm and conversational."
+    },
+    "FR05": {
+      "scores": {
+        "P": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        },
+        "Q": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 4,
+          "naturalness": 4,
+          "depth_and_fit": 5
+        }
+      },
+      "winner": "P",
+      "rationale": "Both preserve all facts and decline calmly, but P reads more smoothly ('decline taking this on' vs Q's clunky 'pass on taking this on') and feels warmer while staying direct."
+    },
+    "FR07": {
+      "scores": {
+        "P": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        },
+        "Q": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 3,
+          "naturalness": 4,
+          "depth_and_fit": 4
+        }
+      },
+      "winner": "P",
+      "rationale": "P stays plain, concrete, and unhurried throughout, whereas Q leans on AI-like aphorisms and contrast flips ('Memory favours movement over money', 'stops being a feeling. It becomes...')."
+    },
+    "FR09": {
+      "scores": {
+        "P": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        },
+        "Q": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 4,
+          "naturalness": 4,
+          "depth_and_fit": 5
+        }
+      },
+      "winner": "P",
+      "rationale": "Both explain the mechanism accurately from first principles, but P stays calmer and completely jargon-free ('amount or recipient') where Q introduces stylized punctuation ('silence.') and 'payload'."
+    },
+    "FR13": {
+      "scores": {
+        "P": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        },
+        "Q": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 4,
+          "naturalness": 4,
+          "depth_and_fit": 5
+        }
+      },
+      "winner": "P",
+      "rationale": "Both give concrete proof and honest limits without hype, but P reads more warmly and naturally from its opening line whereas Q feels slightly more brochure-like."
+    }
+  }
+}

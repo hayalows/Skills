@@ -67,9 +67,11 @@ When asked to remember or refine the skill, save a minimal general rule with its
 
 Current preference review: 2026-12-12. No assistant-written example in this package has been approved by the user as their own prose.
 
-## Measured Voice DNA (anonymized stylometry, 4.1 research)
+## Exploratory Stylometry Notes (Tier 3 — Non-Compulsory, Audited 13 Dec 2026)
 
-Aggregated, publish-safe patterns observed across private personal-writing samples and public LinkedIn comments (raw personal writing is kept strictly private outside this repository):
+> **Evidence boundary (PKW-Frontier-14 audit, Gemini):** Distinguish **Tier 1** genuine present-day author evidence (`voice-bank.md` public LinkedIn comments and explicit corrections) from **Tier 2** author-approved AI style calibrations (`approved-refined-v12.md`: 13.4 words/sentence, SD 3.87, 0% sentences >= 21 words) and **Tier 3** historical private diary observations below. Do **not** treat historical diary sentence-length ratios or burstiness numbers as compulsory rules for present-day writing. In `PKW-Frontier-14` (42 blind-scored drafts), `sentence_sd` (`r = -0.049`), `sentence_cv` (`r = -0.142`), and `comma_per_1k` (`r = +0.174`) did not positively predict blind quality.
+
+Aggregated, publish-safe exploratory observations (raw personal writing is kept strictly private outside this repository):
 
 - **Burstiness over uniform length:** Natural writing swings between short lines (about a third at 8 words or fewer) and fuller connected thoughts (about a quarter at 21+ words). Avoid the LLM "metronomic middle" where most sentences sit between 12 and 16 words.
 - **Parataxis over comma-heavy subordination:** Ideas connect mostly through plain conjunctions (`and`, `also`, `but`, `so`, `because`) with relatively light comma density (roughly 25 commas per 1,000 words in personal prose). Avoid textbook transition words (`however`, `therefore`, `moreover`, `furthermore`, `nevertheless`) and stacked `while`/`although` clauses in personal and casual registers.

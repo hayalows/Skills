@@ -15,7 +15,9 @@ def review(text):
     for i,p in enumerate(paras):
         sentences=re.split(r'(?<=[.!?])\s+',p)
         for j,s in enumerate(sentences):
-            matches=sorted({m.group() for pat in (EXPLICIT,INDIRECT,GENERAL_LESSON) for m in pat.finditer(s)})
+            prose_s=re.sub(r'`[^`\n]+`|“[^”]{1,1200}”|"[^"]{1,1200}"', ' ', s)
+            prose_s=re.sub(r"(?<!\w)‘(?:[^’]|’(?=\w)){1,600}’(?!\w)|(?<!\w)'(?:[^'\n]|'(?=\w)){1,600}'(?!\w)", ' ', prose_s)
+            matches=sorted({m.group() for pat in (EXPLICIT,INDIRECT,GENERAL_LESSON) for m in pat.finditer(prose_s)})
             if matches: result.append({'paragraph':i+1,'sentence':s,'phrases':matches,'last_sentence':i==len(paras)-1 and j==len(sentences)-1})
     return {'review_candidates':result,'candidate_count':len(result),'note':'Inspect contribution, including unflagged endings. A cue may carry genuine information; no cue is not a pass.'}
 

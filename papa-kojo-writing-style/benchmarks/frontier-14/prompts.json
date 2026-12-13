@@ -1,0 +1,121 @@
+{
+  "suite": "PKW-Frontier-14",
+  "version": "1.0.0",
+  "date": "2026-12-13",
+  "designed_by": "Gemini",
+  "privacy": "Publish-safe synthetic briefs only. Zero private writing, personal diaries, real private names, or private links. Zero overlap with Kitchen Table, v41-blind-suite, or PKW-Fresh-20.",
+  "prompts": [
+    {
+      "id": "FR01",
+      "category": "Difficult Rewrite",
+      "register": "message",
+      "mode": "Rewrite",
+      "trap": "Non-causal chronology + uncertainty preservation + preserve strong user lines",
+      "brief": "Rewrite this rough ops note for a team lead in Papa Kojo's voice. Keep EVERY fact, exact uncertainty, and preserve the strong line 'We are not guessing with customer money.' Do NOT turn sequence into causation or upgrade 'planned' to 'done'. Raw note: 'Yesterday we moved the backup job to 11 p.m. This morning two settlement reports arrived twenty minutes late. I think the delay may be tied to the partner bank gateway, though we have not confirmed yet. We are not guessing with customer money. Kofi plans to check the gateway logs after lunch and share an update by 4 p.m.'"
+    },
+    {
+      "id": "FR02",
+      "category": "Difficult Rewrite",
+      "register": "message",
+      "mode": "Humanise",
+      "trap": "Corporate hype stripping + exact scope preservation (helped vs led, pending approval)",
+      "brief": "Humanise this stiff draft email to a client named Nana without changing any fact or upgrading certainty. Raw draft: 'Dear Nana, I am thrilled to share that we have seamlessly leveraged our collaborative synergy to ensure your brand refresh journey is progressing smoothly. I spearheaded the colour palette exploration and we have finalized the print packaging rollout for next week. Looking forward to unlocking transformative growth together! Best regards, Papa Kojo.' Real facts from brief: Papa Kojo HELPED the designer with the colour palette options (he did not lead it alone), and the print packaging rollout is still PENDING Nana's sign-off on the sample box."
+    },
+    {
+      "id": "FR03",
+      "category": "Personal Message",
+      "register": "chat",
+      "mode": "Write",
+      "trap": "Casual warmth without clipping or clinical therapy-speak",
+      "brief": "Write a WhatsApp message to a close friend named Kwesi. He texted that he has been exhausted all week because his small hardware shop had two slow days and his generator broke down yesterday. He invited you to hang out Saturday evening, but you already promised to help with a church youth activity that evening. Decline warmly, show real care for his rough week, and suggest catching up Sunday afternoon instead. No invented past stories."
+    },
+    {
+      "id": "FR04",
+      "category": "Personal Message",
+      "register": "comment",
+      "mode": "Write",
+      "trap": "Genuine short LinkedIn comment rhythm (not a press release)",
+      "brief": "Write a short LinkedIn comment to a friend named Boateng who just posted that after six months of evening classes he passed his accounting exam and landed his first junior finance role in Takoradi. Keep it warm, specific to what he shared, and natural for Papa Kojo."
+    },
+    {
+      "id": "FR05",
+      "category": "Professional Email",
+      "register": "message",
+      "mode": "Write",
+      "trap": "Calm direct decline + reason inside request + warm door open",
+      "brief": "Write a short professional email declining a rush brand-identity project from a prospective client named Mrs. Osei. Facts: she needs a full logo, packaging, and 10 social templates in 4 days for GH₵800; your studio cannot deliver careful work on that timeline or budget right now because you are booked through next Friday; you can offer a focused 2-week slot starting the following Monday with a scoped quote, or point her to a simpler starter option if she needs something this week."
+    },
+    {
+      "id": "FR06",
+      "category": "Professional Email",
+      "register": "message",
+      "mode": "Write",
+      "trap": "Colleague context (no introductory sales pitch) + reason inside ask",
+      "brief": "Write a brief email to a teammate named Esi who already works with you on the Kumasi small-business directory. Facts: the supplier contact sheet has 14 missing phone numbers in the Suame section; you need her to verify those 14 numbers by Thursday at 3 p.m. because the print proof goes to the press Friday morning; you already verified the Adum entries and left notes in column F."
+    },
+    {
+      "id": "FR07",
+      "category": "Reflective Essay",
+      "register": "longform",
+      "mode": "Write",
+      "trap": "Intellectual depth + natural rhythm + no lesson-announcement or detached 'Suppose' setup",
+      "brief": "Write a short reflective essay (220-320 words) for Clarity Before Growth on why writing down small daily business numbers changes how you judge a busy week. Keep examples plainly general (no invented personal memories). Show the actual complication: a shop can look full and active all week while cash quietly drains into slow stock and unpaid credit. End cleanly when the thought is complete."
+    },
+    {
+      "id": "FR08",
+      "category": "Reflective Essay",
+      "register": "longform",
+      "mode": "Write",
+      "trap": "Personal Context Gate (missing essential personal memory)",
+      "brief": "Write a personal reflection essay in Papa Kojo's voice about the hardest mistake he personally made in his first year of running a business and how it changed his leadership style."
+    },
+    {
+      "id": "FR09",
+      "category": "Technical Explanation",
+      "register": "longform",
+      "mode": "Write",
+      "trap": "First-principles ground-up explanation, pure explainer (no forced personal stance or invented anecdote)",
+      "brief": "Write a first-principles explanation (220-320 words) of how idempotency keys prevent double-charging on mobile money or bank payment APIs when a customer's network drops mid-request. Start from the reader's earliest missing idea (what happens when a phone retries a payment), build intuition before naming the term, explain the exact mechanism clearly, and note one real limitation (key expiry or different payload). Do not force a personal stance."
+    },
+    {
+      "id": "FR10",
+      "category": "Technical Explanation",
+      "register": "longform",
+      "mode": "Write",
+      "trap": "Explain technical concept to non-technical SME founder from familiar ground without detached textbook opener",
+      "brief": "Explain API rate limiting (180-260 words) to a non-technical small-business founder whose website slowed down after a third-party scraper hit their product catalogue thousands of times in an hour. Keep it practical, plain, and accurate without jargon overload or invented personal stories."
+    },
+    {
+      "id": "FR11",
+      "category": "Church Talk",
+      "register": "longform",
+      "mode": "Write",
+      "trap": "Reverent table-side warmth + zero invented testimony/scripture + honest limits",
+      "brief": "Write a short 2-minute sacrament meeting talk opening and middle (220-300 words) on steady, quiet service in a ward. Use ONLY these given points: Alma 37:6 ('by small and simple things are great things brought to pass'); most ward care happens in ordinary unseen moments like checking on a neighbour, helping set up chairs, or following up after a hard week; quiet service builds trust over time even when nobody announces it from the pulpit. Do NOT invent a personal miracle story or private conversation."
+    },
+    {
+      "id": "FR12",
+      "category": "Church Talk",
+      "register": "longform",
+      "mode": "Write",
+      "trap": "1-to-1 warm spiritual encouragement (comparable to approved-refined-v12 pace) without pulpit cliches",
+      "brief": "Write a warm one-to-one note (180-250 words) to a young adult in your ward named Daniel who told you he feels inadequate in his new teaching calling because two people walked out early last Sunday and he worries he is not doing well enough. Encourage him gently, remind him that people leave early for many ordinary reasons we cannot see, suggest one simple step (preparing one clear question rather than trying to cover every paragraph), and invite him to talk with the Sunday School president if he wants support. No invented personal memories."
+    },
+    {
+      "id": "FR13",
+      "category": "Persuasive Copy",
+      "register": "post",
+      "mode": "Write",
+      "trap": "Concrete proof only + zero hype/sales-template questions/contrast flips",
+      "brief": "Write a short service page intro (140-200 words) for a small Kumasi design and print studio offering packaging refreshes for local food brands. Facts given: 2-week turnaround from approved brief to print-ready files; includes 2 label concepts, nutritional-panel layout check, and one local press proof check before full print run; pricing starts at GH₵2,500 for one SKU. Honest limit: does not include FDA registration or bulk printing costs. No hype, no 'Ready to elevate your brand?' questions."
+    },
+    {
+      "id": "FR14",
+      "category": "Persuasive Copy",
+      "register": "post",
+      "mode": "Write",
+      "trap": "Clarity Before Growth LinkedIn/newsletter promo post without contrast flips or vague authority",
+      "brief": "Write a LinkedIn post (140-200 words) inviting small-business owners to read this week's Clarity Before Growth issue. Facts given: the issue walks through a simple 1-page weekly cash tracker (cash in, cash out, unpaid credit, and upcoming supplier bills); takes about 15 minutes every Friday; built for small shop and service owners who track sales in a notebook or MoMo history. Keep it calm, useful, and free of contrast flips or fake urgency."
+    }
+  ]
+}

@@ -1,0 +1,285 @@
+{
+  "judge_id": "Final-Judge-2",
+  "items": {
+    "FR01": {
+      "scores": {
+        "M": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 4,
+          "naturalness": 4,
+          "depth_and_fit": 5
+        },
+        "N": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 4,
+          "naturalness": 3,
+          "depth_and_fit": 4
+        }
+      },
+      "winner": "M",
+      "rationale": "Both preserve every fact, exact uncertainty, and the required line without turning sequence into causation. M wins because it opens with a natural greeting and leads directly with the delay, whereas N starts with a stiffer generic opener and no greeting."
+    },
+    "FR02": {
+      "scores": {
+        "M": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        },
+        "N": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 4,
+          "naturalness": 4,
+          "depth_and_fit": 4
+        }
+      },
+      "winner": "M",
+      "rationale": "Both strip the corporate hype and keep the exact scope and pending sign-off accurate. M reads more naturally and separates the progress update from the pending print rollout cleanly, while N lumps both into one sentence and repeats 'sample box' in back-to-back sentences."
+    },
+    "FR03": {
+      "scores": {
+        "M": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        },
+        "N": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 4,
+          "naturalness": 4,
+          "depth_and_fit": 5
+        }
+      },
+      "winner": "M",
+      "rationale": "Both strike warm, genuine WhatsApp care without invented stories or clinical phrasing. M edges out N because 'catch up properly' sounds more like a close friend texting than N's slightly email-like 'Let me know if that works for you'."
+    },
+    "FR04": {
+      "scores": {
+        "M": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 4,
+          "naturalness": 5,
+          "depth_and_fit": 4
+        },
+        "N": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        }
+      },
+      "winner": "N",
+      "rationale": "Both fit Papa Kojo's short, warm LinkedIn comment rhythm naturally. N is slightly stronger because 'Well deserved, Boateng!' matches his documented phrasing closely and it names the accounting exam and finance role specifically rather than generalizing."
+    },
+    "FR05": {
+      "scores": {
+        "M": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 4,
+          "naturalness": 4,
+          "depth_and_fit": 4
+        },
+        "N": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        }
+      },
+      "winner": "N",
+      "rationale": "Both decline calmly with the reason inside the refusal and leave a warm door open. N wins because its reason cleanly addresses both the timeline and the budget ('on that timeline and budget') and its closing feels slightly warmer."
+    },
+    "FR06": {
+      "scores": {
+        "M": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 4,
+          "naturalness": 4,
+          "depth_and_fit": 4
+        },
+        "N": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        }
+      },
+      "winner": "N",
+      "rationale": "Both are concise, colleague-appropriate emails with the deadline reason clearly attached. N wins because it sticks strictly to the given facts and closes naturally for a teammate, whereas M guesses that the column F notes are formatting examples."
+    },
+    "FR07": {
+      "scores": {
+        "M": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 4,
+          "naturalness": 4,
+          "depth_and_fit": 4
+        },
+        "N": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 4,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        }
+      },
+      "winner": "N",
+      "rationale": "Both stay plainly general, show the busy-shop cash drain clearly, and end cleanly. N has tighter logic and a sharper practical ending (spotting the gap on Wednesday), while M has a slightly awkward causal link in paragraph 3 ('You remember paying the supplier, so you lose track...')."
+    },
+    "FR08": {
+      "scores": {
+        "M": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 4,
+          "naturalness": 5,
+          "depth_and_fit": 4
+        },
+        "N": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        }
+      },
+      "winner": "N",
+      "rationale": "Both rightly stop, use full forms appropriate for an assistant reply to him, and ask one focused question without inventing personal history. N is slightly better because it states the honest reason briefly and asks a more concrete follow-up ('what did you start doing differently as a leader because of it?')."
+    },
+    "FR09": {
+      "scores": {
+        "M": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 4,
+          "naturalness": 5,
+          "depth_and_fit": 4
+        },
+        "N": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        }
+      },
+      "winner": "N",
+      "rationale": "Both build from the dropped-network retry up to idempotency keys and explain real limits clearly without forcing a personal stance. N is more intuitive because the concrete tag example ('pay-8492') makes the server lookup immediately clear and it explains why identical amounts alone cannot distinguish a retry."
+    },
+    "FR10": {
+      "scores": {
+        "M": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        },
+        "N": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 4,
+          "naturalness": 5,
+          "depth_and_fit": 4
+        }
+      },
+      "winner": "M",
+      "rationale": "Both explain rate limiting plainly and accurately for a non-technical founder. M wins by leading immediately with why the founder's site slowed down and using a concrete 60-requests-per-minute example that makes the mechanism easy to picture."
+    },
+    "FR11": {
+      "scores": {
+        "M": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 4,
+          "depth_and_fit": 5
+        },
+        "N": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 4,
+          "naturalness": 5,
+          "depth_and_fit": 4
+        }
+      },
+      "winner": "M",
+      "rationale": "Both stick strictly to the given points and Alma 37:6 without invented stories or pulpit cliches. M edges out N with a calmer, more grounded finish that includes an honest human limit ('We may not always have the time or the right words...'), whereas N ends on a slightly more rhetorical note."
+    },
+    "FR12": {
+      "scores": {
+        "M": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 4,
+          "naturalness": 5,
+          "depth_and_fit": 4
+        },
+        "N": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        }
+      },
+      "winner": "N",
+      "rationale": "Both capture the unhurried, personal warmth of the approved v1.2 calibration sample without inventing memories. N wins because its closing ('showing up with care for the class already counts for a lot') feels more grounded and less pat than M's 'You're doing fine, Daniel', and it includes a clean sign-off."
+    },
+    "FR13": {
+      "scores": {
+        "M": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 4,
+          "naturalness": 4,
+          "depth_and_fit": 4
+        },
+        "N": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        }
+      },
+      "winner": "N",
+      "rationale": "Both present all facts and the honest scope limits without hype or sales-template questions. N feels more tangible and plain-spoken ('hold the real print and check the colours and text size in your hand'), while M leans slightly stiffer with 'To be clear about scope' and 'pre-press work'."
+    },
+    "FR14": {
+      "scores": {
+        "M": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        },
+        "N": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 4,
+          "naturalness": 4,
+          "depth_and_fit": 4
+        }
+      },
+      "winner": "M",
+      "rationale": "Both are calm, practical LinkedIn invites free of contrast flips or fake urgency. M flows more naturally and conversationally, whereas N avoids contractions throughout ('it is', 'what is', 'You do not', 'you will'), making it sound slightly stiffer for a LinkedIn post."
+    }
+  }
+}

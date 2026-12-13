@@ -62,7 +62,7 @@ def test_too_fast():
 def test_metrics_and_plain_output():
     data = run(["--register", "message", "--json"], "A fare was GH₵2.50. Another fare was GH₵4.00.")
     check(data["metrics"]["sentences"] == 2, "decimal split wrongly")
-    check(data["version"] == "4.1.0-research.3", "version missing")
+    check(data["version"] == "4.1.0-frontier.nominee", "version missing")
     out = run(["--register", "chat"], "Congrats, big man!")
     check("ORIGINAL CHECK" in out, "plain output missing")
     empty = run(["--json"], "   ")
@@ -75,7 +75,7 @@ def test_skill_links():
                  "references/version-history.md", "references/thought-led-composition.md", "scripts/original_check.py", "versions/v1.2.1/README.md"]:
         check(path in skill, f"SKILL.md does not link {path}")
         check((ROOT / path).exists(), f"{path} missing")
-    check("version: 4.1.0-research.3" in skill and "codename: Voice Origin" in skill, "version label missing")
+    check("version: 4.1.0-frontier.nominee" in skill and "codename: Living Thought + Hardened Checkers" in skill, "version label missing")
     check("—" not in skill, "SKILL.md uses an em dash")
 
 

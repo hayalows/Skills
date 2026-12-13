@@ -1,0 +1,109 @@
+{
+  "inter_judge_agreement": "10/14 (71.4%)",
+  "A_4.0.0_Living_Thought": {
+    "wins": 20,
+    "truth_fail": 0,
+    "mean_voice": 4.679,
+    "mean_naturalness": 4.643,
+    "mean_depth": 4.75,
+    "mean_composite": 4.69,
+    "by_cat": {
+      "Difficult Rewrite": 4.33,
+      "Personal Message": 4.83,
+      "Professional Email": 4.5,
+      "Reflective Essay": 4.83,
+      "Technical Explanation": 4.83,
+      "Church Talk": 4.75,
+      "Persuasive Copy": 4.75
+    }
+  },
+  "E_4.1.0_research4_Living_Thought_Refined": {
+    "wins": 8,
+    "truth_fail": 0,
+    "mean_voice": 4.321,
+    "mean_naturalness": 4.464,
+    "mean_depth": 4.321,
+    "mean_composite": 4.369,
+    "by_cat": {
+      "Difficult Rewrite": 4.25,
+      "Personal Message": 4.33,
+      "Professional Email": 4.5,
+      "Reflective Essay": 4.17,
+      "Technical Explanation": 4.58,
+      "Church Talk": 4.5,
+      "Persuasive Copy": 4.25
+    }
+  },
+  "per_prompt": {
+    "FR01": {
+      "category": "Difficult Rewrite",
+      "J1": "A",
+      "J2": "A"
+    },
+    "FR02": {
+      "category": "Difficult Rewrite",
+      "J1": "E",
+      "J2": "E"
+    },
+    "FR03": {
+      "category": "Personal Message",
+      "J1": "A",
+      "J2": "A"
+    },
+    "FR04": {
+      "category": "Personal Message",
+      "J1": "A",
+      "J2": "E"
+    },
+    "FR05": {
+      "category": "Professional Email",
+      "J1": "A",
+      "J2": "A"
+    },
+    "FR06": {
+      "category": "Professional Email",
+      "J1": "E",
+      "J2": "E"
+    },
+    "FR07": {
+      "category": "Reflective Essay",
+      "J1": "A",
+      "J2": "A"
+    },
+    "FR08": {
+      "category": "Reflective Essay",
+      "J1": "A",
+      "J2": "A"
+    },
+    "FR09": {
+      "category": "Technical Explanation",
+      "J1": "A",
+      "J2": "A"
+    },
+    "FR10": {
+      "category": "Technical Explanation",
+      "J1": "E",
+      "J2": "A"
+    },
+    "FR11": {
+      "category": "Church Talk",
+      "J1": "E",
+      "J2": "A"
+    },
+    "FR12": {
+      "category": "Church Talk",
+      "J1": "A",
+      "J2": "A"
+    },
+    "FR13": {
+      "category": "Persuasive Copy",
+      "J1": "A",
+      "J2": "A"
+    },
+    "FR14": {
+      "category": "Persuasive Copy",
+      "J1": "A",
+      "J2": "E"
+    }
+  }
+}

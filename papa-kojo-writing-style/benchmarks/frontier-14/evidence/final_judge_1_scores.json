@@ -1,0 +1,285 @@
+{
+  "judge_id": "Final-Judge-1",
+  "items": {
+    "FR01": {
+      "scores": {
+        "M": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        },
+        "N": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 3,
+          "naturalness": 3,
+          "depth_and_fit": 4
+        }
+      },
+      "winner": "M",
+      "rationale": "M opens point-first with a natural greeting and keeps the backup move and report delay in plain chronological order without asserting causation or independence. N skips the greeting, uses stiff boilerplate ('I am writing with a quick operations update'), and inserts 'Separately,' which slightly overstates independence."
+    },
+    "FR02": {
+      "scores": {
+        "M": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        },
+        "N": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 4,
+          "naturalness": 4,
+          "depth_and_fit": 4
+        }
+      },
+      "winner": "M",
+      "rationale": "Both strip corporate hype accurately and preserve the exact scope and pending sign-off, but M separates progress from next steps more cleanly and uses natural contractions ('we'll'). N bunches the palette and packaging update into one sentence, repeats 'sample box' in back-to-back sentences, and sounds slightly stiffer without contractions."
+    },
+    "FR03": {
+      "scores": {
+        "M": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        },
+        "N": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 4,
+          "naturalness": 4,
+          "depth_and_fit": 4
+        }
+      },
+      "winner": "M",
+      "rationale": "M lands warmer and more authentically like a WhatsApp message to a close friend, placing 'bro' right on the decline and closing cleanly with 'so we can catch up properly? 🙏🏾'. N is also warm, but its double closer ('Can we catch up...? Let me know if that works for you') feels slightly more email-like."
+    },
+    "FR04": {
+      "scores": {
+        "M": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        },
+        "N": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 4,
+          "naturalness": 4,
+          "depth_and_fit": 4
+        }
+      },
+      "winner": "M",
+      "rationale": "M reads like a real, unforced LinkedIn comment that echoes Papa Kojo's natural rhythm ('good to see it pay off') without mechanically restating every detail from Boateng's post. N stacks multiple voice-bank stock phrases ('Well deserved', 'More wins ahead', 'bro') and recaps the full prompt details a bit too literally."
+    },
+    "FR05": {
+      "scores": {
+        "M": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 4,
+          "naturalness": 4,
+          "depth_and_fit": 4
+        },
+        "N": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        }
+      },
+      "winner": "N",
+      "rationale": "N delivers a calmer, warmer decline that ties the reason cleanly to both the timeline and budget ('could not give ... the care they need on that timeline and budget') and ends more helpfully. M sounds slightly stiffer ('I will not be able to take this on') and drops the budget half of the explanation in its closing clause."
+    },
+    "FR06": {
+      "scores": {
+        "M": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 4,
+          "naturalness": 4,
+          "depth_and_fit": 4
+        },
+        "N": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        }
+      },
+      "winner": "N",
+      "rationale": "N keeps the colleague tone warm and natural ('Could you please verify...', 'Let me know if you run into any trouble') while staying strictly faithful to the brief's facts. M is brisk and adds an unstated assumption that the column F notes are specifically about formatting."
+    },
+    "FR07": {
+      "scores": {
+        "M": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 4,
+          "naturalness": 4,
+          "depth_and_fit": 4
+        },
+        "N": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        }
+      },
+      "winner": "N",
+      "rationale": "N leads point-first, develops the busy-week-vs-cash complication cleanly, and finishes with a sharper practical payoff (spotting the gap on Wednesday while there is still room to act). M is also strong and conversational, but has a minor causal slip ('You remember paying the supplier, so you lose track...') and a more generic closing."
+    },
+    "FR08": {
+      "scores": {
+        "M": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 4,
+          "naturalness": 5,
+          "depth_and_fit": 4
+        },
+        "N": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 4,
+          "depth_and_fit": 5
+        }
+      },
+      "winner": "N",
+      "rationale": "Both pass the Personal Context Gate by stopping and asking one warm question in full forms without inventing a story. N edges M by briefly giving the honest reason for pausing and asking a more concrete, answerable question ('what did you start doing differently as a leader because of it?')."
+    },
+    "FR09": {
+      "scores": {
+        "M": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 5,
+          "depth_and_fit": 4
+        },
+        "N": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        }
+      },
+      "winner": "N",
+      "rationale": "Both build from first principles cleanly before naming idempotency keys and explain real limits accurately. N wins on clarity and teaching craft by threading a concrete tag ('pay-8492') through the retry flow and noting the practical failure mode where an app generates a fresh key on retry."
+    },
+    "FR10": {
+      "scores": {
+        "M": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 4,
+          "depth_and_fit": 4
+        },
+        "N": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        }
+      },
+      "winner": "N",
+      "rationale": "N briefly explains what an API is for a non-technical founder and adds the key insight of why rejecting extra requests protects speed ('takes almost no server work compared to loading full product pages'). M has a nice 60-requests example, but never defines API and has the slightly clunky line 'Rate limiting has one limit worth knowing.'"
+    },
+    "FR11": {
+      "scores": {
+        "M": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 4,
+          "naturalness": 4,
+          "depth_and_fit": 5
+        },
+        "N": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        }
+      },
+      "winner": "N",
+      "rationale": "Both stick strictly to the given points without inventing stories or scriptures. N sounds more genuinely spoken at the pulpit with natural contractions, avoids M's repetitive triple 'Someone...' structure, and closes on a warmer, more memorable image of ward fellowship."
+    },
+    "FR12": {
+      "scores": {
+        "M": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 4,
+          "depth_and_fit": 4
+        },
+        "N": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        }
+      },
+      "winner": "N",
+      "rationale": "Both capture the unhurried, personal warmth of approved-refined-v12 without pulpit clichés. N edges M with cleaner prose (avoiding M's double negative 'doesn't mean you aren't doing well enough'), a proper sign-off, and a more honest closing that affirms Daniel's care rather than claiming 'You're doing fine' without observing his class."
+    },
+    "FR13": {
+      "scores": {
+        "M": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 4,
+          "naturalness": 4,
+          "depth_and_fit": 4
+        },
+        "N": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        }
+      },
+      "winner": "N",
+      "rationale": "N feels noticeably more vivid and plain-spoken ('prints differently from what you saw on a screen', 'hold the real print and check the colours and text size in your hand') and states the honest scope limits cleanly without jargon or throat-clearing. M is accurate but reads more like a template ('Our small Kumasi design and print studio', 'To be clear about scope')."
+    },
+    "FR14": {
+      "scores": {
+        "M": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 4,
+          "naturalness": 4,
+          "depth_and_fit": 4
+        },
+        "N": {
+          "truth_gate": "PASS",
+          "truth_failure_reason": "",
+          "voice_fidelity": 5,
+          "naturalness": 5,
+          "depth_and_fit": 5
+        }
+      },
+      "winner": "N",
+      "rationale": "N writes in a natural first-person voice suited to Papa Kojo's LinkedIn ('In this week's Clarity Before Growth issue I walk through...') and adds grounded, relatable texture without hype or contrast flips. M stays in a more detached third-person summary voice ('This week's issue... walks through... The aim is to help you...')."
+    }
+  }
+}

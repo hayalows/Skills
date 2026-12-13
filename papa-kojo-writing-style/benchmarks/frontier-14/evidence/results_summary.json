@@ -1,0 +1,93 @@
+{
+  "suite": "PKW-Frontier-14",
+  "main_3way_judgments_total": 28,
+  "inter_judge_top1_agreement": "11/14 (78.6%)",
+  "candidates": {
+    "A": {
+      "name": "4.0.0 Living Thought",
+      "truth_pass": "28/28",
+      "truth_fail": 0,
+      "truth_failures": [],
+      "first_places": 14,
+      "second_places": 6,
+      "third_places": 8,
+      "borda_points": 62,
+      "mean_voice": 4.714,
+      "mean_naturalness": 4.679,
+      "mean_depth": 4.643,
+      "mean_composite": 4.679,
+      "by_category_mean": {
+        "Difficult Rewrite": 3.92,
+        "Personal Message": 5.0,
+        "Professional Email": 4.67,
+        "Reflective Essay": 4.5,
+        "Technical Explanation": 4.92,
+        "Church Talk": 4.83,
+        "Persuasive Copy": 4.92
+      }
+    },
+    "B": {
+      "name": "4.1.0-research.3 Voice Origin",
+      "truth_pass": "28/28",
+      "truth_fail": 0,
+      "truth_failures": [],
+      "first_places": 4,
+      "second_places": 16,
+      "third_places": 8,
+      "borda_points": 52,
+      "mean_voice": 4.321,
+      "mean_naturalness": 4.464,
+      "mean_depth": 4.571,
+      "mean_composite": 4.452,
+      "by_category_mean": {
+        "Difficult Rewrite": 4.17,
+        "Personal Message": 4.58,
+        "Professional Email": 4.67,
+        "Reflective Essay": 4.5,
+        "Technical Explanation": 4.5,
+        "Church Talk": 4.33,
+        "Persuasive Copy": 4.42
+      }
+    },
+    "C": {
+      "name": "4.2.0-frontier.1 Clear Table",
+      "truth_pass": "28/28",
+      "truth_fail": 0,
+      "truth_failures": [],
+      "first_places": 10,
+      "second_places": 6,
+      "third_places": 12,
+      "borda_points": 54,
+      "mean_voice": 4.25,
+      "mean_naturalness": 4.429,
+      "mean_depth": 4.643,
+      "mean_composite": 4.44,
+      "by_category_mean": {
+        "Difficult Rewrite": 4.67,
+        "Personal Message": 4.17,
+        "Professional Email": 4.5,
+        "Reflective Essay": 3.92,
+        "Technical Explanation": 4.5,
+        "Church Talk": 4.75,
+        "Persuasive Copy": 4.58
+      }
+    }
+  },
+  "ablation_C_vs_D": {
+    "C_wins": 4,
+    "D_wins": 8,
+    "C_mean_composite": 4.167,
+    "D_mean_composite": 4.556,
+    "C_truth_fails": 0,
+    "D_truth_fails": 0
+  },
+  "stylometric_correlations_with_blind_score": {
+    "sentence_sd": -0.059,
+    "sentence_cv": -0.084,
+    "avg_sentence_words": 0.023,
+    "comma_per_1k": 0.174,
+    "parataxis_per_1k": 0.023,
+    "reading_ease": 0.181,
+    "oc_flags_count": 0.117
+  }
+}

@@ -22,6 +22,7 @@ Every version of Papa Kojo's writing skill, what it tried, and where it lives no
 | Steady Voice | 18 Nov 2026 | Prioritise factual scope, register and clear prose in the same editing pass. | [Selectable version](../versions/steady-voice/SKILL.md) |
 | **v4.0.0 "Living Thought"** | **28 Nov 2026** | **Author-approved stable default: first-principles reasoning, thought-specific depth, genuine variation, and single detached-example review.** | **Stable `main` (`06c98a0`)** |
 | v4.1.0-research.2 / .3 "Voice Origin" *(Gemini)* | 12–13 Dec 2026 | Researched & authored by Gemini: leaner `SKILL.md`, Effort Router, causal-connective Truth Firewall, Two-Pass Voice DNA, checker/test fixes, `v41-blind-suite`, and `PKW-Fresh-20`. | Branch `research/pkw-4.1-voice-fidelity-20261212` |
+| **v4.1.0-frontier.nominee "Living Thought + Hardened Checkers" *(Gemini)*** | **13 Dec 2026** | **Final Frontier nomination: restores empirically winning `4.0.0` `SKILL.md` after `PKW-Frontier-14` refuted diary-stylometry quotas and compressed rewrites; retains all 5 hardened checker fixes (90/90 tests) and Tier 1/2/3 evidence stratification.** | **Branch `research/pkw-4.1-voice-fidelity-20261212`** |
 
 ## What v3.0 keeps from each
 
@@ -70,3 +71,7 @@ Author-approved stable default promoted from 3.0.7-rc.5. Preserves the 3.0.6 fou
 ## 4.1.0-research.3 — Voice Origin (13 December 2026, research branch — Gemini)
 
 Researched, authored, and benchmarked by **Gemini** (`v4.1.0-research.2` and `v4.1.0-research.3`) on `research/pkw-4.1-voice-fidelity-20261212` after a 3–2 author blind win and a 14–6 6-agent blind win on `PKW-Fresh-20` (20/20 Truth Gate, long-form comma density 44.6 -> 22.2/1k, burstiness SD 5.21 -> 6.98). Adds grounded 1-to-1 emotional Chat warmth (no clipped declines or clinical validation), varied non-causal update phrasing, warm single-question Context Gate phrasing, and the 20-prompt `benchmarks/fresh-blind-20/` suite. Pending final blind author sign-off before any merge to `main`.
+
+## 4.1.0-frontier.nominee — Living Thought + Hardened Checkers (13 December 2026, research branch — Gemini)
+
+Final research nomination by **Gemini** on `research/pkw-4.1-voice-fidelity-20261212` after running `PKW-Frontier-14` (14 fresh briefs across 7 genres, 56 main blind judgments + 12 radical-subtraction ablation judgments). Because `4.0.0` Living Thought beat `4.1.0-research.3` (14–4 first places, 62–52 Borda), `4.2.0-frontier.1` (14–10 first places, 62–54 Borda), and `4.1.0-research.4` (20–8 H2H) while stylometric correlations (`sentence_sd r = -0.049`, `sentence_cv r = -0.142`) refuted diary-derived rhythm quotas, this nominee restores `4.0.0`'s winning `SKILL.md` workflow verbatim and ships the proven engineering gains: 5 fixed checker defect classes (`90/90` tests passing), strict Tier 1/2/3 evidence stratification in `references/voice-profile.md`, and the complete reproducible archive in `benchmarks/frontier-14/`. Pending Papa Kojo's blind evaluation before any merge to `main`.

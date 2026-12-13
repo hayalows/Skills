@@ -11,10 +11,10 @@ REGISTERS = ('chat', 'comment', 'message', 'post', 'longform', 'formal')
 PATTERNS = {
     # These are review cues, not bans. Scope is personal essays and posts.
     'detached_take': r'^take\s+(?:the case of\b|(?:a|an|the)\s+[^.!?]{1,65}\b(?:that|who|which|with|for example)\b|(?:a|an)\s+(?:small\s+)?(?:shop|business|company|farmer|customer|student|person)\b)',
-    'detached_say': r'^say\s+(?:that|i|we|someone|somebody|a|an|the|there|you\s+(?:have|buy|earn|pay|spend|walk|get|go|are|need|want\s+to\s+buy))\b',
+    'detached_say': r"^(?:let['’]s\s+say|let\s+us\s+say|say)\s+(?:that|i|we|someone|somebody|a|an|the|there|you\s+(?:have|buy|earn|pay|spend|walk|get|go|are|need|run|want\s+to\s+buy))\b",
     'detached_suppose': r'^suppose(?:\s|[,;:])',
-    'formal_setup': r'^(?:consider|imagine|picture)\s+(?:that|i|you|we|someone|somebody|there|a|an|the|our)\b',
-    'detached_think': r'^think\s+of\s+(?:a|an|the|someone|your|our|it)\b',
+    'formal_setup': r'^(?:consider\s+(?:what\s+happens|that|i|you|we|someone|somebody|there|a|an|the|our)\b|imagine\s+(?:that|i|you|we|someone|somebody|there|a|an|the|our)\b|picture\s+(?:this(?:\s*[:,])?|that|i|you|we|someone|somebody|there|a|an|the|our)\b)',
+    'detached_think': r'^think\s+(?:of|about)\s+(?:a|an|someone|somebody|the\s+(?:case|example|situation)\s+of)\b',
     'detached_assume': r'^assume\s+(?:that|i|you|we|someone|there|a|an|the)\b',
 }
 INVITE = re.compile(r"^(?:so[, ]+)?(?:let us|let['’]s)\b", re.I)
@@ -24,8 +24,10 @@ def prose(text):
     # Remove common literal spans, not the surrounding original prose.
     text = re.sub(r'(?ms)^\s*```[^\n]*\n.*?^\s*```[^\n]*', '\n', text)
     text = re.sub(r'(?m)^[ \t]*(?:>|#{1,6}[ \t])[^\n]*', '\n', text)
-    text = re.sub(r'`[^`\n]+`|“[^”\n]+”|"[^"\n]+"', ' ', text)
-    text = re.sub(r'(?<!\w)‘[^’\n]+’', ' ', text)
+    text = re.sub(r'`[^`\n]+`', ' ', text)
+    text = re.sub(r'“[^”]{1,1200}”|"[^"]{1,1200}"', ' ', text)
+    text = re.sub(r"(?<!\w)‘(?:[^’]|’(?=\w)){1,600}’(?!\w)", ' ', text)
+    text = re.sub(r"(?<!\w)'(?:[^'\n]|'(?=\w)){1,600}'(?!\w)", ' ', text)
     return text
 
 
@@ -39,7 +41,7 @@ def review(text, register='longform'):
     if register in ('longform', 'post'):
         invitations = []
         for i, s in enumerate(ss):
-            opening = re.sub(r'^(?:(?:so|now|then|well)[, ]+)', '', s.strip(), flags=re.I)
+            opening = re.sub(r'^(?:(?:for\s+example|for\s+instance|so|now|then|well)[, :]+)', '', s.strip(), flags=re.I)
             for kind, pattern in PATTERNS.items():
                 if re.match(pattern, opening, re.I):
                     add(kind, i, 'Review this example setup even if it occurs only once. Start with the situation or continue the actual thought if that reads naturally. Keep a genuine instruction, formal assumption, or necessary imagined scene. Do not substitute another stock opener.')

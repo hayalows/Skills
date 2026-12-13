@@ -1,4 +1,4 @@
-# Research Notes: v4.1.0-research.3 ("Voice Origin")
+# Research Notes: v4.1.0-frontier.nominee ("Living Thought + Hardened Checkers")
 
 Date: 2026-12-12 (updated 2026-12-13)
 Branch: `research/pkw-4.1-voice-fidelity-20261212`
@@ -28,3 +28,14 @@ Across the `PKW-Living-Thought-1000` diagnostic (1,000 prompts), the 24-pair `ca
 1. **Author 5-round blind test (`v41-blind-suite` sample):** `4.1.0-research.2` won **3–2** over `4.0.0`, sweeping Comment, LinkedIn Post, and Long-Form Explainer (3–0) while `4.0.0` won WhatsApp Chat and Team Email (2–0).
 2. **6-agent independent blind benchmark (`PKW-Fresh-20`, 20 prompts / 40 drafts):** 4 isolated writer agents + 2 blind judge agents scored `4.1.0-research.2` **14–6** over `4.0.0` (mean voice **4.50 vs 4.20**, Truth Gate **20/20 vs 18/20** — `4.0.0` failed `F17` causal creep and `F19` placeholder omission). Automated stylometry confirmed long-form comma density moved from **44.6/1k** (`4.0.0`) to **22.2/1k** (`4.1`, right on the ~24.7/1k target) and burstiness SD rose **+34%** (`5.21 -> 6.98`).
 3. **Refinements folded into `4.1.0-research.3`:** Added grounded 1-to-1 emotional warmth guidance for Chat (avoiding clipped declines and clinical therapy-speak), varied non-causal update phrasing (avoiding repetitive time-fronted openers), and warm single-question Context Gate phrasing, plus added `benchmarks/fresh-blind-20/`. Pending final blind author sign-off before any merge to `main`.
+
+## 4. Final Research Frontier Audit & Honest Nomination (13 Dec 2026, Gemini)
+
+To avoid defending `v4.1.0-research.3` uncritically, we ran `PKW-Frontier-14` (`benchmarks/frontier-14/`): 14 brand-new briefs across 7 genres (Difficult Rewrites, Personal Messages, Professional Emails, Reflective Essays, Technical Explanations, Church Talks, Persuasive Copy) with isolated writer subagents, seeded randomization, and two independent blind judges per round.
+
+- **Round 1 (Main 3-way, 28 judgments, 78.6% inter-judge top-1 agreement):** **`4.0.0` Living Thought won decisively** (14 first places, 62 Borda, 4.679 composite, 28/28 Truth Gate) over both `4.2.0-frontier.1` Clear Table (10 first places, 54 Borda, 4.440) and `4.1.0-research.3` Voice Origin (4 first places, 52 Borda, 4.452).
+- **Round 2 (Radical-subtraction ablation, 6 briefs / 12 judgments, 100% agreement):** A 276-word minimal pilot (`4.2.0-minimal-pilot`) beat the 1,709-word `4.2.0-frontier.1` **8–4** (`4.556 vs 4.167`), showing that extra framing rules can stiffen prose into AI-essay aphorisms.
+- **Round 3 (Surgical patch H2H, 28 judgments, 71.4% agreement):** Even a +149-word surgical edit on top of `4.0.0` (`4.1.0-research.4`) lost to unmodified `4.0.0` **8–20** (`4.369 vs 4.690`).
+- **Stylometric assumptions refuted:** Across all 42 Round-1 drafts, `sentence_sd` (`r = -0.059`), `sentence_cv` (`r = -0.084`), `avg_sentence_words` (`r = +0.023`), and `comma_per_1k` (`r = +0.174`) did not predict blind quality, and `approved-refined-v12.md` itself has `SD = 3.87` with `0%` 21+ word sentences.
+- **Checker hardening (verified gain):** Fixed all five defect classes across `original_check.py`, `conversation_check.py`, and `living_thought_review.py`, raising automated coverage from 84 to **90/90 passing tests** (`tests/test_frontier_checkers.py`).
+- **Nominated candidate:** `v4.1.0-frontier.nominee` preserves `4.0.0` Living Thought's empirically winning `SKILL.md` workflow verbatim, paired with the hardened 90-test checker suite, de-dogmatized Tier 1/2/3 evidence stratification in `references/voice-profile.md`, and complete reproducible evidence in `benchmarks/frontier-14/`. Pending Papa Kojo's blind judgment and independent cross-model comparison before any merge to `main`.

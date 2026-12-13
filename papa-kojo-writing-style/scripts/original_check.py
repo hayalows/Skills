@@ -15,13 +15,13 @@ import re
 import statistics
 import sys
 
-VERSION = "4.1.0-research.3"
+VERSION = "4.1.0-frontier.nominee"
 REGISTERS = ("chat", "comment", "message", "post", "longform", "formal")
 CASUAL = {"chat", "comment"}
 LONGER = {"post", "longform"}
 
 FORMAL_TRANSITIONS = re.compile(r"\b(?:however|therefore|moreover|furthermore|nevertheless|nonetheless)\b", re.I)
-ORNATE_INTENSIFIERS = re.compile(r"\b(?:extremely|incredibly|profoundly|remarkably|extraordinarily|immensely)\b", re.I)
+ORNATE_INTENSIFIERS = re.compile(r"\b(?:extremely|incredibly|profoundly|remarkably|extraordinarily|immensely|utterly|tremendously|vastly|exceptionally|exceedingly|deeply(?!\s+(?:buried|embedded|drilled|cut)))\b", re.I)
 
 AVOID = ("ensure", "crucial", "nestled", "uncover", "journey", "embark", "unleash", "dive", "delve",
          "discover", "plethora", "indulge", "more than just", "not just", "unlock", "unveil",
@@ -153,12 +153,50 @@ def composition_review(ss):
 
 
 
+FACTUAL_TIME_OR_NUM = re.compile(
+    r"\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|"
+    r"january|february|march|april|may|june|july|august|september|october|november|december|"
+    r"today|tomorrow|yesterday|tonight|\d{1,2}:\d{2}|a\.m\.|p\.m\.)\b"
+    r"|(?:GH[₵c]|GHS|\$|€|£)\s*\d|\b\d+(?:\.\d+)?(?:%|\s*(?:cedis?|pesewas?|dollars?|hours?|days?|weeks?|months?|years?))\b",
+    re.I,
+)
+FACTUAL_PLACE_REVERSAL = re.compile(
+    r"\b(?:not|n['’]t)\s+(?:in|at|on|from|to)\s+[A-Z][A-Za-z-]+[^.?!;]{0,40}[.;]\s*"
+    r"(?:[Ii]t|[Tt]his|[Tt]hat|[Tt]hey|[Hh]e|[Ss]he|[Ww]e)(?:['’]s| is| are| was| were)\s+(?:in|at|on|from|to)\s+[A-Z][A-Za-z-]+",
+)
+FACTUAL_LOGISTICS_VERB = re.compile(
+    r"\b(?:arriv(?:e|es|ed)|start(?:s|ed)?|open(?:s|ed)?|clos(?:e|es|ed)|"
+    r"scheduled|located|due|deliver(?:s|ed)?|ship(?:s|ped)?|paid|sent)\b",
+    re.I,
+)
+DATE_OR_PLACE_COMMA = re.compile(
+    r"\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|"
+    r"january|february|march|april|may|june|july|august|september|october|november|december)"
+    r"\s*,\s*(?=\d{1,2}\b|\d{4}\b)"
+    r"|\b\d{1,2}\s+(?:january|february|march|april|may|june|july|august|september|october|november|december)\s*,\s*(?=\d{4}\b)"
+    r"|\b[A-Z][a-z]+\s*,\s*(?:Ghana|Nigeria|Kenya|UK|USA|US|Canada|London|Accra|Kumasi|Takoradi|Tamale)\b",
+    re.I,
+)
+
+
+def is_factual_reversal(snippet):
+    if FACTUAL_PLACE_REVERSAL.search(snippet):
+        return True
+    if FACTUAL_TIME_OR_NUM.search(snippet):
+        return True
+    if FACTUAL_LOGISTICS_VERB.search(snippet):
+        return True
+    return False
+
+
 def strip_literals(text):
-    """Mask fenced code, inline code, blockquotes, and quoted spans before style scans."""
+    """Mask fenced code, inline code, blockquotes, and single/multi-line quoted spans before style scans."""
     cleaned = re.sub(r"(?ms)^\s*```[^\n]*\n.*?^\s*```[^\n]*", "\n", text)
     cleaned = re.sub(r"(?m)^[ \t]*>[^\n]*", "\n", cleaned)
-    cleaned = re.sub(r'`[^`\n]+`|“[^”\n]+”|"[^"\n]+"', " ", cleaned)
-    cleaned = re.sub(r"(?<!\w)‘[^’\n]+’", " ", cleaned)
+    cleaned = re.sub(r"`[^`\n]+`", " ", cleaned)
+    cleaned = re.sub(r'“[^”]{1,1200}”|"[^"]{1,1200}"', " ", cleaned)
+    cleaned = re.sub(r"(?<!\w)‘(?:[^’]|’(?=\w)){1,600}’(?!\w)", " ", cleaned)
+    cleaned = re.sub(r"(?<!\w)'(?:[^'\n]|'(?=\w)){1,600}'(?!\w)", " ", cleaned)
     return cleaned
 
 
@@ -172,8 +210,11 @@ def scan(text, register):
     ease = round(206.835 - 1.015 * nw / ns - 84.6 * sy / nw, 1) if nw and ns else None
     grade = round(0.39 * nw / ns + 11.8 * sy / nw - 15.59, 1) if nw and ns else None
     cv = round(statistics.pstdev(lens) / statistics.mean(lens), 2) if len(lens) > 2 and statistics.mean(lens) else None
-    comma_count = len(re.findall(r"(?<!\d),(?!\d)", text))
-    comma_per_1k = round(comma_count * 1000.0 / nw, 1) if nw else None
+    prose_text = strip_literals(text)
+    prose_nw = len(words(prose_text))
+    comma_clean = DATE_OR_PLACE_COMMA.sub(" ", prose_text)
+    comma_count = len(re.findall(r"(?<!\d),(?!\d)", comma_clean))
+    comma_per_1k = round(comma_count * 1000.0 / prose_nw, 1) if prose_nw else None
     metrics = {"words": nw, "sentences": ns, "paragraphs": len(paras),
                "avg_sentence_words": round(nw / ns, 1) if ns else None,
                "longest_sentence_words": max(lens, default=0),
@@ -187,17 +228,18 @@ def scan(text, register):
             entry["count"] = count
         flags.append(entry)
 
-    prose_text = strip_literals(text)
     low = prose_text.lower()
     for term in AVOID:
         rx = r"(?<![A-Za-z])" + r"\s+".join(map(re.escape, term.split())) + r"(?![A-Za-z])"
         matches = list(re.finditer(rx, low))
         if matches:
             add("avoid_word", matches[0].group(0), "He prefers other wording. Keep exact quotations and names.", len(matches))
-    if "—" in prose_text or " – " in prose_text:
+    if "—" in prose_text or " – " in prose_text or re.search(r"\s--\s|(?<=[A-Za-z])--(?=[A-Za-z])", prose_text):
         add("em_dash", "—", "Use a full stop, comma or colon instead.")
     for fid, rx, advice in PATTERNS:
         matches = list(re.finditer(rx, prose_text, flags=re.I | re.M))
+        if fid == "contrast_flip":
+            matches = [m for m in matches if not is_factual_reversal(prose_text[m.start():m.end() + 80])]
         if matches:
             add(fid, matches[0].group(0), advice, len(matches))
     if register != "formal":
@@ -211,10 +253,10 @@ def scan(text, register):
     contractions = re.findall(r"\b\w+['’](?:re|ve|ll|d|t|m)\b|\b(?:it|that|there|what|here|let|he|she|who)['’]s\b", prose_text, re.I)
     if register == "formal" and contractions:
         add("register_contractions", ", ".join(contractions[:5]), "Formal register uses full forms.")
-    emoji = re.findall(r"[\U0001F300-\U0001FAFF☀-➿]", text)
+    emoji = re.findall(r"[\U0001F300-\U0001FAFF☀-➿]", prose_text)
     if emoji and register not in CASUAL:
         add("register_emoji", "".join(emoji[:3]), "Emoji usually belong in Chat and Comment only.")
-    if text.count("!") > (2 if register in CASUAL else 0):
+    if prose_text.count("!") > (2 if register in CASUAL else 0):
         add("register_exclamation", "!", "Keep exclamation marks for real excitement in casual writing.")
     if register in {"message", "formal", "longform"}:
         frag = [s for s in ss if len(words(s)) <= 2 and not re.match(r"^(thanks|thank you|best|regards|cheers|hi|hello|dear)\b", s, re.I)]
