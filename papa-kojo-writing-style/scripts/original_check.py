@@ -207,7 +207,7 @@ def strip_literals(text):
     """
     def mask(match):
         return " " + "\n" * match.group().count("\n") + " "
-    cleaned = re.sub(r"(?ms)^[ \t]*``[^\n]*\n.*?^[ \t]*```[^\n]*", mask, text)
+    cleaned = re.sub(r"(?ms)^[ \t]*```[^\n]*\n.*?^[ \t]*```[^\n]*", mask, text)
     cleaned = re.sub(r"(?m)^[ \t]*>[^\n]*", mask, cleaned)
     cleaned = re.sub(r"`[^`\n]+`", mask, cleaned)
     cleaned = re.sub(r'“[^”]*”|"[^"]*"', mask, cleaned)
