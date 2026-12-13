@@ -135,3 +135,27 @@ test('explicit source-only consultation reads the pinned source through a checke
   const all=run('Apply Church Visual Identity and Flyer Carousel. Use Frontend Design. Use Papa Kojo Writing Style.')
   for(const slug of ['church-visual-identity','flyer-carousel','frontend-design','papa-kojo-writing-style'])assert.ok(all.consultations.some(c=>c.path===slug+'/SKILL.md'),slug)
 })
+
+test('explicit named installed expertise becomes a real reviewed advisory stage',()=>{
+  const r=run('Use Persistent Craft and Deep Intelligence to assess a decision.')
+  assert.ok(r.jobs.some(j=>j.id==='checkpoints'))
+  assert.ok(uses(r,'deep-intelligence'))
+  const d=run('Use "Gemini Frontend Design" to inspect the visual direction without editing.')
+  assert.ok(d.plan.readOnly&&uses(d,'gemini-frontend-design'))
+  assert.ok(d.jobs.find(j=>j.id==='frontend-direction').needs.includes('experience'))
+  const e=run('Redesign a website and write an essay. Do not use Gemini Frontend Design or Human Copywriting.')
+  assert.ok(!uses(e,'gemini-frontend-design')&&!uses(e,'human-copywriting'))
+  assert.ok(!e.suggestions.some(p=>p.includes('/gemini-frontend-design/')||p.includes('/human-copywriting/')||p.startsWith('modules/writing/')))
+})
+test('3.4 receipts cannot downgrade the host validation protocol',async()=>{
+  const summary='Audit a website without editing'
+  const r=run(summary)
+  const opts={revision:r.revision,summary,deviceId:'fixture',devices:async()=>[{id:'fixture',online:true}],expectedHashes:hashes,expectedVersion:'3.4.0'}
+  assert.equal(r.version,'3.4.0')
+  assert.equal((await advise({...opts,local:async()=>r})).source,'desktop')
+  for(const key of ['partial','consultations','goalStatus','evidence','missing']){
+    const forged={...r};delete forged[key]
+    assert.notEqual((await advise({...opts,local:async()=>forged})).source,'desktop',key)
+  }
+  assert.notEqual((await advise({...opts,local:async()=>({...r,version:'3.3.0'})})).source,'desktop')
+})
