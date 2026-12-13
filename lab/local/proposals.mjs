@@ -1,31 +1,43 @@
-// Retrieval-guided proposals. They are not part of the primary workflow
-// until a trusted host reviews scope, chooses an objective and recompiles.
+// Retrieval-guided proposals remain advisory. The original objective is
+// always passed to compose; never replace scope with a facet or model output.
 import {compose} from '../../master-craft/core/library.mjs'
 import {obviousDirect} from './policy.mjs'
 function actionable(q){
   return !obviousDirect(q)&&q.trim().split(/\s+/).length>=4&&
     /^(?:please\s+)?(?:will|can|could|does|do|how|why|where|which|check|audit|inspect|find|investigate|diagnose|compare|test|verify|evaluate|assess|trace|measure|recompute|calculate|identify|review|build|create|improve|fix|develop|design|analyse|analyze|write|prepare|recover|after)\b/i.test(q.trim())
 }
-export function proposals(q,pack,route,selected,lexical){
-  if(route.workflow||!actionable(q))return []
-  const seen=new Set(),results=[]
+const ownerOf=path=>path.startsWith('modules/writing/')?'human-copywriting':path.startsWith('library/')?path.split('/')[1]:null
+export function proposals(q,pack,route,evidence,facets,rows){
+  if(obviousDirect(q))return {alternatives:[],goalStatus:[]}
   const entries=new Map(pack.manifest.entries.map(e=>[e.path,e]))
-  const lexRank=new Map(lexical.slice(0,6).map((e,i)=>[e.path,i]))
-  for(const doc of selected){
-    const path=doc.path,entry=entries.get(path)
-    if(!entry||entry.kind==='asset')continue
-    const slug=path.startsWith('modules/writing/')?'human-copywriting':path.split('/')[1]
-    const owner=pack.manifest.specialists[slug]
-    if(!owner||seen.has(slug)||(owner.inspectOnly&&!route.plan.readOnly))continue
-    try{
-      const proposed=compose(q,pack,{focus:[path],depth:'advanced',inspect:route.plan.readOnly})
-      if(!proposed.workflow||proposed.workflow.jobs.some(j=>j.actions?.length||j.writes?.length))continue
-      seen.add(slug)
-      results.push({path,requiresReview:true,
-        retrievalAgreement:lexRank.has(path)?'both':'selected-only',
-        jobs:proposed.workflow.jobs.map(({id,needs,assignment,reads})=>({id,needs,assignment,reads}))})
-      if(results.length===3)break
-    }catch{/* Unavailable or incompatible methods cannot become proposals. */}
+  const current=new Set((route.workflow?.jobs??[]).flatMap(j=>j.reads??[]).map(ownerOf).filter(Boolean))
+  const goalStatus=rows.map((row,i)=>({
+    goal:i+1,
+    state:row.slice(0,2).some(p=>current.has(ownerOf(p)))?'primary-candidate':'needs-review'
+  }))
+  const alternatives=[],seen=new Set()
+  // For a multi-objective plan, look for omitted owners, not merely an empty plan.
+  for(let i=0;i<facets.length;i++){
+    if(goalStatus[i].state==='primary-candidate'||!actionable(facets[i])||(facets.length===1&&route.workflow))continue
+    const ranked=evidence.filter(e=>e.goals.some(g=>g.goal===i+1)).sort((a,b)=>
+      a.goals.find(g=>g.goal===i+1).rank-b.goals.find(g=>g.goal===i+1).rank)
+    for(const e of ranked){
+      const path=e.path,entry=entries.get(path),slug=ownerOf(path)
+      const owner=slug&&pack.manifest.specialists[slug]
+      if(!entry||entry.kind==='asset'||!owner||current.has(slug)||seen.has(slug)||(owner.inspectOnly&&!route.plan.readOnly))continue
+      try{
+        const proposed=compose(q,pack,{focus:[path],depth:route.depth==='frontier'?'frontier':'advanced',inspect:route.plan.readOnly})
+        if(!proposed.workflow||proposed.workflow.jobs.some(j=>j.actions?.length||j.writes?.length))continue
+        const goals=e.goals.map(g=>g.goal).filter(n=>goalStatus[n-1]?.state==='needs-review')
+        seen.add(slug)
+        alternatives.push({path,requiresReview:true,goals,
+          retrievalAgreement:e.goals.some(g=>g.matched.length)?'both':'selected-only',
+          jobs:proposed.workflow.jobs.map(({id,needs,assignment,reads})=>({id,needs,assignment,reads}))})
+        for(const n of goals)goalStatus[n-1].state='proposal'
+        if(facets.length>1||alternatives.length===3)break
+      }catch{/* Missing or incompatible methods cannot become proposals. */}
+    }
+    if(alternatives.length===3)break
   }
-  return results
+  return {alternatives,goalStatus}
 }

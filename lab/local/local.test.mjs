@@ -51,7 +51,7 @@ test('only a matched device receives user data, GitHub receives static coordinat
     local:async(id,rev,q)=>{
       calls++
       assert.equal(Buffer.from(q,'base64').toString(),'inspect only')
-      return {mode:'lexical',version:'3.2.0',degraded:true,revision:rev,plan:{readOnly:true},jobs:[],suggestions:[]}
+      return {mode:'lexical',version:'3.3.0',goalCount:1,evidence:[],degraded:true,revision:rev,plan:{readOnly:true},jobs:[],suggestions:[]}
     },github:async(...args)=>{
       assert.deepEqual(args,['hayalows/Skills',revision,'master-craft/core/methods.mjs'])
       return {revision,text:'export const methods={}'}

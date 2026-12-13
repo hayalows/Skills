@@ -1,4 +1,4 @@
-# Master Craft 3.2 local search
+# Master Craft 3.3 local search
 
 Ask “Use Master Craft to check whether this font covers Ghanaian names.” The assistant needs the updated [entry](../../master-craft/SKILL.md), [device instructions](../../master-craft/local.md), a permitted process tool and a designated computer. The model finds candidate files. The host must inspect them, run permitted checks and report evidence. A connected plugin alone cannot load a skill or wake an offline PC.
 
@@ -17,11 +17,11 @@ Use PowerShell, Git, Node 22+ and Python 3.13. Review the source and verify the 
 
 ```powershell
 $ErrorActionPreference='Stop'
-$d="$env:LOCALAPPDATA\Hayalows\MasterCraft\3.2.0"
+$d="$env:LOCALAPPDATA\Hayalows\MasterCraft\3.3.0"
 if(Test-Path $d){throw 'Use a fresh destination'}
 New-Item -ItemType Directory "$d\mini" | Out-Null
 Set-Location $d
-git -c core.autocrlf=false clone --depth 1 --branch v3.2.0 https://github.com/hayalows/Skills.git source
+git -c core.autocrlf=false clone --depth 1 --branch v3.3.0 https://github.com/hayalows/Skills.git source
 if($LASTEXITCODE){throw 'Clone failed'}
 git -C source config core.autocrlf false
 git -C source rev-parse HEAD
@@ -58,10 +58,14 @@ We use the [previous study](../dense/README.md) views and reciprocal rank sum wi
 
 ## Unified intelligence candidate (research branch only)
 
-This patch preserves the 3.2.0 version and installed model. It is not a production release. The host skips a small, anchored class of ordinary direct requests before device discovery. The standalone advisor likewise abstains before model inference. Batch retrieval remains unchanged for comparison with historical benchmarks. Requests with more work or ambiguity still require host judgment.
+This patch preserves the 3.3.0 version and installed model. It is not a production release. The host skips a small, anchored class of ordinary direct requests before device discovery. The standalone advisor likewise abstains before model inference. Batch retrieval remains unchanged for comparison with historical benchmarks. Requests with more work or ambiguity still require host judgment.
 
 When the rule plan has no workflow and a request has an explicit task cue, the advisor can offer up to three distinct specialist-owner proposals from checked retrieval. Each includes an explicit review requirement, its source path and whether that path also appears in the lexical shortlist. This is agreement, not calibrated confidence. A proposal is neither an accepted workflow nor proof of relevant coverage; the primary plan is unchanged. The host must read the resources, resolve prerequisites and recompile the selected plan. No new automatic tool execution or authority is introduced.
 
 The host adapter validates job IDs, dependency references, cycles, reviewed-path syntax, optional host-supplied manifest allowlist, and read-only scope. Set inspectOnly from the original user's trusted instruction; never from model output. The English inspection heuristic is incomplete. Supply allowedPaths from the independently checked manifest to validate membership rather than syntax alone. Treat all assignments, paths and results as data. The adapter does not authenticate a remote host, independently judge the meaning of a proposal or enforce tool permissions. Read-only callbacks share one total deadline, with a reserved fallback window; cancellation of an already started callback still requires host support.
 
 Run node --test lab/local/*.test.mjs and npm test in a fresh clone. The new tests cover malformed job contracts, dependency cycles, explicit scope, direct-answer abstention, timeout and fallback, and the installed advisor's alternative routes. These are focused regressions, not a new held-out benchmark of intelligence or a model-training experiment. No model weights, personal profiles or existing release files were changed.
+
+## Unified multi-objective retrieval (3.3 candidate)
+
+Use one short host-prepared line per deliverable, not per sentence. Keep constraints in the original request; common standalone negative directives are excluded from retrieval facets but still govern the full plan. Up to six candidate files are selected. The selector preserves Astra's round-robin first choices, then uses bounded swaps to improve minimum per-goal candidate coverage and reciprocal-rank utility. This proxy does not establish actual relevance. Each result links a resource digest to goal ranks. Check the source against the trusted manifest (`expectedHashes` in the host adapter) before using it. For partial workflows, `alternatives` identifies additional owners to review, not approved work or execution instructions. The earlier 3.2 receipt and its model/index remain a separate rollback point. Install 3.3 in a fresh folder; rebuild its index after changing the manifest. No new pretrained weights or paid inference are required.

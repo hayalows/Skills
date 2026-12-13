@@ -1,4 +1,4 @@
-# Master Craft 3.2.0
+# Master Craft 3.3.0
 
 See [local search and offline fallback](../lab/local/README.md) for optional Windows setup and measured results.
 

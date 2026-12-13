@@ -5,7 +5,7 @@ import {obviousDirect,responseOK} from './policy.mjs'
 
 const revision='a'.repeat(40)
 const path='library/goldweight/scripts/glyph_check.py'
-const base=()=>({revision,version:'3.2.0',mode:'mini+lexical',degraded:false,
+const base=()=>({revision,version:'3.3.0',goalCount:1,evidence:[{path,sha256:'b'.repeat(64),goals:[{goal:1,rank:1,matched:[],line:null}]}],mode:'mini+lexical',degraded:false,
   plan:{readOnly:true},suggestions:[path],
   jobs:[{id:'check',needs:[],assignment:'Check glyphs',reads:[path]},
     {id:'$integrate',needs:['check'],assignment:'Verify'}]})

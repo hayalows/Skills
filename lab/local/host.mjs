@@ -9,11 +9,12 @@ async function bounded(fn,ms){
     })])
   }finally{clearTimeout(timer)}
 }
-export async function advise({revision,deviceId,summary,devices,local,github,timeout=35000,inspectOnly=false,allowedPaths}){
+export async function advise({revision,deviceId,summary,devices,local,github,timeout=35000,inspectOnly=false,allowedPaths,expectedHashes,expectedVersion='3.3.0'}){
   if(!Number.isInteger(timeout)||timeout<1||timeout>35000)throw Error('Invalid deadline')
   if(!/^[a-f0-9]{40}$/.test(revision))throw Error('Expected a trusted commit')
   if(typeof inspectOnly!=='boolean'||(allowedPaths!==undefined&&(!Array.isArray(allowedPaths)||allowedPaths.some(p=>typeof p!=='string'))))
     throw Error('Invalid host policy')
+  if(!['3.2.0','3.3.0'].includes(expectedVersion)|| (expectedHashes!==undefined&&(!expectedHashes||typeof expectedHashes!=='object'||Array.isArray(expectedHashes))))throw Error('Invalid evidence policy')
   if(obviousDirect(summary))return {source:'host',issues:[],reason:'direct'}
   const issues=[],deadline=performance.now()+timeout
   // Reserve part of the one total deadline for fallback. A timed-out
@@ -24,7 +25,7 @@ export async function advise({revision,deviceId,summary,devices,local,github,tim
       const active=(await bounded(devices,localDeadline-performance.now())).filter(d=>d.id===deviceId&&d.online===true)
       if(active.length===1){
         const result=await bounded(()=>local(deviceId,revision,Buffer.from(summary).toString('base64')),localDeadline-performance.now())
-        if(responseOK(result,{revision,summary,inspectOnly,allowedPaths}))
+        if(responseOK(result,{revision,summary,inspectOnly,allowedPaths,expectedHashes,expectedVersion}))
           return {source:'desktop',result}
         issues.push('invalid local response')
       }else issues.push('device unavailable or ambiguous')

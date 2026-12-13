@@ -34,14 +34,35 @@ function jobsOK(jobs,allowed){
   }
   return [...ids.keys()].every(visit)
 }
-export function responseOK(r,{revision,summary,inspectOnly=false,allowedPaths}){
+export function responseOK(r,{revision,summary,inspectOnly=false,allowedPaths,expectedHashes,expectedVersion='3.3.0'}){
   const allowed=allowedPaths===undefined?null:new Set(allowedPaths)
   const path=p=>pathOK(p)&&(!allowed||allowed.has(p))
-  if(!r||r.revision!==revision||r.version!=='3.2.0'||typeof r.degraded!=='boolean'||
+  if(!r||r.revision!==revision||r.version!==expectedVersion||typeof r.degraded!=='boolean'||
     !['mini+lexical','lexical'].includes(r.mode)||(r.mode==='mini+lexical'&&r.degraded)||
     !r.plan||typeof r.plan.readOnly!=='boolean'||(inspectionRequired(summary,inspectOnly)&&!r.plan.readOnly)||
     !list(r.suggestions,path,6)||!jobsOK(r.jobs,allowed))return false
-  const alternative=a=>a&&a.requiresReview===true&&r.suggestions.includes(a.path)&&jobsOK(a.jobs,allowed)
+  if(expectedVersion==='3.3.0'){
+    if(!Number.isInteger(r.goalCount)||r.goalCount<0||r.goalCount>6||
+      (r.goalCount===0&&(r.abstained!==true||r.jobs.length||r.suggestions.length))||
+      !Array.isArray(r.evidence)||r.evidence.length!==r.suggestions.length)return false
+    for(let i=0;i<r.evidence.length;i++){
+      const e=r.evidence[i]
+      if(!e||e.path!==r.suggestions[i]||!path(e.path)||!/^[a-f0-9]{64}$/.test(e.sha256)||
+        (expectedHashes!==undefined&&(!Object.hasOwn(expectedHashes,e.path)||expectedHashes[e.path]!==e.sha256))||
+        !Array.isArray(e.goals)||!e.goals.length||e.goals.length>r.goalCount)return false
+      const seen=new Set()
+      for(const g of e.goals){
+        if(!g||!Number.isInteger(g.goal)||g.goal<1||g.goal>r.goalCount||seen.has(g.goal)||
+          !Number.isInteger(g.rank)||g.rank<1||g.rank>6||
+          !Array.isArray(g.matched)||g.matched.length>6||g.matched.some(m=>typeof m!=='string'||m.length>512)||
+          (g.line!==null&&(!Number.isInteger(g.line)||g.line<1)))return false
+        seen.add(g.goal)
+      }
+    }
+  }
+  const alternative=a=>a&&a.requiresReview===true&&r.suggestions.includes(a.path)&&jobsOK(a.jobs,allowed)&&
+    (expectedVersion!=='3.3.0'||(list(a.goals,g=>Number.isInteger(g)&&g>=1&&g<=r.goalCount,6)&&a.goals.length>0&&
+      a.goals.every(n=>r.evidence.find(e=>e.path===a.path)?.goals.some(g=>g.goal===n))))
   if(r.alternative!==undefined&&!alternative(r.alternative))return false
   if(r.alternatives!==undefined&&(!Array.isArray(r.alternatives)||r.alternatives.length>3||!r.alternatives.every(alternative)))return false
   return true
