@@ -1,6 +1,6 @@
 // Trusted checkout and private per-version root. Only the last argument is user data.
 import {facets,optimise} from './coverage.mjs'
-import {obviousDirect} from './policy.mjs'
+import {obviousDirect,sourceConsultations} from './policy.mjs'
 import {proposals} from './proposals.mjs'
 import {excludedOwners} from '../../master-craft/core/methods.mjs'
 import {resolve,join} from 'node:path'
@@ -85,8 +85,10 @@ if(build){
         return [{goal:k+1,rank,matched:hit?.matches.slice(0,6)??[],line:hit?.line??null}]
       })}
     })
-    let route=compose(q,pack,{allowPartial:true})
-    if(route.depth==='orientation')route=compose(q,pack,{depth:'advanced',allowPartial:true})
+    const intent={allowPartial:true,goalLines:groups[t]}
+    let route=compose(q,pack,intent)
+    if(route.depth==='orientation')route=compose(q,pack,{...intent,depth:'advanced'})
+    const consultations=sourceConsultations(q,route.missing,revision)
     const {alternatives,goalStatus}=input==='--bench'?{alternatives:[],goalStatus:[]}:
       proposals(q,pack,route,evidence,groups[t],rows)
     const alternative=rows.length===1&&!route.workflow?alternatives[0]:undefined
@@ -94,7 +96,7 @@ if(build){
     return {version,revision,mode:ranks?'mini+lexical':'lexical',degraded:!!index&&!ranks,
       alternative,alternatives,goalStatus,depth:route.depth,lexicalHits:new Set(indexes.flatMap(i=>lexical[i].map(x=>x.path))).size,plan:{families,readOnly,constraints,checks},missing:route.missing,partial:route.partial??false,
       jobs:(route.workflow?.jobs??[]).map(({id,needs,assignment,reads,acceptance})=>({id,needs,assignment,reads,acceptance})),
-      suggestions,evidence,goalCount:rows.length}
+      suggestions,evidence,goalCount:rows.length,consultations}
   })
   console.log(JSON.stringify(input==='--bench'?results:results[0]))
 }

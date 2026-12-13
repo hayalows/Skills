@@ -35,10 +35,24 @@ function jobsOK(jobs,allowed){
   }
   return [...ids.keys()].every(visit)
 }
+// Source-only skills are not installed, redistributed or silently executed.
+// These are fixed paths, for a trusted host to consult at the same revision.
+// The host must read the source's invocation and privacy policy before use.
+export function sourceConsultations(summary,missing,revision){
+  const entries=[
+    ['security-audit',Array.isArray(missing)&&missing.some(s=>s==='No full installed owner for assurance')],
+    ['personal-craft',/\b(?:use|apply|invoke|with)\s+personal[ -]craft\b/i.test(summary)],
+    ['the-master-prompt',/\b(?:use|apply|invoke|with)\s+(?:the[ -])?master[ -]prompt\b/i.test(summary)]
+  ]
+  const excluded=excludedOwners(summary,entries.map(e=>e[0]))
+  return entries.filter(([slug,needed])=>needed&&!excluded.includes(slug)).map(([slug])=>({
+    path:slug+'/SKILL.md',revision,requiresReview:true,mode:'read-only-guidance'
+  }))
+}
+
 export function responseOK(r,{revision,summary,inspectOnly=false,allowedPaths,expectedHashes,expectedVersion='3.3.0'}){
   const allowed=allowedPaths===undefined?null:new Set(allowedPaths)
-  const excluded=new Set(excludedOwners(summary,[...new Set([...(Array.isArray(r?.suggestions)?r.suggestions:[]),...(Array.isArray(r?.jobs)?r.jobs.flatMap(j=>Array.isArray(j?.reads)?j.reads:[]):[])].filter(p=>typeof p==='string'&&p.startsWith('library/')).map(p=>p.split('/')[1]).filter(Boolean))]))
-  const path=p=>pathOK(p)&&(!allowed||allowed.has(p))&&!excluded.has(p.split('/')[1])
+  const path=p=>pathOK(p)&&(!allowed||allowed.has(p))&&!excludedOwners(summary,[p.startsWith('modules/writing/')?'human-copywriting':p.split('/')[1]]).length
   if(!r||r.revision!==revision||r.version!==expectedVersion||typeof r.degraded!=='boolean'||
     !['mini+lexical','lexical'].includes(r.mode)||(r.mode==='mini+lexical'&&r.degraded)||
     !r.plan||typeof r.plan.readOnly!=='boolean'||(inspectionRequired(summary,inspectOnly)&&!r.plan.readOnly)||
@@ -68,6 +82,7 @@ export function responseOK(r,{revision,summary,inspectOnly=false,allowedPaths,ex
   if(r.alternative!==undefined&&!alternative(r.alternative))return false
   if(r.alternatives!==undefined&&(!Array.isArray(r.alternatives)||r.alternatives.length>3||!r.alternatives.every(alternative)))return false
   // Legacy fixtures can omit status; actual advisor receipts include it.
+  if(r.partial!==undefined&&r.goalStatus===undefined)return false
   if(r.goalStatus!==undefined){
     if(!Array.isArray(r.goalStatus)||r.goalStatus.length!==r.goalCount)return false
     const owners=new Set(r.jobs.flatMap(j=>j.reads??[]).map(p=>p.startsWith('modules/writing/')?'human-copywriting':p.split('/')[1]))
@@ -78,6 +93,10 @@ export function responseOK(r,{revision,summary,inspectOnly=false,allowedPaths,ex
       if(g.state==='primary-candidate'&&!r.evidence.some(e=>owners.has(e.path.startsWith('modules/writing/')?'human-copywriting':e.path.split('/')[1])&&e.goals.some(x=>x.goal===g.goal&&x.rank<=2)))return false
     }
   }
+  if(r.consultations!==undefined){
+    if(!Array.isArray(r.consultations)||JSON.stringify(r.consultations)!==JSON.stringify(sourceConsultations(summary,r.missing,revision)))return false
+  }
+  if(r.partial!==undefined&&r.consultations===undefined)return false
   if(r.partial!==undefined&&(typeof r.partial!=='boolean'||(r.partial&&(!r.plan.readOnly||!r.jobs.length||!Array.isArray(r.missing)||!r.missing.length||!r.jobs.some(j=>j.id==='$integrate'&&/partial/i.test(j.assignment))))||(!r.partial&&r.jobs.length&&r.missing?.length)))return false
   if(expectedHashes!==undefined){
     const reads=[...r.jobs,...(r.alternatives??[]).flatMap(a=>a.jobs),...(r.alternative?.jobs??[])].flatMap(j=>j.reads??[])

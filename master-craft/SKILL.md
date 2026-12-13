@@ -71,3 +71,5 @@ Without files or shell, follow the table and checks directly. Without workers, r
 ## Partial advice and exclusions
 
 A partial workflow preserves independent advisory stages and lists blocked methods and missing owners. It grants no execution, write or completion authority. Resolve every relevant gap before claiming a completed deliverable. Respect exclusions even in dependencies and retrieval; use host-approved explicit exclusions when text is ambiguous. Review each objective, including beyond six lines (up to 24 explicit goals; split larger requests). Check each suggested or read file against a trusted manifest, then read the verified bytes. If no independent manifest is available, use pinned source consultation instead of trusting the local response.
+
+For unresolved defensive assurance, or explicitly requested project-specific supporting methods, review `consultations` from the advisor. These are pinned source-only guidance proposals, not installed workers. Read the source using an authorised connector, respect its invocation constraints, and never execute a referenced script automatically. The original request remains authoritative.

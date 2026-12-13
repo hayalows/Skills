@@ -139,7 +139,7 @@ const primary={research:'deep-intelligence',engineering:'engineering-workshop',b
 export function compose(text,pack,options={},env={}){
   const p=plan(text,options)
   if(options.goals && options.families)throw Error('Choose either explicit goals or families')
-  const goals=options.goals?[...options.goals]:(options.families||p.confidence==='direct'?[]:recommend(text))
+  const goals=options.goals?[...options.goals]:(options.families||p.confidence==='direct'?[]:[...new Set([...recommend(text),...(options.goalLines??[]).flatMap(recommend)].filter(id=>!excludedOwners(text).includes(methods[id].slug)))])
   if(options.independentReview!==undefined&&typeof options.independentReview!=='boolean')throw Error('Expected independentReview boolean')
   if(options.independentReview){
     if(options.depth==='orientation')throw Error('Independent review requires specialist routing')
@@ -208,6 +208,7 @@ export function compose(text,pack,options={},env={}){
     const slug=writing?'human-copywriting':path.split('/')[1]
     if(!Object.hasOwn(meta,slug))throw Error('Unknown specialist')
     if(excluded.has(slug))throw Error('Excluded specialist '+slug)
+    if(meta[slug].inspectOnly&&!p.readOnly)throw Error('Inspection-only specialist')
     if(!jobs.some(j=>j.context.owner===slug)){
       if(!add('focus-'+slug,{slug,files:['SKILL.md'],needs:[],assignment:meta[slug].method},item.family))continue
     }

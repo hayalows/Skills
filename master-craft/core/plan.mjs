@@ -46,7 +46,11 @@ export function plan(text, intent = {}) {
   const objective = text.trim()
   const candidates = retrieve(objective)
   const explicit = intent.families !== undefined
-  const families = explicit ? strings(intent.families) : candidates.slice(0,3).map(c=>c.id)
+  if(intent.goalLines!==undefined&&(!Array.isArray(intent.goalLines)||!intent.goalLines.length||intent.goalLines.length>24||intent.goalLines.some(s=>typeof s!=='string'||!s.trim())))throw Error('Invalid advisory objectives')
+  // The original objective still controls scope. Explicit host-prepared
+  // deliverables add coverage, rather than competing for three global slots.
+  const families = explicit ? strings(intent.families) : intent.goalLines?.length>1?
+    [...new Set(intent.goalLines.flatMap(q=>retrieve(q).slice(0,3).map(c=>c.id)))] : candidates.slice(0,3).map(c=>c.id)
   families.forEach(family)
   const readOnly = inspect.test(objective.replaceAll('’', "'")) || intent.inspect === true
   const constraints = strings(intent.constraints)

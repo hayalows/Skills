@@ -54,7 +54,7 @@ export function expand(goals,supplied=[],graph=methods) {
 // are ignored. This is not a general natural-language permission parser.
 export function excludedOwners(text,slugs=['gemini-frontend-design','product-design-os']){
   const clean=text.normalize('NFKC').replace(/[’‘]/g,"'").replace(/[“"][^”"]*[”"]/g,' ')
-  return slugs.filter(slug=>{
+  return slugs.filter(slug=>typeof slug==='string'&&/^[a-z0-9-]+$/.test(slug)).filter(slug=>{
     const names=[slug.replaceAll('-','[ -]')]
     if(slug==='gemini-frontend-design')names.push('gemini[ -]frontend(?:[ -]design)?')
     const named='(?:'+names.join('|')+')'

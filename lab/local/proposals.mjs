@@ -27,7 +27,7 @@ export function proposals(q,pack,route,evidence,facets,rows){
       const owner=slug&&pack.manifest.specialists[slug]
       if(!entry||entry.kind==='asset'||!owner||excluded.has(slug)||current.has(slug)||seen.has(slug)||(owner.inspectOnly&&!route.plan.readOnly))continue
       try{
-        const proposed=compose(q,pack,{focus:[path],depth:route.depth==='frontier'?'frontier':'advanced',inspect:route.plan.readOnly,allowPartial:true})
+        const proposed=compose(q,pack,{focus:[path],depth:route.depth==='frontier'?'frontier':'advanced',inspect:route.plan.readOnly,allowPartial:true,goalLines:facets})
         if(!proposed.workflow||proposed.workflow.jobs.some(j=>j.actions?.length||j.writes?.length))continue
         const goals=e.goals.map(g=>g.goal).filter(n=>goalStatus[n-1]&&goalStatus[n-1].state!=='primary-candidate')
         // A proposal is an alternative, not evidence that a goal has been fulfilled.
