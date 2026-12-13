@@ -1,0 +1,85 @@
+name: Writing skill release verification
+on:
+  push:
+    branches: [release/pkw-4.1.0-living-thought-refined, main]
+    paths:
+      - 'papa-kojo-writing-style/**'
+      - '.github/workflows/writing-skill-release.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'papa-kojo-writing-style/**'
+      - '.github/workflows/writing-skill-release.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  writing-release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify frozen workflow and exact checker corrections
+        run: |
+          git fetch --no-tags origin 279922ce3446fa5b952d7226fd152b28425529aa d864c40dcaf1b71b9af74ee4388a8d6e048ff5f9 11a9e817f716bf173b6a6cf1cbd290dced356e64
+          mkdir -p /tmp/pkw/stable /tmp/pkw/nominee /tmp/pkw/lab/research/project-voice-final
+          git archive 279922ce3446fa5b952d7226fd152b28425529aa papa-kojo-writing-style | tar -x -C /tmp/pkw/stable
+          git archive d864c40dcaf1b71b9af74ee4388a8d6e048ff5f9 papa-kojo-writing-style | tar -x -C /tmp/pkw/nominee
+          for f in checker_audit.py boundary_audit.py build_nominee_overlay.py; do
+            git show 11a9e817f716bf173b6a6cf1cbd290dced356e64:lab/research/project-voice-final/$f > /tmp/pkw/lab/research/project-voice-final/$f
+          done
+          python /tmp/pkw/lab/research/project-voice-final/build_nominee_overlay.py /tmp/pkw/nominee/papa-kojo-writing-style /tmp/pkw/overlay
+          python - <<'PY'
+          from pathlib import Path
+          expected = Path('/tmp/pkw/overlay')
+          actual = Path('papa-kojo-writing-style')
+          for name in ('original_check.py','conversation_check.py','living_thought_review.py','readability_review.py'):
+              a = (expected/'scripts'/name).read_text(encoding='utf-8')
+              if name == 'original_check.py':
+                  a = a.replace('VERSION = "4.1.0-frontier.nominee"','VERSION = "4.1.0"')
+              assert a == (actual/'scripts'/name).read_text(encoding='utf-8'), name
+          baseline = Path('/tmp/pkw/stable/papa-kojo-writing-style/SKILL.md').read_text(encoding='utf-8')
+          new = (actual/'SKILL.md').read_text(encoding='utf-8')
+          def workflow(s):
+              return s.split('## The Original method\n',1)[1].split('## Tools\n',1)[0]
+          assert workflow(new) == workflow(baseline), 'Approved composition method changed'
+          print('Verified exact checker overlay and unchanged approved composition workflow')
+          PY
+      - name: Execute independent diagnostic sets and all existing Python tests
+        run: |
+          python /tmp/pkw/lab/research/project-voice-final/checker_audit.py /tmp/pkw/stable/papa-kojo-writing-style papa-kojo-writing-style --out /tmp/pkw/checker-results.json
+          python /tmp/pkw/lab/research/project-voice-final/boundary_audit.py /tmp/pkw/nominee/papa-kojo-writing-style papa-kojo-writing-style /tmp/pkw/boundary-results.json
+          python - <<'PY'
+          import json
+          a=json.load(open('/tmp/pkw/checker-results.json'))['gemini']
+          b=json.load(open('/tmp/pkw/boundary-results.json'))['overlay']
+          assert a['matches']==a['total']==24
+          assert b['matches']==b['total']==20
+          assert len(a['existing_tests'])==11
+          assert all(t['status']=='pass' for t in a['existing_tests'])
+          print('24/24 diagnostic, 20/20 boundary, 11/11 existing Python programs')
+          PY
+          cd papa-kojo-writing-style
+          python -m unittest discover -s tests -v
+      - uses: actions/upload-artifact@v4
+        with:
+          name: writing-release-evidence
+          path: /tmp/pkw/*-results.json
+  repository:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: git fetch --no-tags origin 5e2e0eb94ad4a70dcff7d41d6eb918e01163e832
+      - run: npm test
+      - run: npm run build

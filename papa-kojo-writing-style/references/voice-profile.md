@@ -65,7 +65,19 @@ Prefer an explicit correction over an inferred pattern. Treat explicit approval 
 
 When asked to remember or refine the skill, save a minimal general rule with its date and context through the supported skill-update workflow. Store raw private samples only if separately requested and appropriate. Otherwise retain the stylistic lesson without names, links to private messages or confidential facts. If persistence is unavailable, apply the lesson in the conversation and say plainly that the saved skill was not changed.
 
-Current preference review: 2026-09-26. No assistant-written example in this package has been approved by the user as their own prose.
+Current preference review: 2026-12-12. No assistant-written example in this package has been approved by the user as their own prose.
+
+## Exploratory Stylometry Notes (Tier 3 — Non-Compulsory, Audited 13 Dec 2026)
+
+> **Evidence boundary (PKW-Frontier-14 audit, Gemini):** Distinguish **Tier 1** genuine present-day author evidence (`voice-bank.md` public LinkedIn comments and explicit corrections) from **Tier 2** author-approved AI style calibrations (`approved-refined-v12.md`: 13.4 words/sentence, SD 3.87, 0% sentences >= 21 words) and **Tier 3** historical private diary observations below. Do **not** treat historical diary sentence-length ratios or burstiness numbers as compulsory rules for present-day writing. In `PKW-Frontier-14` (42 blind-scored drafts), `sentence_sd` (`r = -0.059`), `sentence_cv` (`r = -0.084`), and `comma_per_1k` (`r = +0.174`) had weak linear correlations with the saved AI-judge scores in this small exploratory sample.
+
+Aggregated, publish-safe exploratory observations (raw personal writing is kept strictly private outside this repository):
+
+- **Burstiness over uniform length:** Natural writing swings between short lines (about a third at 8 words or fewer) and fuller connected thoughts (about a quarter at 21+ words). Avoid the LLM "metronomic middle" where most sentences sit between 12 and 16 words.
+- **Parataxis over comma-heavy subordination:** Ideas connect mostly through plain conjunctions (`and`, `also`, `but`, `so`, `because`) with relatively light comma density (roughly 25 commas per 1,000 words in personal prose). Avoid textbook transition words (`however`, `therefore`, `moreover`, `furthermore`, `nevertheless`) and stacked `while`/`although` clauses in personal and casual registers.
+- **Modest degree words and plain emotion:** Emphasis uses ordinary words (`very`, `really`, `a bit`, `a little`) and direct emotional terms (`happy`, `tired`, `nervous`, `grateful`), with virtually zero ornate intensifiers (`extremely`, `incredibly`, `profoundly`, `deeply`, `remarkably`).
+- **British and Ghanaian English morphology:** Naturally prefers `learnt` over `learned`, `got` over `gotten`, and ordinary British/Ghanaian spellings (`realise`, `colour`) unless a brief specifies otherwise.
+- **Reader-first orientation in dialogue:** Public comments and approved one-to-one prose lean strongly toward `you` over `I` (roughly 3:1 when encouraging or advising), with zero em dashes and short-long-short comment rhythm.
 
 ## Evidence from his own writing (added 2026-11-16, v1.1)
 

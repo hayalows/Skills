@@ -3,7 +3,7 @@
 import argparse, collections, json, re, sys
 from lesson_pattern_review import PATTERN as EXPLICIT
 
-INDIRECT = re.compile(r"\b(?:giv(?:e|es|ing|en)|gave)\s+(?:me|us|you)\s+(?:(?:a|the|another)\s+)?(?:chance|opportunity|reason|way|room)\s+to\b|\b(?:allow(?:s|ed)?|enabl(?:e|es|ed)|help(?:s|ed)?)\s+(?:me|us|you)\s+(?:to\s+)?(?:see|notice|understand|real[il]se|realize|recognise|recognize|appreciate|learn|think|reflect|remember)\b|\b(?:i(?:['’]ve| have| had)\s+(?:come\s+to|learned\s+to|learnt\s+to)|i\s+(?:came\s+to|began\s+to))\s+(?:see|understand|appreciate|recognise|recognize|realise|realize|notice|think)\b|\bthat(?:['’]s| is)\s+where\s+i\s+find\s+it\s+(?:helpful|useful|important)\b|\b(?:what\s+i(?:['’]ve| have)\s+(?:learned|learnt)|what\s+i\s+(?:learned|learnt))\s+(?:from|is|was)\b|\b(?:it|this|that)\s+reminds\s+me\s+(?:that|of)\b",re.I)
+INDIRECT = re.compile(r"\b(?:giv(?:e|es|ing|en)|gave)\s+(?:me|us|you)\s+(?:(?:a|the|another)\s+)?(?:chance|opportunity|reason|way|room)\s+to\b|\b(?:allow(?:s|ed)?|enabl(?:e|es|ed)|help(?:s|ed)?)\s+(?:me|us|you)\s+(?:to\s+)?(?:see|notice|understand|reali[sz]e|recognise|recognize|appreciate|learn|think|reflect|remember)\b|\b(?:i(?:['’]ve| have| had)\s+(?:come\s+to|learned\s+to|learnt\s+to)|i\s+(?:came\s+to|began\s+to))\s+(?:see|understand|appreciate|recognise|recognize|realise|realize|notice|think)\b|\bthat(?:['’]s| is)\s+where\s+i\s+find\s+it\s+(?:helpful|useful|important)\b|\b(?:what\s+i(?:['’]ve| have)\s+(?:learned|learnt)|what\s+i\s+(?:learned|learnt))\s+(?:from|is|was)\b|\b(?:it|this|that)\s+reminds\s+me\s+(?:that|of)\b",re.I)
 
 GENERAL_LESSON = re.compile(r"\b(?:teach(?:es|ing)?|taught|show(?:s|ed|n)?|remind(?:s|ed)?)\s+(?:us|you)\s+(?:that|the\s+(?:value|importance|power)\s+of|how\s+to)\b",re.I)
 
@@ -15,7 +15,9 @@ def review(text):
     for i,p in enumerate(paras):
         sentences=re.split(r'(?<=[.!?])\s+',p)
         for j,s in enumerate(sentences):
-            matches=sorted({m.group() for pat in (EXPLICIT,INDIRECT,GENERAL_LESSON) for m in pat.finditer(s)})
+            prose_s=re.sub(r'`[^`\n]+`|“[^”]{1,1200}”|"[^"]{1,1200}"', ' ', s)
+            prose_s=re.sub(r"(?<!\w)‘(?:[^’]|’(?=\w)){1,600}’(?!\w)|(?<!\w)'(?:[^'\n]|'(?=\w)){1,600}'(?!\w)", ' ', prose_s)
+            matches=sorted({m.group() for pat in (EXPLICIT,INDIRECT,GENERAL_LESSON) for m in pat.finditer(prose_s)})
             if matches: result.append({'paragraph':i+1,'sentence':s,'phrases':matches,'last_sentence':i==len(paras)-1 and j==len(sentences)-1})
     return {'review_candidates':result,'candidate_count':len(result),'note':'Inspect contribution, including unflagged endings. A cue may carry genuine information; no cue is not a pass.'}
 

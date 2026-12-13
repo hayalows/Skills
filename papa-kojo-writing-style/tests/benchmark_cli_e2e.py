@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Contract tests through the public benchmark CLI. Written before implementation."""
-import json, subprocess, tempfile, unittest
+import json, subprocess, sys, tempfile, unittest
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CLI = ROOT / 'scripts' / 'benchmark_score.py'
@@ -14,9 +14,9 @@ def case(**kwargs):
 
 def run(data):
     with tempfile.TemporaryDirectory() as d:
-        inp=Path(d)/'input.json'; out=Path(d)/'report.json'; inp.write_text(json.dumps({'records':data}))
-        p=subprocess.run(['python3',str(CLI),'--config',str(CONFIG),'--input',str(inp),'--output',str(out)],capture_output=True,text=True)
-        return p,json.loads(out.read_text()) if out.exists() else None
+        inp=Path(d)/'input.json'; out=Path(d)/'report.json'; inp.write_text(json.dumps({'records':data}), encoding='utf-8')
+        p=subprocess.run([sys.executable,str(CLI),'--config',str(CONFIG),'--input',str(inp),'--output',str(out)],capture_output=True,text=True,encoding='utf-8')
+        return p,json.loads(out.read_text(encoding='utf-8')) if out.exists() else None
 
 class Contract(unittest.TestCase):
     def test_all_threes_yields_75_and_schema(self):
