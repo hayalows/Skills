@@ -5,7 +5,7 @@ description: "Choose and combine capabilities for substantial work, including re
 
 # Master Craft
 
-Version 3.1.0
+Version 3.2.0
 
 ## Choose the route
 
@@ -35,6 +35,8 @@ Choose one lead by **what must be delivered**. Add a helper only for a distinct 
 A banking dashboard redesign starts with interface. Add quantitative only if the figures need checking. A scholarship application may require research before writing. Use only the current author's approved examples.
 
 ## Specialist depth
+
+For substantial assignments with an authorised Desktop Commander connection or GitHub access, follow [local.md](local.md) before choosing specialists. Prefer the configured local advisor, then pinned GitHub methods, then available host guidance. Explicit pins, privacy and offline instructions take priority. Skip extra calls on routine tasks.
 
 In the professional install, use `pack.json` to locate full specialists. Read the selected entry in `library/` and the method or verification references needed for the current stage. Inside a checkout these folders sit alongside master-craft. Do not substitute the short guide for available technical methods. For writing, consult the authorship, revision, formats or argument files in modules/writing as needed. Read only approved author material.
 

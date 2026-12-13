@@ -2,7 +2,7 @@
 
 Tell your assistant what you need. [Master Craft](master-craft/SKILL.md) chooses a method, checks what it can do and asks for evidence before calling the work finished.
 
-**Master Craft 3.1.0** · [How it works and what passed](lab/frontier/README.md) · [Host integration](lab/guard4/README.md) · [Migration](master-craft/README.md)
+**Master Craft 3.2.0** · [How it works and what passed](lab/local/README.md) · [Host integration](lab/guard4/README.md) · [Migration](master-craft/README.md)
 
 ## Start in a minute
 
@@ -22,6 +22,10 @@ node ../craft-trial/master-craft/core/cli.mjs "Research a scholarship and draft 
 ```
 
 Point your assistant at the resulting master-craft folder or place it in its supported skills directory. The installer refuses to replace an existing folder. The standard pack carries 14 guides and 29 specialist workflows with reviewed references and production tools. Add `--lite` for guides and core code only. Keep your trusted fingerprint. No account, package download or API key is required to run the planner. Use a full Git clone for historical research and [optional collection recovery](lab/optional/README.md).
+
+## What changed in 3.2
+
+An assistant with permission to use your configured Windows computer can ask it to find specialist files by meaning and keywords. If unavailable, the assistant can read the pinned method list from GitHub. [Set up the optional local advisor](lab/local/README.md). The standard install still works without Python.
 
 ## What changed in 3.1
 
