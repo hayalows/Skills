@@ -699,3 +699,14 @@ body{background:var(--bg);font-size:16px}
 .task-panel [data-copy-specialist]{margin-top:10px}
 @media(max-width:760px){.hero{display:block;padding:18px 0 10px}.hero h1{font-size:36px}.hero-actions{justify-content:flex-start;margin-top:12px}.hero-actions .button{flex:0 1 auto}.hero-meta{margin-top:10px}.catalog-head{gap:4px}.catalog-intro{font-size:13px}.controls{gap:8px}.search-examples{display:none}.skill-grid{grid-template-columns:1fr}.skill-card:nth-child(odd){border-right:0}.skill-card{padding:12px 4px}.card-title{font-size:22px}.contents ul{columns:1}.site-header{padding:8px 16px}.filter{font-size:13px}.library-switch{width:100%}.library-switch label{flex:1}.catalog-shell{width:calc(100% - 32px)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+/* The directory controls must shrink with the viewport, including narrow phones. */
+.controls{grid-template-columns:minmax(0,1fr)}
+.controls>*{min-width:0;max-width:100%}
+.search-field input{min-width:0}
+.filters{width:100%;min-width:0;flex-wrap:wrap}
+.filter{max-width:100%;white-space:normal}
+.library-switch{min-inline-size:0}
+.library-switch label{min-width:0}
+@media(max-width:760px){.hero-copy{line-height:1.45}.hero-meta{display:none}.hero-actions{gap:8px}.hero-actions .button{padding:8px 10px}.hero-actions .button.secondary{padding-right:0}.catalog-intro{display:none}.catalog-head{margin-top:5px}.hero{padding-bottom:8px}.filters{gap:5px}.filter{padding:6px 9px}.library-switch{max-width:100%}}
+@media(max-width:350px){.hero h1{font-size:30px}.hero-actions{flex-wrap:nowrap}.hero-actions .button{font-size:13px;gap:4px}.hero-copy{font-size:14px}.hero-actions .button.secondary{white-space:nowrap}}
