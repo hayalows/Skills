@@ -163,7 +163,7 @@ AMOUNT_VALUE = re.compile(r"(?:(?:GH[₵c]|GHS|[$€£])\s*\d[\d,]*(?:\.\d+)?|\d
 PLACE_VALUE = re.compile(r"(?:in|at|on|from|to)\s+[A-Z][A-Za-z-]+(?:\s+[A-Z][A-Za-z-]+){0,3}")
 POSSESSION = {"mine", "yours", "his", "hers", "ours", "theirs"}
 COLOURS = {"black", "white", "red", "blue", "green", "yellow", "brown", "grey", "gray", "orange", "purple", "pink"}
-STATUS_VALUE = re.compile(r"(?:paid|unpaid|open|closed|sent|unsent|approved|pending|cancelled|canceled|scheduled|due(?:\s+(?:on\s+)?" + DAY + r")?)", re.I)
+STATUS_VALUE = re.compile(r"(?:paid|unpaid|open|closed|locked(?:\s+until\s+(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|" + CLOCK + r"))?|sent|unsent|approved|pending|cancelled|canceled|scheduled|due(?:\s+(?:on\s+)?" + DAY + r")?)", re.I)
 # An action correction must repeat the same inflection family and two time values.
 ACTION_TIME = re.compile(r"(arriv(?:e|es|ed)|start(?:s|ed)?|open(?:s|ed)?|clos(?:e|es|ed)|deliver(?:s|ed)?|ship(?:s|ped)?)\s+(.+)", re.I)
 ACTION_ROOT = re.compile(r"^(arriv|start|open|clos|deliver|ship)", re.I)
