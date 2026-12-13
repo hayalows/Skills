@@ -1,4 +1,4 @@
-# Master Craft 3.1.0
+# Master Craft 3.2.0
 
 The entry works in plain text. The optional ES modules let a host check a proposed plan and evidence ledger without calling a model. Nothing automatically sends the prompt anywhere.
 

@@ -2,7 +2,7 @@
 
 Tell your assistant what you need. [Master Craft](master-craft/SKILL.md) chooses a method, checks what it can do and asks for evidence before calling the work finished.
 
-**Master Craft 3.1.0** · [How it works and what passed](lab/frontier/README.md) · [Host integration](lab/guard4/README.md) · [Migration](master-craft/README.md)
+**Master Craft 3.2.0** · [How it works and what passed](lab/frontier/README.md) · [Host integration](lab/guard4/README.md) · [Migration](master-craft/README.md)
 
 ## Start in a minute
 

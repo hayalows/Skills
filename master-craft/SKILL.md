@@ -5,7 +5,7 @@ description: "Choose and combine capabilities for substantial work, including re
 
 # Master Craft
 
-Version 3.1.0
+Version 3.2.0
 
 ## Choose the route
 
