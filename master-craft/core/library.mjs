@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url'
 import {execFileSync} from 'node:child_process'
 import {plan,compile} from './plan.mjs'
 import {registry} from './registry.mjs'
-import {expand,methods,recommend} from './methods.mjs'
+import {expand,methods,recommend,connect} from './methods.mjs'
 
 const sha=data=>createHash('sha256').update(data).digest('hex')
 const root=fileURLToPath(new URL('../',import.meta.url))
@@ -17,6 +17,12 @@ export function openPack(folder=root, trustedDigest){
   }
   if(!lstatSync(folder).isDirectory())throw Error('Unexpected pack root')
   if(!lstatSync(lock).isFile())throw Error('Invalid manifest')
+  const stamp=()=>{
+    const info=lstatSync(lock,{bigint:true})
+    if(!lstatSync(folder).isDirectory()||!info.isFile())throw Error('Changed manifest')
+    return [info.dev,info.ino,info.size,info.mtimeNs,info.ctimeNs].join(':')
+  }
+  const opened=stamp()
   const raw=readFileSync(lock),digest=sha(raw)
   if(trustedDigest!==undefined && trustedDigest!==digest)throw Error('Unexpected manifest fingerprint')
   // Keep the checked metadata stable during a run. Older schema 1 packs
@@ -41,6 +47,9 @@ export function openPack(folder=root, trustedDigest){
   }
   for(const path of ['SKILL.md','LICENSE','core/cli.mjs'])if(!records.has(path))throw Error('Invalid manifest missing '+path)
   function read(path) {
+    // Cheap invalidation signal for long-lived hosts. Full verification
+    // still checks the digest independently of filesystem timestamps.
+    if(stamp()!==opened)throw Error('Changed manifest')
     if(!records.has(path))throw Error('Resource unavailable '+path)
     let p=folder
     for(const segment of path.split('/')){
@@ -76,15 +85,24 @@ export function freshness(pack,branch){
   const {revision,dirty,version,profile}=pack.manifest
   const status={version,profile,revision,digest:pack.digest,verifiedFiles:pack.verify(),state:dirty?'working-copy':'pinned',latest:'unchecked'}
   if(!branch)return status
-  if(!['main','research/master-craft-refoundation'].includes(branch))throw Error('Untrusted ref')
+  const release=typeof branch==='string'&&/^v[0-9]+\.[0-9]+\.[0-9]+$/.test(branch)
+  if(!release&&!['main','research/master-craft-refoundation','research/master-craft-intelligence-frontier'].includes(branch))
+    throw Error('Untrusted ref')
   try{
-    const ref='refs/heads/'+branch
-    const output=execFileSync('git',['ls-remote','--exit-code','https://github.com/hayalows/Skills.git',ref],
+    const ref=(release?'refs/tags/':'refs/heads/')+branch
+    const refs=release?[ref,ref+'^{}']:[ref]
+    const output=execFileSync('git',['ls-remote','--exit-code','https://github.com/hayalows/Skills.git',...refs],
       {encoding:'utf8',timeout:20000,stdio:'pipe',env:{...process.env,GIT_TERMINAL_PROMPT:'0'}}).trim()
-    const [tip,name]=output.split('\t')
-    if(!/^[0-9a-f]{40}$/.test(tip)||name!==ref)throw Error()
-    return {...status,branch,tip,latest:dirty?'unverified':tip===revision?'matches':'different'}
-  }catch{return {...status,branch,latest:'unverified'}}
+    const targets=new Map()
+    for(const line of output.split(/\r?\n/)){
+      const [id,name,...rest]=line.split('\t')
+      if(rest.length||!refs.includes(name)||targets.has(name)||!/^[0-9a-f]{40}$/.test(id))throw Error()
+      targets.set(name,id)
+    }
+    if(!targets.has(ref))throw Error()
+    const tip=targets.get(ref+'^{}')??targets.get(ref)
+    return {...status,...(release?{tag:branch}:{branch}),tip,latest:dirty?'unverified':tip===revision?'matches':'different'}
+  }catch{return {...status,...(release?{tag:branch}:{branch}),latest:'unverified'}}
 }
 const terms=text=>[...new Set(text.toLowerCase().normalize('NFKD').replace(/\p{M}/gu,'')
   .match(/[\p{L}\d]{2,}/gu)?.filter(t=>!['the','and','for','this','with','from','that','how','what','you'].includes(t)).map(t=>t.replace(/(?:ing|es|s)$/,'')))]
@@ -122,6 +140,11 @@ export function compose(text,pack,options={},env={}){
   const p=plan(text,options)
   if(options.goals && options.families)throw Error('Choose either explicit goals or families')
   const goals=options.goals?[...options.goals]:(options.families||p.confidence==='direct'?[]:recommend(text))
+  if(options.independentReview!==undefined&&typeof options.independentReview!=='boolean')throw Error('Expected independentReview boolean')
+  if(options.independentReview){
+    if(options.depth==='orientation')throw Error('Independent review requires specialist routing')
+    if(!goals.includes('review'))goals.push('review')
+  }
   if(goals.some(id=>Object.hasOwn(options.supplied??{},id)))throw Error('Supply evidence only for dependencies')
   if(p.readOnly&&goals.includes('experience')&&/audit|review|inspect/i.test(text))goals.push('ux-audit')
   if(options.focus!==undefined&&(!Array.isArray(options.focus)||!options.focus.length||
@@ -197,7 +220,8 @@ export function compose(text,pack,options={},env={}){
       for(const input of evidence)if(!job.needs.includes(input.id))job.needs.push(input.id)
     }
   }
-  if(/independent review/i.test(text)&&goals.includes('review')){
+  connect(jobs,options.links)
+  if((options.independentReview||/independent review/i.test(text))&&goals.includes('review')){
     const review=jobs.find(j=>j.id==='review')
     const work=jobs.filter(j=>j!==review)
     if(!work.length)return {plan:p,depth,resources:p.modules,missing:['Identify the work and verified author to review']}

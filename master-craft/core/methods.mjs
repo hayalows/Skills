@@ -66,3 +66,23 @@ export function recommend(text){
   if(/essay|persua|statement|rédige/i.test(text)) goals.push('argument')
   return goals
 }
+
+// Results of a trial, inspection or task are needed before reporting them.
+// Only link selected producers. No additional methods or grants are inferred.
+export function connect(jobs,links=[]){
+  const index=new Map(jobs.map(j=>[j.id,j]))
+  const observations=new Set(['experiment','investigation','trace','ux-audit','rollout','proof','checkpoints','preflight'])
+  for(const job of jobs){
+    if(!['writing','reports','outreach'].includes(job.specialist))continue
+    for(const id of observations)if(index.has(id)&&!job.needs.includes(id))job.needs.push(id)
+  }
+  if(!Array.isArray(links))throw Error('Expected evidence links')
+  for(const pair of links){
+    if(!Array.isArray(pair)||pair.length!==2||pair.some(id=>!index.has(id)||id==='review')||pair[0]===pair[1])
+      throw Error('Link two different selected work products')
+    const [source,target]=pair
+    const needs=index.get(target).needs
+    if(!needs.includes(source))needs.push(source)
+  }
+  // compile() rejects any cycle before offering a wave.
+}

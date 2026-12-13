@@ -120,6 +120,34 @@ export async function dispatch(compiled,host) {
     }
     catch { return false }
   }
+  // Recheck receipts at the point of use. A long-running chain can drift
+  // after replay. Pure jobs check direct inputs. Effects and integration
+  // must check the entire ancestry, even after saving the reservation.
+  async function staleInputs(tasks){
+    if (!host.revalidate) return []
+    const required=new Set()
+    function include(id,recursive){
+      if (recursive && required.has(id)) return
+      required.add(id)
+      if (recursive) {
+        const job=index.get(id)
+        for (const parent of job.needs??[]) include(parent,true)
+        if (job.reviewOf) include(job.reviewOf,true)
+      }
+    }
+    if (tasks) {
+      const deep=tasks.some(t=>t.actions.length || t.id==='$integrate')
+      for (const task of tasks) for (const id of task.needs) include(id,deep)
+    }
+    const stale=[]
+    for (const record of records) {
+      if (record.status==='pass' && (!tasks || required.has(record.id)) &&
+          !await approved(()=>host.revalidate(structuredClone(record),structuredClone(index.get(record.id)))))
+        stale.push(record.id)
+    }
+    return stale
+  }
+  const uncertain=rows=>rows.filter(r=>r.status==='fail'&&index.get(r.id).actions?.length).map(r=>r.id)
   let replaying=true
   while (true) {
     const wave=schedule(jobs,{...scope,budget:remaining()},records)
@@ -129,12 +157,12 @@ export async function dispatch(compiled,host) {
         ...wave.blocked,...wave.ready.map(({id})=>({id,reasons:[blocker]}))
       ]}
     })
-    if (replaying && host.revalidate) {
-      const stale=[]
-      for (const record of records) {
-        if (record.status==='pass' && !await approved(()=>host.revalidate(
-          structuredClone(record),structuredClone(index.get(record.id))))) stale.push(record.id)
-      }
+    if (replaying) {
+      const pending=uncertain(records)
+      if (pending.length) return {...stop('reconcile uncertain effects'),pending}
+    }
+    if (replaying || wave.complete) {
+      const stale=await staleInputs()
       if (stale.length) return {...stop('stale evidence requires replanning'),stale}
     }
     replaying=false
@@ -147,12 +175,20 @@ export async function dispatch(compiled,host) {
     // Action grants limit scope. Fresh approval at dispatch confirms the
     // host still authorizes this exact input, actor and target.
     if (!host.authorize && tasks.some(task=>task.actions.length)) return stop('host authorization required')
-    if (host.authorize) {
-      for (const [i,task] of tasks.entries())
-        if (!await approved(()=>host.authorize(structuredClone(task),actors[i]))) return stop('host authorization required')
-    }
     const pending=tasks.filter(t=>t.actions.length).map(t=>t.id)
     if (pending.length && !await save(pending)) return stop('checkpoint failed before execution')
+    // Reservation can block on durable storage. Check current grants
+    // afterwards, and clear the reservation if no worker was launched.
+    const cancel=async blocker=>{
+      if (pending.length && !await save())return {...stop('checkpoint failed cancelling reservation'),pending}
+      return stop(blocker)
+    }
+    if (host.authorize) {
+      for (const [i,task] of tasks.entries())
+        if (!await approved(()=>host.authorize(structuredClone(task),actors[i]))) return cancel('host authorization required')
+    }
+    const stale=await staleInputs(tasks)
+    if (stale.length)return {...await cancel('stale evidence requires replanning'),stale}
     const batch=await Promise.all(tasks.map((task,i)=>attempt(host,task,actors[i])))
     for (const row of batch) {
       const receipt={...row,seal:fingerprint(row)}
@@ -161,6 +197,8 @@ export async function dispatch(compiled,host) {
     }
     spent+=wave.spent
     waves.push({mode:wave.mode,ids:batch.map(row=>row.id),spent:wave.spent})
-    if (!await save()) return stop('checkpoint failed after execution')
+    const unresolved=uncertain(batch)
+    if (!await save(unresolved)) return {...stop('checkpoint failed after execution'),pending}
+    if (unresolved.length) return {...stop('reconcile uncertain effects'),pending:unresolved}
   }
 }

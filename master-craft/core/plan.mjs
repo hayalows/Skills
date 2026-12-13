@@ -76,6 +76,7 @@ const limited = /\b(?:(?:draft|review|preview|plan|advice|suggestions?|analysis|
 // A pending condition is a hold, never an inferred grant. When it clears,
 // compile a new, explicitly authorized stage using fresh host permissions.
 const pending = /\b(?:if|unless|until|once|before|after|provided that|subject to|conditional on|when|upon|approval|confirmation|sign[ -]?off|only (?:with|on)|wait|hold off|ask (?:me|first)|pending|require\w* (?:my |your )?(?:approval|consent)|(?:leave|keep)\b.*?\b(?:alone|unchanged|intact|untouched|offline|as is|private|local|unsent))\b/i
+const withdrawn = /\b(?:(?:cancel|stop|pause|hold) (?:it|that|there|here|everything|for now)|(?:permission|consent|authorization|authorisation|access) (?:is |has been )?(?:revoked|withdrawn)|not yet|changed my mind)\b/i
 const prohibited = /\b(?:forbidden|prohibited|off limits|not allowed|not authori[sz]ed|not approved|disabled|not permitted)\b/i
 const normalized = s => s.normalize('NFKC').replace(/[’‘]/g,"'").replace(/\s+/g,' ')
 function denies(clause,kind) {
@@ -118,10 +119,14 @@ export function compile(text, intent = {}, env = {}, records = []) {
       acceptance:p.completion,output:p.deliverables,context:p.constraints})
   const grants = strings(intent.grants)
   const clauses = [text,...p.constraints].flatMap(s=>normalized(s).split(/[.!?;]/))
-  const freeze = p.readOnly || clauses.some(s=>/^\s*(?:no|nope|stop|cancel|do not|don't)\s*$/i.test(s)||denies(s,effect)||limited.test(s)||inspect.test(s)||pending.test(s))
-  const agents = clauses.some(s=>denies(s,delegation)||(pending.test(s)&&delegation.test(s))||/\b(?:work alone|solo only)\b/i.test(s)) ? 0 : env.agents
+  const cancelled = clauses.some(s=>/^\s*(?:no|nope|stop|cancel|do not|don't)\s*$/i.test(s)||withdrawn.test(s))
+  const freeze = p.readOnly || cancelled || clauses.some(s=>denies(s,effect)||limited.test(s)||inspect.test(s)||pending.test(s))
+  const agents = cancelled || clauses.some(s=>denies(s,delegation)||(pending.test(s)&&delegation.test(s))||/\b(?:work alone|solo only)\b/i.test(s)) ? 0 : env.agents
   const {budget,overhead,scheduler} = env
-  const permissions = freeze ? [] : strings(env.permissions).filter(a=>grants.includes(a))
+  // A host may understand a restriction the text fallback cannot parse.
+  // Each hold names an exact action and survives narrowing on replan.
+  const holds = new Set(strings(intent.holds))
+  const permissions = freeze ? [] : strings(env.permissions).filter(a=>grants.includes(a)&&!holds.has(a))
   const scope = {agents,tools:strings(env.tools),budget,overhead,scheduler,permissions,
     jobPermissions:grantMap(env.jobPermissions,permissions)}
   return {...p,revision:intent.revision,jobs,scope,records:structuredClone(records),wave:schedule(jobs,scope,records)}
