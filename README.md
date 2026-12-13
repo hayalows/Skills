@@ -2,7 +2,7 @@
 
 Tell your assistant what you need. [Master Craft](master-craft/SKILL.md) chooses a method, checks what it can do and asks for evidence before calling the work finished.
 
-**Master Craft 3.3.0** · [How it works and what passed](lab/local/README.md) · [Host integration](lab/guard4/README.md) · [Migration](master-craft/README.md)
+**Master Craft 3.4.1** · [How it works and what passed](lab/local/README.md) · [Host integration](lab/guard4/README.md) · [Migration](master-craft/README.md)
 
 ## Start in a minute
 
@@ -23,9 +23,11 @@ node ../craft-trial/master-craft/core/cli.mjs "Research a scholarship and draft 
 
 Point your assistant at the resulting master-craft folder or place it in its supported skills directory. The installer refuses to replace an existing folder. The standard pack carries 14 guides and 30 specialist workflows with reviewed references and production tools. Add `--lite` for guides and core code only. Keep your trusted fingerprint. No account, package download or API key is required to run the planner. Use a full Git clone for historical research and [optional collection recovery](lab/optional/README.md).
 
-## Current 3.3 professional pack
+## Current 3.4 professional pack
 
-Gemini Frontend Design is a reviewed supporting method for visual website design and full-page critique, alongside Product Design OS. The public catalogue lists all 42 original skills; 30 reviewed specialist entries are downloadable and the other direct-only sources are linked without repackaging their contents. The original v3.3.0 tag remains the rollback baseline. The current optional Windows advisor uses the separately verified `3.3.0-current` installation.
+Gemini Frontend Design is a reviewed supporting method for visual website design and full-page critique, alongside Product Design OS. The public catalogue lists all 42 original skills; 30 reviewed specialist entries are downloadable and the other direct-only sources are linked without repackaging their contents. The original v3.3.0 tag remains the rollback baseline. The current optional Windows advisor uses the separately verified `3.4.1-current` installation.
+
+Master Craft 3.4 adds resilient partial advisory plans, explicit specialist selection and approved source-only consultation, per-objective planning and stricter evidence receipts. See [the adaptive research and verification](lab/local/ADAPTIVE34.md). The engine remains a planner and advisor; the host must execute and verify real work.
 
 ## What changed in 3.2
 

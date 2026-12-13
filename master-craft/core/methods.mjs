@@ -1,5 +1,6 @@
 // Edges are required work products. A supplied, verified input can satisfy
 // an edge without loading another owner. All outputs are proposals until checked.
+import {inspect} from './plan.mjs'
 const rows = [
   ['sources','deep-intelligence','Compare primary sources and rival explanations','', 'analysis evidence'],
   ['position','lunour-brand-strategy','State audience, alternatives and defensible promise','sources','positioning-and-messaging'],
@@ -48,7 +49,63 @@ export function expand(goals,supplied=[],graph=methods) {
   goals.forEach(visit)
   return order
 }
+// Conservative best-effort interpretation; a trusted host can add explicit
+// exclusions. Names are inventory slugs, never commands. Quoted examples
+// are ignored. This is not a general natural-language permission parser.
+// Recognise explicitly named skills in short imperative lists. This is a
+// conservative English cue parser, not an authority or general NLU system.
+const catalogueOwners=["agent-team-architect","behavioral-interaction-design","consulting-grade-reports-decks","create-opportunities","creative-studio","deep-intelligence","design-taste-frontend","engineering-workshop","form-and-signal","gemini-frontend-design","goldweight","graphic-design-taste","human-copywriting","human-poster-craft","identity-studio","interface-workshop","logo-design-intelligence","lunour-brand-strategy","lunour-naming","model-assurance","persistent-craft","premium-editorial-report-pdf","product-design-os","product-evidence","proof-studio","thoughtful-cold-email","ui-ux-craft","vercel-deployment-steward","visual-intelligence","website-ux-audit"]
+function namedLists(text,slugs,extra=[]){
+  const names=[...new Set([...catalogueOwners,...slugs,...extra])].filter(s=>typeof s==='string'&&/^[a-z0-9-]+$/.test(s)).flatMap(slug=>{
+    const aliases=[slug.replaceAll('-','[ -]')]
+    if(slug==='gemini-frontend-design')aliases.push('gemini[ -]frontend','gemini')
+    if(slug.startsWith('the-'))aliases.push(slug.slice(4).replaceAll('-','[ -]'))
+    return aliases.map(name=>({slug,name,rx:new RegExp('^'+name+'(?=$|[^a-z0-9-])','i')}))
+  }).sort((a,b)=>b.name.length-a.name.length)
+  const raw=text.normalize('NFKC').replace(/[’‘]/g,"'")
+  // Quotes containing a whole example are not commands. Exact skill names
+  // in double quotes remain selectable; no other quoted text is interpreted.
+  const clean=raw.replace(/["“]([^"”]+)["”]/g,(_,value)=>names.some(n=>new RegExp('^'+n.name+'$','i').test(value.trim()))?value:' ')
+  const requested=new Set(),excluded=new Set()
+  // Recognise imperative selections and exclusions. The exclusion set
+  // wins regardless of order; this is advisory, never permission parsing.
+  const trigger=/\b(?:(do not|don't|never|must not|should not|mustn't|shouldn't|not|without|refrain from|exclude|skip|avoid|no)\s+|(use|using|apply|invoke|call|with|consult|read)\s+)/gi
+  for(const m of clean.matchAll(trigger)){
+    let rest=clean.slice(m.index+m[0].length)
+    const negative=!!m[1]
+    // A skill name may begin with a verb (e.g. consulting grade).
+    // Match the complete name before removing a command verb.
+    if(negative&&!names.some(n=>n.rx.test(rest)))rest=rest.replace(/^(?:use|using|invoke|invoking|call|calling|apply|applying|select|selecting|load|loading|include|including|involve|involving|consult|consulting|read|reading|enable)\s+/i,'')
+    for(let i=0;i<catalogueOwners.length+slugs.length+extra.length;i++){
+      const hit=names.find(n=>n.rx.test(rest)&&(!(!negative&&n.slug==='gemini-frontend-design'&&n.name==='gemini')))
+      if(!hit)break
+      ;(negative?excluded:requested).add(hit.slug)
+      rest=rest.slice(rest.match(hit.rx)[0].length)
+      const next=rest.match(/^\s*(?:,\s*(?:and\s+|or\s+)?|(?:and|or|&)\s+)/i)
+      if(!next)break
+      rest=rest.slice(next[0].length)
+    }
+  }
+  // Explicit postfix holds: recognise a named skill, not a vague
+  // statement about the task. Quoted examples were removed above.
+  for(const n of names){
+    if(new RegExp('\\bleave\\s+'+n.name+'\\s+out\\b','i').test(clean)||
+       new RegExp('\\b'+n.name+'\\s+(?:is|remains)\\s+off[ -]limits\\b','i').test(clean))excluded.add(n.slug)
+  }
+  return {requested:[...requested].filter(s=>slugs.includes(s)&&!excluded.has(s)),excluded:[...excluded].filter(s=>slugs.includes(s))}
+}
+export function excludedOwners(text,slugs=['gemini-frontend-design','product-design-os'],extra=[]){
+  return namedLists(text,slugs,extra).excluded
+}
+export function requestedOwners(text,slugs,extra=[]){
+  return namedLists(text,slugs,extra).requested
+}
+export function explicitFrontend(text){
+  return requestedOwners(text,['gemini-frontend-design']).includes('gemini-frontend-design')
+}
+
 export function recommend(text){
+  const frontend=explicitFrontend(text)
   text=text.replace(/[“"][^”"]*[”"]/g,' ')
   const goals=[]
   if(/brand identity|visual identity|identity system|full brand|identité visuelle/i.test(text)){
@@ -60,13 +117,14 @@ export function recommend(text){
   if(/poster|flyer/i.test(text)&&/professional|render|preflight|campaign/i.test(text)) goals.push('poster')
   if(/dashboard|interface|usability|checkout|website|site web/i.test(text)) goals.push(/retention|conversion|experiment|adoption/i.test(text)?'rollout':'experience')
   // Gemini supports visual composition, not a second competing UI lead.
-  if(/\bgemini[ -]frontend(?:[ -]design)?\b/i.test(text)||
-     (/\b(?:redesign|design and build|visual design|art direction)\b/i.test(text)&&/\b(?:website|web app|frontend|landing page|web interface)\b/i.test(text)&&!/\b(?:audit only|inspect only|without editing|do not edit)\b/i.test(text)))goals.push('frontend-direction')
+  if(!excludedOwners(text).includes('gemini-frontend-design')&&(
+    frontend||
+    (!inspect.test(text)&&/\b(?:redesign|design|create|build|visual design|art direction)\b/i.test(text)&&/\b(?:website|web app|frontend|landing page|web interface)\b/i.test(text))))goals.push('frontend-direction')
   if(/policy brief|research report|board deck/i.test(text)) goals.push(/pdf/i.test(text)?'report':'synthesis')
   if(/forecast|financial model|optimisation|optimization/i.test(text)) goals.push('baseline')
   if(/vercel/i.test(text)) goals.push('preflight')
   if(/independent review|multi.agent|orchestrat/i.test(text)) goals.push('review')
-  if(/resume (?:work|the)|partial failure|checkpoint/i.test(text)) goals.push('checkpoints')
+  if(/resume (?:work|the)|partial failure|failure recovery|interrupted work|checkpoint/i.test(text)) goals.push('checkpoints')
   if(/essay|persua|statement|rédige/i.test(text)) goals.push('argument')
   return goals
 }

@@ -5,7 +5,7 @@ description: "Choose and combine capabilities for substantial work, including re
 
 # Master Craft
 
-Version 3.3.0
+Version 3.4.1
 
 ## Choose the route
 
@@ -67,3 +67,11 @@ Give the result, meaningful checks, unresolved risk and actual release state. If
 ## Standalone mode
 
 Without files or shell, follow the table and checks directly. Without workers, run stages serially and disclose missing independence. Without web, storage, rendering or deployment, use supplied material, return a copyable checkpoint or draft and identify what could not be verified.
+
+## Partial advice and exclusions
+
+A partial workflow preserves independent advisory stages and lists blocked methods and missing owners. It grants no execution, write or completion authority. Resolve every relevant gap before claiming a completed deliverable. Respect exclusions even in dependencies and retrieval; use host-approved explicit exclusions when text is ambiguous. Review each objective, including beyond six lines (up to 24 explicit goals; split larger requests). Check each suggested or read file against a trusted manifest, then read the verified bytes. If no independent manifest is available, use pinned source consultation instead of trusting the local response.
+
+For unresolved defensive assurance, or explicitly requested project-specific supporting methods, review `consultations` from the advisor. These are pinned source-only guidance proposals, not installed workers. Read the source using an authorised connector, respect its invocation constraints, and never execute a referenced script automatically. The original request remains authoritative.
+
+Explicitly selected installed specialists are included as checked advisory stages. Named supporting methods preserve their prerequisites. A source-only selection is a proposal for the host to verify and read, not a worker. Named lists and exclusions are conservative cues; hosts still interpret language and permissions.

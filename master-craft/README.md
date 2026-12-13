@@ -1,4 +1,4 @@
-# Master Craft 3.3.0
+# Master Craft 3.4.1
 
 See [local search and offline fallback](../lab/local/README.md) for optional Windows setup and measured results.
 
@@ -71,3 +71,7 @@ Use `node lab/migrate.mjs` from the root for the complete mapping, or append old
 For specialist work in a full checkout, run `node lab/depth.mjs visual create` or substitute a family and mode (answer, inspect, create, repair, release). Choose one suggested method only if its evidence or tool justifies the extra cost. Read its policy and prerequisites before use. This adapter excludes personal, manual and third-party routes. An owner may explicitly request their existing writing skill in a trusted checkout. Keep approved examples local. Do not auto-install the checkout or recursively scan it for public redistribution.
 
 To extend the portable core, add a lower-case id with title, summary, check and cues to core/registry.mjs, add modules/id/guide.md, update the entry, site category, public index and tests. Give it a distinct acceptance test and a negative example. Run the install and directory checks. The old inventory maps historical names only. Version the scoring schema separately if changing the 14-family benchmark. Review provenance before distributing code or examples.
+
+## Adaptive orchestration
+
+See [3.4 release evidence](../lab/local/ADAPTIVE34.md). Partial plans preserve valid stages but are inspection-only; blocked prerequisites remain unresolved. Explicit named skills are consulted with their invocation policies and the host verifies the selected bytes. The 3.4 host protocol requires complete receipts. Earlier releases remain available for rollback.

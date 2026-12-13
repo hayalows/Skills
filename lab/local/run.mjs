@@ -1,7 +1,8 @@
 // Trusted checkout and private per-version root. Only the last argument is user data.
 import {facets,optimise} from './coverage.mjs'
-import {obviousDirect} from './policy.mjs'
+import {obviousDirect,sourceConsultations,sourceOnly} from './policy.mjs'
 import {proposals} from './proposals.mjs'
+import {excludedOwners} from '../../master-craft/core/methods.mjs'
 import {resolve,join} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {execFileSync} from 'node:child_process'
@@ -32,7 +33,7 @@ if(!build&&input!=='--bench'&&obviousDirect(tasks[0])){
   const {families,readOnly,constraints,checks}=route.plan
   console.log(JSON.stringify({version,revision,mode:'lexical',degraded:false,abstained:true,
     depth:'orientation',lexicalHits:0,plan:{families,readOnly,constraints,checks},missing:[],jobs:[],
-    suggestions:[],evidence:[],goalCount:0,goalStatus:[],alternatives:[]}))
+    suggestions:[],evidence:[],goalCount:0,goalStatus:[],alternatives:[],partial:false,consultations:[]}))
   process.exit(0)
 }
 const groups=tasks.map(facets)
@@ -69,8 +70,12 @@ if(build){
   }catch{/* The verified lexical planner works independently. */}
   const results=tasks.map((q,t)=>{
     const indexes=groups[t].map(x=>ids.get(x))
-    const rows=indexes.map(i=>ranks?ranks[i].map(j=>docs[j].path):lexical[i].slice(0,6).map(x=>x.path))
-    const suggestions=optimise(rows)
+    const excluded=new Set(excludedOwners(q,Object.keys(pack.manifest.specialists),sourceOnly))
+    const allowed=path=>!excluded.has(path.startsWith('modules/writing/')?'human-copywriting':path.split('/')[1])
+    const rows=indexes.map(i=>(ranks?ranks[i].map(j=>docs[j].path):lexical[i].slice(0,6).map(x=>x.path)).filter(allowed))
+    const selected=new Set()
+    for(let i=0;i<rows.length;i+=6)for(const path of optimise(rows.slice(i,i+6)))selected.add(path)
+    const suggestions=[...selected]
     const evidence=suggestions.map(path=>{
       const doc=docs.find(d=>d.path===path)
       return {path,sha256:doc.hash,goals:rows.flatMap((row,k)=>{
@@ -80,16 +85,18 @@ if(build){
         return [{goal:k+1,rank,matched:hit?.matches.slice(0,6)??[],line:hit?.line??null}]
       })}
     })
-    let route=compose(q,pack)
-    if(route.depth==='orientation')route=compose(q,pack,{depth:'advanced'})
+    const intent={allowPartial:true,goalLines:groups[t],knownOwners:sourceOnly}
+    let route=compose(q,pack,intent)
+    if(route.depth==='orientation')route=compose(q,pack,{...intent,depth:'advanced'})
+    const consultations=sourceConsultations(q,route.missing,revision)
     const {alternatives,goalStatus}=input==='--bench'?{alternatives:[],goalStatus:[]}:
       proposals(q,pack,route,evidence,groups[t],rows)
     const alternative=rows.length===1&&!route.workflow?alternatives[0]:undefined
     const {families,readOnly,constraints,checks}=route.plan
     return {version,revision,mode:ranks?'mini+lexical':'lexical',degraded:!!index&&!ranks,
-      alternative,alternatives,goalStatus,depth:route.depth,lexicalHits:new Set(indexes.flatMap(i=>lexical[i].map(x=>x.path))).size,plan:{families,readOnly,constraints,checks},missing:route.missing,
+      alternative,alternatives,goalStatus,depth:route.depth,lexicalHits:new Set(indexes.flatMap(i=>lexical[i].map(x=>x.path))).size,plan:{families,readOnly,constraints,checks},missing:route.missing,partial:route.partial??false,
       jobs:(route.workflow?.jobs??[]).map(({id,needs,assignment,reads,acceptance})=>({id,needs,assignment,reads,acceptance})),
-      suggestions,evidence,goalCount:rows.length}
+      suggestions,evidence,goalCount:rows.length,consultations}
   })
   console.log(JSON.stringify(input==='--bench'?results:results[0]))
 }
