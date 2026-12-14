@@ -55,3 +55,7 @@ Retrieved on 14 December 2026 using Firecrawl's secondary account, live fetch re
 | [Sales Teams](https://www.acquisition.com/salesteams) | Public landing page only; signup-gated lessons not reviewed |
 
 The original material is not a licence to copy its text, invent outcomes or use pressure tactics. Where a source recommends a practice that could harm trust or break applicable rules (e.g., obstructive cancellation, manufactured scarcity, hidden billing fees), use a transparent alternative. The calculator's cohort ledger, cash reserve screen, downside assumptions, and validation rules are original engineering choices; do not attribute them to Hormozi as exact formulas from his books.
+
+## Subsequent Drive recovery
+
+The shared folder yielded 22 PDF files. The three formerly unreadable documents now have readable visual page samples; Closing Part 3 was inspected in full. Four previously unindexed files were found. See [Drive recovery audit](drive-recovery.md) for exact page ranges and unresolved gaps. The earlier totals above are historical, not current full coverage. The [new commercial checklist](commercial-execution.md) is original practical guidance based on selected observations; no source scripts or private PDFs are distributed.
