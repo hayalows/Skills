@@ -51,5 +51,7 @@ Use [Engineering Workshop](../engineering-workshop/SKILL.md) for local diagnosis
 
 ## Evidence and models
 
+- [Business Craft](../business-craft/SKILL.md) owns commercial diagnosis, offers, customer acquisition, sales, pricing, retention, profitability and growth decisions. Select it automatically for relevant work; add research and calculation review as needed.
+
 - [Product Evidence](../product-evidence/SKILL.md) for measuring task outcomes, checking instrumentation, comparing alternatives, or deciding from rollout evidence.
 - [Model Assurance](../model-assurance/SKILL.md) for financial models, forecasts, simulations and quantitative decision checks.

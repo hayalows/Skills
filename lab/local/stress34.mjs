@@ -9,8 +9,9 @@ import {performance} from 'node:perf_hooks'
 const [base,basePack,basePin,candidate,candidatePack,candidatePin]=process.argv.slice(2)
 if(!candidatePin)throw Error('Supply two verified professional packs')
 const approved=JSON.parse(readFileSync(new URL('../deep/approved.json',import.meta.url),'utf8'))
-const installed=Object.keys(approved).filter(p=>p.endsWith('/SKILL.md')).map(p=>p.split('/')[0]).sort()
-const source=Object.keys(JSON.parse(readFileSync(new URL('../audit/map.json',import.meta.url),'utf8'))).filter(s=>s!=='master-craft'&&!installed.includes(s)).sort()
+// Preserve the original 30-owner fixture population; new commercial fixtures are separate.
+const installed=Object.keys(approved).filter(p=>p.endsWith('/SKILL.md')&&!p.startsWith('business-craft/')).map(p=>p.split('/')[0]).sort()
+const source=Object.keys(JSON.parse(readFileSync(new URL('../audit/map.json',import.meta.url),'utf8'))).filter(s=>s!=='master-craft'&&s!=='business-craft'&&!installed.includes(s)).sort()
 const name=s=>s.replaceAll('-',' ')
 const cases=[]
 const add=(group,q,require=[],exclude=[],consult=[],partial=false)=>cases.push({group,q,require,exclude,consult,partial})

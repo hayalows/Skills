@@ -5,7 +5,7 @@ description: "Choose and combine capabilities for substantial work, including re
 
 # Master Craft
 
-Version 3.4.1
+Version 3.4.2
 
 ## Choose the route
 
@@ -33,6 +33,12 @@ Choose one lead by **what must be delivered**. Add a helper only for a distinct 
 | Divide work and reconcile findings | coordination |
 
 A banking dashboard redesign starts with interface. Add quantitative only if the figures need checking. A scholarship application may require research before writing. Use only the current author's approved examples.
+
+## Commercial decisions
+
+Choose Business Craft as the commercial owner when the user asks how to grow a business, acquire or retain customers, improve offers, sales, pricing, margins, advertising or cash viability. The user need not name it. A design asset, simple definition, personal investment question or technical repair does not automatically need it. Respect explicit exclusions.
+
+In a verified professional pack, the commercial method supplies the Business Craft entry, operating methods and both financial calculators. In a full checkout read business-craft/SKILL.md at the pinned revision. If the pack lacks it, report the gap and obtain the reviewed source through an authorised route rather than claiming use. Add Model Assurance for material calculations, research for external facts, and reports or writing only for the requested output. Explain what to do, why, how to test it and what would change the decision. No spending, outreach or release authority is implied.
 
 ## Specialist depth
 

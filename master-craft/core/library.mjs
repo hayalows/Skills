@@ -144,7 +144,7 @@ export function compose(text,pack,options={},env={}){
   // Only the known supporting methods require a particular prerequisite
   // chain. Other explicitly selected owners receive a checked entry stage,
   // not an automatic invocation of every tool in the skill.
-  const namedMethods={'persistent-craft':'checkpoints','gemini-frontend-design':'frontend-direction'}
+  const namedMethods={'business-craft':'commercial','persistent-craft':'checkpoints','gemini-frontend-design':'frontend-direction'}
   for(const slug of named)if(namedMethods[slug]&&!goals.includes(namedMethods[slug]))goals.push(namedMethods[slug])
   if(options.independentReview!==undefined&&typeof options.independentReview!=='boolean')throw Error('Expected independentReview boolean')
   if(options.independentReview){
