@@ -1,6 +1,6 @@
 ---
 name: product-design-os
-description: "Design, redesign, audit, specify or build the UI and UX of a digital product: websites, web apps, mobile apps, dashboards, forms, onboarding, checkout, search, pricing pages, design systems and components. Use when a task changes what a user sees or does, when a screen looks generic or confusing, or when a design needs to be turned into working, verified code. Covers flows, hierarchy, visual direction, states, accessibility, performance, ethical engagement, a render-and-look verification loop and a scored quality rubric. Self-contained: works alone or under Master Craft."
+description: "Design, redesign, audit, specify or build the UI and UX of a digital product: websites, web apps, mobile apps, dashboards, forms, onboarding, checkout, search, pricing pages, design systems and components. Use when a task changes what a user sees or does, when a screen looks generic or confusing, or when a design needs to be turned into working, verified code. Covers flows, hierarchy, visual direction, states, accessibility, performance, ethical engagement, a render-and-look verification loop, a scored quality rubric and a comprehensive sixteen-method interface review. Self-contained: works alone or under Master Craft."
 routing:
   roles: [lead]
   category: interface-design
@@ -36,6 +36,10 @@ Pick the smallest tier that fits. Do not run a full process on a small request.
 | **Audit** | "Review this", "what is wrong with this" | Evidence, findings, priorities. No edits unless asked | Building |
 
 An audit request is not permission to change anything. A build request is not permission to publish.
+
+### Select the interface review depth
+
+For a targeted fix, select only the relevant method from `references/comprehensive-interface-review.md` when deeper checks are needed. For an explicitly comprehensive interface review, all 16 AI for UI methods, full-product polish or comprehensive prompt, load that reference and use its combined workflow. Assess every method, record applicability, coverage and evidence; do not interpret comprehensive as authority to make edits or release. When the user requests audit only, return findings without changes. The core gates and tier rules remain authoritative. Routine design tasks do not require a whole-product sweep.
 
 ## The loop
 
@@ -114,7 +118,7 @@ A component is a set of states and rules, not a picture. For each interactive co
 
 and the rules: label, icon meaning, keyboard behaviour, target size, validation, feedback, destructive behaviour, responsive behaviour, accessible name, role and state, and what happens after activation.
 
-A component is incomplete if its error, loading or focus behaviour is unspecified.
+A component is incomplete if its error, loading or focus behaviour is unspecified. For complex async or concurrent flows, use methods 08 and 09 in `references/comprehensive-interface-review.md` to trace implicit state transitions and prevent recurring defect classes.
 
 Reference: `references/component-patterns.md` for buttons, forms, navigation, search, dialogs, tables and state patterns. `references/examples-recipes.md` for worked examples by product type.
 
@@ -133,11 +137,13 @@ Expect two or three passes. Most quality arrives after the first.
 
 If nothing in the environment can render the page, say `NOT VISUALLY VERIFIED`, review by reading, and list what a person should look at. Never describe the appearance of something you have not seen.
 
-Reference: `references/build-and-verify.md`.
+Reference: `references/build-and-verify.md`. For layout stability, measured skeletons, keyboard-only completion, cross-device polish, production-load and font performance, use the applicable methods 01–04 and 10–13 in `references/comprehensive-interface-review.md`. Capture equivalent before/after evidence for material fixes; report blocked or unverified checks rather than inventing results.
 
 ### 8. Score, then hand off
 
 Score the result on the ten dimensions in `references/quality-rubric.md`. Each dimension has a floor. Any score below its floor sends the work back into the loop, whatever the total.
+
+Before handoff, challenge unnecessary copy, visual clutter, inconsistent scales and implementation complexity where relevant (methods 05–07, 14–16 in `references/comprehensive-interface-review.md`). Preserve semantic information, identity and required behaviour. On comprehensive review, include the complete method coverage matrix in addition to the core rubric.
 
 Then hand off what the task needs: tokens, type and colour roles, spacing scale, component anatomy with variants and states, interaction and responsive behaviour, content rules, accessibility requirements, analytics events if needed, performance expectations, and acceptance criteria that design and engineering can both check.
 
@@ -238,6 +244,7 @@ Use cognitive principles to explain behaviour, not to decorate a rationale.
 | --- | --- |
 | **New product or feature** | Brief and assumptions, primary user and job, flow or IA, screen and component architecture, visual direction and tokens, states, responsive rules, accessibility requirements, measurement plan, risks and open questions, implementation-ready spec or the built slice with its rubric |
 | **Redesign** | First separate what is broken, what is only unfamiliar, what is constrained, what already works, and what must stay stable for users. Then change the smallest set of things that meaningfully improves the outcome |
+| **Comprehensive interface review** | Follow `references/comprehensive-interface-review.md`: all 16 method statuses, route/state/device coverage, observed defects, comparable evidence, measured performance, regression results, rubric and unresolved issues. Edit only in authorized repair mode |
 | **Audit** | For each issue: location, observed behaviour, user consequence, principle or evidence, recommended change, severity by task impact, confidence, and how to validate the fix. Add the rubric scores. No generic aesthetic opinions |
 | **Design system** | Foundations and semantic tokens, then primitives, then components, then compositions. Document when to use and when not to use, not only variants |
 | **Component spec** | Purpose, anatomy, variants, states, content rules, behaviour, responsive behaviour, accessibility, errors, examples, anti-patterns, acceptance criteria |
@@ -266,6 +273,7 @@ Load only what the task needs.
 | Budget phones, metered data, weak networks, mobile payments | `references/constrained-contexts.md` |
 | Worked examples by product type | `references/examples-recipes.md` |
 | Audit and pre-launch checklist | `references/audit-checklist.md` |
+| Comprehensive interface review, all 16 AI for UI methods, polish, performance, state and verification | `references/comprehensive-interface-review.md` |
 | Provenance and external sources | `references/source-map.md` |
 | Starter tokens (CSS) | `assets/tokens.css` |
 | Static checks and contrast (Node, no dependencies) | `scripts/ui-lint.mjs` |
@@ -357,3 +365,4 @@ Ready to ship when, in addition:
 - contrast was measured for the real colour pairs
 - every rubric dimension meets its floor, with evidence
 - the report says plainly what was seen, operated, measured, read and not verified
+- when comprehensive review was requested, every method has an explicit status, coverage and evidence; applicable unverified gates are not passed
