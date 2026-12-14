@@ -28,7 +28,7 @@ test('portable clean install, refusal to overwrite, bundle parity and migration'
       const bundle=run(join(base,'core/cli.mjs'),'task','--bundle','--only',id)
       assert.equal(bundle,read(base+'/SKILL.md')+'\n\n'+read(base+'/modules/'+id+'/guide.md'))
     }
-    assert.equal(run('lab/migrate.mjs').trim().split('\n').length,81)
+    assert.equal(run('lab/migrate.mjs').trim().split('\n').length,82)
     assert.throws(()=>run(join(base,'core/cli.mjs'),'task','--only','../private'))
   } finally {rmSync(dest,{recursive:true,force:true})}
 })
@@ -39,7 +39,7 @@ test('directory and downloads are drawn only from public guides',()=>{
   const catalogue=JSON.parse(read('dist/specialist-index.json'))
   const mapping=JSON.parse(read('lab/audit/map.json'))
   assert.deepEqual(catalogue.map(s=>s.slug).sort(),Object.keys(mapping).sort())
-  assert.equal(catalogue.filter(s=>s.status==='professional').length,30)
+  assert.equal(catalogue.filter(s=>s.status==='professional').length,31)
   assert.equal(catalogue.filter(s=>s.status==='source-only').length,11)
   assert.deepEqual(catalogue.map(s=>Object.keys(s).sort()),catalogue.map(()=>['category','check','description','family','name','slug','source','status']))
   assert.ok(catalogue.every(s=>s.source==='https://github.com/hayalows/Skills/tree/main/'+s.slug))

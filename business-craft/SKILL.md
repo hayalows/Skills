@@ -1,7 +1,7 @@
 ---
 name: business-craft
 description: Diagnose a business bottleneck, design offers, acquire and retain customers, improve sales and pricing, or assess growth and cash viability. Use for commercial planning, marketing strategy, sales operations and business experiments. Based on independently authored methods informed by Alex Hormozi's published frameworks and Acquisition.com training; not affiliated with or endorsed by them.
-version: 1.1.0
+version: 1.2.0-rc.1
 routing:
   roles: [lead, specialist, supporting]
   category: commercial-strategy
@@ -45,10 +45,10 @@ Report actual execution, not just a proposed command. Without a runtime, calcula
 
 ## Deliver
 
-Lead with diagnosis and evidence. Follow with the selected framework, concrete next action, financial test, experiment and decision rule. Include a source map for material claims. Use scripts or copy only when needed. The full plan is for substantial work; a small question deserves a direct answer. End with the next decision, not a compulsory question.
+Start with the business owner?s real problem and the next action in plain English. Explain why it addresses the suspected cause, what to do, who should own it and what would show improvement. Distinguish observed results from modelled estimates. If the model says hold, name the blocked action, the specific failed check and the smallest repair or missing measurement. If it says trial review only, explain the bounded trial, budget, success and stop rules. Neither is an instruction to stop the entire business or permission to spend. Show a simple before-and-proposed comparison when numbers help, not a table of unexplained ratios. For substantial work, provide a financial test, experiment and decision rule. Include a source map for material claims. Use scripts or copy only when needed. The full plan is for substantial work; a small question deserves a direct answer. End with the next decision, not a compulsory question.
 
 ## Integration
 
-Use with Master Craft explicitly; its planner does not run this skill or grant tools. Model Assurance challenges inputs and forecasts; Product Evidence designs trials; Human Copywriting and the user's separately approved voice guide shape customer-facing copy; brand specialists own identity and positioning. The host must read those skills separately. Do not automatically activate unrelated personal skills. For recovered source coverage, distinguish sampled pages, full review and unverified contents; see [Drive recovery audit](references/drive-recovery.md). No account credentials, private books or external API access are required to run either standalone calculator.
+Master Craft may select Business Craft automatically for relevant commercial decisions or explicitly at the user?s request. Its verified professional pack includes this entry and the model tools. The planner proposes a commercial stage; the host reads the selected methods, runs calculations when warranted and checks actual evidence. Selection alone does not execute this skill or grant tools. Model Assurance challenges inputs and forecasts; Product Evidence designs trials; Human Copywriting and the user's separately approved voice guide shape customer-facing copy; brand specialists own identity and positioning. The host must read those skills separately. Do not automatically activate unrelated personal skills. For recovered source coverage, distinguish sampled pages, full review and unverified contents; see [Drive recovery audit](references/drive-recovery.md). No account credentials, private books or external API access are required to run either standalone calculator.
 
 Read [Operating methods](references/operating-methods.md), [Model contract](references/model.md), [Source register](references/sources.md) and [Portability and verification](README.md).

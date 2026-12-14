@@ -14,6 +14,7 @@ const rows = [
   ['composition','form-and-signal','Compare alternative visual paths at delivery size','','composition workflow','render_atlas.py'],
   ['poster','human-poster-craft','Check exact message and reading path at feed size','composition','critique','check_svg.py'],
   ['trace','engineering-workshop','Reproduce the failure and isolate the first divergence','','field-notes'],
+  ['commercial','business-craft','Identify the commercial constraint, compare a specific offer or channel with the current approach, test financial viability and explain the first action','','operating-methods decision-methods commercial-execution model offer-comparison sources','business_model.py offer_compare.py'],
   ['baseline','model-assurance','Set the objective, units, comparator and adverse cases','','checks'],
   ['experiment','product-evidence','Freeze evaluation splits, metrics and harm thresholds','baseline','methods'],
   ['investigation','engineering-workshop','Implement a falsifiable candidate and compare held-out failures','trace sources experiment','field-notes'],
@@ -54,7 +55,7 @@ export function expand(goals,supplied=[],graph=methods) {
 // are ignored. This is not a general natural-language permission parser.
 // Recognise explicitly named skills in short imperative lists. This is a
 // conservative English cue parser, not an authority or general NLU system.
-const catalogueOwners=["agent-team-architect","behavioral-interaction-design","consulting-grade-reports-decks","create-opportunities","creative-studio","deep-intelligence","design-taste-frontend","engineering-workshop","form-and-signal","gemini-frontend-design","goldweight","graphic-design-taste","human-copywriting","human-poster-craft","identity-studio","interface-workshop","logo-design-intelligence","lunour-brand-strategy","lunour-naming","model-assurance","persistent-craft","premium-editorial-report-pdf","product-design-os","product-evidence","proof-studio","thoughtful-cold-email","ui-ux-craft","vercel-deployment-steward","visual-intelligence","website-ux-audit"]
+const catalogueOwners=["business-craft","agent-team-architect","behavioral-interaction-design","consulting-grade-reports-decks","create-opportunities","creative-studio","deep-intelligence","design-taste-frontend","engineering-workshop","form-and-signal","gemini-frontend-design","goldweight","graphic-design-taste","human-copywriting","human-poster-craft","identity-studio","interface-workshop","logo-design-intelligence","lunour-brand-strategy","lunour-naming","model-assurance","persistent-craft","premium-editorial-report-pdf","product-design-os","product-evidence","proof-studio","thoughtful-cold-email","ui-ux-craft","vercel-deployment-steward","visual-intelligence","website-ux-audit"]
 function namedLists(text,slugs,extra=[]){
   const names=[...new Set([...catalogueOwners,...slugs,...extra])].filter(s=>typeof s==='string'&&/^[a-z0-9-]+$/.test(s)).flatMap(slug=>{
     const aliases=[slug.replaceAll('-','[ -]')]
@@ -104,10 +105,31 @@ export function explicitFrontend(text){
   return requestedOwners(text,['gemini-frontend-design']).includes('gemini-frontend-design')
 }
 
+// Conservative commercial intent, not a generic match on "business" or "growth".
+export function commercialIntent(text){
+  const q=text.normalize('NFKC').replace(/[??]/g,"'").replace(/[?"][^?"]*["?]/g,' ').toLowerCase()
+  if(excludedOwners(text,['business-craft']).length)return false
+  if(requestedOwners(text,['business-craft']).length)return true
+  if(/^\s*(?:define|what (?:is|does) (?:a |an |the )?)\b/.test(q)&&!/\b(?:my|our|for us|for my|should|how can|help me)\b/.test(q))return false
+  // Investment, career and travel tasks are not operating-business decisions.
+  if(/\b(?:business class|business visa|job interview|job application|customer service job|share price|stock price|dividend yield|investment portfolio|buy (?:shares|stocks)|sell (?:shares|stocks))\b/.test(q)&&!/\b(?:business model|sales strategy|customer acquisition|commercial strategy|operating margin|increase sales|improve profitability)\b/.test(q))return false
+  const strong=/\b(?:business model|business growth|business strategy|commercial strategy|sales strategy|sales pipeline|sales process|lead generation|lead nurture|customer acquisition|customer retention|customer lifetime value|acquisition cost|unit economics|pricing strategy|profit margin|repeat purchases?|referral (?:program|programme|strategy)|marketing strategy|money model|offer ladder|sales funnel|cash conversion cycle|gross margin|advertising budget|customer churn|subscription churn|upsell|cross.sell|break.even price)\b/
+  const action=/\b(?:improv\w*|grow\w*|increas\w*|reduc\w*|analys\w*|analyz\w*|audit\w*|assess\w*|diagnos\w*|evaluat\w*|compar\w*|optimis\w*|optimiz\w*|build\w*|design\w*|plan\w*|fix\w*|test\w*|charg\w*|price\w*|sell\w*|market\w*|launch\w*|scale\w*|los\w*|fall\w*|declin\w*|struggl\w*|should|how|help|why|need\w*|want|get|win|attract|retain|keep|convert|afford|too|not|costly|expensive|weak|low|poor|high|few)\b/
+  const enterprise=/\b(?:business|company|companies|shop|store|restaurant|salon|studio|agency|firm|startup|venture|manufacturer|printing|printer|vendor|retailer|customers?|clients?|buyers?|prospects?|orders?|quotations?|subscribers?|sales|leads)\b/
+  const outcome=/\b(?:profits?|profitability|sales|revenue|margins?|pricing|prices?|customers?|clients?|buyers?|orders?|quotations?|enquiries|inquiries|referrals?|leads|conversion|retention|churn|advertis\w*|marketing|cash flow|cash reserve|cash collections?|payment delays?|repeat business|repeat orders?|costs|expenses|capacity|fulfilment|fulfillment|business growth|mak(?:e|ing) money|pay suppliers|(?:my|our|the) business grow|grow (?:my|our|the) business)\b/
+  const asset=/^\s*(?:write|rewrite|draft|design|create|draw|build|make|fix|debug)\b.*\b(?:poster|flyer|logo|caption|email|website|landing page|dashboard|app|script|api|component|chart)\b/
+  if(asset.test(q)&&!strong.test(q)&&!/\b(?:increase sales|increase revenue|acquire customers|improve conversion|grow sales|reduce churn|generate leads|win customers|customer acquisition|profitability)\b/.test(q))return false
+  if(enterprise.test(q)&&/\b(?:help|how (?:can|should)|want|need)\b.*\b(?:grow|expand|scale)\b/.test(q)&&!/\b(?:career|job|website|app|code|database|team skills)\b/.test(q))return true
+  return action.test(q)&&(strong.test(q)||(enterprise.test(q)&&outcome.test(q))) ||
+    /\b(?:people ask for prices but (?:never|do not|don't) buy|nobody is buying|customers (?:keep leaving|do not come back|don't come back)|more customers (?:without|with less) (?:advertising|spending)|sell a lot but (?:barely|hardly|do not|don\x27t) make money)\b/.test(q)
+}
+
 export function recommend(text){
+  const commercial=commercialIntent(text)
   const frontend=explicitFrontend(text)
   text=text.replace(/[“"][^”"]*[”"]/g,' ')
   const goals=[]
+  if(commercial)goals.push("commercial")
   if(/brand identity|visual identity|identity system|full brand|identité visuelle/i.test(text)){
     goals.push('proof')
     if(/nam(?:e|ing)|from scratch/i.test(text))goals.push('name')
@@ -133,7 +155,7 @@ export function recommend(text){
 // Only link selected producers. No additional methods or grants are inferred.
 export function connect(jobs,links=[]){
   const index=new Map(jobs.map(j=>[j.id,j]))
-  const observations=new Set(['experiment','investigation','trace','ux-audit','rollout','proof','checkpoints','preflight'])
+  const observations=new Set(['commercial','experiment','investigation','trace','ux-audit','rollout','proof','checkpoints','preflight'])
   for(const job of jobs){
     if(!['writing','reports','outreach'].includes(job.specialist))continue
     for(const id of observations)if(index.has(id)&&!job.needs.includes(id))job.needs.push(id)

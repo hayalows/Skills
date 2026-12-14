@@ -15,7 +15,7 @@ const pack=openPack(root,receipt.fingerprint)
 test.after(()=>rmSync(dir,{recursive:true,force:true}))
 test('all specialist files verified offline, no stale manifest accepted',()=>{
   assert.equal(freshness(pack).verifiedFiles,receipt.files)
-  assert.equal(receipt.specialists,30)
+  assert.equal(receipt.specialists,31)
   assert.ok(pack.read('library/gemini-frontend-design/LICENSE').toString().includes('Apache License'))
   assert.throws(()=>openPack(root,'stale'))
   for(const m of Object.values(methods))for(const file of m.files)pack.read('library/'+m.slug+'/'+file)

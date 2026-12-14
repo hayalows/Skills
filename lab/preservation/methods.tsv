@@ -1,6 +1,7 @@
 agent-team-architect	Separate author and judge, freeze weights and evidence floors, repair failed criteria against the same rubric	Reject a higher score without new evidence. A simulated panel cannot establish independence.
 ai-ops-team	Route the lead’s brief through scout, scribe and checker with a human decision before action	Test a rejected draft. A role description gives no evidence that an external graph ran.
 behavioral-interaction-design	Resolve usability barriers first, isolate one moment and mechanism, predefine a stop rule	Pair adoption with harm and refusal measures. A lift alone cannot establish user benefit.
+business-craft	Identify the commercial bottleneck, compare offers and channels, test cash and capacity, and design a bounded experiment	Explain the actual next action and failed gate. Simulated economics do not establish realised growth.
 church-visual-identity	Check entitlement to each institutional asset, apply the approved hierarchy, preflight campaign variants	Check sign-off and mark usage against current guidance. A generated poster cannot confer permission.
 consulting-grade-reports-decks	Map the decision to a claim ledger, order supporting exhibits, write takeaway titles	Trace every material number and show the implication. Narrative coherence cannot validate inputs.
 create-opportunities	Select a plausible audience, investigate an unmet need, make a proportionate sample and plan a feedback loop	Show the specific observation behind the sample. A response from the recipient is unobserved.
