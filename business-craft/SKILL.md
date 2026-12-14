@@ -1,7 +1,7 @@
 ---
 name: business-craft
 description: Diagnose a business bottleneck, design offers, acquire and retain customers, improve sales and pricing, or assess growth and cash viability. Use for commercial planning, marketing strategy, sales operations and business experiments. Based on independently authored methods informed by Alex Hormozi's published frameworks and Acquisition.com training; not affiliated with or endorsed by them.
-version: 1.0.0
+version: 1.1.0-rc.1
 routing:
   roles: [lead, specialist, supporting]
   category: commercial-strategy
@@ -14,7 +14,7 @@ Start with the commercial decision and the constraint preventing it. Improve the
 
 ## Choose the work
 
-Read [Operating methods](references/operating-methods.md) for the relevant stage only. For substantial financial decisions use [Model contract](references/model.md) and run the calculator. Consult [Source register](references/sources.md) to distinguish observed source material from this skill's adaptations and missing evidence.
+Read [Operating methods](references/operating-methods.md) for the relevant stage only. For substantial financial decisions use [Model contract](references/model.md) and run the calculator. For sales, follow-up, training or advertising claims, apply the [Evidence-led commercial execution checklist](references/commercial-execution.md). Consult [Source register](references/sources.md) to distinguish observed source material from this skill's adaptations and missing evidence.
 
 1. Establish the market, intended customer, current offer, sales path and delivery capacity. Record the period, currency and source of every important number. Ask one focused question only if it would change the decision; otherwise mark assumptions and proceed.
 2. Identify the bottleneck: demand, offer, qualified attention, conversion, delivery, repeat buying, margin, cash timing or owner dependence. Compare plausible causes using actual funnel and cohort evidence; do not diagnose solely from revenue or headcount.
@@ -47,6 +47,6 @@ Lead with diagnosis and evidence. Follow with the selected framework, concrete n
 
 ## Integration
 
-Use with Master Craft explicitly; its planner does not run this skill or grant tools. Model Assurance challenges inputs and forecasts; Product Evidence designs trials; Human Copywriting and the user's separately approved voice guide shape customer-facing copy; brand specialists own identity and positioning. The host must read those skills separately. Do not automatically activate unrelated personal skills. No account credentials, private books or external API access are required to run the standalone calculator.
+Use with Master Craft explicitly; its planner does not run this skill or grant tools. Model Assurance challenges inputs and forecasts; Product Evidence designs trials; Human Copywriting and the user's separately approved voice guide shape customer-facing copy; brand specialists own identity and positioning. The host must read those skills separately. Do not automatically activate unrelated personal skills. For recovered source coverage, distinguish sampled pages, full review and unverified contents; see [Drive recovery audit](references/drive-recovery.md). No account credentials, private books or external API access are required to run the standalone calculator.
 
 Read [Operating methods](references/operating-methods.md), [Model contract](references/model.md), [Source register](references/sources.md) and [Portability and verification](README.md).
