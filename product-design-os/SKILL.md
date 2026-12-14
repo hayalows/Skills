@@ -13,6 +13,8 @@ Turn a brief, a screenshot, a codebase or a rough idea into a product experience
 
 This skill is self-contained. Every reference it needs is inside this folder. It works with any model or agent that can read files. With a shell it can also run its own checks.
 
+Version 1.1.0 (integrated interface review)
+
 ## Core standard
 
 A design is ready only when a user can understand what is happening, know what to do next, complete the task, recover from errors, use it with a keyboard or assistive technology, and trust what the system tells them.
@@ -39,11 +41,13 @@ An audit request is not permission to change anything. A build request is not pe
 
 ### Select the interface review depth
 
-For a targeted fix, select only the relevant method from `references/comprehensive-interface-review.md` when deeper checks are needed. For an explicitly comprehensive interface review, all 16 AI for UI methods, full-product polish or comprehensive prompt, load that reference and use its combined workflow. Assess every method, record applicability, coverage and evidence; do not interpret comprehensive as authority to make edits or release. When the user requests audit only, return findings without changes. The core gates and tier rules remain authoritative. Routine design tasks do not require a whole-product sweep.
+**Default on every Product Design OS invocation (explicit, implicit, standalone or routed):** load `references/comprehensive-interface-review.md` and its integrated stage map. Use the original Product Design OS process as the primary design method; apply the sixteen AI for UI methods as an interlocking quality layer, not a separate optional skill. Screen every method for relevance to the authorized surface. Run each applicable check at the relevant stage and again after material corrections when affected. Record a compact coverage ledger (pass, defect, not applicable with reason, blocked, or not verified). Do not silently skip an applicable check. For a Touch task keep the screen and evidence proportionate; no unrelated whole-project sweep. For Screen, Flow and Product work apply the full layer across the requested surface. An explicit comprehensive whole-product review widens coverage only to the authorized product scope. No explicit review keyword is required for the default layer.
+
+Preserve the original research, cognitive, behavioral, visual direction, component, accessibility, resilience, ethics and evidence methods; do not replace them with the new layer. Use findings to revise earlier decisions when warranted, then repeat affected downstream checks and rubric floors. For new work without an earlier implementation, capture the first working slice as the comparison baseline rather than inventing a before state. Design-only or unavailable-runtime work may specify or inspect checks but must not claim implementation evidence. Audit-only remains read-only; no release authority is implied.
 
 ## The loop
 
-Steps 1 to 5 decide. Steps 6 to 8 prove. Load a reference only when its step needs it.
+Steps 1 to 5 decide. Steps 6 to 8 prove. The integrated interface review is loaded by default; other references are loaded as their steps need them. Before execution, use method 13 to define verifiable outcomes and, for existing products, method 14 to inventory the requested surface. Revisit earlier steps when evidence exposes a structural problem.
 
 ### 1. Frame the problem
 
@@ -86,7 +90,7 @@ Apply in this order:
 9. keep feedback next to the action that caused it
 10. let the system carry complexity the user should not carry
 
-Before adding badges, reminders, streaks or persuasion, first ask whether the action itself can be made easier.
+Before adding badges, reminders, streaks or persuasion, first ask whether the action itself can be made easier. Apply methods 05, 06 and 15 here: remove redundant words, visual noise and avoidable complexity, retaining necessary explanations, brand character and task information.
 
 ### 4. Set hierarchy and structure
 
@@ -96,7 +100,7 @@ Design from the smallest realistic width upward. A single desktop frame is not t
 
 Use a small spacing scale instead of arbitrary values. A 4px or 8px base is a useful start, not a law.
 
-Reference: `references/interface-craft.md` for layout, grids, spacing, type, colour, depth, tables and dashboards.
+Reference: `references/interface-craft.md` for layout, grids, spacing, type, colour, depth, tables and dashboards. Use method 07 to test the existing or proposed visual scales against the hierarchy and density; preserve meaningful semantic exceptions.
 
 ### 5. Choose a visual direction
 
@@ -108,7 +112,7 @@ Otherwise decide on purpose, in this order: how loud the surface should be (a to
 
 Check the direction against one question: would this exact look have come out for a different product? If yes, it is a default, not a choice.
 
-Reference: `references/visual-direction.md`.
+Reference: `references/visual-direction.md`. Retain the subject-derived signature element, editorial composition, intentional imagery, typography, proportion, tactile motion and restrained detail during subtraction. Do not confuse minimalism with quality or flatten a deliberate brand to generic tokens. If sound or haptic feedback is relevant to the brief, specify its purpose, timing, mute/disable controls and non-audio equivalent; never add autoplay audio or sound as an ornamental default.
 
 ### 6. Design components as behaviour
 
@@ -143,7 +147,7 @@ Reference: `references/build-and-verify.md`. For layout stability, measured skel
 
 Score the result on the ten dimensions in `references/quality-rubric.md`. Each dimension has a floor. Any score below its floor sends the work back into the loop, whatever the total.
 
-Before handoff, challenge unnecessary copy, visual clutter, inconsistent scales and implementation complexity where relevant (methods 05–07, 14–16 in `references/comprehensive-interface-review.md`). Preserve semantic information, identity and required behaviour. On comprehensive review, include the complete method coverage matrix in addition to the core rubric.
+Before handoff, challenge unnecessary copy, visual clutter, inconsistent scales and implementation complexity where relevant (methods 05–07, 14–16 in `references/comprehensive-interface-review.md`). Preserve semantic information, identity and required behaviour. On every invocation, close the applicable method ledger in addition to the core rubric where the tier calls for it. For substantial work include the full coverage matrix and material before/after evidence; for Touch work a short record of applicable checks and limitations suffices.
 
 Then hand off what the task needs: tokens, type and colour roles, spacing scale, component anatomy with variants and states, interaction and responsive behaviour, content rules, accessibility requirements, analytics events if needed, performance expectations, and acceptance criteria that design and engineering can both check.
 
@@ -365,4 +369,4 @@ Ready to ship when, in addition:
 - contrast was measured for the real colour pairs
 - every rubric dimension meets its floor, with evidence
 - the report says plainly what was seen, operated, measured, read and not verified
-- when comprehensive review was requested, every method has an explicit status, coverage and evidence; applicable unverified gates are not passed
+- the integrated interface review has screened every method, with scope-appropriate evidence and status; applicable unverified gates are not passed, and substantial work includes a full coverage matrix
