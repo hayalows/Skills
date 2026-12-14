@@ -77,6 +77,13 @@ for (const suffix of ['', '-full']) {
   fs.writeFileSync('dist/bundles/product-design-os'+suffix+'.md',content+'\n<!--\n'+license+'\n-->\n')
 }
 
+// A focused reading/copy view carries the entry and its automatically required review.
+// The full downloadable bundle remains available without making every reader fetch it.
+const productEntry='product-design-os/SKILL.md'
+const integratedReview='product-design-os/references/comprehensive-interface-review.md'
+const focused=[productEntry,integratedReview].map(path=>source(path,approved[path]).toString()).join('\n\n---\n\n')
+fs.writeFileSync('dist/bundles/product-design-os-review.md',focused+'\n<!--\n'+license+'\n-->\n')
+
 // The reference identifies source. Compare actual file hashes to a trusted build.
 let revision=process.env.VERCEL_GIT_COMMIT_SHA || process.env.GITHUB_SHA
 if(!revision){
