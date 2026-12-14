@@ -18,6 +18,7 @@ let currentView = 0;
 let activeCategory = "All";
 let query = "";
 let directoryReturn = null;
+const isProductDesign = slug => slug === "product-design-os";
 let loadingLibrary = false;
 let libraryReady = false;
 const taskTerms = {
@@ -201,7 +202,7 @@ function renderFilters() {
 function score(skill) {
   if(activeCategory!=="All"&&skill.category!==activeCategory)return -1;
   const words=tokens(query);
-  const haystack=normalise([skill.name,skill.description,skill.category,skill.canonicalName,skill.family,skill.slug,...(skill.aliases||[]),taskTerms[skill.slug]||taskTerms[skill.family]||""].join(" "));
+  const haystack=normalise([skill.name,skill.description,skill.category,skill.canonicalName,skill.family,skill.slug,...(skill.aliases||[]),taskTerms[skill.slug]||taskTerms[skill.family]||"",isProductDesign(skill.slug)?"AI for UI UX design polish layout shift skeleton keyboard accessibility font loading visual taste state machine performance design system comprehensive review":""].join(" "));
   if(!words.length)return skill.slug==="master-craft"?100:0;
   const name=normalise(skill.name+" "+skill.slug),description=normalise(skill.description||"");
   const terms=haystack.split(" ");
@@ -213,7 +214,9 @@ function score(skill) {
 function renderCards() {
   const filtered = allItems().map(skill=>({skill,score:score(skill)})).filter(x=>x.score>=0).sort((a,b)=>b.score-a.score||a.skill.name.localeCompare(b.skill.name)).map(x=>x.skill);
   if(!libraryReady)return;
-  grid.innerHTML = "";
+  grid.replaceChildren();
+  grid.setAttribute("aria-busy","false");
+  const fragment=document.createDocumentFragment();
 
   for (const skill of filtered) {
     const card = template.content.firstElementChild.cloneNode(true);
@@ -225,8 +228,9 @@ function renderCards() {
     card.querySelector(".card-description").textContent = skill.description;
     card.querySelector(".card-action").textContent=libraryMode==="guides"?"Open guide":skill.status==="source-only"?"View source details":"Read skill";
     card.setAttribute("aria-label", `Open ${skill.name}`);
-    grid.appendChild(card);
+    fragment.appendChild(card);
   }
+  grid.appendChild(fragment);
 
   resultsCount.textContent = `${filtered.length} skill${filtered.length === 1 ? "" : "s"} shown`;
   emptyState.hidden = filtered.length !== 0;
@@ -369,7 +373,7 @@ async function openSpecialist(slug){
   directoryView.hidden=true;detailView.hidden=false
   detail.innerHTML='<div class="loading-panel" role="status">Loading skill…</div>'
   const item=specialists.find(s=>s.slug===slug)
-  if(!item){detail.textContent="This specialist is not in the public catalogue.";return}
+  if(!item){detail.innerHTML="<h1 tabindex=\"-1\">Skill not found</h1><p>Return to the library to choose an available skill.</p>";detail.querySelector("h1").focus();return}
   if(item.slug==='master-craft'){openSkill(item.slug);return}
   window.scrollTo(0,0)
   const reviewed=item.status==='professional'
@@ -382,7 +386,8 @@ async function openSpecialist(slug){
   detail.querySelector('.specialist-note').textContent=reviewed?'Reviewed professional entry. Full references, scripts, assets and their licences are available in the professional installation or source repository.':'Direct invocation / source only. The public catalogue does not copy owner-specific examples, restricted assets or operational instructions.'
   if(reviewed){
     const a=detail.querySelector('.specialist-download')
-    a.href='/specialists/'+encodeURIComponent(slug)+'.md';a.download=slug+'.md';a.hidden=false
+    a.href=isProductDesign(slug)?'/bundles/product-design-os-full.md':'/specialists/'+encodeURIComponent(slug)+'.md';a.download=isProductDesign(slug)?'product-design-os-full.md':slug+'.md';a.hidden=false
+    if(isProductDesign(slug)) { a.textContent='Download complete skill'; detail.querySelector('.specialist-note').textContent='Product Design OS 1.1.0 automatically applies all 16 review methods as relevant. Download the full Markdown bundle, including the integrated review.'; }
     try{
       const r=await fetch(a.href);if(!r.ok)throw Error('Unavailable')
       const md=await r.text();if(view!==currentView)return
@@ -390,7 +395,7 @@ async function openSpecialist(slug){
       detail.querySelector('.skill-document').innerHTML=renderMarkdown(body)
       addContents();
       addSpecialistPrompt(item,body,view);
-    }catch{if(view===currentView)detail.querySelector('.skill-document').textContent='The reviewed entry could not load. Read the source link or retry by reopening this skill.'}
+    }catch{if(view===currentView){const doc=detail.querySelector(".skill-document");doc.innerHTML='<p role="alert">The skill could not load. Use the source link or retry.</p><button type="button" class="button secondary" data-retry-specialist>Try again</button>';doc.querySelector("[data-retry-specialist]").addEventListener("click",()=>openSpecialist(slug));}}
   }
   if(view===currentView)detail.querySelector('h1').focus({preventScroll:true})
 }
@@ -411,7 +416,9 @@ async function init() {
   if(loadingLibrary)return;
   loadingLibrary=true;
   document.querySelector("#load-error").hidden=true;
-  resultsCount.textContent="Loading guides…";
+  resultsCount.textContent="Loading skills…";
+  grid.hidden=false;grid.setAttribute("aria-busy","true");
+  if(!grid.children.length)for(let i=0;i<4;i++){const el=document.createElement("div");el.className="catalog-placeholder";el.setAttribute("aria-hidden","true");grid.append(el)}
   try {
     const [response,fullResponse] = await Promise.all([fetch("/skill-index.json"),fetch("/specialist-index.json")]);
     if(!fullResponse.ok)throw Error("Specialist catalogue unavailable");
@@ -421,12 +428,14 @@ async function init() {
     skills=data;libraryReady=true;
     document.querySelector("#skill-count").textContent = specialists.length;
     document.querySelector("#full-count").textContent = specialists.length;
+    document.querySelector("#guide-count").textContent = `${skills.length} guides`;
     document.querySelector("#category-count").textContent = new Set(skills.map((skill) => skill.category)).size;
     renderFilters();
     renderCards();
     route();
   } catch {
     resultsCount.textContent = "The library could not be loaded.";
+    grid.replaceChildren();grid.setAttribute("aria-busy","false");grid.hidden=true;
     document.querySelector("#load-error").hidden=false;
   } finally {loadingLibrary=false;}
 }
@@ -439,7 +448,7 @@ clearFilters.addEventListener("click", clearAll);
 document.querySelectorAll("[data-clear]").forEach((button) => button.addEventListener("click", clearAll));
 window.addEventListener("hashchange", route);
 
-document.querySelector("#browse-guides").addEventListener("click",()=>{setMode("specialists");focusSearch();});
+
 document.querySelectorAll("[name=library-view]").forEach(input=>input.addEventListener("change",()=>setMode(input.value)));
 document.querySelector("#retry-library").addEventListener("click",init);
 document.querySelectorAll("[data-search]").forEach(button=>button.addEventListener("click",()=>{activeCategory="All";updateFilterStates();setQuery(button.dataset.search);focusSearch();}));
