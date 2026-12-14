@@ -35,3 +35,36 @@ No full-text OCR, full-page coverage or character-perfect transcription was comp
 Maintain a separate coverage ledger per edition: byte digest, physical page count, pages with extracted text, pages visually reviewed, illegible/blank pages, and unresolved ranges. Use embedded text where accurate, visual review for scans and diagrams, OCR only when necessary and verified. Verify that page labels map correctly and never count a cover or contents as a close reading of the body. Record only independently authored operational methods, not source reproductions, in the distributable skill. Do not expose private Drive links, identifiers, watermarks, or original PDFs. Require permission before distributing any third-party material.
 
 Regression scenarios for the new checklist (manual, not a model benchmark): explicit opt-out blocks outreach; insufficient means blocks pressure/borrowing; shared approval remains pending; missing evidence blocks publishing a material claim; valid demonstration supports capability only; missing denominator is unknown; higher conversion with worsening refunds triggers investigation rather than automatic scaling. Existing calculator not rerun in this audit. A complete source-derived revision remains gated on reading outstanding ranges, checking editions, and independent scenario evaluation.
+
+## Binary recovery and release-candidate validation
+
+The preceding section is the earlier sampled review, not the final physical inventory. All 22 original PDF binaries were subsequently recovered from the shared folder; 21 distinct SHA-256 digests confirm the two Hooks copies are binary duplicates. Physical page counts supersede parser counts. Embedded text was extracted from every physical page. The local Windows installation was separately used for an inventory check and execution of Master Craft 3.4.1's local advisor (MiniLM + lexical); its CLI advisory plan noted missing professional-library resources. Selected source passages and visual diagrams informed original procedures, not a full close reading.
+
+| Source | Physical pages | Embedded characters | Pages with <50 nonspace characters before OCR |
+|---|---:|---:|---:|
+| Branding |36|57046|0|
+| Hooks (two identical copies)|52|79520|0|
+| Journal|266|79952|141|
+| Lead Nurture|45|79454|4|
+| Money Models|188|264705|5|
+| Pricing|61|99018|0|
+| Offers|206|265455|29|
+| Lost Chapters|164|284715|19|
+| Leads|385|382117|14|
+| Retention|35|54520|0|
+| Price Raise|28|51693|0|
+| Closer Handbook|170|0|170|
+| Closing Part 1|24|0|24|
+| Closing Part 2|24|0|24|
+| Closing Part 3|8|0|8|
+| GOATed Ads|29|36118|0|
+| Fast Cash|29|50686|0|
+| Lifetime Value|27|43719|0|
+| Marketing Machine|30|45186|0|
+| Proof Checklist|24|0|24|
+| New Secret Chapter|24|45605|1|
+| Total including duplicate|1855|1919509|463|
+
+A single OCR batch processed all 250 pages of the five scan-only documents and exited successfully. It produced 285805 characters (including whitespace and page separators) and 250 aligned page segments; 225 pages had at least 50 nonspace characters. The remaining 238 low-text pages include 55 near-blank candidates by thumbnail pixel threshold, not certified blank pages, and 183 other pages. All 183 were rendered into contact sheets; only the first seven sheets (84 page previews) plus selected Journal diagrams and earlier scanned-page samples were visually inspected. OCR can misread wording, numbers and handwriting; high-text pages can contain omitted images. Linked Journal videos were not watched. Machine extraction and selected review do not equal verified character-perfect reading, full visual review, or semantic verification of all pages.
+
+The new 30-day offer comparator is independent engineering, with explicit base/downside and unchanged baseline. The new decision methods incorporate selected themes from the sources; no source PDF, script bank, raw OCR transcript, or private Drive link is distributed. Existing cohort calculator and research branch remain separate from production. On ICONKA, at commit 10874a7e9c155919ccc14793d1f7b98d683efb5b, the comparator passed fixed cases, invalid inputs, CLI integration and 1000 seeded randomized cases, and the existing calculator passed 125/125 cases. No independent reviewer or end-to-end model preference benchmark was run; subsequent documentation changes are not a new execution receipt. Complete source recovery and release readiness remain separate acceptance gates.
