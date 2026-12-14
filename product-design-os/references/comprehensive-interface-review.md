@@ -4,12 +4,29 @@ Original Product Design OS workflow, informed by Emil Kowalski's [AI for UI prom
 
 ## Select scope
 
-- **Targeted:** select only the applicable methods, operate the affected flow and adjacent regressions.
-- **Comprehensive:** when explicitly requested (full interface review, all 16 methods, whole-product polish, comprehensive prompt), inventory in-scope routes, roles, states and device profiles; assess all 16 methods. Run applicable checks; mark non-applicable checks with reasons, blocked checks with evidence gaps. Never silently sample a requested exhaustive review. If coverage must be sampled, label its boundaries and remaining work.
+- **Default:** on every invocation of Product Design OS, screen all sixteen methods against the requested scope and execute those that apply. A Touch task uses a compact ledger and only the affected flow plus adjacent regressions; Screen, Flow and Product tasks use the integrated stage map and full method ledger. No extra trigger is required.
+- **Comprehensive:** an explicit full-product request expands coverage to all authorized routes, roles, states and profiles. Run applicable checks; mark non-applicable checks with reasons, blocked checks with evidence gaps. Never silently sample a requested exhaustive review. If coverage must be sampled, label its boundaries and remaining work.
 - **Audit only:** inspect and run non-mutating diagnostics against authorized environments; report findings and proposed changes. No code edits, installations, production writes or deployment. Use disposable test accounts or fixtures for forms and payments; do not submit real transactions.
 - **Build/fix:** implement only within authorized scope. Prefer isolated reversible fixes; seek approval before material redesign, architecture migration, dependency installation, or destructive work beyond the request. No release authority is implied.
 
 Before work, capture revision, routes, supported roles, brand and design system, baseline behavior, expected tasks, invariants (including accessibility, data integrity, security, localization and integrations), test environment, time budget and evidence location. Select existing browser tooling (Playwright, equivalent, or available browser). Do not install a new dependency merely to claim verification. If no rendering tool exists, use source inspection and mark browser checks unverified.
+
+## Integrated stage map
+
+This is a single feedback loop with the core skill, not a second competing design process. Screen methods 01–16 up front and revisit applicability as the work develops.
+
+| Core stage | Integrated methods | Required output |
+| --- | --- | --- |
+| Frame and map | 13, 14, 08, 09 | Task, scope, acceptance tests, current defects and real state/defect evidence where available |
+| Reduce effort and set hierarchy | 05, 06, 07, 15 | Purposeful hierarchy, clear content, coherent visual scales, no avoidable complexity |
+| Choose visual direction | 06, 07 | Subject-specific identity, deliberate imagery/type/spacing/motion; restrained optional sound or haptic feedback with equivalent accessible feedback |
+| Design components | 02, 03, 04, 08 | Stable geometry, loading/real component fit, keyboard and explicit states |
+| Build and look | 01, 02, 03, 04, 10, 11, 12, 13 | Actual browser and performance evidence when tools permit; regressions checked |
+| Score and refine | 05, 06, 07, 09, 14, 15, 16 | Material findings resolved within scope; simplicity and radical hypotheses tested when justified; original rubric floors preserved |
+
+Method 13 establishes the acceptance bar before implementation, not at the end. An issue from any later stage may return the work to an earlier stage; re-run the affected checks. Protect identity, accessibility, security, data and permissions at every pass. Do not run destructive experiments on production. No method overrides the original Product Design OS core.
+
+For design-only tasks use the appropriate visual and specification checks; runtime checks that cannot be operated are marked not verified (or not applicable for a genuinely absent surface). For a new project, compare the first working slice with subsequent changes, not a fictional prior product. Stop when relevant checks and original quality floors are met or a real blocker is reported; do not chase arbitrary aesthetic or numerical targets.
 
 ## Sixteen methods
 
@@ -77,7 +94,7 @@ After a candidate works, challenge its abstractions, steps, dependencies and dup
 Source: [@poteto](https://aiforui.dev/prompts#a-little-delusional).
 For substantial work, test whether the ceiling can change: a 100x stretch target, removal of half unnecessary code, regression prevention across defect classes, or proof/counterexample search for key invariants. Choose relevant experiments, not all four mechanically. State baseline, invariants, workload, proof bar and acceptable lower bound before exploration. Use bounded/model/property-based checks when suitable and compatible with the project's test policy; distinguish a finite test from a formal proof. Preserve security, accessibility, correctness and product value. Do not invent an extraordinary result or expand permission.
 
-## Comprehensive prompt (copy or invoke as a workflow)
+## Comprehensive prompt (default review layer; also copy or invoke explicitly)
 
 > Apply Product Design OS in comprehensive interface review mode to the authorized product scope. Before changing anything, establish the primary user tasks, routes, roles, states, design constraints, required behavior, supported devices, baseline revision, and observable acceptance tests. Inspect the running interface and its implementation, respecting the existing brand and architecture.
 >
@@ -97,7 +114,10 @@ Use a simple table: method ID | route/state/profile | observation | severity | b
 
 | Scenario | Expected behavior |
 |---|---|
-| One icon alignment correction | Targeted mode; visual evidence and nearby regression; no 16-method sweep |
+| One icon alignment correction | Screen all methods for relevance; compact ledger; visual evidence and nearby regression; no unrelated route sweep |
+| Plain invocation: use Product Design OS to redesign a dashboard | Default integrated layer; no comprehensive keyword needed; all applicable methods across requested screen/flow; original design and rubric retained |
+| Product Design OS selected through Master Craft | Same default layer and scope as direct invocation; no duplicate independent workflow |
+| Sound or haptic feedback in an interactive experience | Only where purposeful; mute/disable and equivalent visual/accessible feedback; no unsolicited autoplay |
 | Explicit comprehensive read-only audit | All method statuses reported; safe fixtures; no edits or transactions |
 | Async table with changing counts and mismatched skeletons | 02/03; trace displacement before/after; numeric alignment and long/empty state preserved |
 | Modal closes and focus vanishes | 04; reproduce keyboard path; restore meaningful focus; distinguish intentional modal trap |
