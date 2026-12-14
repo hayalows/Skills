@@ -710,3 +710,23 @@ body{background:var(--bg);font-size:16px}
 .library-switch label{min-width:0}
 @media(max-width:760px){.hero-copy{line-height:1.45}.hero-meta{display:none}.hero-actions{gap:8px}.hero-actions .button{padding:8px 10px}.hero-actions .button.secondary{padding-right:0}.catalog-intro{display:none}.catalog-head{margin-top:5px}.hero{padding-bottom:8px}.filters{gap:5px}.filter{padding:6px 9px}.library-switch{max-width:100%}}
 @media(max-width:350px){.hero h1{font-size:30px}.hero-actions{flex-wrap:nowrap}.hero-actions .button{font-size:13px;gap:4px}.hero-copy{font-size:14px}.hero-actions .button.secondary{white-space:nowrap}}
+
+/* Product Design OS audit: compact directory, stable loading and accessible navigation. */
+.hero-copy{max-width:56ch}
+.hero-meta{min-height:21px;align-items:baseline;font-variant-numeric:tabular-nums}
+.hero-meta a{color:var(--accent);text-underline-offset:3px}
+.hero-actions{gap:12px;flex-wrap:wrap}
+.hero-actions .button.secondary{border:1px solid var(--border-strong);padding:10px 14px;color:var(--accent)}
+.catalog-head h2{font-size:22px}
+.skill-card{min-height:132px;padding:16px;gap:10px}
+.card-topline{align-items:flex-start;gap:12px}
+.card-category,.card-status{font-size:13px}
+.card-title{font-size:22px;line-height:1.2}
+.card-description{display:block;overflow:visible;font-size:16px;line-height:1.48}
+.card-footer{margin-top:auto}
+.catalog-placeholder{min-height:132px;padding:16px;border-bottom:1px solid var(--border);background:linear-gradient(var(--surface-soft),var(--surface-soft)) 16px 16px / 35% 14px no-repeat,linear-gradient(var(--surface-soft),var(--surface-soft)) 16px 44px / 65% 24px no-repeat,linear-gradient(var(--surface-soft),var(--surface-soft)) 16px 82px / 80% 16px no-repeat}
+.catalog-placeholder:nth-child(odd){border-right:1px solid var(--border)}
+#main,.skill-card,.filter,.search-field,.library-switch,.contents button,.button{scroll-margin-top:76px}
+[hidden]{display:none!important}
+@media(max-width:760px){.hero-actions .button{flex:0 1 auto}.hero-actions .button.secondary{padding:10px 12px}.skill-card{min-height:132px;padding:16px 4px}.catalog-placeholder:nth-child(odd){border-right:0}.catalog-placeholder{background-position:4px 16px,4px 44px,4px 82px}.hero-actions{gap:8px}}
+@media(max-width:350px){.hero-actions{flex-wrap:wrap}}
