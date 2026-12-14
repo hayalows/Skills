@@ -94,4 +94,3 @@ test('both reviewed Python calculators run from the installed specialist',()=>{
   assert.equal(run('business_model.py','design-service.json').screen.status,'passes_model_screen')
   assert.equal(run('offer_compare.py','offer-comparison.json').candidate,'premium')
 })
-

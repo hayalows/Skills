@@ -2,7 +2,7 @@
 
 Tell your assistant what you need. [Master Craft](master-craft/SKILL.md) chooses a method, checks what it can do and asks for evidence before calling the work finished.
 
-**Master Craft 3.4.1** · [How it works and what passed](lab/local/README.md) · [Host integration](lab/guard4/README.md) · [Migration](master-craft/README.md)
+**Master Craft 3.4.2** · [How it works and what passed](lab/local/README.md) · [Host integration](lab/guard4/README.md) · [Migration](master-craft/README.md)
 
 ## Start in a minute
 
@@ -25,7 +25,7 @@ Point your assistant at the resulting master-craft folder or place it in its sup
 
 ## Current 3.4 professional pack
 
-Gemini Frontend Design is a reviewed supporting method for visual website design and full-page critique, alongside Product Design OS. The public catalogue includes Business Craft; 31 reviewed specialist entries are downloadable and the other direct-only sources are linked without repackaging their contents. The commercial workflow automatically selects Business Craft for operating-business decisions, including both standard-library financial calculators. The original v3.3.0 tag remains the historical rollback baseline. The current optional Windows advisor uses the separately verified `3.4.1-current` installation.
+Gemini Frontend Design is a reviewed supporting method for visual website design and full-page critique, alongside Product Design OS. The public catalogue includes Business Craft; 31 reviewed specialist entries are downloadable and the other direct-only sources are linked without repackaging their contents. The commercial workflow automatically selects Business Craft for operating-business decisions, including both standard-library financial calculators. The original v3.3.0 tag remains the historical rollback baseline. The current optional Windows advisor uses the separately verified `3.4.2-current` installation.
 
 Master Craft 3.4 adds resilient partial advisory plans, explicit specialist selection and approved source-only consultation, per-objective planning and stricter evidence receipts. See [the adaptive research and verification](lab/local/ADAPTIVE34.md). The engine remains a planner and advisor; the host must execute and verify real work.
 

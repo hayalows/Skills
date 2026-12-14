@@ -1,7 +1,7 @@
 ---
 name: business-craft
 description: Diagnose a business bottleneck, design offers, acquire and retain customers, improve sales and pricing, or assess growth and cash viability. Use for commercial planning, marketing strategy, sales operations and business experiments. Based on independently authored methods informed by Alex Hormozi's published frameworks and Acquisition.com training; not affiliated with or endorsed by them.
-version: 1.2.0-rc.1
+version: 1.2.0
 routing:
   roles: [lead, specialist, supporting]
   category: commercial-strategy

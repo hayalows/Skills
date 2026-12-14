@@ -17,7 +17,7 @@ Use PowerShell, Git, Node 22+ and Python 3.13. Review the source and verify the 
 
 ```powershell
 $ErrorActionPreference='Stop'
-$d="$env:LOCALAPPDATA\Hayalows\MasterCraft\3.4.1-current"
+$d="$env:LOCALAPPDATA\Hayalows\MasterCraft\3.4.2-current"
 if(Test-Path $d){throw 'Use a fresh destination'}
 New-Item -ItemType Directory "$d\mini" | Out-Null
 Set-Location $d
@@ -74,3 +74,7 @@ Use one short host-prepared line per deliverable, not per sentence. Keep constra
 ## 3.4 adaptive orchestration
 
 See [release evidence](ADAPTIVE34.md). Preserve incomplete advisory stages, respect explicit named selections and exclusions, and require trusted manifest hashes. Up to 24 explicit objectives can be processed in groups of six; no additional model weights or background training.
+
+## 3.4.2 commercial integration
+
+Business Craft 1.2.0 is included in the professional pack, with both Python calculators and supporting references. Commercial requests route to a reviewed commercial stage, without a named invocation. The 480 authored positive and adjacent negative prompts passed on the integration candidate, and both frozen planning suites (1,024 and 333 cases) passed. These are deterministic routing tests, not proof of business outcomes. Keep the previous installation as a rollback and rebuild the index for the new manifest. No model weights change.
