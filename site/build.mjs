@@ -70,9 +70,10 @@ fs.writeFileSync('dist/LICENSE.txt',license)
 // Keep existing Product Design OS download URLs. Include only approved blobs.
 const productPaths=Object.keys(approved).filter(path=>/^product-design-os\/(SKILL|references\/[^/]+)\.md$/.test(path)).sort()
 for (const suffix of ['', '-full']) {
-  const files=productPaths.filter(path=>suffix||/\/(SKILL|visual-direction|build-and-verify|quality-rubric)\.md$/.test(path))
-  if(!files.includes('product-design-os/SKILL.md')||files.length<4)throw Error('Incomplete product bundle')
-  const content=files.map(path=>source(path,approved[path]).toString()).join('\n\n---\n\n')
+  const files=productPaths.filter(path=>suffix||/\/(SKILL|visual-direction|build-and-verify|quality-rubric|comprehensive-interface-review)\.md$/.test(path))
+  if(!files.includes('product-design-os/SKILL.md')||!files.includes('product-design-os/references/comprehensive-interface-review.md')||files.length<5)throw Error('Incomplete product bundle')
+  const ordered=['product-design-os/SKILL.md',...files.filter(path=>path!=='product-design-os/SKILL.md')]
+  const content=ordered.map(path=>source(path,approved[path]).toString()).join('\n\n---\n\n')
   fs.writeFileSync('dist/bundles/product-design-os'+suffix+'.md',content+'\n<!--\n'+license+'\n-->\n')
 }
 
