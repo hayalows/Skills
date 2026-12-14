@@ -137,8 +137,9 @@ function renderMarkdown(markdown) {
       flushParagraph();
       closeList();
       const level = heading[1].length;
-      if (level === 1) continue; // The detail header already names this guide.
-      html.push(`<h${level}>${inlineMarkdown(heading[2])}</h${level}>`);
+      if (level === 1 && !html.length) continue; // The detail header already names the first guide.
+      const renderedLevel=level===1?2:level;
+      html.push(`<h${renderedLevel}>${inlineMarkdown(heading[2])}</h${renderedLevel}>`);
       continue;
     }
 
@@ -387,9 +388,10 @@ async function openSpecialist(slug){
   if(reviewed){
     const a=detail.querySelector('.specialist-download')
     a.href=isProductDesign(slug)?'/bundles/product-design-os-full.md':'/specialists/'+encodeURIComponent(slug)+'.md';a.download=isProductDesign(slug)?'product-design-os-full.md':slug+'.md';a.hidden=false
-    if(isProductDesign(slug)) { a.textContent='Download complete skill'; detail.querySelector('.specialist-note').textContent='Product Design OS 1.1.0 automatically applies all 16 review methods as relevant. Download the full Markdown bundle, including the integrated review.'; }
+    if(isProductDesign(slug)) { a.textContent='Download complete skill'; detail.querySelector('.specialist-note').textContent='Product Design OS 1.1.0 automatically applies all 16 review methods as relevant. Read and copy the core instructions and integrated review below; download the complete Markdown bundle for all supporting references.'; }
     try{
-      const r=await fetch(a.href);if(!r.ok)throw Error('Unavailable')
+      const readingUrl=isProductDesign(slug)?'/bundles/product-design-os-review.md':a.href;
+      const r=await fetch(readingUrl);if(!r.ok)throw Error('Unavailable')
       const md=await r.text();if(view!==currentView)return
       const body=md.replace(/\n<!--[\s\S]*?-->\s*$/,'')
       detail.querySelector('.skill-document').innerHTML=renderMarkdown(body)
