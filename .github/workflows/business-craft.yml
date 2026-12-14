@@ -25,6 +25,11 @@ jobs:
         run: |
           python business-craft/tests/model_cli_e2e.py > /tmp/business-results.json
           python -c 'import json; d=json.load(open("/tmp/business-results.json")); print(d["passed"], "/", d["total"], "passed"); assert d["passed"]==d["total"]==125'
+      - name: Verify offer comparison model
+        run: |
+          python business-craft/tests/offer_compare_test.py
+          python business-craft/scripts/offer_compare.py < business-craft/examples/offer-comparison.json > /tmp/business-offer-example.json
+          python -c 'import json; d=json.load(open("/tmp/business-offer-example.json")); assert d["candidate"]=="premium" and d["decision"]=="trial_review_only"'
       - name: Execute sample and review portable files
         run: |
           python business-craft/scripts/business_model.py < business-craft/examples/design-service.json > /tmp/business-example.json
