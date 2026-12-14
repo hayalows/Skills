@@ -232,6 +232,12 @@ Current "good" thresholds used in this skill:
 
 Evaluate at the 75th percentile in field data where possible.
 
+## AI for UI: Prompts for Building Better Interfaces (December 2026)
+
+Collection curated by Emil Kowalski: https://aiforui.dev/prompts (reviewed 2026-12-14, collection last updated 2026-12-14).
+
+The sixteen methods inform `comprehensive-interface-review.md`, which links each original prompt and names its author. This is an independently written workflow that translates the ideas into actionable checks, conditional routing, evidence standards, authorization rules and acceptance scenarios. It is not a copy of the prompt collection or its associated course. The repository's MIT license applies to the original adaptation, not to third-party prompt text, posts or course content. No broader reuse license was verified.
+
 # Conflict Resolution
 
 When sources disagree, use this priority:
