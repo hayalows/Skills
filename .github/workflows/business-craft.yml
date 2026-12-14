@@ -1,0 +1,62 @@
+name: Verify Business Craft
+on:
+  push:
+    branches: [feature/business-craft-v1, main]
+    paths:
+      - 'business-craft/**'
+      - '.github/workflows/business-craft.yml'
+  pull_request:
+    paths:
+      - 'business-craft/**'
+      - '.github/workflows/business-craft.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  business-cli:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run public CLI acceptance suite and independent ledger checks
+        run: |
+          python business-craft/tests/model_cli_e2e.py > /tmp/business-results.json
+          python -c 'import json; d=json.load(open("/tmp/business-results.json")); print(d["passed"], "/", d["total"], "passed"); assert d["passed"]==d["total"]==125'
+      - name: Execute sample and review portable files
+        run: |
+          python business-craft/scripts/business_model.py < business-craft/examples/design-service.json > /tmp/business-example.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.load(open('/tmp/business-example.json'))
+          assert d['version']=='1.0.0' and d['screen']['status']=='passes_model_screen'
+          root=Path('business-craft')
+          import re
+          s=(root/'SKILL.md').read_text()
+          for name in re.findall(r'\[[^\]]+\]\(([^:)]+)\)',s):
+              assert (root/name).is_file(),name
+          assert 'name: business-craft' in s
+          assert not list(root.rglob('*.pdf'))
+          print('Portable example, links and no bundled PDF checks passed')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: business-craft-evidence
+          path: /tmp/business-*.json
+  repository:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: git fetch --no-tags origin 5e2e0eb94ad4a70dcff7d41d6eb918e01163e832
+      - run: npm test
+      - run: npm run build

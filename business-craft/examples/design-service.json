@@ -1,0 +1,23 @@
+{
+  "currency": "GHS",
+  "horizon_months": 3,
+  "leads_per_month": 100,
+  "conversion_rate": 0.2,
+  "acquisition_spend": 2000,
+  "initial_price": 500,
+  "initial_delivery_cost": 100,
+  "initial_variable_cost": 50,
+  "recurring_price": 0,
+  "recurring_delivery_cost": 0,
+  "recurring_variable_cost": 0,
+  "churn_rate": 0,
+  "refund_rate": 0,
+  "default_rate": 0,
+  "payment_lag_months": 0,
+  "fixed_costs": 1000,
+  "owner_salary": 500,
+  "opening_cash": 10000,
+  "minimum_cash": 1000,
+  "sales_capacity_new": 30,
+  "fulfilment_capacity_active": 50
+}
