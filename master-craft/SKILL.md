@@ -34,6 +34,10 @@ Choose one lead by **what must be delivered**. Add a helper only for a distinct 
 
 A banking dashboard redesign starts with interface. Add quantitative only if the figures need checking. A scholarship application may require research before writing. Use only the current author's approved examples.
 
+## Strategic judgment
+
+For consequential decisions, major upgrades, competing priorities or explicit learning goals, apply the decision checks in `modules/reasoning/guide.md` before routing or when integrating results. Compare the current baseline, a smaller reversible test and the proposed work against the real outcome, opportunity cost and evidence. Surface material objections; continue authorized work unless a genuine blocker exists. Use the lightest adequate depth. Do not change the objective or expand authority. When a personal working agreement is explicitly authorized, use it alongside the neutral guide; never auto-load personal skills. Apply these checks in the host even when a pinned local advisor supplies routing suggestions; retrieval scores are not evidence of value or correctness.
+
 ## Commercial decisions
 
 Choose Business Craft as the commercial owner when the user asks how to grow a business, acquire or retain customers, improve offers, sales, pricing, margins, advertising or cash viability. The user need not name it. A design asset, simple definition, personal investment question or technical repair does not automatically need it. Respect explicit exclusions.

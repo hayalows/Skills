@@ -37,6 +37,10 @@ Name the measured or apparent ceiling. Explore an order-of-magnitude improvement
 
 Activate selectively and skip routine work. Prompt-only requests stop at the rewritten brief. Audit-only requests remain read-only; execution stays within authorization. The verification and execution-control rules remain binding. Do not introduce compulsory extra work, unrelated features, new spending or permission to publish.
 
+## Strategic judgment and lasting value
+
+For consequential decisions, major upgrades, competing priorities, or substantial learning goals, apply [Strategic judgment](references/strategic-judgment.md). Question whether the proposed work is the best route to the actual objective. Compare keeping the current result, a smaller test and the requested investment; consider opportunity cost and meaningful outcomes. Treat ambition as a hypothesis, not a reason to expand scope. Surface material concerns, but do not obstruct authorized work or substitute a different objective. Help the user understand important reasoning when learning matters. Skip this extra depth for routine requests.
+
 ## Load only what the task needs
 
 - For any execution: follow this core workflow.
