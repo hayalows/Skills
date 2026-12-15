@@ -103,10 +103,16 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_
         assert page.locator("#empty-state").is_visible()
         page.locator("[data-clear]").click()
         assert_catalogue(page, expected_guides)
-        assert page.get_by_role("link", name="professional installation").get_attribute("href").startswith("https://github.com/hayalows/Skills/")
+        installation_url = "https://github.com/hayalows/Skills/tree/main#start-in-a-minute"
+        install_link = page.get_by_role("link", name="Installation guide", exact=True)
+        expect(install_link).to_be_visible()
+        expect(install_link).to_have_attribute("href", installation_url)
         page.get_by_role("link", name="Master Craft", exact=True).click()
         page.wait_for_selector(".skill-document")
         assert page.locator("#skill-detail h1").inner_text() == "Master Craft"
+        detail_install = page.locator("#skill-detail").get_by_role("link", name="Full professional installation", exact=False)
+        expect(detail_install).to_be_visible()
+        expect(detail_install).to_have_attribute("href", installation_url)
         page.locator("#task-objective").fill("Verify a fictional project")
         page.context.grant_permissions(["clipboard-read", "clipboard-write"])
         page.locator("[data-copy-prompt]").click()
