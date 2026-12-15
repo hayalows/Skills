@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import os
 import threading
+import traceback
 from playwright.sync_api import sync_playwright, expect
 
 url = os.getenv("SITE_URL", "").rstrip("/")
@@ -63,82 +64,91 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_
             assert response.ok and hashlib.sha256(response.body()).hexdigest() == digest, name
         print("Verified", len(live["files"]), "live files at", expected)
         client.dispose()
-    for width in [320, 375, 768, 1280]:
+    failures = []
+    # Exercise both sides of the mobile breakpoint as well as common devices.
+    for width in [320, 375, 760, 761, 768, 1280]:
         page = browser.new_page(viewport={"width": width, "height": 800})
-        errors = []
-        page.on("pageerror", lambda exc: errors.append(str(exc)))
-        page.set_default_timeout(15000 if url else 4000)
-        page.goto(base + "/")
-        page.wait_for_selector(".skill-card")
-        assert_catalogue(page, expected_specialists, specialist_mode=True)
-        assert page.locator("input[value=specialists]").is_checked()
-        assert page.evaluate("document.querySelector('#search-input').getBoundingClientRect().top < 520")
-        page.locator("input[value=specialists]").check()
-        assert_catalogue(page, expected_specialists, specialist_mode=True)
-        page.locator("#search-input").fill("gemini frontend")
-        page.locator('a[href="#/specialist/gemini-frontend-design"]').click()
-        page.wait_for_selector(".skill-document h2")
-        assert page.locator("#skill-detail h1").inner_text() == "Gemini Frontend Design"
-        assert page.locator(".specialist-download").is_visible()
-        assert page.get_by_role("navigation",name="On this page").is_visible()
-        page.context.grant_permissions(["clipboard-read","clipboard-write"])
-        page.locator("#specialist-task").fill("Redesign a fictional catalogue")
-        page.locator("[data-copy-specialist]").click()
-        page.wait_for_function("document.querySelector('.copy-status').textContent.includes('copied')")
-        assert "Redesign a fictional catalogue" in page.evaluate("navigator.clipboard.readText()")
-        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-        page.locator(".back-link").click()
-        page.locator("#search-input").fill("")
-        page.locator("input[value=guides]").check()
-        assert_catalogue(page, expected_guides)
-        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-        assert page.evaluate("document.querySelector('#search-input').getBoundingClientRect().top < 800"), width
-        page.locator(".filter").nth(1).focus()
-        page.keyboard.press("Enter")
-        assert page.evaluate("document.activeElement.classList.contains('filter')")
-        page.locator("#clear-filters").click()
-        page.locator("#search-input").fill("resume interrupted work")
-        assert page.locator('a[href="#/skill/reasoning"]').count() == 1
-        page.locator("#search-input").fill("no_matching_zzzz")
-        assert page.locator("#empty-state").is_visible()
-        page.locator("[data-clear]").click()
-        assert_catalogue(page, expected_guides)
-        installation_url = "https://github.com/hayalows/Skills/tree/main#start-in-a-minute"
-        install_link = page.get_by_role("link", name="Installation guide", exact=True)
-        expect(install_link).to_be_visible()
-        expect(install_link).to_have_attribute("href", installation_url)
-        page.get_by_role("link", name="Master Craft", exact=True).click()
-        page.wait_for_selector(".skill-document")
-        assert page.locator("#skill-detail h1").inner_text() == "Master Craft"
-        detail_install = page.locator("#skill-detail").get_by_role("link", name="Full professional installation", exact=False)
-        expect(detail_install).to_be_visible()
-        expect(detail_install).to_have_attribute("href", installation_url)
-        page.locator("#task-objective").fill("Verify a fictional project")
-        page.context.grant_permissions(["clipboard-read", "clipboard-write"])
-        page.locator("[data-copy-prompt]").click()
-        page.wait_for_function("document.querySelector('.copy-status').textContent.includes('copied')")
-        assert "Verify a fictional project" in page.evaluate("navigator.clipboard.readText()")
-        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-        with page.expect_download() as event:
-            page.locator("[data-download]").click()
-        assert event.value.suggested_filename == "master-craft.md"
-        page.locator(".back-link").click()
-        page.locator("#search-input").fill("writing")
-        page.locator('a[href="#/skill/writing"]').click()
-        page.wait_for_selector("#skill-detail h1:text-is('Writing and editing')")
-        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-        page.goto(base + "/#/skill/persistent-craft")
-        page.wait_for_selector("#skill-detail h1:text-is('Decisions and arguments')")
-        assert page.locator("a[href='https://github.com/hayalows/Skills/tree/main/persistent-craft']").is_visible()
-        page.goto(base + "/#/skill/creative-studio")
-        page.wait_for_selector("#skill-detail h1:text-is('Visual communication')")
-        assert page.url.endswith("#/skill/visual")
-        page.goto(base + "/#/skill/%")
-        page.locator("input[value=guides]").check()
-        page.locator("#search-input").fill("creative studio")
-        page.wait_for_selector('a[href="#/skill/visual"]')
-        assert not errors, errors
-        print(width, "passed")
-        page.close()
+        try:
+            errors = []
+            page.on("pageerror", lambda exc: errors.append(str(exc)))
+            page.set_default_timeout(15000 if url else 4000)
+            page.goto(base + "/")
+            page.wait_for_selector(".skill-card")
+            assert_catalogue(page, expected_specialists, specialist_mode=True)
+            assert page.locator("input[value=specialists]").is_checked()
+            assert page.evaluate("document.querySelector('#search-input').getBoundingClientRect().top < 520")
+            page.locator("input[value=specialists]").check()
+            assert_catalogue(page, expected_specialists, specialist_mode=True)
+            page.locator("#search-input").fill("gemini frontend")
+            page.locator('a[href="#/specialist/gemini-frontend-design"]').click()
+            page.wait_for_selector(".skill-document h2")
+            assert page.locator("#skill-detail h1").inner_text() == "Gemini Frontend Design"
+            assert page.locator(".specialist-download").is_visible()
+            assert page.get_by_role("navigation",name="On this page").is_visible()
+            page.context.grant_permissions(["clipboard-read","clipboard-write"])
+            page.locator("#specialist-task").fill("Redesign a fictional catalogue")
+            page.locator("[data-copy-specialist]").click()
+            page.wait_for_function("document.querySelector('.copy-status').textContent.includes('copied')")
+            assert "Redesign a fictional catalogue" in page.evaluate("navigator.clipboard.readText()")
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            page.locator(".back-link").click()
+            page.locator("#search-input").fill("")
+            page.locator("input[value=guides]").check()
+            assert_catalogue(page, expected_guides)
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            assert page.evaluate("document.querySelector('#search-input').getBoundingClientRect().top < 800"), width
+            page.locator(".filter").nth(1).focus()
+            page.keyboard.press("Enter")
+            assert page.evaluate("document.activeElement.classList.contains('filter')")
+            page.locator("#clear-filters").click()
+            page.locator("#search-input").fill("resume interrupted work")
+            assert page.locator('a[href="#/skill/reasoning"]').count() == 1
+            page.locator("#search-input").fill("no_matching_zzzz")
+            assert page.locator("#empty-state").is_visible()
+            page.locator("[data-clear]").click()
+            assert_catalogue(page, expected_guides)
+            installation_url = "https://github.com/hayalows/Skills/tree/main#start-in-a-minute"
+            install_link = page.get_by_role("link", name="Installation guide", exact=True)
+            expect(install_link).to_be_visible()
+            expect(install_link).to_have_attribute("href", installation_url)
+            page.get_by_role("link", name="Master Craft", exact=True).click()
+            page.wait_for_selector(".skill-document")
+            assert page.locator("#skill-detail h1").inner_text() == "Master Craft"
+            detail_install = page.locator("#skill-detail").get_by_role("link", name="Full professional installation", exact=False)
+            expect(detail_install).to_be_visible()
+            expect(detail_install).to_have_attribute("href", installation_url)
+            page.locator("#task-objective").fill("Verify a fictional project")
+            page.context.grant_permissions(["clipboard-read", "clipboard-write"])
+            page.locator("[data-copy-prompt]").click()
+            page.wait_for_function("document.querySelector('.copy-status').textContent.includes('copied')")
+            assert "Verify a fictional project" in page.evaluate("navigator.clipboard.readText()")
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            with page.expect_download() as event:
+                page.locator("[data-download]").click()
+            assert event.value.suggested_filename == "master-craft.md"
+            page.locator(".back-link").click()
+            page.locator("#search-input").fill("writing")
+            page.locator('a[href="#/skill/writing"]').click()
+            page.wait_for_selector("#skill-detail h1:text-is('Writing and editing')")
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            page.goto(base + "/#/skill/persistent-craft")
+            page.wait_for_selector("#skill-detail h1:text-is('Decisions and arguments')")
+            assert page.locator("a[href='https://github.com/hayalows/Skills/tree/main/persistent-craft']").is_visible()
+            page.goto(base + "/#/skill/creative-studio")
+            page.wait_for_selector("#skill-detail h1:text-is('Visual communication')")
+            assert page.url.endswith("#/skill/visual")
+            page.goto(base + "/#/skill/%")
+            page.locator("input[value=guides]").check()
+            page.locator("#search-input").fill("creative studio")
+            page.wait_for_selector('a[href="#/skill/visual"]')
+            assert not errors, errors
+            print(width, "passed", flush=True)
+        except Exception as exc:
+            failures.append((width, type(exc).__name__, str(exc)))
+            print(width, "failed", flush=True)
+            traceback.print_exc()
+        finally:
+            page.close()
     browser.close()
     server.shutdown()
+    assert not failures, [(width, kind, message.splitlines()[0] if message else "") for width, kind, message in failures]
