@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import os
 import threading
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 
 url = os.getenv("SITE_URL", "").rstrip("/")
 expected = os.getenv("EXPECTED_SHA", "")
@@ -19,6 +19,35 @@ assert "bundles/product-design-os-full.md" in manifest["files"]
 assert "bundles/product-design-os.md" in manifest["files"]
 for name, digest in manifest["files"].items():
     assert hashlib.sha256((Path("dist") / name).read_bytes()).hexdigest() == digest, name
+# The source catalogue is the contract. Compare identities, not just a stale count.
+# Keep guide coverage independent of the generated guide index.
+registered = json.loads(Path("lab/audit/map.json").read_text())
+specialists = json.loads(Path("dist/specialist-index.json").read_text())
+guides = json.loads(Path("dist/skill-index.json").read_text())
+expected_specialists = set(registered)
+expected_guides = set(registered.values()) | {"master-craft"}
+for label, items, slugs in [
+    ("specialists", specialists, expected_specialists),
+    ("guides", guides, expected_guides),
+]:
+    actual = [item["slug"] for item in items]
+    assert len(actual) == len(set(actual)), (label, "duplicate slugs", actual)
+    assert set(actual) == slugs, (label, "missing", slugs - set(actual), "unexpected", set(actual) - slugs)
+
+def assert_catalogue(page, slugs, specialist_mode=False):
+    expected_links = {
+        "#/specialist/" + slug if specialist_mode and slug != "master-craft"
+        else "#/skill/" + slug
+        for slug in slugs
+    }
+    cards = page.locator(".skill-card")
+    expect(cards).to_have_count(len(expected_links))
+    actual = cards.evaluate_all("cards => cards.map(card => card.getAttribute('href'))")
+    assert len(actual) == len(set(actual)), ("duplicate cards", actual)
+    assert set(actual) == expected_links, (
+        "missing", expected_links - set(actual), "unexpected", set(actual) - expected_links
+    )
+
 handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory="dist")
 with http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_playwright() as pw:
     threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -41,11 +70,11 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_
         page.set_default_timeout(15000 if url else 4000)
         page.goto(base + "/")
         page.wait_for_selector(".skill-card")
-        assert page.locator(".skill-card").count() == 42
+        assert_catalogue(page, expected_specialists, specialist_mode=True)
         assert page.locator("input[value=specialists]").is_checked()
         assert page.evaluate("document.querySelector('#search-input').getBoundingClientRect().top < 520")
         page.locator("input[value=specialists]").check()
-        assert page.locator(".skill-card").count() == 42
+        assert_catalogue(page, expected_specialists, specialist_mode=True)
         page.locator("#search-input").fill("gemini frontend")
         page.locator('a[href="#/specialist/gemini-frontend-design"]').click()
         page.wait_for_selector(".skill-document h2")
@@ -61,7 +90,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_
         page.locator(".back-link").click()
         page.locator("#search-input").fill("")
         page.locator("input[value=guides]").check()
-        assert page.locator(".skill-card").count() == 15
+        assert_catalogue(page, expected_guides)
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         assert page.evaluate("document.querySelector('#search-input').getBoundingClientRect().top < 800"), width
         page.locator(".filter").nth(1).focus()
@@ -73,7 +102,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_
         page.locator("#search-input").fill("no_matching_zzzz")
         assert page.locator("#empty-state").is_visible()
         page.locator("[data-clear]").click()
-        assert page.locator(".skill-card").count() == 15
+        assert_catalogue(page, expected_guides)
         assert page.get_by_role("link", name="professional installation").get_attribute("href").startswith("https://github.com/hayalows/Skills/")
         page.get_by_role("link", name="Master Craft", exact=True).click()
         page.wait_for_selector(".skill-document")
