@@ -1,0 +1,9 @@
+# Strategic judgment: local advisor compatibility note
+
+This is a candidate instruction-level change, not a model release. The host applies the neutral strategic judgment guidance in master-craft/modules/reasoning/guide.md to consequential objectives even when retrieval or planning is supplied by a local advisor. Personal Craft remains outside the reviewed public professional library; no personal context belongs in model inputs or public packs.
+
+Keep the existing 3.4.2 routing protocol, installed owner catalogue, method labels, frozen benchmarks, model pins, trusted hashes and authorization checks unchanged. Refresh the checked source and professional pack at a reviewed revision before using the new instructions. Rebuild a disposable retrieval index only if its actual indexed content changed, and verify the manifest and prior regressions. Do not modify an existing pinned installation in place.
+
+For separately trained research models, preserve the original checkpoints, dataset splits and label contracts. This guidance may be supplied as verified host context; changing Markdown does not change learned weights. Any future training experiment needs a new versioned dataset and checkpoint, reviewed examples, disjoint held-out evaluation, baseline comparisons and honest reporting. Do not promote a research checkpoint solely because instruction files changed.
+
+Suggested fresh evaluation cases: unnecessary engine upgrade, a justified upgrade, competing priorities, research for curiosity, educational teach-back, simple edit, audit-only request and unauthorized external action. Measure task success, evidence quality, scope preservation, unnecessary effort and appropriate stop decisions. Separate deterministic routing tests from human-rated decision quality. No results are asserted here.

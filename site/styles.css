@@ -708,7 +708,7 @@ body{background:var(--bg);font-size:16px}
 .filter{max-width:100%;white-space:normal}
 .library-switch{min-inline-size:0}
 .library-switch label{min-width:0}
-@media(max-width:760px){.hero-copy{line-height:1.45}.hero-meta{display:none}.hero-actions{gap:8px}.hero-actions .button{padding:8px 10px}.hero-actions .button.secondary{padding-right:0}.catalog-intro{display:none}.catalog-head{margin-top:5px}.hero{padding-bottom:8px}.filters{gap:5px}.filter{padding:6px 9px}.library-switch{max-width:100%}}
+@media(max-width:760px){.hero-copy{line-height:1.45}.hero-meta>span{display:none}.hero-actions{gap:8px}.hero-actions .button{padding:8px 10px}.hero-actions .button.secondary{padding-right:0}.catalog-intro{display:none}.catalog-head{margin-top:5px}.hero{padding-bottom:8px}.filters{gap:5px}.filter{padding:6px 9px}.library-switch{max-width:100%}}
 @media(max-width:350px){.hero h1{font-size:30px}.hero-actions{flex-wrap:nowrap}.hero-actions .button{font-size:13px;gap:4px}.hero-copy{font-size:14px}.hero-actions .button.secondary{white-space:nowrap}}
 
 /* Product Design OS audit: compact directory, stable loading and accessible navigation. */
