@@ -13,7 +13,7 @@ Turn a brief, a screenshot, a codebase or a rough idea into a product experience
 
 This skill is self-contained. Every reference it needs is inside this folder. It works with any model or agent that can read files. With a shell it can also run its own checks.
 
-Version 1.1.0 (integrated interface review)
+Version 1.2.0 (scoped design contracts and interaction specialists)
 
 ## Core standard
 
@@ -104,7 +104,7 @@ Reference: `references/interface-craft.md` for layout, grids, spacing, type, col
 
 ### 5. Choose a visual direction
 
-Skip this step when a brand or design system already exists: use it.
+Keep the existing brand. For a design change, read the nearest applicable project design contract (often `DESIGN.md`), check its declared scope, then inspect the components and tokens actually used here. If the local direction settles the question, skip external research. When a reference is requested or a consequential visual decision remains open, use the [design-contract bridge](references/design-contract-bridge.md) to turn a useful principle into a testable local decision, not a borrowed brand.
 
 When a meaningful visual question remains unresolved, use `references/visual-research.md` before setting the six dials. It includes Inspora, original-source inspection, permitted fallbacks and evidence boundaries. For substantial research, the optional Visual Intelligence skill can supply a source ledger and competing directions without replacing this skill's usability and verification gates.
 
@@ -123,6 +123,8 @@ A component is a set of states and rules, not a picture. For each interactive co
 and the rules: label, icon meaning, keyboard behaviour, target size, validation, feedback, destructive behaviour, responsive behaviour, accessible name, role and state, and what happens after activation.
 
 A component is incomplete if its error, loading or focus behaviour is unspecified. For complex async or concurrent flows, use methods 08 and 09 in `references/comprehensive-interface-review.md` to trace implicit state transitions and prevent recurring defect classes.
+
+If layout shifts, interrupted motion, worst-case content or touch behaviour could disrupt the task, use the [interaction specialist checks](references/interaction-specialists.md) for the affected interaction.
 
 Reference: `references/component-patterns.md` for buttons, forms, navigation, search, dialogs, tables and state patterns. `references/examples-recipes.md` for worked examples by product type.
 
@@ -267,6 +269,8 @@ Load only what the task needs.
 | Cognition, journeys, mental models, IA | `references/foundations.md` |
 | Layout, type, spacing, colour, cards, heroes, dashboards | `references/interface-craft.md` |
 | Choosing a look on purpose | `references/visual-direction.md` |
+| Interpreting a project DESIGN.md or adapting a named visual reference | `references/design-contract-bridge.md` |
+| Motion interruptions, layout shifts, touch and content extremes | `references/interaction-specialists.md` |
 | Buttons, forms, navigation, search, dialogs, tables, states | `references/component-patterns.md` |
 | Accessibility | `references/accessibility.md` |
 | Retention, habits, notifications, engagement ethics | `references/behavior-ethics.md` |

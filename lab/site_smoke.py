@@ -148,6 +148,17 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_
             page.locator("input[value=guides]").check()
             page.locator("#search-input").fill("creative studio")
             page.wait_for_selector('a[href="#/skill/visual"]')
+            page.goto(base + "/#/specialist/product-design-os")
+            page.wait_for_selector(".skill-document h2")
+            expect(page.locator("#skill-detail h1")).to_have_text("Product Design OS")
+            with page.expect_download() as product_download:
+                page.locator(".specialist-download").click()
+            assert product_download.value.suggested_filename == "product-design-os-full.md"
+            downloaded = Path(product_download.value.path()).read_bytes()
+            assert hashlib.sha256(downloaded).hexdigest() == manifest["files"]["bundles/product-design-os-full.md"]
+            assert b"# From a design reference to a local decision" in downloaded
+            assert b"# Interaction specialists" in downloaded
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             assert not errors, errors
             print(width, "passed", flush=True)
         except Exception as exc:

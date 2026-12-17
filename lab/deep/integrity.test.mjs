@@ -37,6 +37,12 @@ for(const profile of ['professional','lite'])test(profile+' cannot silently acce
   assert.throws(check,/fingerprint/)
   assert.match(readFileSync(join(root,'LICENSE'),'utf8'),/Dan McAteer/)
   if(profile==='professional'){
+    for(const name of ['design-contract-bridge','interaction-specialists']){
+      const path='library/product-design-os/references/'+name+'.md'
+      const entry=manifest.entries.find(e=>e.path===path)
+      assert.match(entry?.sourceBlob??'',/^[a-f0-9]{40}$/,path+' must be pinned')
+      assert.match(readFileSync(join(root,path),'utf8'),/^# /,path+' must be readable offline')
+    }
     for(const e of manifest.entries.filter(e=>e.path.startsWith('library/')&&e.path.endsWith('.md'))){
       assert.doesNotMatch(readFileSync(join(root,e.path),'utf8'),/optional-author-agreement|Iconka|StigmaClear|examples\/sample project/i,e.path)
     }

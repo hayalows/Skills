@@ -47,8 +47,12 @@ test('goal graph, negative cases, staged reading and independent review',()=>{
   assert.ok(visual.goals.includes('frontend-direction'))
   assert.ok(visual.workflow.jobs.find(j=>j.id==='frontend-direction').needs.includes('experience'))
   assert.ok(visual.resources.includes('library/gemini-frontend-design/SKILL.md'))
+  const stageMap='library/product-design-os/references/comprehensive-interface-review.md'
+  for(const task of [visual,route('Create a dashboard')]){
+    assert.ok(task.resources.includes(stageMap),'routed Product Design OS must include its review map')
+    assert.equal(task.workflow.jobs.filter(j=>j.context?.inputs?.owner==='product-design-os').length,1)
+  }
   assert.ok(route('Redesign a website').goals.includes('frontend-direction'))
-  assert.equal(route('Create a dashboard').workflow.jobs.filter(j=>j.context?.inputs?.owner==='product-design-os').length,1)
   assert.ok(!route('Security review and fix bugs').workflow)
   assert.ok(route('Independent review of my code').workflow.jobs.some(j=>j.reviewOf))
   assert.throws(()=>route('create',{families:['writing'],goals:['proof']}))

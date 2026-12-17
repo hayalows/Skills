@@ -19,7 +19,7 @@ const rows = [
   ['experiment','product-evidence','Freeze evaluation splits, metrics and harm thresholds','baseline','methods'],
   ['investigation','engineering-workshop','Implement a falsifiable candidate and compare held-out failures','trace sources experiment','field-notes'],
   ['ux-audit','website-ux-audit','Report usability findings without edits',''],
-  ['experience','product-design-os','Test a task across viewports, keyboard and recovery states','','quality-rubric accessibility build-and-verify','ui-lint.mjs'],
+  ['experience','product-design-os','Test a task across viewports, keyboard and recovery states','','quality-rubric accessibility build-and-verify comprehensive-interface-review','ui-lint.mjs'],
   ['frontend-direction','gemini-frontend-design','Apply page-purpose visual direction and inspect the whole rendered page as a supporting design method','experience'],
   ['behaviour','behavioral-interaction-design','Identify the friction and an ethical intervention','experience'],
   ['rollout','product-evidence','Assess intended benefit and harm against actual behaviour','behaviour','methods'],
