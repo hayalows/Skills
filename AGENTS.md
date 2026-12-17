@@ -25,6 +25,7 @@ A skill is instructions. It never grants tools, credentials or permission. The u
   npm run build   # public directory and portable bundles into dist/
   ```
 
+- For public site visual work, read [`DESIGN.md`](DESIGN.md) alongside Product Design OS. Keep the design contract and CSS aligned.
 - `dist/` is build output. Do not commit it.
 - A push to `main` can trigger a hosted build of the public directory. Do not push to `main`, open a pull request or deploy unless the user asked. Read [`vercel-deployment-steward/SKILL.md`](vercel-deployment-steward/SKILL.md) before any Vercel action.
 

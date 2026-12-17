@@ -730,3 +730,32 @@ body{background:var(--bg);font-size:16px}
 [hidden]{display:none!important}
 @media(max-width:760px){.hero-actions .button{flex:0 1 auto}.hero-actions .button.secondary{padding:10px 12px}.skill-card{min-height:132px;padding:16px 4px}.catalog-placeholder:nth-child(odd){border-right:0}.catalog-placeholder{background-position:4px 16px,4px 44px,4px 82px}.hero-actions{gap:8px}}
 @media(max-width:350px){.hero-actions{flex-wrap:wrap}}
+
+/* DESIGN.md pilot: technical library, original Hayalows tokens and readable controls. */
+:root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-soft: #f7f8fa;
+  --border-strong: #8996a9;
+  --radius-sm: 8px;
+}
+.site-header { background: rgba(255,255,255,.97); }
+.header-version { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; }
+.hero { padding-top: 24px; }
+.hero-actions .button { border-radius: 8px; }
+.search-field { background: var(--surface-soft); border-radius: 8px; }
+.search-field:focus-within { background: var(--surface); }
+.filter { border-radius: 8px; }
+.skill-card { background: var(--surface); }
+.skill-card:hover { background: var(--surface-soft); }
+.skill-card.is-featured, .skill-card.is-featured:hover { background: var(--accent-soft); }
+.card-title { font-size: 20px; line-height: 1.3; }
+.card-description { line-height: 1.55; }
+.task-panel { background: var(--surface-soft); border-radius: 8px; }
+.skill-document h2 { margin-top: 40px; }
+.skill-document h3 { font-size: 19px; }
+@media(max-width:760px) {
+  .hero { padding-top: 18px; }
+  .header-version { font-size: 11px; }
+  .card-title { font-size: 20px; }
+}

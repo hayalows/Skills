@@ -77,6 +77,13 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_
             assert_catalogue(page, expected_specialists, specialist_mode=True)
             assert page.locator("input[value=specialists]").is_checked()
             assert page.evaluate("document.querySelector('#search-input').getBoundingClientRect().top < 520")
+            # DESIGN.md pilot: check actual rendered tokens and readable controls.
+            assert page.locator("body").evaluate("(e) => getComputedStyle(e).backgroundColor") == "rgb(255, 255, 255)"
+            assert page.locator(".card-title").first.evaluate("(e) => getComputedStyle(e).fontSize") == "20px"
+            assert page.locator(".search-field").evaluate("(e) => e.getBoundingClientRect().height >= 44")
+            assert page.locator(".filter").first.evaluate("(e) => e.getBoundingClientRect().height >= 44")
+            assert page.locator(".skill-grid").evaluate("(e) => getComputedStyle(e).gridTemplateColumns.split(' ').length") == (1 if width <= 760 else 2)
+
             page.locator("input[value=specialists]").check()
             assert_catalogue(page, expected_specialists, specialist_mode=True)
             page.locator("#search-input").fill("gemini frontend")
