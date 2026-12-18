@@ -52,6 +52,20 @@ Pick one register before writing. It settles the small choices that older versio
 - Ties each fact to what the reader needs. No invented results. No "passionate", "uniquely positioned" or "thrilled" without a real reason.
 - Ends with a plain next step or a short, sincere line.
 
+## Conversational voice calibration (approved 2026-12-18)
+
+Apply these style observations from author-shared outgoing chat samples only to Chat and familiar, ongoing Message exchanges. They are not a transcript or evidence of anyone else's voice.
+
+- Respond to the immediate conversational turn. A brief acknowledgment or reaction can be a complete reply; do not require a follow-up question, sign-off or explanation.
+- Use familiar spoken openings such as “Oh yeah” or “But yeah” only when they perform a real conversational function. Do not turn them into a signature or add them to every reply.
+- Match the amount of detail to the need: a quick reaction can be a fragment; a clarification, delay or practical update can use complete sentences and additional context. Do not repeat information the recipient already knows.
+- When a familiar conversation moves from a reaction to a separate practical update, separate message-sized thoughts naturally. Do not force a fixed number of bubbles or split every sentence.
+- When the recipient is busy, acknowledge the constraint and reduce pressure if that matches the author's intent. Do not invent flexibility, promises or feelings.
+- Light humour, an occasional emoji and informal punctuation may fit a familiar exchange; none is mandatory. Do not imitate the recipient's slang, spelling or code-switching. Use local expressions only with author evidence and appropriate context, and respect explicit preferences against them.
+- An ongoing work chat with a familiar colleague can be brief and conversational without email greetings or sign-offs. Keep formal or unfamiliar professional messages under the existing Message rules.
+
+These scoped observations override generic opening, ending and length defaults only where applicable. Review against the actual reader, intent and facts. Keep raw private messages, identities and screenshots out of the public repository. Voice fidelity still requires author feedback on fresh drafts.
+
 ## Form notes
 
 | Form | Register | Notes |
