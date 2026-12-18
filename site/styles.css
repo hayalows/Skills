@@ -489,6 +489,7 @@ button, input { font: inherit; }
   font-size: 12px;
 }
 .site-footer p { margin: 0; }
+.site-footer a[href="/version.json"] { color: #EC4899; }
 
 .sr-only {
   position: absolute;
@@ -562,7 +563,7 @@ button, input { font: inherit; }
 /* Compact, task-first library. Keep the established editorial type and palette. */
 [hidden]{display:none!important}
 html{scroll-padding-top:86px}
-.header-version{color:var(--muted);font-size:12px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.header-version{color:#EC4899;font-size:12px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 .header-version:hover{text-decoration:underline}
 .hero{padding:clamp(30px,5vw,62px) 0 clamp(24px,4vw,42px)}
 .hero h1{font-size:clamp(36px,5.2vw,65px);line-height:1.02;max-width:900px}
