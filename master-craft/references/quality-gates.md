@@ -12,6 +12,14 @@ Apply only the gates relevant to the requested task. This reference is guidance,
 
 For substantial changes record repository, branch/commit, actual command and environment, source of truth, result, and residual uncertainty. Scrub tokens, customer details and private traces.
 
+### When a test could pass without proving the request
+
+Before the fix, name the claim and the observation that would disprove it. Match the check to the claim: a fixture can test the rule, a real interaction can test the workflow, a production check can verify the release, and field measurements can test an actual benefit. These are different questions. Do not turn a count of passing tests into a stronger claim.
+
+In a host-dispatched job, freeze `proofRequirements` before running consequential checks. Map each exact acceptance criterion to one kind: `source`, `fixture`, `artifact`, `interaction`, `deployment`, or `field`. The trusted verifier returns one `proof` row per criterion with `criterion`, `kind`, `environment`, the checked `evidence` reference from that report, and `limitation`. A missing or mismatched row fails the job. The verifier must inspect the underlying evidence; a correctly shaped row does not authenticate an observation. Without this contract, a completed ledger establishes workflow coverage only. Never infer a real-world outcome from it.
+
+For independent review, use the host's stable worker IDs. Declare known outside coauthors in the original job's `contributors` list; include all contributing jobs in its dependencies. The reviewer must be outside the authorship of every input it will review, including upstream and earlier attempts. Do not use nicknames, a new assignment title, or a model name as evidence of a different worker. If identity or outside authorship cannot be established, label the result self-checked or externally unverified. A reviewer who changes the work becomes a contributor on the replacement revision.
+
 ## Product and design
 
 - Can the intended user recognize the primary action and complete the task without avoidable work?
@@ -28,7 +36,7 @@ For substantial changes record repository, branch/commit, actual command and env
 
 - Inspect real source and project guidance before writing.
 - Identify representative success and failure cases BEFORE modifying behavior.
-- Honor personal-craft/references/verification.md: prefer test-first E2E for new behavior; no retrospective unit tests without explicit exception. Never remove existing safety checks or mislabel isolated mocks as production E2E.
+- Prefer test-first end-to-end checks for new behavior; no retrospective unit tests without explicit exception. Never remove existing safety checks or mislabel isolated mocks as production E2E.
 - For bugs, reproduce red before code when feasible, then show green in the same relevant test.
 - Keep changed contracts compatible: URLs, persistence, analytics, access and user journeys.
 - Run existing relevant lint, type, build, tests and user-entry flows. A static pass does not prove actual browser behavior.

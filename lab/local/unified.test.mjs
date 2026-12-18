@@ -52,3 +52,21 @@ test('malformed proposals fall back rather than being presented as local advice'
   assert.equal(r.source,'github')
   assert.ok(r.issues.includes('invalid local response'))
 })
+
+test('MasterCraft invocation alone does not wake the advisor, but added work retains the exact original task',async()=>{
+  const direct=['Use MasterCraft to define recursion.','Use Master Craft: what is a triangle?',
+    'Please use MasterCraft to answer: What is an integer?']
+  for(const summary of direct){
+    let calls=0
+    const result=await advise({revision,summary,deviceId:'test',devices:()=>{calls++;return []},github:()=>{calls++}})
+    assert.equal(result.reason,'direct',summary)
+    assert.equal(calls,0)
+  }
+  for(const summary of ['Use MasterCraft to define recursion and check my example.',
+    'Use MasterCraft to inspect this short code snippet without edits.','Use MasterCraft and Model Assurance to define a fraction.']){
+    let observed
+    await advise({revision,summary,deviceId:'test',devices:()=>[{id:'test',online:true}],
+      local:async(id,rev,encoded)=>{observed=Buffer.from(encoded,'base64').toString();return null}})
+    assert.equal(observed,summary)
+  }
+})

@@ -17,7 +17,7 @@ Use PowerShell, Git, Node 22+ and Python 3.13. Review the source and verify the 
 
 ```powershell
 $ErrorActionPreference='Stop'
-$d="$env:LOCALAPPDATA\Hayalows\MasterCraft\3.4.2-current"
+$d="$env:LOCALAPPDATA\Hayalows\MasterCraft\3.4.3-current"
 if(Test-Path $d){throw 'Use a fresh destination'}
 New-Item -ItemType Directory "$d\mini" | Out-Null
 Set-Location $d

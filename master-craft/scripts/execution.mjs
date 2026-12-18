@@ -116,6 +116,7 @@ export function checkExecution(route, intent, snapshot, input) {
   const toolPlan = input.toolPlan ?? {};
   const stageOwners = new Set(graph.stages.map(({ owner }) => owner));
   require(route.skills.length ? route.skills.includes(input.primary) && contracts.has(input.primary) : input.primary == null, "primary-specialist-required");
+  if (route.primarySpecialist != null) require(input.primary === route.primarySpecialist, "primary-specialist-mismatch");
   if (route.skills.some(file => route.specialistRoles?.[file] === "lead")) {
     require(route.specialistRoles?.[input.primary] !== "supporting", "supporting-skill-cannot-own-lead-plan");
   }

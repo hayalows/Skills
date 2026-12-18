@@ -68,7 +68,11 @@ export function plan(intent, snapshot) {
     const otherLeads=["goldweight","identity-studio","proof-studio","lunour-naming","lunour-brand-strategy","graphic-design-taste"];
     for (const name of otherLeads) if (proposals.includes(name+"/SKILL.md")) blockers.push("creative-duplicate-owner:"+name);
   }
-  if (intent.productDesign && !readOnly) select("product-design-os/SKILL.md", true);
+  const selectedPrimary = intent.primarySpecialist;
+  const requestedUIOwner = proposals.includes(selectedPrimary) && inventory.get(selectedPrimary)?.routing?.exclusive_role === "ui-lead" &&
+    inventory.get(selectedPrimary).routing.roles.includes("lead") && selectedPrimary !== "website-ux-audit/SKILL.md";
+  const productOwner = requestedUIOwner ? selectedPrimary : "product-design-os/SKILL.md";
+  if (intent.productDesign && !readOnly) select(productOwner, true, explicitSkills.includes(productOwner));
   if (intent.securityReview === true) select("security-audit/SKILL.md", true);
   if (intent.measureProduct) select("product-evidence/SKILL.md", true);
   if (intent.validateModel) select("model-assurance/SKILL.md", true);
@@ -105,6 +109,14 @@ export function plan(intent, snapshot) {
     }
   }
 
+  const domainPrimary = intent.creativeStudio === true ? "creative-studio/SKILL.md" :
+    intent.productDesign && !readOnly ? productOwner : null;
+  const primarySpecialist = selectedPrimary ?? domainPrimary;
+  if (selectedPrimary !== undefined && (!skills.includes(selectedPrimary) || assignedRoles[selectedPrimary] === "supporting" ||
+      (domainPrimary && selectedPrimary !== domainPrimary) ||
+      (Object.values(assignedRoles).includes("lead") && assignedRoles[selectedPrimary] !== "lead"))) {
+    blockers.push("invalid-primary-specialist");
+  }
   const routingBlocked = blockers.length > 0;
   if (intent.mode === "repair" && !routingBlocked) stages.push("reproduce");
   if (intent.measureProduct || intent.validateModel) stages.push("define-evidence");
@@ -123,7 +135,7 @@ export function plan(intent, snapshot) {
   }
   stages.push("report");
 
-  return { revision: snapshot.revision, skills, specialistRoles: assignedRoles, stages, blockers };
+  return { revision: snapshot.revision, skills, specialistRoles: assignedRoles, primarySpecialist, stages, blockers };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

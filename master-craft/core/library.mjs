@@ -4,6 +4,7 @@ import {join} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {execFileSync} from 'node:child_process'
 import {plan,compile} from './plan.mjs'
+import {modelPolicy,needsModelPolicy} from './model-policy.mjs'
 import {registry} from './registry.mjs'
 import {expand,methods,recommend,connect,excludedOwners,explicitFrontend,requestedOwners} from './methods.mjs'
 
@@ -138,6 +139,16 @@ const primary={research:'deep-intelligence',engineering:'engineering-workshop',b
  release:'vercel-deployment-steward'}
 export function compose(text,pack,options={},env={}){
   const p=plan(text,options)
+  const pins=options.primaryOwners??{}
+  if(typeof pins!=='object'||Array.isArray(pins)||![Object.prototype,null].includes(Object.getPrototypeOf(pins)))throw Error('Invalid primary owner map')
+  const pairs=Object.entries(pins)
+  if(pairs.length&&(options.depth==='orientation'||pack?.manifest.profile!=='professional'))throw Error('Explicit primary requires the professional library')
+  // Preserve and validate trusted restrictions even on advisory exits: a later
+  // host may continue from this plan. A carried policy is not a launch receipt.
+  const policy=modelPolicy(options,env)
+  const required=needsModelPolicy([text,...p.constraints].join('\n'),options,env)
+  const restrictions={...(policy && {modelPolicy:policy}),...(required && {requireModelPolicy:true})}
+  Object.assign(p,restrictions)
   if(options.goals && options.families)throw Error('Choose either explicit goals or families')
   const named=pack?.manifest.profile==='professional'&&!options.goals&&!options.families?requestedOwners(text,Object.keys(pack.manifest.specialists),options.knownOwners??[]):[]
   const goals=options.goals?[...options.goals]:(options.families||p.confidence==='direct'?[]:[...new Set([...recommend(text),...(options.goalLines??[]).flatMap(recommend)].filter(id=>!excludedOwners(text).includes(methods[id].slug)&&(id!=='frontend-direction'||!p.readOnly||explicitFrontend(text))))])
@@ -157,7 +168,7 @@ export function compose(text,pack,options={},env={}){
     options.families||options.depth==='orientation'))throw Error('Focus requires deep specialist routing')
   if(options.links!==undefined&&(!Array.isArray(options.links)||!options.links.length||
       options.depth==='orientation'))throw Error('Expected links between selected jobs')
-  const depth=options.depth??(goals.includes('investigation')?'frontier':goals.length||named.length||options.focus||options.links?'advanced':
+  const depth=options.depth??(goals.includes('investigation')?'frontier':goals.length||named.length||pairs.length||options.focus||options.links?'advanced':
     p.tier==='direct'||/\b(simple|brief|quick)\b/i.test(text)?'orientation':'professional')
   if(!['orientation','professional','advanced','frontier'].includes(depth))throw Error('Invalid depth')
   if(depth==='orientation') return {depth,plan:p,resources:p.modules,missing:[]}
@@ -173,6 +184,16 @@ export function compose(text,pack,options={},env={}){
   const used=new Set()
   if(options.excludeOwners!==undefined&&(!Array.isArray(options.excludeOwners)||options.excludeOwners.some(s=>typeof s!=='string'||!Object.hasOwn(meta,s))))throw Error('Expected known excluded owners')
   const excluded=new Set([...excludedOwners(text,Object.keys(meta),options.knownOwners??[]),...(options.excludeOwners??[])])
+  // A host can pin a user-designated owner per deliverable family. Source
+  // suggestions and imperative helper names cannot set these fields.
+  for(const [family,slug] of pairs){
+    if(!Object.hasOwn(registry,family)||!Object.hasOwn(meta,slug)||typeof slug!=='string'||
+      (options.families&&!p.families.includes(family))||
+      (meta[slug].family!==family&&primary[family]!==slug&&!(family==='reasoning'&&slug==='deep-intelligence')))
+      throw Error('Unknown or mismatched primary '+family+':'+slug)
+    if(excluded.has(slug)||(meta[slug].inspectOnly&&!p.readOnly))throw Error('Excluded or mode-incompatible primary '+slug)
+    if(meta[slug].canLead!==true)throw Error('Primary has no verified lead role: '+slug)
+  }
   const blocked=new Set()
   function unavailable(method){
     if(excluded.has(method.slug))return 'Excluded specialist '+method.slug
@@ -228,18 +249,32 @@ export function compose(text,pack,options={},env={}){
     }
     resources.add(path)
   }
-  for(const family of p.families){
-    if(used.has(family))continue
-    const slug=primary[family]
-    if(slug && jobs.some(job=>job.context.owner===slug))continue
-    if(family==='reasoning'){
-      add('compare',{slug:'deep-intelligence',files:['SKILL.md','references/analysis.md'],
-        assignment:'Test rival explanations and identify which observation could change the decision.',
-        needs:[]},family)
-      continue
-    }
+  const primaryOwners=Object.create(null)
+  for(const family of new Set([...p.families,...(jobs.some(j=>j.id==='commercial')?['reasoning']:[]),...Object.keys(pins)])){
+    const slug=pins[family]??(family==='reasoning'?(jobs.some(j=>j.id==='commercial')?'business-craft':'deep-intelligence'):
+      family==='interface'&&p.readOnly&&jobs.some(j=>j.id==='ux-audit')?'website-ux-audit':primary[family])
     if(!slug){missing.push('No full installed owner for '+family);continue}
-    add('apply-'+family,{slug,files:['SKILL.md'],needs:[],assignment:meta[slug]?.method??'Consult reviewed specialist'},family)
+    // A full method for the right owner may already be in the graph under
+    // another family (e.g. Product Design OS). A helper from the same family
+    // cannot take its place. Excluded/missing lead means a gap, not promotion.
+    if(!jobs.some(j=>j.context.owner===slug)){
+      // Do not reintroduce a dependent stage under a new ID without its prerequisites.
+      if(order.some(id=>graph[id].slug===slug&&blocked.has(id)))continue
+      const ok=family==='reasoning'&&slug==='deep-intelligence'
+        ?add('compare',{slug,files:['SKILL.md','references/analysis.md'],
+          assignment:'Test rival explanations and identify which observation could change the decision.',needs:[]},family)
+        :add('apply-'+family,{slug,files:['SKILL.md'],needs:[],assignment:meta[slug]?.method??'Consult reviewed specialist'},family)
+      if(!ok)continue
+    }
+    primaryOwners[family]=slug
+  }
+  for(const job of jobs){
+    const families=Object.keys(primaryOwners).filter(family=>primaryOwners[family]===job.context.owner)
+    if(families.length){
+      job.context.primaryFor=families
+      // The compact Windows advisor relays assignments, not arbitrary context.
+      job.assignment+=' (Domain owner: '+job.context.owner+' for '+families.join(', ')+'.)'
+    }
   }
   if(options.links&&!jobs.length)throw Error('Cannot link absent jobs')
   if(!jobs.length||(missing.length&&!p.readOnly&&options.allowPartial!==true))return {plan:p,depth,resources:p.modules,missing:missing.length?missing:['No method selected. Review the objective.']}
@@ -282,8 +317,8 @@ export function compose(text,pack,options={},env={}){
   const paths=[...resources]
   for(const path of paths)pack.read(path)
   if(p.readOnly)for(const job of jobs)if(job.id==='investigation'){job.assignment='Inspect the proposed investigation and specify a falsifiable comparison without editing.';job.acceptance=[job.assignment]}
-  const workflow=compile(text,{families:[...used],jobs,revision:pack.digest,inspect:p.readOnly,partial,
+  const workflow=compile(text,{...restrictions,families:[...used],jobs,revision:pack.digest,inspect:p.readOnly,partial,
     constraints:p.constraints,risks:p.risks,deliverables:partial?['Partial advisory findings; unresolved: '+missing.join('; ')]:p.deliverables,acceptance:partial?[]:options.acceptance,
     inputVersions:Object.fromEntries(paths.map(path=>[path,records.get(path).hash]))},env)
-  return {depth,plan:p,goals,resources:paths,missing,partial,workflow}
+  return {depth,plan:p,goals,resources:paths,missing,partial,primaryOwners,workflow}
 }

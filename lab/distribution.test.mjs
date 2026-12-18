@@ -35,6 +35,10 @@ test('portable clean install, refusal to overwrite, bundle parity and migration'
 test('directory and downloads are drawn only from public guides',()=>{
   run('site/build.mjs')
   scan('dist')
+  // A downloaded router can follow its local references beside the Markdown.
+  const router=read('dist/bundles/master-craft.md')
+  for(const [,rel] of router.matchAll(/\[[^\]\n]+\]\((?![a-z]+:|#|\/)([^)#]+)(?:#[^)]*)?\)/gi))
+    assert.equal(read(join('dist/bundles',rel)),read(join('master-craft',rel)),rel)
   for(const name of ['product-design-os','product-design-os-full'])assert.ok(read('dist/bundles/'+name+'.md').startsWith(read('product-design-os/SKILL.md')))
   const catalogue=JSON.parse(read('dist/specialist-index.json'))
   const mapping=JSON.parse(read('lab/audit/map.json'))

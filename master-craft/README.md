@@ -1,4 +1,4 @@
-# Master Craft 3.4.2
+# Master Craft 3.4.3
 
 See [local search and offline fallback](../lab/local/README.md) for optional Windows setup and measured results.
 
@@ -62,7 +62,7 @@ Use real, task-specific tool IDs and positive work estimates. Budget applies per
 
 Run only ready jobs through authorised tools. Recompile with the fourth argument containing chronological host-verified records, each with id, status pass or fail, nonempty evidence references, actor and optional claims keyed by scope. Check the evidence itself against each acceptance criterion. Keep the same plan, revision and host capabilities. Record an independent review with reviewOf and a distinct verified actor. Resolve conflicts against primary evidence before replacing a disputed record. Finish the generated $integrate step after verifying all outputs. Structural completion cannot prove truth.
 
-For a failed pure job supply retry as a different approach. For changed evidence call replan(previous, updatedIntent, records, changedJobIds, revision) with the full updated intent. Retain only unaffected records. Changed side effects require reconciliation. For new revisions start a new ledger. Do not persist private prompts or grants in checkpoints.
+For a failed pure job supply retry as a different approach. For changed evidence call replan(previous, updatedIntent, records, changedJobIds, revision) with changed terms or the full updated intent. Omission never cancels an earlier requirement or drops selected specialist files. Retain only unaffected records. Changed side effects require reconciliation. For new revisions start a new ledger. Do not persist private prompts or grants in checkpoints.
 
 ## Migration and deeper methods
 

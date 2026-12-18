@@ -1,5 +1,6 @@
 import {registry} from './registry.mjs'
 import {schedule} from './scheduler.mjs'
+import {modelPolicy,needsModelPolicy} from './model-policy.mjs'
 
 const patterns = Object.entries(registry).map(([id, {cues}]) =>
   [id, new RegExp('\\b(?:' + cues.source + ')\\b', 'gi')])
@@ -14,10 +15,29 @@ function family(id) {
   return registry[id]
 }
 
+// Retrieval only: a protected object is context, not a request to redesign it.
+// Never pass this projection to grants, inspection, named holds, or the user.
+const surface=String.raw`(?:(?:the|my|our|this|an?)\s+)?(?:(?:existing|current|live|old|public|mobile)\s+)*(?:website(?:\s+dashboard)?|web[ -]site|site|dashboard|interface|app|checkout(?:\s+(?:flow|screen))?)`
+const unchanged=String.raw`(?:alone|intact|as[ -]is|as it is|unchanged|untouched|out of scope)`
+const frozenSurface=new RegExp(String.raw`\b${surface}(?:(?:\s+(?:and|or)\s+|\s*\/\s*)${surface})?\s+(?:(?:should|must|will|can|shall)\s+)?(?:(?:remain|stay|be|is|are)\s+)?(?:(?:left|kept)\s+)?(?:exactly\s+)?${unchanged}\b`,'gi')
+// Only resolve 'it' where the immediately previous clause declares an
+// existing surface. Never suppress independent requests to inspect or fix it.
+const protectedAside=new RegExp(String.raw`\b(?:(?:there(?:'s| is) already|(?:we|I) already have)\s+)${surface}[.!,;]\s*(?:please\s+)?(?:leave|keep) it ${unchanged}\b`,'gi')
+export function routingCues(text){
+  const q=text.replace(/[’‘]/g,"'")
+  const next=/(?:,\s*|\b(?:and|but|then|instead|while)\s+)(?=(?:please\s+)?(?:also\s+)?(?:research|assess|audit|review|compare|test|verify|calculate|diagnose|plan|design|improve|fix|create|draft|explain|write|check|build|help|set)\b)/i
+  return q.replace(protectedAside,' ').replace(frozenSurface,' ').replace(/\b(?:keep(?:ing)?|leav(?:e|ing)|hold(?:ing)?)\s+[^.!?;\n]{1,150}?\s+(?:unchanged|untouched|as[ -]is|as it is|fixed|alone|intact|off.limits)\b/gi,part=>next.test(part)?part:' ')
+    .replace(/\b(?:(?:do not|don't|never|must not|should not)\s+(?:redesign|change|modify|edit|alter|touch|rebuild)|without\s+(?:redesigning|changing|modifying|editing|altering|touching|rebuilding)|no\s+(?:changes?|edits?|redesigns?)\s+to)\b[^.!?;\n]*/gi,part=>{
+      const i=part.search(next)
+      return i<0?' ':' '+part.slice(i)
+    })
+    .replace(/\b(?:no|without(?:\s+(?:a|an|any))?)\s+(?:website|site|dashboard|interface|app|checkout|pricing)\s+(?:redesigns?|rebuilds?|edits?|changes?)\b/gi,' ')
+}
+
 // A transparent shortlist for hosts with no classifier. Use the actual
 // deliverable to arbitrate ambiguous cues. Never parse policy from this text.
 export function retrieve(text) {
-  const goal = text.replace(/^in (?:one|a) sentence,?\s+/i,'')
+  const goal = routingCues(text).replace(/^in (?:one|a) sentence,?\s+/i,'')
     .replace(/ for (?:a )?(?:beginner|child|novice)[?.]?$/i,'')
     .replace(/\b(?:supplied|provided|existing) research\b/gi,'material')
     .replace(/\brelease notes\b/gi,'notes')
@@ -28,6 +48,15 @@ export function retrieve(text) {
     const hits = strings([...goal.toLowerCase().matchAll(pattern)].map(m=>m[0]))
     if (hits.length) found.set(id,hits)
   }
+  // First-contact writing has an outreach job even without the word “cold”.
+  const invitation=/\b(?:introduc\w*|introductory)\b/i.test(goal)
+  const recipient=/\b(?:to|for)\s+(?:an?|the|my|our|their|your)\b/i.test(goal)||/\b(?:to|for)\s+[A-Z][a-z]+\b/.test(goal)
+  const offering=/\b(?:services?|programmes?|programs?|offers?|products?|pilots?|partnerships?)\b/i.test(goal)
+  const existingAudience=/\b(?:our (?:team|staff)|(?:existing|current) (?:[\w-]+ ){0,2}(?:customers?|clients?|staff|colleagues?|members?))\b/i.test(goal)
+  if(/\b(?:email|message|letter|note)\b/i.test(goal) && (/\bfirst[ -]contact\b/i.test(goal) ||
+      (invitation&&(/\b(?:for the first time|(?:never|not) (?:met|spoken|worked together))\b/i.test(goal)||
+        (offering&&!existingAudience&&recipient)))))
+    found.set('outreach',[...(found.get('outreach')??[]),'first contact'])
   // Separate an output format from its topic. Do not load two writing owners.
   if (found.has('outreach') || (found.has('reports') && !/essay|email|voice|caption|post|rewrite/i.test(goal))) found.delete('writing')
   if (found.has('engineering') && !/research|sources|literature|studies|find evidence/i.test(goal)) found.delete('research')
@@ -105,10 +134,17 @@ export function compile(text, intent = {}, env = {}, records = []) {
     output:'Advice for the lead', acceptance:id==='lead' ? p.completion : [registry[id].check]
   }))
   if (!Array.isArray(tasks) || !tasks.length) throw Error('empty workflow')
+  // Carry the original brief, not just the routing keywords, to the workers and
+  // the final integrator. Omit optional fields on the ordinary short path.
+  const requestedAcceptance=strings(intent.acceptance)
+  const brief={objective:p.objective,constraints:p.constraints,
+    ...(p.risks.length?{risks:p.risks}:{}),
+    ...(p.deliverables.length===1&&p.deliverables[0]===p.objective?{}:{deliverables:p.deliverables}),
+    ...(requestedAcceptance.length?{acceptance:requestedAcceptance}:{})}
   const jobs = structuredClone(tasks).map(job=>{
     const specialist = job.specialist ?? 'lead'
     if (specialist!=='lead' && !p.families.includes(specialist)) throw Error('unselected specialist')
-    const context={objective:p.objective,constraints:p.constraints,inputs:job.context ?? ''}
+    const context={...brief,inputs:job.context ?? ''}
     // Bind only the resources this task actually consumes.
     const versions = intent.inputVersions ?? {}
     context.inputVersions = Object.fromEntries(strings(job.reads).filter(key=>Object.hasOwn(versions,key))
@@ -121,7 +157,7 @@ export function compile(text, intent = {}, env = {}, records = []) {
   if (intent.partial===true&&!p.readOnly)throw Error('Partial workflow must be inspection-only')
   if (jobs.length>1 || intent.jobs || p.families.length)
     jobs.push({id:'$integrate',assignment:intent.partial?'Integrate partial advisory findings only; report every unresolved capability. Do not claim full completion.':'Reconcile inputs and verify final deliverables',needs:jobs.map(j=>j.id),
-      acceptance:p.completion,output:p.deliverables,context:p.constraints})
+      acceptance:p.completion,output:p.deliverables,context:brief})
   const grants = strings(intent.grants)
   const clauses = [text,...p.constraints].flatMap(s=>normalized(s).split(/[.!?;]/))
   const cancelled = clauses.some(s=>/^\s*(?:no|nope|stop|cancel|do not|don't)\s*$/i.test(s)||withdrawn.test(s))
@@ -132,9 +168,11 @@ export function compile(text, intent = {}, env = {}, records = []) {
   // Each hold names an exact action and survives narrowing on replan.
   const holds = new Set(strings(intent.holds))
   const permissions = freeze ? [] : strings(env.permissions).filter(a=>grants.includes(a)&&!holds.has(a))
-  const scope = {agents,tools:strings(env.tools),budget,overhead,scheduler,permissions,
+  const policy=modelPolicy(intent,env)
+  const scope = {agents,tools:strings(env.tools),budget,overhead,scheduler,permissions,...(policy && {modelPolicy:policy}),
+    ...(needsModelPolicy([text,...p.constraints].join('\n'),intent,env) && {requireModelPolicy:true}),
     jobPermissions:grantMap(env.jobPermissions,permissions)}
-  return {...p,revision:intent.revision,jobs,scope,records:structuredClone(records),wave:schedule(jobs,scope,records)}
+  return {...p,revision:intent.revision,explicitJobs:intent.jobs!==undefined,partial:intent.partial===true,requestedAcceptance,jobs,scope,records:structuredClone(records),wave:schedule(jobs,scope,records)}
 }
 
 // A correction can narrow authority but cannot transfer an effect to another
@@ -144,11 +182,37 @@ export function replan(previous, intent, records, changed, revision) {
     throw Error('revision mismatch')
   const prior=previous.jobs
   schedule(prior,previous.scope,records)
+  // Rewriting the brief cannot settle a provider call whose outcome is unknown.
+  if (previous.scope.modelPolicy && records.some(r=>!r.modelReceipt))
+    throw Error('reconcile unconfirmed model usage before replanning')
   const jobPermissions=Object.fromEntries(prior.map(job=>[job.id,strings(job.actions).filter(a=>
     !previous.scope.jobPermissions || (Object.hasOwn(previous.scope.jobPermissions,job.id) && previous.scope.jobPermissions[job.id].includes(a)))]))
+  // A small correction is a delta, not a replacement brief. Reconstruct only
+  // the job-specific options the host actually used (never rewrap a context).
+  // Keep the pinned skill files and source versions even on the second replan.
+  const originals=prior.filter(j=>j.id!=='$integrate')
+  const inputVersions=Object.fromEntries(originals.flatMap(j=>Object.entries(j.context.inputVersions)))
+  const originalJobs=previous.explicitJobs?originals.map(({context,...job})=>({...job,context:context.inputs})):undefined
+  const keep=(prior,added)=>strings([...prior,...strings(added)])
+  // A substitution of the same job may add proof, not remove a criterion or
+  // exchange an interaction/field observation for an easier kind. Let compile
+  // reject new criteria without a corresponding explicit evidence boundary.
+  const frozen=new Map(originals.filter(j=>j.proofRequirements).map(j=>[j.id,j.proofRequirements]))
+  const correctedJobs=Array.isArray(intent.jobs)?intent.jobs.map(j=>{
+    const required=frozen.get(j.id)
+    if(!required)return j
+    const more=j.proofRequirements===undefined?{}:j.proofRequirements
+    if(!more||typeof more!=='object'||![Object.prototype,null].includes(Object.getPrototypeOf(more))||
+      Object.keys(required).some(c=>Object.hasOwn(more,c)&&more[c]!==required[c]))
+      throw Error('cannot replace a frozen proof requirement during replan')
+    return {...j,acceptance:keep(Object.keys(required),[].concat(j.acceptance??[])),proofRequirements:{...required,...more}}
+  }):intent.jobs??originalJobs
   const next=compile(previous.objective,{...intent,revision,inspect:previous.readOnly||intent.inspect===true,
-    constraints:[...previous.constraints,...strings(intent.constraints)],grants:intent.grants ?? previous.scope.permissions},
-    {...previous.scope,jobPermissions})
+    partial:previous.partial||intent.partial===true,families:intent.families??previous.families,
+    jobs:correctedJobs,inputVersions:{...inputVersions,...intent.inputVersions},
+    constraints:keep(previous.constraints,intent.constraints),deliverables:keep(previous.deliverables,intent.deliverables),
+    risks:keep(previous.risks,intent.risks),acceptance:keep(previous.requestedAcceptance??[],intent.acceptance),
+    grants:intent.grants ?? previous.scope.permissions},{...previous.scope,jobPermissions})
   const dirty=new Set(strings(changed))
   const before=new Map(prior.map(job=>[job.id,job]))
   const after=new Map(next.jobs.map(job=>[job.id,job]))
@@ -164,6 +228,27 @@ export function replan(previous, intent, records, changed, revision) {
   for(const {id} of records)
     if(dirty.has(id) && (before.get(id).actions?.length || before.get(id).writes?.length))
       throw Error('reconcile effects before replanning')
+  // Invalidation retracts evidence, not authorship. Track the people behind
+  // the same work product before discarding receipts. A genuinely separate
+  // artifact needs a new job ID; the host declares any imported contributors.
+  const reviewed=new Set(),pending=next.jobs.filter(j=>j.reviewOf).flatMap(j=>[j.reviewOf,...(j.needs??[])])
+  while(pending.length){
+    const id=pending.pop()
+    if(reviewed.has(id))continue
+    reviewed.add(id)
+    const j=after.get(id)
+    if(j)pending.push(...(j.needs??[]),...(j.reviewOf?[j.reviewOf]:[]))
+  }
+  for(const id of dirty){
+    const j=after.get(id),priorJob=before.get(id)
+    if(!j || !priorJob)continue
+    const people=records.filter(r=>r.id===id).map(r=>r.actor)
+    if(reviewed.has(id)&&people.some(a=>typeof a!=='string'||!a.trim()||a!==a.trim()))
+      throw Error('reconcile missing contributor identity before replanning reviewed work')
+    const known=strings([...(priorJob.contributors??[]),...(j.contributors??[]),
+      ...people.filter(a=>typeof a==='string'&&a.trim()===a&&a)])
+    if(known.length)j.contributors=known
+  }
   // Approval applies to the agreed work and its inputs. A changed
   // upstream result can change an outgoing message even when the job ID,
   // recipient and action name all stay the same.

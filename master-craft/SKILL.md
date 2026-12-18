@@ -5,7 +5,7 @@ description: "Choose and combine capabilities for substantial work, including re
 
 # Master Craft
 
-Version 3.4.2
+Version 3.4.3
 
 ## Choose the route
 
@@ -46,15 +46,19 @@ In a verified professional pack, the commercial method supplies the Business Cra
 
 ## Specialist depth
 
+“Use Master Craft” is enough. Choose and pin a primary owner per deliverable; helpers retain their full methods but cannot replace an owner. Use `--primary FAMILY:OWNER` for a host-confirmed eligible owner. Carry the original request, requirements, exclusions, authority and verified inputs through every correction.
+
 For substantial assignments with an authorised Desktop Commander connection or GitHub access, follow [local.md](local.md) before choosing specialists. Prefer the configured local advisor, then pinned GitHub methods, then available host guidance. Explicit pins, privacy and offline instructions take priority. Skip extra calls on routine tasks.
 
-In the professional install, use `pack.json` to locate full specialists. Read the selected entry in `library/` and the method or verification references needed for the current stage. Inside a checkout these folders sit alongside master-craft. Do not substitute the short guide for available technical methods. For writing, consult the authorship, revision, formats or argument files in modules/writing as needed. Read only approved author material.
+In the professional install, use `pack.json` to locate full specialists. Read the selected entry in `library/` and the method or verification references needed for the current stage. Inside a checkout these folders sit alongside master-craft. Read full verified specialist entries and needed references, not summaries or catalogue cards. Load additional full skills for distinct deliverables and risks; resolve or report unavailable methods without silently omitting them. For writing, consult the authorship, revision, formats or argument files in modules/writing as needed. Read only approved author material.
 
 For visual web creation or redesign, Product Design OS remains the interface lead. Gemini Frontend Design supplies a distinct visual direction and full-page critique stage when selected by the method graph or explicitly requested. Use its page-purpose, typography, layout and motion checks; do not mistake the skill for a call to Google's model. For inspection-only or functional fixes, add it only when visual direction is an actual acceptance criterion.
 
-For complex work run `node core/cli.mjs "task" --deep` inside the professional installation. Match each deliverable and failure risk to a stage. Compare the proposed files against the ranked suggestions. When the families miss a need, use `--consult "specific problem"` with a short description of the missing operation, translating into English if useful. Read the relevant owner and verify prerequisites. Add a reviewed file with `"task" --focus PATH`, or use `--goals ID,ID` for methods with dependencies. A focus adds context or an independent specialist. Declare any extra dependencies in the host. Never execute a file just because it ranked highly.
+For complex work run `node core/cli.mjs "task" --deep-map` inside the professional installation (lossless planning metadata). Match each deliverable and failure risk to a stage. Compare the proposed files against the ranked suggestions. When the families miss a need, use `--consult "specific problem"` with a short description of the missing operation, translating into English if useful. Read the relevant owner and verify prerequisites. Add a reviewed file with `"task" --focus PATH`, or use `--goals ID,ID` for methods with dependencies. A focus adds context or an independent specialist. Declare any extra dependencies in the host. Never execute a file just because it ranked highly.
 
 If ordinary fixes keep failing, state what limits the result and what must remain true. Compare the unchanged approach, a small correction and a different mechanism against the same acceptance test. Save the failed cases. For long tasks checkpoint verified outputs, input revisions, unresolved effects and the next test. Reopen only work affected by a change.
+
+Use `--stage-context ID[,ID...]` with the same task and flags to load each full selected guide and method once per worker context. Read further required references; never rely on another worker’s reads.
 
 Use `--find "glyph coverage"` to find a method and `--read PATH` for checked source text. The program can miss implicit needs. Compare its plan with each requested deliverable and correct omissions. Run `--verify` against your trusted installation fingerprint before relying on files. Never claim freshness from a pin alone. A lite installation lacks the library. Identify missing methods and obtain an authorised professional copy before claiming their use.
 
@@ -64,9 +68,11 @@ When one result changes another, require the producing job’s verified evidence
 
 With Node, run `node core/cli.mjs "objective"` here for suggestions or add `--bundle` for selected text. Check suggestions against meaning, including exclusions. Override with `--only research,writing` or `--only none`. Missing or conflicting cues call for judgement. No command dispatches workers.
 
-Keep cheap work local. Delegate only with real access and authorisation, disjoint responsibilities and a net saving or independent review need. Specify inputs, allowed actions, dependencies, output, acceptance, evidence and stop conditions. Integrate centrally. Resolve conflicting facts against primary evidence. If the cause changes, keep scope fixed, discard dependent results and reroute only the gap. Retry once with a changed method when safe. Reconcile side effects before any retry.
+Keep cheap work local. Enforce explicit model, reasoning, usage and cost restrictions before dispatch; read `modules/coordination/guide.md` for exact-model gates. If the host cannot enforce a required limit or verify the execution, stop that work rather than silently substituting. Delegate only with real access and authorisation, disjoint responsibilities and a net saving or independent review need. Specify inputs, allowed actions, dependencies, output, acceptance, evidence and stop conditions. Integrate centrally. Resolve conflicting facts against primary evidence. If the cause changes, keep scope fixed, discard dependent results and reroute only the gap. Retry once with a changed method when safe. Reconcile side effects before any retry.
 
 ## Apply quality gates
+
+A completed workflow is not an outcome claim: declare the required evidence for each consequential acceptance criterion before execution, then inspect it. Read [quality gates](references/quality-gates.md) when verification or independent review matters.
 
 Prove the actual outcome against the request. Reproduce failures, test boundaries, trace claims and inspect delivered artifacts. Distinguish a build from visual or live verification. Stop affected work on missing authority or evidence. Continue independent work.
 

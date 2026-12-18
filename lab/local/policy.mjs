@@ -3,7 +3,9 @@ import {plan} from '../../master-craft/core/plan.mjs'
 import {excludedOwners,requestedOwners} from '../../master-craft/core/methods.mjs'
 export function obviousDirect(text){
   if(typeof text!=='string'||text.length>100)return false
-  const q=text.trim().replace(/[.!?]+$/,'')
+  // Strip only the routing salutation for this narrow classifier. Never send
+  // the stripped text as the objective or remove another specialist/condition.
+  const q=text.trim().replace(/^(?:please[ \t]+)?use[ \t]+master[ -]?craft(?:[ \t]+to[ \t]+(?:answer[ \t]*:[ \t]*)?|[ \t]*:[ \t]*)/i,'').replace(/[.!?]+$/,'')
   return /^(?:thanks(?: for (?:the|your) help)?|thank you(?: very much)?|hello|hi|good (?:morning|afternoon|evening))$/i.test(q) ||
     /^(?:what (?:is|are) (?:an? |the )?|define (?:an? |the )?)(?:triangle|rectangle|square|circle|recursion|integer|fraction|noun|verb|adjective|polygon|prime-number)$/iu.test(q)
 }
@@ -50,7 +52,7 @@ export function sourceConsultations(summary,missing,revision){
   }).map(slug=>({path:slug+'/SKILL.md',revision,requiresReview:true,mode:'read-only-guidance'}))
 }
 
-export function responseOK(r,{revision,summary,inspectOnly=false,allowedPaths,expectedHashes,expectedVersion='3.4.2'}){
+export function responseOK(r,{revision,summary,inspectOnly=false,allowedPaths,expectedHashes,expectedVersion='3.4.3'}){
   const allowed=allowedPaths===undefined?null:new Set(allowedPaths)
   const path=p=>pathOK(p)&&(!allowed||allowed.has(p))&&!excludedOwners(summary,[p.startsWith('modules/writing/')?'human-copywriting':p.split('/')[1]],sourceOnly).length
   if(!r||r.revision!==revision||r.version!==expectedVersion||typeof r.degraded!=='boolean'||
@@ -82,7 +84,7 @@ export function responseOK(r,{revision,summary,inspectOnly=false,allowedPaths,ex
   if(r.alternative!==undefined&&!alternative(r.alternative))return false
   if(r.alternatives!==undefined&&(!Array.isArray(r.alternatives)||r.alternatives.length>3||!r.alternatives.every(alternative)))return false
   // 3.4 requires the entire advisory protocol, including empty arrays.
-  if(['3.4.0','3.4.1','3.4.2'].includes(expectedVersion)&&(
+  if(['3.4.0','3.4.1','3.4.2','3.4.3'].includes(expectedVersion)&&(
     typeof r.partial!=='boolean'||!Array.isArray(r.consultations)||!Array.isArray(r.goalStatus)||
     !Array.isArray(r.alternatives)||!Array.isArray(r.missing)||r.missing.length>128||
     r.missing.some(s=>typeof s!=='string'||!s.trim()||s.length>2048)))return false

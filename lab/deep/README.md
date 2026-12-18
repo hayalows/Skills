@@ -12,6 +12,12 @@ One router, 29 selected specialists, 12 direct-only sources and 39 recoverable i
 
 The [optional collection](../optional/README.md) now lives in immutable Git history. Recovery verifies the adapted snapshot without a new repository. Preserve the pinned commit if rewriting or squashing history. The legacy scanner sees only installed entries. Its test-only metadata fixture does not restore active third-party instructions.
 
+## Protect the deliverable owner
+
+A helper owns its own method, not the deliverable. For example, `Review mobile navigation with UI UX Craft` selects both its full entry and Product Design OS, the interface owner. The professional CLI lists `primaryOwners` per selected domain and includes the complete pinned entry in each selected specialist's reads. A method suggestion, consultation or focus path is not a handoff. Preserve named exclusions; if a required owner is missing, report that gap rather than promoting its helper.
+
+When the user designates a different lead, turn that instruction into a trusted, structured pin, e.g. `node core/cli.mjs "Audit the mobile checkout interface" --primary interface:website-ux-audit`. Repeat for separate domains. Mentioning a helper or quoting a skill name is not an explicit lead choice. The selected owner must be installed, compatible with the domain and mode, and permitted to lead. Other required methods and their prerequisites remain in the plan. The original request, not the rank or the number of selected specialists, determines the full scope.
+
 ## How the components connect
 
 ```mermaid

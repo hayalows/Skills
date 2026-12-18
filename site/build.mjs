@@ -39,6 +39,13 @@ for (const [slug,{title,summary,check}] of Object.entries(items)) {
   fs.writeFileSync('dist/skills/'+slug+'.json',JSON.stringify({...item,markdown:guide}))
   fs.writeFileSync('dist/bundles/'+slug+'.md',markdown)
 }
+// Only publish reviewed, neutral core references. Keep Markdown links usable
+// when the router is opened at /bundles/master-craft.md.
+for(const rel of ['local.md','references/quality-gates.md','modules/coordination/guide.md']) {
+  const dest='dist/bundles/'+rel
+  fs.mkdirSync(dest.slice(0,dest.lastIndexOf('/')),{recursive:true})
+  fs.copyFileSync('master-craft/'+rel,dest)
+}
 // The full public source inventory is distinct from redistributed content.
 const notes=new Map(read('lab/preservation/methods.tsv').trim().split('\n').map(row=>{
   const [slug,method,check]=row.split('\t');return [slug,{method,check}]

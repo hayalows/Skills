@@ -11,6 +11,27 @@ function list(values = []) {
 }
 const lines = value => list(typeof value === 'string' ? [value] : value)
 
+// Kinds are boundaries, not levels: a fixture or source check cannot stand
+// in for an observed interaction, live deployment or measured field outcome.
+const proofKinds = new Set(['source','fixture','artifact','interaction','deployment','field'])
+function validateRequirements(spec,criteria) {
+  if (spec === undefined) return
+  check(spec && typeof spec === 'object' && !Array.isArray(spec) &&
+    [Object.prototype,null].includes(Object.getPrototypeOf(spec)) &&
+    Object.keys(spec).length === criteria.length &&
+    criteria.every(c => Object.hasOwn(spec,c) && proofKinds.has(spec[c])), 'invalid proof requirements')
+}
+export function validateProof(spec, report) {
+  if (report.status !== 'pass') return
+  if (spec === undefined && report.proof === undefined) return
+  const proof = report.proof
+  check(spec && Array.isArray(proof) && proof.length === Object.keys(spec).length &&
+    new Set(proof.map(p=>p?.criterion)).size === proof.length &&
+    [...proof].every(p => p && text(p.criterion) && Object.hasOwn(spec,p.criterion) &&
+      p.kind === spec[p.criterion] && text(p.environment) && text(p.limitation) &&
+      text(p.evidence) && report.evidence?.includes(p.evidence)), 'missing or mis-scoped criterion proof')
+}
+
 function graph(tasks) {
   const byId = new Map()
   for (const input of tasks) {
@@ -19,13 +40,15 @@ function graph(tasks) {
     check(Number.isFinite(cost) && cost > 0, 'invalid task cost')
     check(retry === undefined || (text(retry) && retry !== assignment), 'supply a different retry strategy')
     check(lines(input.acceptance ?? assignment).length && lines(input.evidence ?? assignment).length, 'empty criteria')
+    validateRequirements(input.proofRequirements, lines(input.acceptance ?? assignment))
     const needs = list(input.needs)
     if (reviewOf !== undefined) {
       check(text(reviewOf), 'invalid review target')
       if (!needs.includes(reviewOf)) needs.push(reviewOf)
     }
     byId.set(id, {
-      id, assignment, reviewOf, retry, cost, needs,
+      id, assignment, reviewOf, retry, cost, needs, contributors:list(input.contributors),
+      ...(input.proofRequirements && {proofRequirements:structuredClone(input.proofRequirements)}),
       specialist: input.specialist ?? 'lead',
       context: structuredClone(input.context ?? ''),
       output: structuredClone(input.output ?? assignment),
@@ -57,7 +80,21 @@ function graph(tasks) {
   return { byId, rank }
 }
 
-function obstacles(task, env, history) {
+// Walk only the inputs actually under review. Unrelated contributors remain
+// eligible. Include previous attempts: a later handoff does not undo authorship.
+function reviewAuthors(task, byId, authors) {
+  const excluded = new Set(), visited = new Set(), pending = [...task.needs]
+  while (pending.length) {
+    const id = pending.pop()
+    if (visited.has(id)) continue
+    visited.add(id)
+    for (const actor of authors.get(id) ?? []) excluded.add(actor)
+    for (const parent of byId.get(id).needs) pending.push(parent)
+  }
+  return [...excluded]
+}
+
+function obstacles(task, env, history, byId, authors) {
   const reasons = []
   for (const key of task.tools) if (!env.tools.includes(key)) reasons.push('missing tool: ' + key)
   for (const key of task.actions) {
@@ -68,7 +105,7 @@ function obstacles(task, env, history) {
   for (const key of task.writes)
     if (!task.actions.includes('write:' + key)) reasons.push('undeclared write permission: ' + key)
   if (task.reviewOf && !env.agents) reasons.push('independent reviewer unavailable')
-  if (task.reviewOf && history.get(task.reviewOf)?.status === 'pass' && !text(history.get(task.reviewOf).actor))
+  if (task.reviewOf && reviewAuthors(task,byId,authors).some(a=>!text(a)))
     reasons.push('missing author identity')
   if (history.has(task.id)) {
     if (!task.retry || history.get(task.id).attempt > 1) reasons.push('retry exhausted or no alternative')
@@ -78,23 +115,26 @@ function obstacles(task, env, history) {
 }
 
 function replay(records, byId, env) {
-  const history = new Map(), claims = new Map()
+  const history = new Map(), claims = new Map(), authors = new Map()
   for (const record of records) {
     const { id, status, actor } = record
     const task = byId.get(id)
     check(task && ['pass', 'fail'].includes(status), 'invalid result')
     check(history.get(id)?.status !== 'pass', 'duplicate completion')
-    check(!obstacles(task, env, history).length, 'blocked result: ' + id)
+    check(!obstacles(task, env, history, byId, authors).length, 'blocked result: ' + id)
     check(task.needs.every(key => history.get(key)?.status === 'pass'), 'premature result: ' + id)
     if (task.reviewOf) {
-      const author = history.get(task.reviewOf).actor
-      check(text(actor) && text(author) && actor !== author, 'review needs distinct verified actors')
+      check(text(actor) && !reviewAuthors(task,byId,authors).includes(actor), 'review needs distinct verified actors')
     }
     const evidence = list(record.evidence)
     check(evidence.length > 0, 'missing result evidence: ' + id)
+    validateProof(task.proofRequirements, record)
+    if (!authors.has(id)) authors.set(id,new Set(task.contributors))
+    authors.get(id).add(actor)
     const attempt = (history.get(id)?.attempt ?? 0) + 1
     const facts = Object.create(null)
-    history.set(id, { id, status, attempt, actor, evidence, claims: facts })
+    history.set(id, { id, status, attempt, actor, evidence, claims: facts,
+      ...(status==='pass' && record.proof && {proof:structuredClone(record.proof)}) })
     if (status === 'pass') {
       check(record.claims === undefined || (record.claims && typeof record.claims === 'object' &&
         !Array.isArray(record.claims)), 'expected a claim map')
@@ -110,7 +150,7 @@ function replay(records, byId, env) {
   for (const [key, observations] of claims) {
     if (new Set(observations.map(o => o.value)).size > 1) conflicts.push({ key, observations })
   }
-  return { history, conflicts }
+  return { history, conflicts, authors }
 }
 
 // Resource IDs are canonical, atomic ownership keys assigned by the host.
@@ -283,7 +323,7 @@ export function schedule(tasks, env = {}, records = []) {
     }))
   }
   const { byId, rank } = graph(tasks)
-  const { history, conflicts } = replay(records, byId, scope)
+  const { history, conflicts, authors } = replay(records, byId, scope)
   const done = [], ready = [], waiting = [], blocked = []
   const jobs = []
   const ordered = [...byId.values()].sort((a, b) => rank.get(b.id) - rank.get(a.id))
@@ -294,7 +334,7 @@ export function schedule(tasks, env = {}, records = []) {
       done.push(previous)
       continue
     }
-    const reasons = obstacles(task, scope, history)
+    const reasons = obstacles(task, scope, history, byId, authors)
     if (conflicts.length) reasons.push('resolve conflicting evidence')
     if (cost > budget) reasons.push('over budget')
     if (reasons.length) {
@@ -322,12 +362,13 @@ export function schedule(tasks, env = {}, records = []) {
       strategy: previous ? task.retry : task.assignment,
       inputs: needs.map(key => history.get(key)),
       priorFailure: previous,
+      ...(reviewOf && {excludeActors: reviewAuthors(task,byId,authors)}),
       excludeActor: reviewOf ? history.get(reviewOf).actor : undefined,
       stop: 'Return evidence to the lead or report a blocker. Stop on scope change. No further delegation.'
     })
   }
   const mode = ready.length > 1 ? 'parallel' : ready[0]?.reviewOf ? 'independent-review' : 'serial'
-  return { mode, ready, waiting, blocked, done, conflicts, spent,
+  return { mode, ready, waiting, blocked, done, conflicts, spent, completionScope:'workflow-only',
     ...(optimization && { optimization }),
     complete: byId.size > 0 && done.length === byId.size && !conflicts.length }
 }

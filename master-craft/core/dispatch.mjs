@@ -3,7 +3,8 @@ import {isDeepStrictEqual} from 'node:util'
 import {createHash} from 'node:crypto'
 import {open,realpath} from 'node:fs/promises'
 import {isAbsolute,relative,resolve,sep} from 'node:path'
-import {schedule} from './scheduler.mjs'
+import {schedule,validateProof} from './scheduler.mjs'
+import {modelPolicy,reserveModelWave,confirmedReceipt} from './model-policy.mjs'
 
 const clean = s => typeof s==='string' && s.length>0 && s.trim()===s
 const digest = data => createHash('sha256').update(data).digest('hex')
@@ -35,7 +36,8 @@ function validate(task,report) {
   if (claims!==undefined && (!claims || typeof claims!=='object' || Array.isArray(claims) ||
       !Object.entries(claims).every(([key,value])=>clean(key)&&clean(value))))
     throw Error('invalid claim map')
-  return {status,evidence:[...evidence],...(status==='pass' && claims ? {claims:{...claims}} : {})}
+  validateProof(task.proofRequirements,report)
+  return {status,evidence:[...evidence],...(status==='pass' && report.proof && {proof:report.proof}),...(status==='pass' && claims ? {claims:{...claims}} : {})}
 }
 
 // A failed verifier, exception or dropped worker is a recorded failure.
@@ -60,8 +62,8 @@ function fingerprint(data) {
   return digest(json)
 }
 
-function journalKey({revision,jobs}) {
-  return fingerprint(['master-craft/3',revision,jobs])
+function journalKey({revision,jobs,scope={}}) {
+  return fingerprint(['master-craft/3',revision,jobs,...(scope.modelPolicy?[scope.modelPolicy]:[])])
 }
 
 // Resume only from the host's latest durable checkpoint. Never treat a
@@ -85,26 +87,27 @@ async function approved(check) {
 // observations and persists the returned ledger. Never pass raw worker
 // output as records. A dispatch consumes a single total work allowance.
 export async function dispatch(compiled,host) {
-  if (!['actor','run','verify'].every(key=>typeof host?.[key]==='function')) throw Error('missing host callbacks')
+  const policy=modelPolicy({},compiled.scope)
+  if (!(policy?['actor','verify']:['actor','run','verify']).every(key=>typeof host?.[key]==='function')) throw Error('missing host callbacks')
   for (const key of ['authorize','checkpoint','revalidate'])
     if (host[key]!==undefined && typeof host[key]!=='function') throw Error('invalid host callback: '+key)
   const {jobs,scope,revision,records=[]}=structuredClone(compiled)
   if (!clean(revision)) throw Error('dispatch requires a pinned revision')
-  const key=journalKey({revision,jobs})
+  const key=journalKey({revision,jobs,scope})
   const index=new Map(jobs.map(job=>[job.id,job]))
   // Commit to the actual verified inputs, including the previous attempt.
   // A dependent result cannot silently migrate across different source runs.
   const receipts=new Map()
   function binding(job) {
     const parents=[...new Set([...(job.needs??[]),...(job.reviewOf?[job.reviewOf]:[])])]
-    return fingerprint([revision,job,receipts.get(job.id)??null,parents.map(id=>receipts.get(id)??null)])
+    return fingerprint([revision,job,...(policy?[policy]:[]),receipts.get(job.id)??null,parents.map(id=>receipts.get(id)??null)])
   }
   function recordReceipt({seal,...row}) {
     const job=index.get(row.id)
     if (!job || row.revision!==revision || !clean(row.actor) || row.binding!==binding(job) ||
         seal!==fingerprint(row)) throw Error('unbound record')
     const items=value=>[...new Set([].concat(value??job.assignment))]
-    validate({acceptance:items(job.acceptance),evidence:items(job.evidence)},row)
+    validate({acceptance:items(job.acceptance),evidence:items(job.evidence),proofRequirements:job.proofRequirements},row)
     receipts.set(job.id,seal)
   }
   for (const record of records) recordReceipt(record)
@@ -148,16 +151,25 @@ export async function dispatch(compiled,host) {
     return stale
   }
   const uncertain=rows=>rows.filter(r=>r.status==='fail'&&index.get(r.id).actions?.length).map(r=>r.id)
+  // These refer to the exact per-criterion receipts, never a general verdict.
+  // Legacy hosts still get workflow completion, but no inferred outcome proof.
+  function coverage() {
+    const jobs=records.filter(r=>r.status==='pass' && r.proof?.length).map(r=>r.id)
+    return {completionScope:'workflow-only',outcomeEvidence:{status:jobs.length?'scoped-observations':'not-assessed',jobs}}
+  }
   let replaying=true
   while (true) {
     const wave=schedule(jobs,{...scope,budget:remaining()},records)
     const stop=blocker=>({
-      records,waves,spent,complete:false,blocker,
+      records,waves,spent,complete:false,blocker,...coverage(),
       wave:{...wave,complete:false,ready:[],spent:0,blocked:[
         ...wave.blocked,...wave.ready.map(({id})=>({id,reasons:[blocker]}))
       ]}
     })
+    if (scope.requireModelPolicy && !policy)return stop('model restrictions require an explicit host policy')
+    if (policy && !scope.agents)return stop('no model worker authorized')
     if (replaying) {
+      if (policy && records.some(r=>!r.modelReceipt))return stop('reconcile unconfirmed provider usage before retry')
       const pending=uncertain(records)
       if (pending.length) return {...stop('reconcile uncertain effects'),pending}
     }
@@ -166,16 +178,16 @@ export async function dispatch(compiled,host) {
       if (stale.length) return {...stop('stale evidence requires replanning'),stale}
     }
     replaying=false
-    if (!wave.ready.length) return {records,waves,spent,wave,complete:wave.complete}
+    if (!wave.ready.length) return {records,waves,spent,wave,complete:wave.complete,...coverage()}
     const tasks=wave.ready.map(task=>({...task,revision,binding:binding(index.get(task.id)),localOnly:!scope.agents}))
     const identities=await Promise.allSettled(tasks.map(async task=>host.actor(structuredClone(task))))
     const actors=identities.map(result=>result.value)
-    if (actors.some((actor,i)=>!clean(actor)||actor===wave.ready[i].excludeActor) || new Set(actors).size!==actors.length)
+    if (actors.some((actor,i)=>!clean(actor)||wave.ready[i].excludeActors?.includes(actor)) || new Set(actors).size!==actors.length)
       return stop('missing or non-independent worker identity')
     // Action grants limit scope. Fresh approval at dispatch confirms the
     // host still authorizes this exact input, actor and target.
     if (!host.authorize && tasks.some(task=>task.actions.length)) return stop('host authorization required')
-    const pending=tasks.filter(t=>t.actions.length).map(t=>t.id)
+    const pending=tasks.filter(t=>policy||t.actions.length).map(t=>t.id)
     if (pending.length && !await save(pending)) return stop('checkpoint failed before execution')
     // Reservation can block on durable storage. Check current grants
     // afterwards, and clear the reservation if no worker was launched.
@@ -189,7 +201,24 @@ export async function dispatch(compiled,host) {
       for (const [i,task] of tasks.entries())
         if (!await approved(()=>host.authorize(structuredClone(task),actors[i]))) return cancel('host authorization required')
     }
-    const batch=await Promise.all(tasks.map((task,i)=>attempt(host,task,actors[i])))
+    let tickets
+    if (policy) {
+      try {tickets=await reserveModelWave(host.modelGate,policy,tasks,actors,records)}
+      catch {return cancel('model reservation unavailable or outside policy/usage limits')}
+    }
+    const batch=await Promise.all(tasks.map(async(task,i)=>{
+      if (!tickets)return attempt(host,task,actors[i])
+      const ticket=tickets[i]
+      let modelReceipt
+      const boundHost={verify:(...args)=>host.verify(...args),run:async(t,a)=>{
+        const output=await host.modelGate.run(t,a,structuredClone(ticket))
+        // Fetch from the trusted host, never from worker output or a selected label.
+        modelReceipt=confirmedReceipt(ticket,await host.modelGate.receipt(structuredClone(ticket)))
+        return output
+      }}
+      const row=await attempt(boundHost,task,actors[i])
+      return modelReceipt?{...row,modelReceipt}:{...row,modelReservation:{id:ticket.id,ordinal:ticket.ordinal}}
+    }))
     for (const row of batch) {
       const receipt={...row,seal:fingerprint(row)}
       recordReceipt(receipt)
@@ -197,8 +226,9 @@ export async function dispatch(compiled,host) {
     }
     spent+=wave.spent
     waves.push({mode:wave.mode,ids:batch.map(row=>row.id),spent:wave.spent})
-    const unresolved=uncertain(batch)
+    const unresolved=[...new Set([...uncertain(batch),...batch.filter(r=>policy&&!r.modelReceipt).map(r=>r.id)])]
     if (!await save(unresolved)) return {...stop('checkpoint failed after execution'),pending}
+    if (policy && batch.some(r=>!r.modelReceipt))return {...stop('reconcile unconfirmed provider usage before retry'),pending:unresolved}
     if (unresolved.length) return {...stop('reconcile uncertain effects'),pending:unresolved}
   }
 }
