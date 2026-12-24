@@ -24,19 +24,46 @@ function syncDir(dir) {
   catch(e) { if (!['EINVAL','ENOTSUP','EISDIR','EPERM','EBADF','EACCES'].includes(e.code)) throw e; }
   finally { if (fd !== undefined) fs.closeSync(fd); }
 }
-function atomicWrite(file, body) {
+// Windows readers, indexers and scanners can momentarily hold a non-delete-
+// sharing handle on an existing destination. Retry the *same atomic rename*
+// on transient sharing/permission errors (also possible on other filesystems).
+// No unlink-and-rename or non-atomic copy fallback: the last validated body
+// remains in place if replacement never succeeds. Keep this synchronous like
+// the checkpoint transaction so no controller work escapes before durability.
+const renameWaitWord = new Int32Array(new SharedArrayBuffer(4));
+const renameRetryCodes = new Set(['EPERM','EACCES','EBUSY']);
+function atomicReplace(temp,file) {
+  const deadline=performance.now()+750;
+  let delay=5;
+  for (;;) {
+    try { fs.renameSync(temp,file); return; }
+    catch(e) {
+      const left=deadline-performance.now();
+      if(!renameRetryCodes.has(e.code)||left<=0)throw e;
+      Atomics.wait(renameWaitWord,0,0,Math.min(delay,left));
+      delay=Math.min(delay*2,75);
+    }
+  }
+}
+function atomicWrite(file, body, {retainUnpublished=false}={}) {
   const temp = file + '.tmp-' + crypto.randomUUID();
-  let fd;
+  let fd, published=false, failure;
   try {
     fd = fs.openSync(temp,'wx',0o600);
     fs.writeFileSync(fd,body);
     fs.fsyncSync(fd);
     fs.closeSync(fd); fd=undefined;
-    fs.renameSync(temp,file);
+    atomicReplace(temp,file);
+    published=true;
     syncDir(path.dirname(file));
-  } finally {
-    if (fd !== undefined) fs.closeSync(fd);
-    try { fs.unlinkSync(temp); } catch(e) { if (e.code !== 'ENOENT') throw e; }
+  } catch(e) { failure=e; throw e; }
+  finally {
+    if (fd !== undefined) {
+      try { fs.closeSync(fd); } catch(e) { if(!failure)throw e; }
+    }
+    // Cleanup only our unpublished source. Do not mask the publication error
+    // with a second sharing violation, or touch the destination on failure.
+    if(!published&&!retainUnpublished)try { fs.unlinkSync(temp); } catch(e) { if (e.code !== 'ENOENT'&&!failure) throw e; }
   }
 }
 function regular(file) {
@@ -57,11 +84,19 @@ export function saveCheckpoint(projectDir, state) {
   if (state.schema===3) {
     if(!Number.isSafeInteger(state.observationRevision??0)||(state.observationRevision??0)<0||!Number.isSafeInteger(state.sessionCount)||state.sessionCount<0||typeof state.signature!=='string'||!Number.isFinite(state.spentUsd??0)||(state.spentUsd??0)<0)throw Error('Invalid strict checkpoint dispatch counter or settled cost');
     state.dispatchWatermarkVersion=1;
-    // Never decrease previously durable authorization usage.
-    const wp=dispatchPath(projectDir);
-    if(fs.existsSync(wp)){
-      const previous=readWatermark(projectDir);
-      if(previous.signature!==state.signature||previous.sessionCount>state.sessionCount||(previous.observationRevision??0)>(state.observationRevision??0)||(previous.costFloorUsd??0)>(state.spentUsd??0))throw new StateCorruptError('Strict checkpoint would rewind the durable dispatch watermark');
+    // Write accounting ahead of the state generation. An observation/settlement
+    // may already have been incurred, so a failure rotating even the backup
+    // must not make an older generation authorize more sessions on restart.
+    const wp=dispatchPath(projectDir), previous=fs.existsSync(wp)?readWatermark(projectDir):null;
+    if([...(previous?[previous]:[]),...pendingWatermarks(projectDir)].some(wm=>aheadOfState(wm,state)))
+      throw new StateCorruptError('Strict checkpoint would rewind the durable dispatch watermark');
+    const record={schema:1,signature:state.signature,sessionCount:state.sessionCount,costFloorUsd:state.spentUsd??0,observationRevision:state.observationRevision??0};
+    if(!previous||previous.sessionCount!==record.sessionCount||(previous.costFloorUsd??0)!==record.costFloorUsd||(previous.observationRevision??0)!==record.observationRevision){
+      const payload=JSON.stringify(record);
+      // Keep an unpublished watermark temp if even its own atomic replacement
+      // fails, or the controller is killed mid-publication. It is evidence of
+      // an interrupted accounting write, never an executable checkpoint.
+      atomicWrite(wp,JSON.stringify({record,sha256:hash(payload)})+'\n',{retainUnpublished:true});
     }
   }
   const body = JSON.stringify(state, null, 1);
@@ -76,14 +111,6 @@ export function saveCheckpoint(projectDir, state) {
   }
   atomicWrite(sp + '.sha256',hash(body));
   atomicWrite(sp,body);
-  // Controller reserves and saves a session before dispatch. This second
-  // independently persisted watermark must succeed before that save returns.
-  // A torn/corrupt primary cannot make an older backup authorize more work.
-  if(state.schema===3){
-    const record={schema:1,signature:state.signature,sessionCount:state.sessionCount,costFloorUsd:state.spentUsd??0,observationRevision:state.observationRevision??0};
-    const payload=JSON.stringify(record);
-    atomicWrite(dispatchPath(projectDir),JSON.stringify({record,sha256:hash(payload)})+'\n');
-  }
   return state;
 }
 
@@ -95,8 +122,14 @@ function readVerified(sp) {
   return JSON.parse(body);
 }
 
-function readWatermark(projectDir){
-  try{const f=dispatchPath(projectDir);regular(f);const o=JSON.parse(fs.readFileSync(f,'utf8'));const r=o.record;if(!r||r.schema!==1||!Number.isSafeInteger(r.observationRevision??0)||(r.observationRevision??0)<0||typeof r.signature!=='string'||!Number.isSafeInteger(r.sessionCount)||r.sessionCount<0||!Number.isFinite(r.costFloorUsd??0)||(r.costFloorUsd??0)<0||hash(JSON.stringify(r))!==o.sha256)throw Error('invalid watermark');return r;}catch(e){throw new StateCorruptError('Invalid durable dispatch watermark: '+e.message);}
+function readWatermarkFile(f){
+  try{regular(f);const o=JSON.parse(fs.readFileSync(f,'utf8'));const r=o.record;if(!r||r.schema!==1||!Number.isSafeInteger(r.observationRevision??0)||(r.observationRevision??0)<0||typeof r.signature!=='string'||!Number.isSafeInteger(r.sessionCount)||r.sessionCount<0||!Number.isFinite(r.costFloorUsd??0)||(r.costFloorUsd??0)<0||hash(JSON.stringify(r))!==o.sha256)throw Error('invalid watermark');return r;}catch(e){throw new StateCorruptError('Invalid durable dispatch watermark: '+e.message);}
+}
+function readWatermark(projectDir){return readWatermarkFile(dispatchPath(projectDir));}
+function aheadOfState(wm,state){return wm.signature!==state.signature||wm.sessionCount>state.sessionCount||(wm.observationRevision??0)>(state.observationRevision??0)||(wm.costFloorUsd??0)>(state.spentUsd??0);}
+function pendingWatermarks(projectDir){
+  const dir=dirOf(projectDir), prefix=path.basename(dispatchPath(projectDir))+'.tmp-';
+  return fs.readdirSync(dir).filter(name=>name.startsWith(prefix)).map(name=>readWatermarkFile(path.join(dir,name)));
 }
 function loadWithSource(projectDir) {
   const sp = statePath(projectDir);
@@ -107,7 +140,7 @@ function loadWithSource(projectDir) {
   if (!primaryExists && !bakExists) {
     // An interrupted publication or deleted body with surviving sidecars is
     // evidence that a prior checkpoint existed. Never create a new paid run.
-    if (fs.existsSync(dir) && fs.readdirSync(dir).some(name => name === 'state.json' || name.startsWith('state.json.') || name === 'dispatch-watermark.json')) {
+    if (fs.existsSync(dir) && fs.readdirSync(dir).some(name => name === 'state.json' || name.startsWith('state.json.') || name === 'dispatch-watermark.json' || name.startsWith('dispatch-watermark.json.'))) {
       throw new StateCorruptError('Orphaned checkpoint generation or integrity sidecar. Refusing to reinitialise; recover the original project state.');
     }
     const e = new Error('no checkpoint exists'); e.code = 'ENOENT'; throw e;
@@ -135,13 +168,17 @@ function validateForRun(projectDir,{state,source}){
     const producers=state.ledger.filter(l=>l.role!=='verifier').length;
     if(!Number.isSafeInteger(state.cycles)||state.cycles<0||state.cycles>producers)throw new StateCorruptError('Inconsistent producer cycle count; refusing to refund attempts');
   }
+  // Failed/crashed watermark publications can leave fsynced or incomplete
+  // temp evidence. A valid covered record does not prevent recovery; anything
+  // newer, unreadable or contradictory does. Never use one to start work.
+  if(pendingWatermarks(projectDir).some(wm=>aheadOfState(wm,state)))throw new StateCorruptError('Recovered checkpoint predates a pending durable dispatch watermark; refusing to replay or refund a model session.');
   const wp=dispatchPath(projectDir), exists=fs.existsSync(wp);
   if(!exists){
     if(source==='backup'||(state.dispatchWatermarkVersion===1&&state.sessionCount>0))throw new StateCorruptError('Strict backup or watermark missing: cannot prove dispatch accounting. Inspect status and reconcile provider sessions before starting a fresh authorized job.');
     return state; // valid primary from RC1, or untouched zero-session RC2
   }
   const wm=readWatermark(projectDir);
-  if(wm.signature!==state.signature||wm.sessionCount>state.sessionCount||(wm.observationRevision??0)>(state.observationRevision??0)||(wm.costFloorUsd??0)>(state.spentUsd??0))throw new StateCorruptError('Recovered checkpoint predates durable dispatch watermark or settled cost; refusing to replay or refund a model session.');
+  if(aheadOfState(wm,state))throw new StateCorruptError('Recovered checkpoint predates durable dispatch watermark or settled cost; refusing to replay or refund a model session.');
   if(source==='backup'&&wm.sessionCount!==state.sessionCount)throw new StateCorruptError('Backup and dispatch watermark differ; operator reconciliation required.');
   return state;
 }

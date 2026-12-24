@@ -2,7 +2,7 @@
 
 The test harness was fixed before running the candidate. It calls the real Agora CLI and OpenCode adapter with a **controlled fixture executable**, not a model or network provider. It launches an identifiable worker and reviewer, kills the actual controller process after its reviewer has emitted a complete structured event, and resumes from disk. A second case kills a reviewer before any provider event was seen. The helper process is explicitly cleaned up on Linux; this is not evidence about clearing a Windows process tree or remote provider service.
 
-The original RC2 checkout scored **8/17 on each of three runs**. The RC3 development candidate scored **17/17 on each of three runs**. No original pass was lost. [Per-case decisions and full-run hashes](independent-matrix.json). The untouched original RC2 test suite separately passed **220/220**, zero skipped, Node 24 on Linux.
+The original RC2 checkout scored **8/17 on each of three runs**. The RC3 development candidate scored **17/17 on each of three runs**. After the last provider/ledger corrections, the final runtime repeated both versions in the same order and reproduced the exact same output hashes. No original pass was lost. [Per-case decisions and full-run hashes](independent-matrix.json). The untouched original RC2 test suite separately passed **220/220**, zero skipped, Node 24 on Linux. The final RC3 runtime was independently copied into a temporary tree and ran **all 218 unchanged RC2 non-packaging tests, 218/218**. The two old packaging fixtures did not copy the newly packaged AGENTS.md; the updated equivalents passed 2/2 separately. [Pinned tests log](pinned-rc2-tests-on-final.txt) · [Packaging log](final-package-tests.txt).
 
 | What was checked | Result in RC3 |
 |---|---|

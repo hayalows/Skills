@@ -95,6 +95,23 @@
         "id": "zero-dispatch-budget-stop",
         "pass": true
       }
+    ],
+    "finalRuns": [
+      {
+        "passCount": 8,
+        "total": 17,
+        "sha256": "656643bddad98b9e211ce82fc3938eb0d290608c93a538c4a12777d3d6f2b468"
+      },
+      {
+        "passCount": 8,
+        "total": 17,
+        "sha256": "656643bddad98b9e211ce82fc3938eb0d290608c93a538c4a12777d3d6f2b468"
+      },
+      {
+        "passCount": 8,
+        "total": 17,
+        "sha256": "656643bddad98b9e211ce82fc3938eb0d290608c93a538c4a12777d3d6f2b468"
+      }
     ]
   },
   "candidate": {
@@ -184,8 +201,40 @@
         "id": "zero-dispatch-budget-stop",
         "pass": true
       }
+    ],
+    "finalRuns": [
+      {
+        "passCount": 17,
+        "total": 17,
+        "sha256": "2ddef4b28b8749b73ce9723508dfbd87cdde8c68aa345ef4021fcc5c619087f5"
+      },
+      {
+        "passCount": 17,
+        "total": 17,
+        "sha256": "2ddef4b28b8749b73ce9723508dfbd87cdde8c68aa345ef4021fcc5c619087f5"
+      },
+      {
+        "passCount": 17,
+        "total": 17,
+        "sha256": "2ddef4b28b8749b73ce9723508dfbd87cdde8c68aa345ef4021fcc5c619087f5"
+      }
     ]
   },
   "type": "Controlled subprocess fixture, no billable model or remote provider",
-  "baselineCommit": "7d44686818c4bb202da33320bb2cb2d7d626f6d4"
+  "baselineCommit": "7d44686818c4bb202da33320bb2cb2d7d626f6d4",
+  "pinnedOldSuiteOnFinalCandidate": {
+    "tests": 218,
+    "passed": 218,
+    "failures": 0,
+    "skipped": 0,
+    "sha256": "b45cce20ef6858bffaadc16d411558a001194c96bd0422e42ddd611bcfe35aac",
+    "note": "Unaltered RC2 tests; two packaging cases excluded only because fixture copy lists predate required packaged AGENTS.md. Updated packaging fixtures passed 2/2 separately. No product behavior tests excluded."
+  },
+  "updatedPackageTests": {
+    "tests": 2,
+    "passed": 2,
+    "failures": 0,
+    "skipped": 0,
+    "sha256": "2d79a80842ca90d57f27d21d7436fbeb1334243a1125b608db9caf8d64e3c963"
+  }
 }

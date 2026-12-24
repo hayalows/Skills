@@ -22,4 +22,5 @@ test('strict status, report and inspect expose identical accounting and receipt 
 test('read-only commands never certify a stale backup whose durable accounting is newer',t=>{
  const f=fixture(t);f.state.rev++;f.state.status='running';f.state.sessionCount++;f.state.cycles++;f.state.ledger.push({index:3,node:'goal',role:'repair',platform:'external',outcome:'in-flight',reservation:.005});f.state.reservedUsd=.005;saveCheckpoint(f.dir,f.state);fs.writeFileSync(statePath(f.dir),'corrupt');
  for(const cmd of ['status','report','inspect']){const out=f.read(cmd);assert.equal(out.status,'incomplete',cmd);assert.equal(out.checkpoint.source,'backup',cmd);assert.equal(out.checkpoint.accountingConsistent,false,cmd);assert.equal(out.verification.verified,false,cmd);assert.equal(out.nodes.goal.receipt,null,cmd);assert.equal(out.nodes.goal.historicalReceipt.workerSession,'worker-1',cmd);}
+ assert.throws(()=>execFileSync(process.execPath,[cli,'archive',f.dir],{encoding:'utf8',stdio:'pipe'}),/watermark|reconcil/i);assert.ok(fs.existsSync(path.join(f.dir,'.agora')));assert.ok(fs.existsSync(path.join(f.dir,'agora.json')));
 });

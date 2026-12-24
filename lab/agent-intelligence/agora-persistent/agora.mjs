@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { runController, loadSummary, loadSpec, diagnosticSummary, PROFILES } from './controller.mjs';
-import { loadCheckpoint, loadCheckpointDiagnostic, touchFlag, clearFlag, readOwner, pidAlive } from './checkpoint.mjs';
+import { loadCheckpoint, loadCheckpointForRun, loadCheckpointDiagnostic, touchFlag, clearFlag, readOwner, pidAlive } from './checkpoint.mjs';
 import { liveSignals } from './signals.mjs';
 import { listAdapters, getAdapter } from './adapters.mjs';
 
@@ -34,7 +34,7 @@ Only run in a trusted project. Checks must be safe to rerun.`);
   }
   if (cmd === 'archive') {
     const folder = supplied || '.';
-    const state = loadCheckpoint(folder);
+    const state = loadCheckpointForRun(folder);
     if (state.status !== 'complete' || pidAlive(readOwner(folder)?.pid)) throw Error('Only completed, inactive goals can be archived');
     const target = path.join(folder,'.agora-history',String(Date.now()));
     fs.mkdirSync(target,{recursive:true});
