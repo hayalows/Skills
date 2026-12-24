@@ -27,8 +27,8 @@ const RECOVERY = {
 };
 
 export function classifyFailure(sig = {}) {
-  if (sig.deliverableMissing) return 'missing_deliverable';
   if (sig.toolError) return 'tool_failure';
+  if (sig.deliverableMissing) return 'missing_deliverable';
   if (sig.budgetExhausted) return 'resource_exhaustion';
   if (sig.testsFail && sig.wrongAssumption) return 'incorrect_assumption';
   if (sig.testsFail) return 'implementation_defect';
