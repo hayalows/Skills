@@ -1,6 +1,7 @@
 {
   "version": 1,
   "budget": {"maxSpawns": 80, "spawnsUsed": 62, "repairs": 0, "stopConditions": ["80 spawns reached", "all tasks scored", "principal deadlines on stalled agents"], "outcome": "content-correct in all configs after disclosed adjudications; conjunctive incl checkpoint validity A 10/12 B 10/12 C 12/12; see baseline-results.md"},
+  "phase2": {"budget": {"maxSpawns": 450, "spawnsUsedApprox": 412, "estimatedUsd": "1-6 (tokens unobserved; spawn-count estimate)"}, "executedTasks": "54 of 120 holdout tasks (waves 01/05/08/10 all archetypes + 02 repeats for 6 archetypes)", "outcome": "A 54/54 B 54/54 C 54/54 D 54/54 deterministic pass; zero discordant pairs; no measurable config effect. See phase2-results.md"},
   "configs": {
     "A": "single spawn, no delegation, no skills",
     "B": "principal-orchestrated ordinary: principal spawns specialist workers for separable subtasks, principal integrates, no verifier, no frozen rubric",

@@ -21,6 +21,9 @@ without explicit user approval.
 | `verification-findings.md` | Generation 3 independent reviewer findings and dispositions |
 | `regression-report.md` | Capability preservation: baseline vs after edits (`npm test`, targeted suites) |
 | `limitations.md` | Environment limits and future research |
+| `generate-holdout.mjs` / `holdout-suite.jsonl` | Phase II: 120-task frozen holdout generator and suite (sha256 at generation in phase2-results) |
+| `score-holdout.mjs` | Phase II: fixture setup + independent deterministic scorer |
+| `phase2-results.md` | Phase II: A/B/C/D results, paired statistics, generation analysis, budget actuals |
 
 ## Resource budget (this session)
 

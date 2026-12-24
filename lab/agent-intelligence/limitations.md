@@ -1,5 +1,7 @@
 # Limitations and future research
 
+Phase II supersession note (Dec 2026): items 2 (token observability) and 3 (same-model verification) below describe Phase I conditions. Phase II used cross-model Spark verifiers for SYNTH rubric scoring and equal validator/tool access across configs, and DB records later showed token/cost fields are stored at session level ($0.553 total measured by the final verifier) even though spawn-tool returns do not expose them. The 4-task holdout reference in item 6 is likewise superseded by the 54-task executed subset in phase2-results.md. Remaining items still apply.
+
 ## Environment limits (measured, not assumed)
 
 1. **No nested spawning.** Built-in OpenCode subagents (`general`, `explore`) cannot launch further subagents. Custom-agent leads spawned zero children in 8 pilot runs. Recursive orchestration therefore has to be master-controlled: the principal spawns each generation directly. Depth beyond 1 requires a harness whose child sessions expose spawn tools, which this one does not as configured.
