@@ -66,6 +66,23 @@ function findNpmCmd(name) {
   }
   return null;
 }
+function findCodexExe() {
+  // The desktop runtime and an older npm CLI can have different model catalogs.
+  for (const key of ['AGORA_CODEX_EXE','CODEX_APP_RUNTIME_CLI_PATH']) {
+    const exe = process.env[key];
+    if (!exe) continue;
+    try {
+      if (path.isAbsolute(exe) && fs.statSync(exe).isFile() &&
+          (process.platform !== 'win32' || /\.exe$/i.test(exe))) {
+        fs.accessSync(exe, fs.constants.X_OK);
+        return exe;
+      }
+    } catch { /* unavailable */ }
+    if (key === 'AGORA_CODEX_EXE') return null;
+  }
+  return findNpmCmd('codex');
+}
+
 export function findOpencodeExe() {
   if (process.env.OPENCODE_EXE && fs.existsSync(process.env.OPENCODE_EXE)) return process.env.OPENCODE_EXE;
   try {
@@ -134,22 +151,40 @@ export const adapters = {
   codex: {
     id: 'codex',
     detect() {
-      const exe = findNpmCmd('codex');
+      const exe = findCodexExe();
       const cfg = path.join(process.env.CODEX_HOME || path.join(os.homedir(), '.codex'), 'config.toml');
       return { id: 'codex', available: !!exe, executable: exe, version: exe ? probeVersion(exe) : null,
         authStatus: fs.existsSync(cfg) ? 'config present; model availability NOT guaranteed (account catalog may reject configured model)' : 'no config found',
         capabilities: ['sessions', 'streaming-jsonl', 'cancel-via-process-tree'] };
     },
     run({ owner, cwd, prompt, timeoutMs = 600000, model }) {
-      const exe = findNpmCmd('codex');
-      if (!exe) return Promise.resolve({ ok: false, sessionId: null, costUsd: null, costKnown: false, text: '', error: 'codex executable not found', timedOut: false, cancelled: false });
+      const exe = findCodexExe();
+      if (!exe) return Promise.resolve({ ok: false, sessionId: null, costUsd: null, costKnown: false, text: '', error: 'Codex unavailable. Check AGORA_CODEX_EXE or PATH.', terminal:true, timedOut: false, cancelled: false });
       const args = ['exec','--skip-git-repo-check','--sandbox','workspace-write','--json'];
       if (model) args.push('-m', model);
       args.push('-');
       return runProcess(exe, args, { owner, cwd, timeoutMs, input:prompt, parse(out, err, code) {
-        let sessionId = null, text = '';
-        for (const line of out.split(/\r?\n/)) { try { const ev = JSON.parse(line); sessionId = ev.thread_id || ev.session_id || ev.sessionId || sessionId; if (ev.type === 'item.completed' && ev.item?.text) text += ev.item.text; } catch { /* next */ } }
-        return { ok: code === 0, sessionId, costUsd: null, costKnown: false, text, error: code === 0 ? null : (err.slice(-400) || out.slice(-400) || `exit ${code}`) };
+        let sessionId = null, text = '', failure, failed = false;
+        for (const line of out.split(/\r?\n/)) {
+          let ev;
+          try { ev = JSON.parse(line); } catch { continue; }
+          if (!ev) continue;
+          sessionId = ev.thread_id || ev.session_id || ev.sessionId || sessionId;
+          if (ev.type === 'item.completed' && ev.item?.text) text += ev.item.text;
+          if (ev.type === 'turn.failed') failed = true;
+          if (ev.type === 'turn.failed' || ev.type === 'error') {
+            const raw = ev.error?.message || ev.message || ev.error;
+            if (raw) {
+              try { failure = JSON.parse(raw)?.error || raw; } catch { failure = raw; }
+            }
+          }
+        }
+        const ok = code === 0 && !failed && !!sessionId;
+        const terminal = !ok && (failure?.code === 'model_not_found' ||
+          failure?.subreason === 'model_not_in_accessible_catalog');
+        const message = failure?.message || failure || (code === 0 ? 'Missing Codex session or failed turn' : 'Codex exited with code '+code);
+        return { ok, sessionId, costUsd:null, costKnown:false, text, terminal,
+          error:ok ? null : String(message).slice(0,400) };
       } });
     },
   },

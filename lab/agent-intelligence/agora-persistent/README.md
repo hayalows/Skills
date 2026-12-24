@@ -14,6 +14,12 @@ agora.cmd doctor
 
 Keep the checkout in place. The link uses the engine in this repository. On macOS and Linux use npm and agora without the .cmd suffix. Without linking, use node followed by the absolute path to agora/scripts/agora.mjs. Doctor detects executables. It cannot prove billing, model availability or working credentials.
 
+## Autonomous Codex jobs
+
+Run `agora models codex` to see the selected executable. AGORA uses an explicit absolute `AGORA_CODEX_EXE` first, then the desktop app's `CODEX_APP_RUNTIME_CLI_PATH`, then PATH. On Windows use an executable ending in .exe for an override. An invalid explicit override stops the job. Desktop and npm versions can have different account catalogs. Supply an authorized model with `--model` to avoid inheriting the CLI default. The controller launches each session directly through Codex exec with workspace-write, records its thread ID and runs the check itself. No external worker is needed. A model rejection stops the run without automatically changing providers or models. Resume after correcting executable access, or create a new project to change a pinned model.
+
+For a separate verification session, add a criterion with `"role":"verifier"`, a `dependsOn` array naming the work it checks, and its own check. Give it a separate evidence file and specify which files it may modify. A role is a prompt instruction. Keep authoritative checks outside the worker workspace.
+
 ## Run from your project
 
 Open a trusted working copy. Choose a check that fails for the original bug and exercises the exact goal. A test that always passes gives no meaningful evidence. The controller runs the check as an argument array without a shell. Everything after --check is part of that command.
@@ -60,4 +66,4 @@ From the repository root run the following.
 node --test lab/agent-intelligence/agora/engine.test.mjs lab/agent-intelligence/agora-persistent/controller.test.mjs lab/agent-intelligence/agora-persistent/verified.test.mjs
 ~~~
 
-The external executable and Codex JSONL integration tests use local stand-ins on Unix. They do not call paid models. The runtime requires local filesystem hard links for exclusive controller ownership.
+The external executable and Codex JSONL integration tests use local stand-ins on Unix. They do not call paid models. The controller uses hard links for ownership and falls back to exclusive file creation where links are forbidden. A partial or unreadable owner record blocks a second controller. Check that no controller is running before manually recovering an unreadable lock.

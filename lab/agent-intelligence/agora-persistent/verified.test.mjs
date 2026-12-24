@@ -92,9 +92,32 @@ if(!prompt.includes('Goal with spaces') || process.argv.at(-1)!=='-' || !process
 fs.writeFileSync('out.txt','ok');
 console.log(JSON.stringify({type:'thread.started',thread_id:'example-thread'}));`,{mode:0o755});
   const r=spawnSync(process.execPath,[cli,'run','Goal with spaces','--platform','codex','--check','node','-e',
-    "process.exit(require('fs').existsSync('out.txt')?0:1)"],{cwd,env:{...process.env,PATH:cwd+path.delimiter+process.env.PATH},encoding:'utf8'});
+    "process.exit(require('fs').existsSync('out.txt')?0:1)"],{cwd,env:{...process.env,AGORA_CODEX_EXE:path.join(cwd,'codex'),CODEX_APP_RUNTIME_CLI_PATH:'',PATH:cwd+path.delimiter+process.env.PATH},encoding:'utf8'});
   assert.equal(r.status,0,r.stderr+r.stdout);
   const result=JSON.parse(r.stdout);
   assert.deepEqual(result.sessions,['example-thread']);
   assert.equal(result.estimatedCharges,1);
+});
+
+test('CLI reports the failed check even without a declared file',t=>{
+  const cwd=project(t,{criteria:[{id:'write',description:'calculate',check:['node','-e',
+    "console.log('expected 888, got 878');process.exit(1)"]}],limits:{maxAttemptsPerNode:1}});
+  const r=spawnSync(process.execPath,[cli,'start'],{cwd,encoding:'utf8'});
+  assert.equal(r.status,1);
+  assert.match(loadCheckpoint(cwd).ledger[0].error,/expected 888, got 878/);
+});
+
+test('desktop Codex takes priority over PATH and a rejected model stops after one attempt',
+  {skip:process.platform==='win32'},t=>{
+  const cwd=project(t,{platform:'codex',models:{codex:'unavailable'}});
+  const exe=path.join(cwd,'desktop');
+  fs.writeFileSync(exe,"#!/usr/bin/env node\nprocess.stdin.resume();console.error('shutdown noise');"+
+    "console.log(JSON.stringify({type:'turn.failed',error:{message:JSON.stringify({error:{code:'model_not_found',message:'model rejected'}})}}));process.exitCode=1;",{mode:0o755});
+  fs.writeFileSync(path.join(cwd,'codex'),'#!/bin/sh\nexit 2\n',{mode:0o755});
+  const r=spawnSync(process.execPath,[cli,'start'],{cwd,encoding:'utf8',
+    env:{...process.env,AGORA_CODEX_EXE:'',CODEX_APP_RUNTIME_CLI_PATH:exe,PATH:cwd+path.delimiter+process.env.PATH}});
+  assert.equal(r.status,1);
+  const state=loadCheckpoint(cwd);
+  assert.equal(state.nodes.write.attempts,1);
+  assert.match(state.nodes.write.lastError,/model rejected/);
 });

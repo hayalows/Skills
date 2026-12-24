@@ -11,6 +11,8 @@ When the user authorises execution, select an authorised CLI and an objective ch
 
 ## Core loop
 
+For autonomous Codex execution, inspect `agora models codex` and choose an authorized model explicitly with `--model`. The bundled desktop CLI takes precedence over PATH unless AGORA_CODEX_EXE is set. A dependent criterion can request `"role":"verifier"` for a fresh independent session. Validate the resulting files and session IDs in the ledger.
+
 1. Build the dependency graph (objective, subproblems, evidence,
    constraints, deliverable). Run `AgoraGraph.criticalPath()`.
 2. Before spawning anyone, run `decideAllocation(signals)` with observable

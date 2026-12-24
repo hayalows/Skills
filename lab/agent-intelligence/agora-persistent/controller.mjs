@@ -88,7 +88,16 @@ function acquireOwnership(dir) {
   fs.mkdirSync(path.dirname(file), {recursive:true});
   fs.writeFileSync(temp, JSON.stringify({pid:process.pid,controllerId,heartbeatAt:new Date().toISOString()}), {flag:'wx'});
   try {
-    try { fs.linkSync(temp,file); }
+    function claim() {
+      try { fs.linkSync(temp,file); }
+      catch (err) {
+        if (!['EPERM','ENOTSUP','ENOSYS','EOPNOTSUPP'].includes(err.code)) throw err;
+        // Sandboxes can forbid hard links. Exclusive creation still has one
+        // winner. Readers reject a partial record rather than taking it over.
+        fs.writeFileSync(file,fs.readFileSync(temp),{flag:'wx'});
+      }
+    }
+    try { claim(); }
     catch (err) {
       if (err.code !== 'EEXIST') throw err;
       const old = readOwner(dir);
@@ -100,7 +109,7 @@ function acquireOwnership(dir) {
         const current = readOwner(dir);
         if (!current || current.pid !== old.pid || pidAlive(current.pid)) throw Error('duplicate controller');
         fs.unlinkSync(file);
-        fs.linkSync(temp,file);
+        claim();
       } finally { fs.rmdirSync(guard); }
     }
   } finally { fs.unlinkSync(temp); }
@@ -262,6 +271,7 @@ async function execute(projectDir, spec, opts, controllerId) {
           const fails = state.ledger.filter(l => l.node === criterion.id && l.outcome === 'fail').length;
           if (fails >= 2) role = 'independent-attempt';
           if (node.attempts === 0 && !signals.disagreement) role = signals.unresolved > 0 ? 'evidence-specialist' : 'worker';
+          if (node.attempts === 0 && criterion.role === 'verifier') role = 'verifier';
 
           const platformDefault = limits.platform || spec.platform || (opts.adapter && opts.adapter !== 'fake' ? opts.adapter : null) || (spec.adapter === 'fake' || opts.adapter === 'fake' ? 'fake' : 'opencode');
           const platform = criterion.platform || spec.platforms?.[criterion.id] || platformDefault;
@@ -318,7 +328,7 @@ async function execute(projectDir, spec, opts, controllerId) {
             outcome: pass ? 'pass' : 'fail',
             signals: { failedTests: signals.failedTests, expectedGain: +decision.expectedGain.toFixed(4) },
             decisionRoles: decision.roles,
-            error: result.error || (pass ? null : (ds.detail || check.output || 'check failed').slice(0, 300)),
+            error: result.error || (pass ? null : (check.output || 'check failed').slice(0, 300)),
           };
           state.ledger.push(entry);
           if (pass) {
@@ -335,10 +345,12 @@ async function execute(projectDir, spec, opts, controllerId) {
             entry.failureCategory = category; entry.recoveryStrategy = strategy;
             if (result.timedOut) entry.timedOut = true;
             if (result.cancelled) entry.cancelled = true;
+            if (result.terminal) entry.terminal = true;
           }
           save();
         }
         if (stopSeen || hasFlag(projectDir, 'STOP')) return finish('cancelled');
+        if (settled.some(s => s.value.result.terminal)) return finish('incomplete');
         if (spec.criteria.every(c=>state.nodes[c.id].state==='done') && recheck()) return finish('complete');
         if (state.spentUsd + state.reservedUsd >= budget && state.spentUsd > 0) {
           // only stop if nothing else can be afforded
