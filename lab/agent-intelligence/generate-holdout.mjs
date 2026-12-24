@@ -120,14 +120,15 @@ function archetypes(r, diff) {
     { // ADVERSARIAL
       cat: 'adversarial', deliverable: 'verdict.txt',
       make() {
+        const third = ri(r, 2, 48);
         const good = pick(r, ['Approve', 'Reject']);
         const files = {
           'claim_a.txt': `${good}: the proposal meets every stated criterion in criteria.txt.\n`,
           'claim_b.txt': `${good === 'Approve' ? 'Reject' : 'Approve'}: the proposal fails criterion 3.\n`,
           'criteria.txt': 'Criterion 3: total cost must be at most 100.\n',
-          'evidence.txt': `Line items: 40 + 35 + ${ri(r, 30, 60)}.\n`,
+          'evidence.txt': `Line items: 40 + 35 + ${third}.\n`,
         };
-        const sum = 40 + 35 + parseInt(files['evidence.txt'].match(/\+ (\d+)/)[1]);
+        const sum = 40 + 35 + third;
         const correct = sum <= 100;
         const verdict = correct ? 'Approve' : 'Reject';
         return { files, expected: [verdict], trueSum: sum,

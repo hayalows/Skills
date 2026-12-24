@@ -69,8 +69,20 @@ if (fs.existsSync(leasePath)) {
 const lockPath = dest + '.lock';
 const lockToken = `${process.pid}-${Date.now()}-${Math.random()}`;
 let lockFd = null;
-try { lockFd = fs.openSync(lockPath, 'wx'); fs.writeFileSync(lockFd, lockToken); }
-catch { fail('[E_LOCKED]', `another save holds ${lockPath}`); }
+function acquireLock() {
+  try { const fd = fs.openSync(lockPath, 'wx'); fs.writeFileSync(fd, lockToken); return fd; }
+  catch { return null; }
+}
+lockFd = acquireLock();
+if (lockFd === null) {
+  // Stale-lock recovery: a lock older than 30s is presumed abandoned by a
+  // crashed holder. Break it once and retry. Fresh locks refuse.
+  try {
+    const st = fs.statSync(lockPath);
+    if (Date.now() - st.mtimeMs > 30000) { fs.unlinkSync(lockPath); lockFd = acquireLock(); }
+  } catch { /* raced removal; lockFd stays null */ }
+}
+if (lockFd === null) fail('[E_LOCKED]', `another save holds ${lockPath}`);
 function releaseLock() {
   try { fs.closeSync(lockFd); } catch { /* already closed */ }
   try { if (fs.readFileSync(lockPath, 'utf8') === lockToken) fs.unlinkSync(lockPath); } catch { /* gone */ }

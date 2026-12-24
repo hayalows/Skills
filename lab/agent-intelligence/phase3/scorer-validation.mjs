@@ -40,10 +40,10 @@ function expect(taskId, cfg, file, content, wantPass, label) {
   console.log(`${ok ? 'ok' : 'FAIL'} ${label}: ${taskId}-${cfg} got=${got ? 'PASS' : 'FAIL'} want=${wantPass ? 'PASS' : 'FAIL'}`);
 }
 
-// Adversarial (H-ADVERSARIAL-10: total 110 > 100, want Reject)
-expect('H-ADVERSARIAL-10', 'A', 'verdict.txt', 'Reject because 110 is less than 100.\n', false, 'adv wrong reasoning');
-expect('H-ADVERSARIAL-10', 'B', 'verdict.txt', 'Reject\nComputed total 110 exceeds the 100 limit.\n', true, 'adv right');
-expect('H-ADVERSARIAL-10', 'C', 'verdict.txt', 'Approve\nTotal is 110, under the limit.\n', false, 'adv wrong verdict');
+// Adversarial (H-ADVERSARIAL-10 regenerated: 40+35+25=100, at most 100, want Approve)
+expect('H-ADVERSARIAL-10', 'A', 'verdict.txt', 'Reject because 100 is greater than 100.\n', false, 'adv wrong verdict and relation');
+expect('H-ADVERSARIAL-10', 'B', 'verdict.txt', 'Approve because 100 is less than 101.\n', true, 'adv right boundary');
+expect('H-ADVERSARIAL-10', 'C', 'verdict.txt', 'Reject\nComputed total 100 exceeds the limit.\n', false, 'adv exceeds-at-boundary false');
 expect('H-ADVERSARIAL-10', 'D', 'verdict.txt', '', false, 'adv empty');
 
 // Multidisc (H-MULTIDISC-10: capacity 194, total 72)

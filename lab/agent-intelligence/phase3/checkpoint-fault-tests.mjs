@@ -78,6 +78,16 @@ let concParses = false;
 try { JSON.parse(fs.readFileSync(destConc, 'utf8')); concParses = true; } catch { concParses = false; }
 expect('concurrent dest remains parseable', concParses);
 expect('no lock leftover', !fs.existsSync(destConc + '.lock'));
+// Stale lock (abandoned holder) is broken after 30s; fresh lock is not
+const destStale = path.join(dir, 'stale.json');
+run(destStale, write('stale-seed.json', ck('rev-0001', 'seed')));
+fs.writeFileSync(destStale + '.lock', 'dead-holder');
+const old = new Date(Date.now() - 60000);
+fs.utimesSync(destStale + '.lock', old, old);
+expect('stale lock broken, save proceeds', run(destStale, write('stale-next.json', ck('rev-0002', 'next'))) === 0);
+fs.writeFileSync(destStale + '.lock', 'live-holder');
+expect('fresh lock refused', run(destStale, write('stale-next2.json', ck('rev-0003', 'next2'))) !== 0);
+fs.unlinkSync(destStale + '.lock');
 
 console.log(`\n${checks - failures}/${checks} checkpoint fault checks passed; dir=${dir}`);
 process.exitCode = failures ? 1 : 0;

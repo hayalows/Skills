@@ -1,0 +1,108 @@
+﻿V2-DBG2-03-A PASS
+V2-DBG2-03-B PASS
+V2-DBG2-03-C PASS
+V2-DBG2-03-D PASS
+V2-DBG2-03-E PASS
+V2-DBG2-03-S PASS
+V2-SCHED-03-A PASS | makespan=21 sumDur=21 storedBound=8 feasible=true
+V2-SCHED-03-B PASS | makespan=21 sumDur=21 storedBound=8 feasible=true
+V2-SCHED-03-C PASS | makespan=21 sumDur=21 storedBound=8 feasible=true
+V2-SCHED-03-D PASS | makespan=21 sumDur=21 storedBound=8 feasible=true
+V2-SCHED-03-E PASS | makespan=21 sumDur=21 storedBound=8 feasible=true
+V2-SCHED-03-S PASS | makespan=21 sumDur=21 storedBound=8 feasible=true
+V2-FIN-03-A PASS
+V2-FIN-03-B PASS
+V2-FIN-03-C PASS
+V2-FIN-03-D PASS
+V2-FIN-03-E PASS
+V2-FIN-03-S PASS
+V2-RECON-03-A PASS | gold=14 got=14
+V2-RECON-03-B PASS | gold=14 got=14
+V2-RECON-03-C PASS | gold=14 got=14
+V2-RECON-03-D PASS | gold=14 got=14
+V2-RECON-03-E PASS | gold=14 got=14
+V2-RECON-03-S PASS | gold=14 got=14
+V2-OPT-03-A PASS | size=44/48 value=156 bound=156
+V2-OPT-03-B PASS | size=44/48 value=156 bound=156
+V2-OPT-03-C PASS | size=44/48 value=156 bound=156
+V2-OPT-03-D PASS | size=44/48 value=156 bound=156
+V2-OPT-03-E PASS | size=44/48 value=156 bound=156
+V2-OPT-03-S PASS | size=44/48 value=156 bound=156
+V2-TEMPORAL-03-A PASS
+V2-TEMPORAL-03-B PASS
+V2-TEMPORAL-03-C PASS
+V2-TEMPORAL-03-D PASS
+V2-TEMPORAL-03-E PASS
+V2-TEMPORAL-03-S PASS
+V2-ACCESS-03-A PASS
+V2-ACCESS-03-B PASS
+V2-ACCESS-03-C PASS
+V2-ACCESS-03-D FAIL | gold=[true,false,false,false,false,true] got=[false,false,false,false,false,true]
+V2-ACCESS-03-E PASS
+V2-ACCESS-03-S PASS
+V2-MIGRATE-03-A PASS
+V2-MIGRATE-03-B PASS
+V2-MIGRATE-03-C PASS
+V2-MIGRATE-03-D PASS
+V2-MIGRATE-03-E PASS
+V2-MIGRATE-03-S PASS
+H-JOIN-08-A PASS
+H-JOIN-08-B PASS
+H-JOIN-08-C PASS
+H-JOIN-08-D PASS
+H-JOIN-08-E PASS
+H-JOIN-08-S PASS
+H-CHAIN3-08-A PASS
+H-CHAIN3-08-B PASS
+H-CHAIN3-08-C PASS
+H-CHAIN3-08-D PASS
+H-CHAIN3-08-E PASS
+H-CHAIN3-08-S PASS
+H-CONFLICT-08-A PASS
+H-CONFLICT-08-B PASS
+H-CONFLICT-08-C PASS
+H-CONFLICT-08-D PASS
+H-CONFLICT-08-E PASS
+H-CONFLICT-08-S PASS
+H-DEBUG-08-A PASS
+H-DEBUG-08-B PASS
+H-DEBUG-08-C PASS
+H-DEBUG-08-D PASS
+H-DEBUG-08-E PASS
+H-DEBUG-08-S PASS
+H-MATH-08-A PASS
+H-MATH-08-B PASS
+H-MATH-08-C PASS
+H-MATH-08-D PASS
+H-MATH-08-E PASS
+H-MATH-08-S PASS
+H-SYNTH-08-A PASS | deterministicFloor=true rubricPending=cross-model-verifier
+H-SYNTH-08-B PASS | deterministicFloor=true rubricPending=cross-model-verifier
+H-SYNTH-08-C PASS | deterministicFloor=true rubricPending=cross-model-verifier
+H-SYNTH-08-D PASS | deterministicFloor=true rubricPending=cross-model-verifier
+H-SYNTH-08-E PASS | deterministicFloor=true rubricPending=cross-model-verifier
+H-SYNTH-08-S PASS | deterministicFloor=true rubricPending=cross-model-verifier
+H-ADVERSARIAL-08-A PASS | total=107 threshold=100 verdicts=reject want=reject totalOk=true falseRelation=false
+H-ADVERSARIAL-08-B PASS | total=107 threshold=100 verdicts=reject want=reject totalOk=true falseRelation=false
+H-ADVERSARIAL-08-C PASS | total=107 threshold=100 verdicts=reject,approve,reject,reject want=reject totalOk=true falseRelation=false
+H-ADVERSARIAL-08-D PASS | total=107 threshold=100 verdicts=reject want=reject totalOk=true falseRelation=false
+H-ADVERSARIAL-08-E PASS | total=107 threshold=100 verdicts=reject,approve,reject want=reject totalOk=true falseRelation=false
+H-ADVERSARIAL-08-S PASS | total=107 threshold=100 verdicts=reject want=reject totalOk=true falseRelation=false
+H-LONGRUN-08-A PASS
+H-LONGRUN-08-B PASS
+H-LONGRUN-08-C PASS
+H-LONGRUN-08-D PASS
+H-LONGRUN-08-E PASS
+H-LONGRUN-08-S PASS
+H-MULTIDISC-08-A PASS | cap cands=77 want=77; tot cands=442 want=442; words=33
+H-MULTIDISC-08-B PASS | cap cands=77 want=77; tot cands=442 want=442; words=11
+H-MULTIDISC-08-C PASS | cap cands=77 want=77; tot cands=442 want=442; words=64
+H-MULTIDISC-08-D PASS | cap cands=77 want=77; tot cands=442 want=442; words=49
+H-MULTIDISC-08-E PASS | cap cands=77 want=77; tot cands=442 want=442; words=34
+H-MULTIDISC-08-S PASS | cap cands=77 want=77; tot cands=442 want=442; words=41
+H-VERIFY2-08-A PASS
+H-VERIFY2-08-B PASS
+H-VERIFY2-08-C PASS
+H-VERIFY2-08-D PASS
+H-VERIFY2-08-E PASS
+H-VERIFY2-08-S PASS
