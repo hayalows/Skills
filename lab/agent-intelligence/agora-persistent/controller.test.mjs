@@ -36,9 +36,9 @@ test('missing deliverable detected, routed recovery, second attempt completes', 
   const s = await runController(dir, {});
   assert.equal(s.status, 'complete');
   const st = loadCheckpoint(dir);
-  assert.equal(st.ledger[0].outcome, 'fail');
-  assert.equal(st.ledger[0].failureCategory, 'missing_deliverable');
-  assert.equal(st.ledger[1].outcome, 'pass');
+  const outs = st.ledger.filter(l => l.outcome); assert.equal(outs[0].outcome, 'fail');
+  assert.equal(outs[0].failureCategory, 'missing_deliverable');
+  assert.equal(outs[1].outcome, 'pass');
   assert.ok(st.nodes.c1.failedStrategies.includes('deliverable_existence_check_and_rewrite'));
 });
 
@@ -47,7 +47,7 @@ test('schema-invalid deliverable triggers repair role on next attempt (live allo
   const s = await runController(dir, {});
   assert.equal(s.status, 'complete');
   const st = loadCheckpoint(dir);
-  assert.equal(st.ledger[1].role, 'repair');
+  assert.equal(st.ledger.filter(l => l.outcome)[1].role, 'repair');
 });
 
 test('worker crash (adapter failure) classified tool_failure and retried', async () => {
@@ -55,7 +55,7 @@ test('worker crash (adapter failure) classified tool_failure and retried', async
   const s = await runController(dir, {});
   assert.equal(s.status, 'complete');
   const st = loadCheckpoint(dir);
-  assert.equal(st.ledger[0].failureCategory, 'tool_failure');
+  assert.equal(st.ledger.filter(l => l.outcome)[0].failureCategory, 'tool_failure');
 });
 
 test('budget stop is honest incomplete, no false completion', async () => {
@@ -129,6 +129,109 @@ test('resume retries a node interrupted in working state', async () => {
   assert.equal(s.status, 'complete');
 });
 
+// ---- Phase VI ----
+
+test('corrupt primary+bak refuses to silently reinitialise', async () => {
+  const dir = project(baseSpec({ fakeScript: { c1: { write: { 'out.json': '{"ok":true}' } } } }));
+  await runController(dir, {});
+  const sp = path.join(dir, '.agora', 'state.json');
+  fs.writeFileSync(sp, 'CORRUPT'); fs.writeFileSync(sp + '.bak', 'CORRUPT2');
+  await assert.rejects(() => runController(dir, {}), /corrupt/);
+  assert.equal(fs.readFileSync(sp, 'utf8'), 'CORRUPT'); // untouched, no silent fresh state
+});
+
+test('role reaches adapter behaviour (byRole repair script)', async () => {
+  const spec = baseSpec({ fakeScript: { c1: { byRole: { worker: { write: { 'out.json': '{"ok":false}' }, costUsd: 0.001 }, repair: { write: { 'out.json': '{"ok":true}' }, costUsd: 0.001 } } } } });
+  spec.criteria[0].deliverable.schema = { required: ['ok'] };
+  const dir = project(spec);
+  const s = await runController(dir, {});
+  assert.equal(s.status, 'complete');
+  const st = loadCheckpoint(dir);
+  assert.equal(st.ledger.filter(l => l.outcome)[0].role, 'worker');
+  assert.equal(st.ledger.filter(l => l.outcome)[1].role, 'repair');
+});
+
+test('parallel independent nodes with concurrency 2 beat sequential time', async () => {
+  const mk = conc => {
+    const spec = baseSpec({
+      limits: { budgetUsd: 5, maxCycles: 6, maxAttemptsPerNode: 2, concurrency: conc, profile: 'standard' },
+      criteria: [
+        { id: 'c1', description: 'a', deliverable: { file: 'a.json', schema: { required: ['v'] } } },
+        { id: 'c2', description: 'b', deliverable: { file: 'b.json', schema: { required: ['v'] } } },
+      ],
+      fakeScript: { c1: { write: { 'a.json': '{"v":1}' }, delayMs: 500, costUsd: 0.001 }, c2: { write: { 'b.json': '{"v":2}' }, delayMs: 500, costUsd: 0.001 } },
+    });
+    return project(spec);
+  };
+  let t0 = Date.now(); await runController(mk(1), {}); const seq = Date.now() - t0;
+  t0 = Date.now(); const s = await runController(mk(2), {}); const par = Date.now() - t0;
+  assert.equal(s.status, 'complete');
+  assert.ok(par < seq * 0.75, `parallel ${par}ms vs sequential ${seq}ms`);
+});
+
+test('budget reservation blocks second launch when first reserved', async () => {
+  const spec = baseSpec({
+    limits: { budgetUsd: 0.006, maxCycles: 6, maxAttemptsPerNode: 3, concurrency: 2, estCostPerAgent: 0.005, profile: 'standard' },
+    criteria: [
+      { id: 'c1', description: 'a', deliverable: { file: 'a.json', schema: { required: ['v'] } } },
+      { id: 'c2', description: 'b', deliverable: { file: 'b.json', schema: { required: ['v'] } } },
+    ],
+    fakeScript: { c1: { write: { 'a.json': '{"v":1}' }, delayMs: 200 }, c2: { write: { 'b.json': '{"v":2}' }, delayMs: 200 } },
+  });
+  const dir = project(spec);
+  const s = await runController(dir, {});
+  assert.equal(s.status, 'budget-stop');
+  assert.equal(s.sessions.length, 1);
+});
+
+test('timed-out session charged at reservation, costKnown false, replaced next attempt', async () => {
+  const spec = baseSpec({
+    limits: { budgetUsd: 1, maxCycles: 6, maxAttemptsPerNode: 3, sessionTimeoutSec: 1, estCostPerAgent: 0.004, profile: 'standard' },
+    fakeScript: { c1: { timeoutAfterMs: 1, delayMs: 1200 }, 'c1#2': { write: { 'out.json': '{"ok":true}' }, costUsd: 0.001 } },
+  });
+  const dir = project(spec);
+  const s = await runController(dir, {});
+  assert.equal(s.status, 'complete');
+  const st = loadCheckpoint(dir);
+  assert.equal(st.ledger.filter(l => l.outcome)[0].timedOut, true);
+  assert.equal(st.ledger.filter(l => l.outcome)[0].costKnown, false);
+  assert.equal(st.ledger.filter(l => l.outcome)[0].costUsd, 0.004);
+});
+
+test('mid-flight STOP cancels active fake worker', async () => {
+  const spec = baseSpec({ fakeScript: { c1: { write: { 'out.json': '{"ok":true}' }, delayMs: 3000, costUsd: 0.001 } } });
+  const dir = project(spec);
+  const p = runController(dir, {});
+  await new Promise(r => setTimeout(r, 400));
+  touchFlag(dir, 'STOP');
+  const s = await p;
+  assert.equal(s.status, 'cancelled');
+  const st = loadCheckpoint(dir);
+  assert.ok(st.ledger.some(l => l.cancelled));
+});
+
+test('duplicate controller with fresh heartbeat is refused', async () => {
+  const dir = project(baseSpec({ fakeScript: { c1: { write: { 'out.json': '{"ok":true}' } } } }));
+  const { spawn } = await import('node:child_process');
+  const child = spawn('node', ['-e', 'setTimeout(()=>{},30000)'], { stdio: 'ignore' });
+  try {
+    const { writeOwner } = await import('./checkpoint.mjs');
+    writeOwner(dir, { pid: child.pid, controllerId: 'other', startedAt: new Date().toISOString() });
+    await assert.rejects(() => runController(dir, {}), /duplicate controller/);
+  } finally { child.kill(); }
+});
+
+test('unauthorised platform is never launched', async () => {
+  const spec = baseSpec({ allowedPlatforms: ['opencode'], criteria: [{ id: 'c1', description: 'x', platform: 'codex', deliverable: { file: 'out.json', schema: { required: ['ok'] } } }] });
+  spec.limits.maxAttemptsPerNode = 1;
+  const dir = project(spec);
+  const s = await runController(dir, {});
+  assert.equal(s.status, 'incomplete');
+  const st = loadCheckpoint(dir);
+  assert.ok(st.ledger.every(l => !l.sessionId));
+  assert.ok(st.ledger[0].error.includes('not authorised'));
+});
+
 test('dependent criteria execute in order (integration gate)', async () => {
   const spec = baseSpec({
     criteria: [
@@ -141,6 +244,6 @@ test('dependent criteria execute in order (integration gate)', async () => {
   const s = await runController(dir, {});
   assert.equal(s.status, 'complete');
   const st = loadCheckpoint(dir);
-  assert.equal(st.ledger[0].node, 'c1');
-  assert.equal(st.ledger[1].node, 'c2');
+  assert.equal(st.ledger.filter(l => l.outcome)[0].node, 'c1');
+  assert.equal(st.ledger.filter(l => l.outcome)[1].node, 'c2');
 });
