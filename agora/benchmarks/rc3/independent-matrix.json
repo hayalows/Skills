@@ -1,0 +1,310 @@
+{
+  "baseline": {
+    "runs": [
+      {
+        "passCount": 8,
+        "total": 17,
+        "sha256": "656643bddad98b9e211ce82fc3938eb0d290608c93a538c4a12777d3d6f2b468"
+      },
+      {
+        "passCount": 8,
+        "total": 17,
+        "sha256": "656643bddad98b9e211ce82fc3938eb0d290608c93a538c4a12777d3d6f2b468"
+      },
+      {
+        "passCount": 8,
+        "total": 17,
+        "sha256": "656643bddad98b9e211ce82fc3938eb0d290608c93a538c4a12777d3d6f2b468"
+      }
+    ],
+    "results": [
+      {
+        "id": "complete-stream-old-contract",
+        "pass": true
+      },
+      {
+        "id": "account-default-not-misreported-as-requested",
+        "pass": true
+      },
+      {
+        "id": "actual-model-bound-to-final-assistant-on-complete-stream",
+        "pass": false,
+        "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ null\n- 'host/ember'\n"
+      },
+      {
+        "id": "reported-effort-not-assumed-from-prompt",
+        "pass": false,
+        "reason": "Expected values to be strictly deep-equal:\n\nnull !== 'high'\n"
+      },
+      {
+        "id": "dispatch-report-has-one-row-per-debit-and-real-id",
+        "pass": false,
+        "reason": "Cannot read properties of undefined (reading 'map')"
+      },
+      {
+        "id": "cycles-mean-producer-attempts-not-reviewer-count",
+        "pass": false,
+        "reason": "Cannot read properties of undefined (reading 'producerAttempts')"
+      },
+      {
+        "id": "verified-resume-does-not-launch-or-recharge",
+        "pass": true
+      },
+      {
+        "id": "status-report-resume-agree-on-lifetime-totals",
+        "pass": true
+      },
+      {
+        "id": "wrong-session-export-never-identifies-model",
+        "pass": true
+      },
+      {
+        "id": "killed-review-preserves-producer-and-second-review-is-fresh",
+        "pass": true
+      },
+      {
+        "id": "hard-killed-id-already-visible-in-readonly-state",
+        "pass": false,
+        "reason": "The expression evaluated to a falsy value:\n\n  assert.ok(k.before.sessions.includes('ses_fixture2'))\n"
+      },
+      {
+        "id": "killed-id-preserved-and-not-certified",
+        "pass": false,
+        "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    'ses_fixture1',\n-   'ses_fixture2',\n    'ses_fixture3'\n  ]\n"
+      },
+      {
+        "id": "hard-kill-saves-observed-charge-floor-exceeding-reservation",
+        "pass": false,
+        "reason": "Expected values to be strictly deep-equal:\n\n0.005 !== 0.012\n"
+      },
+      {
+        "id": "reported-plus-estimated-accounting-explicit-no-double-count",
+        "pass": false,
+        "reason": "Cannot read properties of undefined (reading 'reportedTotalUsd')"
+      },
+      {
+        "id": "killed-before-first-envelope-no-fabricated-id",
+        "pass": true
+      },
+      {
+        "id": "unobserved-launch-explicit-with-full-count-reconciliation",
+        "pass": false,
+        "reason": "Cannot read properties of undefined (reading 'dispatches')"
+      },
+      {
+        "id": "zero-dispatch-budget-stop",
+        "pass": true
+      }
+    ],
+    "finalRuns": [
+      {
+        "passCount": 8,
+        "total": 17,
+        "sha256": "656643bddad98b9e211ce82fc3938eb0d290608c93a538c4a12777d3d6f2b468"
+      },
+      {
+        "passCount": 8,
+        "total": 17,
+        "sha256": "656643bddad98b9e211ce82fc3938eb0d290608c93a538c4a12777d3d6f2b468"
+      },
+      {
+        "passCount": 8,
+        "total": 17,
+        "sha256": "656643bddad98b9e211ce82fc3938eb0d290608c93a538c4a12777d3d6f2b468"
+      }
+    ],
+    "checkpointSharingRepeatRuns": [
+      {
+        "passCount": 8,
+        "total": 17,
+        "sha256": "656643bddad98b9e211ce82fc3938eb0d290608c93a538c4a12777d3d6f2b468"
+      },
+      {
+        "passCount": 8,
+        "total": 17,
+        "sha256": "656643bddad98b9e211ce82fc3938eb0d290608c93a538c4a12777d3d6f2b468"
+      },
+      {
+        "passCount": 8,
+        "total": 17,
+        "sha256": "656643bddad98b9e211ce82fc3938eb0d290608c93a538c4a12777d3d6f2b468"
+      }
+    ]
+  },
+  "candidate": {
+    "runs": [
+      {
+        "passCount": 17,
+        "total": 17,
+        "sha256": "2ddef4b28b8749b73ce9723508dfbd87cdde8c68aa345ef4021fcc5c619087f5"
+      },
+      {
+        "passCount": 17,
+        "total": 17,
+        "sha256": "2ddef4b28b8749b73ce9723508dfbd87cdde8c68aa345ef4021fcc5c619087f5"
+      },
+      {
+        "passCount": 17,
+        "total": 17,
+        "sha256": "2ddef4b28b8749b73ce9723508dfbd87cdde8c68aa345ef4021fcc5c619087f5"
+      }
+    ],
+    "results": [
+      {
+        "id": "complete-stream-old-contract",
+        "pass": true
+      },
+      {
+        "id": "account-default-not-misreported-as-requested",
+        "pass": true
+      },
+      {
+        "id": "actual-model-bound-to-final-assistant-on-complete-stream",
+        "pass": true
+      },
+      {
+        "id": "reported-effort-not-assumed-from-prompt",
+        "pass": true
+      },
+      {
+        "id": "dispatch-report-has-one-row-per-debit-and-real-id",
+        "pass": true
+      },
+      {
+        "id": "cycles-mean-producer-attempts-not-reviewer-count",
+        "pass": true
+      },
+      {
+        "id": "verified-resume-does-not-launch-or-recharge",
+        "pass": true
+      },
+      {
+        "id": "status-report-resume-agree-on-lifetime-totals",
+        "pass": true
+      },
+      {
+        "id": "wrong-session-export-never-identifies-model",
+        "pass": true
+      },
+      {
+        "id": "killed-review-preserves-producer-and-second-review-is-fresh",
+        "pass": true
+      },
+      {
+        "id": "hard-killed-id-already-visible-in-readonly-state",
+        "pass": true
+      },
+      {
+        "id": "killed-id-preserved-and-not-certified",
+        "pass": true
+      },
+      {
+        "id": "hard-kill-saves-observed-charge-floor-exceeding-reservation",
+        "pass": true
+      },
+      {
+        "id": "reported-plus-estimated-accounting-explicit-no-double-count",
+        "pass": true
+      },
+      {
+        "id": "killed-before-first-envelope-no-fabricated-id",
+        "pass": true
+      },
+      {
+        "id": "unobserved-launch-explicit-with-full-count-reconciliation",
+        "pass": true
+      },
+      {
+        "id": "zero-dispatch-budget-stop",
+        "pass": true
+      }
+    ],
+    "finalRuns": [
+      {
+        "passCount": 17,
+        "total": 17,
+        "sha256": "2ddef4b28b8749b73ce9723508dfbd87cdde8c68aa345ef4021fcc5c619087f5"
+      },
+      {
+        "passCount": 17,
+        "total": 17,
+        "sha256": "2ddef4b28b8749b73ce9723508dfbd87cdde8c68aa345ef4021fcc5c619087f5"
+      },
+      {
+        "passCount": 17,
+        "total": 17,
+        "sha256": "2ddef4b28b8749b73ce9723508dfbd87cdde8c68aa345ef4021fcc5c619087f5"
+      }
+    ],
+    "checkpointSharingRepeatRuns": [
+      {
+        "passCount": 17,
+        "total": 17,
+        "sha256": "2ddef4b28b8749b73ce9723508dfbd87cdde8c68aa345ef4021fcc5c619087f5"
+      },
+      {
+        "passCount": 17,
+        "total": 17,
+        "sha256": "2ddef4b28b8749b73ce9723508dfbd87cdde8c68aa345ef4021fcc5c619087f5"
+      },
+      {
+        "passCount": 17,
+        "total": 17,
+        "sha256": "2ddef4b28b8749b73ce9723508dfbd87cdde8c68aa345ef4021fcc5c619087f5"
+      }
+    ]
+  },
+  "type": "Controlled subprocess fixture, no billable model or remote provider",
+  "baselineCommit": "7d44686818c4bb202da33320bb2cb2d7d626f6d4",
+  "pinnedOldSuiteOnFinalCandidate": {
+    "tests": 218,
+    "passed": 218,
+    "failures": 0,
+    "skipped": 0,
+    "sha256": "b45cce20ef6858bffaadc16d411558a001194c96bd0422e42ddd611bcfe35aac",
+    "note": "Unaltered RC2 tests; two packaging cases excluded only because fixture copy lists predate required packaged AGENTS.md. Updated packaging fixtures passed 2/2 separately. No product behavior tests excluded."
+  },
+  "updatedPackageTests": {
+    "tests": 2,
+    "passed": 2,
+    "failures": 0,
+    "skipped": 0,
+    "sha256": "2d79a80842ca90d57f27d21d7436fbeb1334243a1125b608db9caf8d64e3c963"
+  },
+  "checkpointSharingCandidateLocalCommit": "15009d886e10ce53e6950239078cae0145e0a477",
+  "unchangedRC2TestsOnCheckpointSharingCandidate": {
+    "tests": 218,
+    "passed": 218,
+    "failures": 0,
+    "skipped": 0,
+    "sha256": "c5a83f544f7869b30329c865b82d4f30ccc790089823c1181f3b67c2a93531df"
+  },
+  "updatedPackageTestsOnCheckpointSharingCandidate": {
+    "tests": 2,
+    "passed": 2,
+    "failures": 0,
+    "skipped": 0,
+    "sha256": "a464046ef4d3b241990868e6f0c8a3e4736be2dd77ef7b20f3c9fee028a793bd"
+  },
+  "checkpointSharingProductTests": {
+    "tests": 5,
+    "passed": 5,
+    "failures": 0,
+    "skipped": 0,
+    "sha256": "3ebb2c3b4d9dfaf493a3defe56138f8c9b3df79e422712dd887ec36bd56779ea"
+  },
+  "checkpointSharingIndependentHoldouts": {
+    "tests": 7,
+    "passed": 7,
+    "failures": 0,
+    "skipped": 0,
+    "sha256": "508baa8395d33f55ee2982b4e12599640a63155210323f2b76c31aee11b1c1f3"
+  },
+  "checkpointSharingCliDiagnosticArchive": {
+    "tests": 2,
+    "passed": 2,
+    "failures": 0,
+    "skipped": 0,
+    "sha256": "07618ef321681a4986b90afd07fb29044b83b53b8a6cb86503bd965813781d42"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "case": "ledger",
+  "solverSha256": "ae374d54db309a499ec61f94efdca5da9b98ed5c63f4ccac5ec393b0eff04602",
+  "runs": [
+    {
+      "seed": 3881005318,
+      "matched": true,
+      "elapsedMs": 68
+    },
+    {
+      "seed": 714316495,
+      "matched": true,
+      "elapsedMs": 136
+    },
+    {
+      "seed": 3933230237,
+      "matched": true,
+      "elapsedMs": 75
+    },
+    {
+      "seed": 3930302533,
+      "matched": true,
+      "elapsedMs": 64
+    },
+    {
+      "seed": 619372867,
+      "matched": true,
+      "elapsedMs": 86
+    },
+    {
+      "seed": 3640846204,
+      "matched": true,
+      "elapsedMs": 53
+    },
+    {
+      "seed": 2970397336,
+      "matched": true,
+      "elapsedMs": 52
+    },
+    {
+      "seed": 2524936803,
+      "matched": true,
+      "elapsedMs": 46
+    }
+  ],
+  "score": "8/8",
+  "timing": "sandbox startup + solver; not model or human time",
+  "isolation": "minimal mount namespace; workload has only fixture, solver and output; seccomp denies socket creation/network syscalls; Node filesystem permission allowlist"
+}

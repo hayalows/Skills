@@ -1,0 +1,15 @@
+{
+  "winner": {
+    "ids": "BEFGL",
+    "days": 14,
+    "materials": 240,
+    "students": 1195
+  },
+  "runnerUp": {
+    "ids": "BFGHI",
+    "days": 14,
+    "materials": 239,
+    "students": 1179
+  },
+  "feasible": 158
+}

@@ -1,0 +1,10 @@
+✔ Standalone tarball through offline npm install, with no source checkout or model account on the receiving side (4991.802366ms)
+✔ canonical package bytes repeat across separate folder copies and CRLF checkout (668.924341ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5156.088876

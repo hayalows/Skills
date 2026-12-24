@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "kind": "actual hosted model work via human/assistant-mediated external adapter; not unattended native Codex/OpenCode or Windows",
+  "fixtureSeed": 392072,
+  "independentCheckers": [
+    "all 90,720 precedence-valid orders",
+    "subset/last/completion-time frontier dynamic programming"
+  ],
+  "workflowStatus": "complete",
+  "sessions": [
+    {
+      "index": 1,
+      "node": "solver",
+      "role": "worker",
+      "outcome": "fail",
+      "sessionId": "rc2-host-task-1",
+      "costKnown": false,
+      "requestedModel": "gpt-6.2-astra",
+      "requestedEffort": "ultra",
+      "reportedModel": null,
+      "reportedEffort": null,
+      "hostRequestId": "55d2a97b-bebe-4486-83d8-f610d884c96e",
+      "hostBridgeStartedUtc": "2026-12-24T21:43:16.529119+00:00",
+      "endOrStopUtc": "2026-12-24T21:44:08.857789+00:00",
+      "hostRelayElapsedSec": 52.329,
+      "result": "Schedule differs from exhaustive optimum (check maintenance, release, precedence, setup, objective and tie-break)."
+    },
+    {
+      "index": 2,
+      "node": "solver",
+      "role": "repair",
+      "outcome": "pass",
+      "sessionId": "rc2-host-task-2",
+      "costKnown": false,
+      "requestedModel": "gpt-6.2-astra",
+      "requestedEffort": "ultra",
+      "reportedModel": null,
+      "reportedEffort": null,
+      "hostRequestId": "294ebf87-ac9d-4ca0-a6bb-b396175e8187",
+      "hostBridgeStartedUtc": "2026-12-24T21:44:09.128593+00:00",
+      "endOrStopUtc": "2026-12-24T21:45:01.561941+00:00",
+      "hostRelayElapsedSec": 52.433,
+      "result": "output check passed"
+    },
+    {
+      "index": 3,
+      "node": "solver",
+      "role": "verifier",
+      "outcome": "fail",
+      "sessionId": null,
+      "costKnown": false,
+      "requestedModel": "gpt-6.2-astra",
+      "requestedEffort": "ultra",
+      "reportedModel": null,
+      "reportedEffort": null,
+      "hostRequestId": "ab3750b3-07fc-4509-bfd1-44fbc3bd5846",
+      "hostBridgeStartedUtc": "2026-12-24T21:45:01.988163+00:00",
+      "endOrStopUtc": "2026-12-24T21:45:22.536016+00:00",
+      "hostRelayElapsedSec": 20.548,
+      "result": "operator stop"
+    },
+    {
+      "index": 4,
+      "node": "solver",
+      "role": "verifier",
+      "outcome": "pass",
+      "sessionId": "rc2-host-task-3",
+      "costKnown": false,
+      "requestedModel": "gpt-6.2-astra",
+      "requestedEffort": "ultra",
+      "reportedModel": null,
+      "reportedEffort": null,
+      "hostRequestId": "d9f98ede-f344-4e70-ba9e-434b9a047564",
+      "hostBridgeStartedUtc": "2026-12-24T21:45:26.223991+00:00",
+      "endOrStopUtc": "2026-12-24T21:46:07.590409+00:00",
+      "hostRelayElapsedSec": 41.366,
+      "result": "An independent exhaustive check of all 90,720 precedence-feasible orders, using integer-by-integer maintenance checks, confirmed the optimum: cost 317, finish 59, order [2,0,3,5,6,8,4,7,1]. This matches schedule.json. The dependency-free solver reads its input, accounts for setup and release times, and retains the first numeric lexicographic order on ties."
+    },
+    {
+      "index": 5,
+      "node": "dispatch",
+      "role": "worker",
+      "outcome": "pass",
+      "sessionId": "rc2-host-task-4",
+      "costKnown": false,
+      "requestedModel": "gpt-6.2-astra",
+      "requestedEffort": "ultra",
+      "reportedModel": null,
+      "reportedEffort": null,
+      "hostRequestId": "50303ad8-bfe6-4f67-9e1c-2751070f6cc6",
+      "hostBridgeStartedUtc": "2026-12-24T21:46:07.799690+00:00",
+      "endOrStopUtc": "2026-12-24T21:47:20.284099+00:00",
+      "hostRelayElapsedSec": 72.484,
+      "result": "output check passed"
+    },
+    {
+      "index": 6,
+      "node": "dispatch",
+      "role": "verifier",
+      "outcome": "pass",
+      "sessionId": "rc2-host-task-5",
+      "costKnown": false,
+      "requestedModel": "gpt-6.2-astra",
+      "requestedEffort": "ultra",
+      "reportedModel": null,
+      "reportedEffort": null,
+      "hostRequestId": "e25fbb42-962b-46fc-bc4a-78eb0de19e15",
+      "hostBridgeStartedUtc": "2026-12-24T21:47:20.695009+00:00",
+      "endOrStopUtc": "2026-12-24T21:48:00.226495+00:00",
+      "hostRelayElapsedSec": 39.531,
+      "result": "Verified snapshot hashes and exact baseline (order 2,0,3,5,6,8,4,7,1; cost 317; end 59). An independent integer-time replay with the extra [51,56) window matched all nine operations field for field. Job 1 starts setup at 56, runs at 59, finishes at 65 and incurs 80. New total cost 347; end 65."
+    }
+  ],
+  "receipts": {
+    "solver": {
+      "digest": "dfbf8a7b27a0b0c45d4b90b817a31734bfd9142d051c30914ab3f319d159b0a3",
+      "workerSession": "rc2-host-task-2",
+      "reviewerSession": "rc2-host-task-3",
+      "reviewProtocol": "scoped-v2",
+      "reviewInputDigest": "e357cab206c7119b4b47ad0e4f820e0a0c7b1c08f6aa7316c32d2bc83b5a3250",
+      "verifiedAt": "2026-12-24T21:46:07.734Z",
+      "reason": "An independent exhaustive check of all 90,720 precedence-feasible orders, using integer-by-integer maintenance checks, confirmed the optimum: cost 317, finish 59, order [2,0,3,5,6,8,4,7,1]. This matches schedule.json. The dependency-free solver reads its input, accounts for setup and release times, and retains the first numeric lexicographic order on ties."
+    },
+    "dispatch": {
+      "digest": "d48ce93ad99f13527f4142dbc4d723fc877b771231cd96b23626f5fc4109fb84",
+      "workerSession": "rc2-host-task-4",
+      "reviewerSession": "rc2-host-task-5",
+      "reviewProtocol": "scoped-v2",
+      "reviewInputDigest": "7b9b97556475d33b42cb8133a1aafe1828224b063fa2fdfff1ce5d2c8ddcabe2",
+      "verifiedAt": "2026-12-24T21:48:00.368Z",
+      "reason": "Verified snapshot hashes and exact baseline (order 2,0,3,5,6,8,4,7,1; cost 317; end 59). An independent integer-time replay with the extra [51,56) window matched all nine operations field for field. Job 1 starts setup at 56, runs at 59, finishes at 65 and incurs 80. New total cost 347; end 65."
+    }
+  },
+  "injectedFirstFailure": {
+    "intentional": true,
+    "ignoringMaintenance": {
+      "cost": 95,
+      "end": 39
+    }
+  },
+  "stop": {
+    "status": "cancelled",
+    "reason": "operator stop",
+    "checkpointState": "review",
+    "preservedProducer": "rc2-host-task-2",
+    "preservedProposalDigest": "dfbf8a7b27a0b0c45d4b90b817a31734bfd9142d051c30914ab3f319d159b0a3",
+    "hostTask": "rc2-host-task-6",
+    "note": "Operator stopped a live pending bridge review and separately interrupted the host agent. No provider receipt was returned for the cancelled review."
+  },
+  "resume": {
+    "secondSolverProducerLaunched": false,
+    "completedJobAdditionalLaunches": 0
+  },
+  "holdoutSeedFileSha256": "cdf24ee697cf6044cb8bb04cabb0e10da573f951872d70d0d3590d8305028603",
+  "holdoutScore": "18/18",
+  "observedBilling": null,
+  "estimatedUsd": 0.03,
+  "costNote": "Estimates are not observed spend or billing. Requested model/effort are host-dispatched; provider authentication, native sessions, and server-served model were not attested.",
+  "runtimeNote": "The first process loaded the worktree before a last strict-v1 edit; resume used a byte-frozen working build. An initial freeze-copy error blocked module import before launch; no ledger entries lost or added. Separate repeated deterministic and installed-package checks provide final-build evidence.",
+  "preflight": "A previous bridge setup without a pinned model/effort was aborted before recording an adapter model response. Not included as a successful model run.",
+  "elapsedNote": "Relay wall times include host scheduling, communication and testing. They are not provider latency.",
+  "firstDispatchToLastResponseSec": 283.697,
+  "scope": "Two-stage synthetic scheduling, not every production objective or native environment.",
+  "identityDisclosure": "Actual returned host task identities and the interrupted task are represented by stable aliases for privacy. These are not provider-issued native thread IDs."
+}

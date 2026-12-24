@@ -1,0 +1,219 @@
+{
+  "kind": "actual native model receipt probes, separate isolated Windows workspaces",
+  "sourceCommit": "1cad068188087c2ec4dff2c96962b224fd9185dd",
+  "archiveSHA256": "a8b2babff266d95973020eaa5cb41ac33af4b7c1948570d3989467bdefdfab16",
+  "manifestSHA256": "c3fb4327780ffc0eda582fe460813a577dacb38483155f5531f9cfbb51c45c8a",
+  "verifiedPayloadFiles": 21,
+  "codex": {
+    "cliVersion": "0.180.0-alpha.5",
+    "modelRequested": "gpt-6-luna",
+    "result": {
+      "elapsedMs": 78884,
+      "check": true,
+      "noop": true,
+      "solution": {
+        "paidTickets": 6,
+        "grossGhs": 300,
+        "netGhs": 225,
+        "arrived": 3
+      },
+      "result": {
+        "status": "complete",
+        "reason": "all declared artifacts reviewed and checks passed",
+        "counts": {
+          "dispatches": 3,
+          "producerAttempts": 1,
+          "reviewerAttempts": 2,
+          "withSessionId": 3,
+          "withoutSessionId": 0,
+          "uniqueSessionIds": 3
+        },
+        "costs": {
+          "reportedTotalUsd": 0,
+          "partialLowerBoundUsd": 0,
+          "estimatedChargeUsd": 0.015,
+          "accountedUsd": 0.015,
+          "reservedUsd": 0
+        },
+        "cycles": 1,
+        "sessionCount": 3,
+        "verification": {
+          "mode": "independent",
+          "reviewProtocol": "scoped-v2",
+          "scope": "declared-artifacts-and-operator-checks",
+          "humanOrModelReview": "fresh adapter session",
+          "costPolicy": "reported plus explicitly estimated unknown charges; not a provider spending cap"
+        },
+        "dispatches": [
+          {
+            "role": "worker",
+            "outcome": "pass",
+            "sessionIdStatus": "observed",
+            "adapterOutcome": "returned-success",
+            "identityEvidence": {
+              "model": {
+                "requested": "gpt-6-luna",
+                "reported": null,
+                "source": null,
+                "status": "unknown"
+              },
+              "effort": {
+                "requested": null,
+                "reported": null,
+                "source": null,
+                "status": "not-requested"
+              },
+              "independentlyAttested": false
+            },
+            "startupWarnings": 2,
+            "providerFailureCategory": null
+          },
+          {
+            "role": "verifier",
+            "outcome": "fail",
+            "sessionIdStatus": "observed",
+            "adapterOutcome": "outcome-unknown",
+            "identityEvidence": {
+              "model": {
+                "requested": "gpt-6-luna",
+                "reported": null,
+                "source": null,
+                "status": "unknown"
+              },
+              "effort": {
+                "requested": null,
+                "reported": null,
+                "source": null,
+                "status": "not-requested"
+              },
+              "independentlyAttested": false
+            },
+            "startupWarnings": 2,
+            "providerFailureCategory": null
+          },
+          {
+            "role": "verifier",
+            "outcome": "pass",
+            "sessionIdStatus": "observed",
+            "adapterOutcome": "returned-success",
+            "identityEvidence": {
+              "model": {
+                "requested": "gpt-6-luna",
+                "reported": null,
+                "source": null,
+                "status": "unknown"
+              },
+              "effort": {
+                "requested": null,
+                "reported": null,
+                "source": null,
+                "status": "not-requested"
+              },
+              "independentlyAttested": false
+            },
+            "startupWarnings": 2,
+            "providerFailureCategory": null
+          }
+        ],
+        "receipt": true
+      }
+    },
+    "nativeExit": 0,
+    "firstReviewerFailure": "unrecognized error item; not accepted; same producer preserved"
+  },
+  "opencode": {
+    "cliVersion": "2.6.7",
+    "modelRequested": "meta/muse-ember-1.1",
+    "result": {
+      "elapsedMs": 24063,
+      "check": true,
+      "noop": true,
+      "solution": {
+        "paidTickets": 6,
+        "grossGhs": 300,
+        "netGhs": 225,
+        "arrived": 3
+      },
+      "result": {
+        "status": "complete",
+        "reason": "all declared artifacts reviewed and checks passed",
+        "counts": {
+          "dispatches": 2,
+          "producerAttempts": 1,
+          "reviewerAttempts": 1,
+          "withSessionId": 2,
+          "withoutSessionId": 0,
+          "uniqueSessionIds": 2
+        },
+        "costs": {
+          "reportedTotalUsd": 0.000914,
+          "partialLowerBoundUsd": 0,
+          "estimatedChargeUsd": 0,
+          "accountedUsd": 0.000914,
+          "reservedUsd": 0
+        },
+        "cycles": 1,
+        "sessionCount": 2,
+        "verification": {
+          "mode": "independent",
+          "reviewProtocol": "scoped-v2",
+          "scope": "declared-artifacts-and-operator-checks",
+          "humanOrModelReview": "fresh adapter session",
+          "costPolicy": "reported plus explicitly estimated unknown charges; not a provider spending cap"
+        },
+        "dispatches": [
+          {
+            "role": "worker",
+            "outcome": "pass",
+            "sessionIdStatus": "observed",
+            "adapterOutcome": "returned-success",
+            "identityEvidence": {
+              "model": {
+                "requested": "meta/muse-ember-1.1",
+                "reported": "meta/muse-ember-1.1",
+                "source": "opencode-session-export",
+                "status": "match"
+              },
+              "effort": {
+                "requested": null,
+                "reported": "default",
+                "source": "opencode-session-export",
+                "status": "reported"
+              },
+              "independentlyAttested": false
+            },
+            "startupWarnings": null,
+            "providerFailureCategory": null
+          },
+          {
+            "role": "verifier",
+            "outcome": "pass",
+            "sessionIdStatus": "observed",
+            "adapterOutcome": "returned-success",
+            "identityEvidence": {
+              "model": {
+                "requested": "meta/muse-ember-1.1",
+                "reported": "meta/muse-ember-1.1",
+                "source": "opencode-session-export",
+                "status": "match"
+              },
+              "effort": {
+                "requested": null,
+                "reported": "default",
+                "source": "opencode-session-export",
+                "status": "reported"
+              },
+              "independentlyAttested": false
+            },
+            "startupWarnings": null,
+            "providerFailureCategory": null
+          }
+        ],
+        "receipt": true
+      }
+    },
+    "nativeExit": 0
+  },
+  "actualBilling": "OpenCode host-reported totals only, external provider invoice not examined. Codex estimates only. No new credits purchased.",
+  "privacy": "No raw session identifiers, private paths, or transcript contents published."
+}

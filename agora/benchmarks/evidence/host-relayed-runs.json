@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "experimentDate": "2026-12-24",
+  "baseline": "c0eef4d2db8ea743ce69e8e11752adf7d382bd87",
+  "model": "GPT-6.2 Astra",
+  "reasoningEffort": "Ultra",
+  "dispatch": "Actual fresh model tasks manually relayed by trusted root from controller external adapter requests. Host task IDs are represented by aliases for privacy; not provider-issued session IDs. A native provider launched no session. Worker and reviewer read only assigned directories by instruction, not a formally attested read sandbox. Held-out solver runs use separate minimal filesystem and network-denied sandbox. Executions occurred during development candidate revisions, not on the final committed bytes.",
+  "results": [
+    {
+      "case": "rollout",
+      "seed": 39073,
+      "status": "complete",
+      "startedAtUtc": "2026-12-24T21:01:28.039000+00:00",
+      "verifiedAt": "2026-12-24T21:03:08.518Z",
+      "sessionCount": 2,
+      "ledger": [
+        {
+          "role": "worker",
+          "platform": "external",
+          "model": "gpt-6.2-astra",
+          "effort": "ultra",
+          "attempt": 1,
+          "outcome": "pass",
+          "costUsd": 0.005,
+          "costKnown": false,
+          "reportedModel": "gpt-6.2-astra",
+          "digest": "7bfa8036e5aa943a5bbe8c3aeb5a32d431f557d2aed146f94c95ccbb7eaf454e",
+          "hostTaskAlias": "rollout-host-task-1"
+        },
+        {
+          "role": "verifier",
+          "platform": "external",
+          "model": "gpt-6.2-astra",
+          "effort": "ultra",
+          "attempt": 1,
+          "outcome": "pass",
+          "costUsd": 0.005,
+          "costKnown": false,
+          "reportedModel": "gpt-6.2-astra",
+          "reviewReason": "Independent enumeration of all 40320 orders found 280 dependency-valid. Exactly one achieved the optimum of 473 weighted lateness and 59 minutes; all eight schedule rows matched. Solver handles half-open freeze boundaries, setup and ASCII tie-breaking correctly.",
+          "digest": "7bfa8036e5aa943a5bbe8c3aeb5a32d431f557d2aed146f94c95ccbb7eaf454e",
+          "hostTaskAlias": "rollout-host-task-2"
+        }
+      ],
+      "receipt": {
+        "digest": "7bfa8036e5aa943a5bbe8c3aeb5a32d431f557d2aed146f94c95ccbb7eaf454e",
+        "files": {
+          "result.json": "88b2a1c03139a4e985cc7583577dc5d4e31f098d92591400dedbbff6d8b19159",
+          "solve.mjs": "c15ae46324c586462a275e32d2f10d674f2774c7dc6ac5d3cafbf19f52ec9c8f"
+        },
+        "workerSession": "rollout-host-task-1",
+        "reviewerSession": "rollout-host-task-2",
+        "platform": "external",
+        "model": "gpt-6.2-astra",
+        "reason": "Independent enumeration of all 40320 orders found 280 dependency-valid. Exactly one achieved the optimum of 473 weighted lateness and 59 minutes; all eight schedule rows matched. Solver handles half-open freeze boundaries, setup and ASCII tie-breaking correctly.",
+        "verifiedAt": "2026-12-24T21:03:08.518Z"
+      },
+      "files": {
+        "solve.mjs": "c15ae46324c586462a275e32d2f10d674f2774c7dc6ac5d3cafbf19f52ec9c8f",
+        "result.json": "88b2a1c03139a4e985cc7583577dc5d4e31f098d92591400dedbbff6d8b19159"
+      },
+      "cost": {
+        "reportedUsd": 0,
+        "estimatedUsd": 0.01,
+        "providerBillingVerified": false
+      },
+      "controlledFault": null
+    },
+    {
+      "case": "ledger",
+      "seed": 73141,
+      "status": "complete",
+      "startedAtUtc": "2026-12-24T21:02:41.457000+00:00",
+      "verifiedAt": "2026-12-24T21:04:15.766Z",
+      "sessionCount": 3,
+      "ledger": [
+        {
+          "role": "worker",
+          "platform": "external",
+          "model": "gpt-6.2-astra",
+          "effort": "ultra",
+          "attempt": 1,
+          "outcome": "fail",
+          "costUsd": 0.005,
+          "costKnown": false,
+          "reportedModel": "gpt-6.2-astra",
+          "error": "report does not match independently computed expected fields; revisit the task specification",
+          "hostTaskAlias": "ledger-host-task-1"
+        },
+        {
+          "role": "repair",
+          "platform": "external",
+          "model": "gpt-6.2-astra",
+          "effort": "ultra",
+          "attempt": 2,
+          "outcome": "pass",
+          "costUsd": 0.005,
+          "costKnown": false,
+          "reportedModel": "gpt-6.2-astra",
+          "digest": "10d058e187cb7540f6b626d40a25e3660e0f95e0079ae5f4a8274fbddb435cdd",
+          "hostTaskAlias": "ledger-host-task-2"
+        },
+        {
+          "role": "verifier",
+          "platform": "external",
+          "model": "gpt-6.2-astra",
+          "effort": "ultra",
+          "attempt": 2,
+          "outcome": "pass",
+          "costUsd": 0.005,
+          "costKnown": false,
+          "reportedModel": "gpt-6.2-astra",
+          "reviewReason": "Independent calculation matched every field across 4 event/mode pairs and 12 tiers after deduplicating 618 rows to 451 facts. Offline CLI also matched after shuffling, adding 50 retransmissions, changing capacities and moving hold cutoff. Partial refunds, revoked arrivals and stock tracked separately.",
+          "digest": "10d058e187cb7540f6b626d40a25e3660e0f95e0079ae5f4a8274fbddb435cdd",
+          "hostTaskAlias": "ledger-host-task-3"
+        }
+      ],
+      "receipt": {
+        "digest": "10d058e187cb7540f6b626d40a25e3660e0f95e0079ae5f4a8274fbddb435cdd",
+        "files": {
+          "result.json": "170a4e1e410cc4b96345a5c222d881377e1cc2e594c68f163ed76ab57d13b457",
+          "solve.mjs": "ae374d54db309a499ec61f94efdca5da9b98ed5c63f4ccac5ec393b0eff04602"
+        },
+        "reviewInputDigest": "7bdfb9f5fc6749fd0b82b76648ac08709d091581a0d99d2d167aaa538957abad",
+        "checkDigest": "37697ecf6aa6a2622010fef2255ee6cefeb4cd03747628cfa9089c95f1a5352e",
+        "protectedDigest": "550e27fc9d6f0470d1c7a0b055539be39ee3eda411a3712b0d691e2dbfa21d6e",
+        "specDigest": "bd0d8b61db305cb520cb354dfcb9ae73987553959007c37e277e47918cce8b63",
+        "workerSession": "ledger-host-task-2",
+        "reviewerSession": "ledger-host-task-3",
+        "platform": "external",
+        "model": "gpt-6.2-astra",
+        "reason": "Independent calculation matched every field across 4 event/mode pairs and 12 tiers after deduplicating 618 rows to 451 facts. Offline CLI also matched after shuffling, adding 50 retransmissions, changing capacities and moving hold cutoff. Partial refunds, revoked arrivals and stock tracked separately.",
+        "verifiedAt": "2026-12-24T21:04:15.766Z"
+      },
+      "files": {
+        "solve.mjs": "ae374d54db309a499ec61f94efdca5da9b98ed5c63f4ccac5ec393b0eff04602",
+        "result.json": "170a4e1e410cc4b96345a5c222d881377e1cc2e594c68f163ed76ab57d13b457"
+      },
+      "cost": {
+        "reportedUsd": 0,
+        "estimatedUsd": 0.015,
+        "providerBillingVerified": false
+      },
+      "controlledFault": "After the first correct ledger output was independently checked, the operator incremented one availability field by one; controller rejected this deliberately injected fault and emitted its repair request."
+    }
+  ]
+}

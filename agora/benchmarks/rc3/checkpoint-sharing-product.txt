@@ -1,0 +1,13 @@
+✔ transient checkpoint sharing failures retry the same source and atomic replacement (45.745836ms)
+✔ permanent state replacement denial cannot restore a stale evidence/cost floor (757.613002ms)
+✔ failed watermark rename retains its fsynced evidence and refuses older primary (757.09921ms)
+✔ covered pending watermark is not a new dispatch; incomplete or orphan evidence still fails closed (9.232353ms)
+✔ ordinary I/O failure is not retried or disguised by failure to clean its temp (1.801315ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1792.705787

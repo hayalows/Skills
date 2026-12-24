@@ -1,0 +1,10 @@
+✔ strict status, report and inspect expose identical accounting and receipt data (358.361941ms)
+✔ read-only commands never certify a stale backup whose durable accounting is newer (374.001552ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 844.537222

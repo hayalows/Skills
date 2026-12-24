@@ -1,0 +1,84 @@
+{
+  "baseline": {
+    "order": [
+      2,
+      0,
+      3,
+      5,
+      6,
+      8,
+      4,
+      7,
+      1
+    ],
+    "cost": 317,
+    "end": 59
+  },
+  "operations": [
+    {
+      "id": 2,
+      "setupStart": 0,
+      "runStart": 0,
+      "finish": 2,
+      "penalty": 0
+    },
+    {
+      "id": 0,
+      "setupStart": 5,
+      "runStart": 5,
+      "finish": 7,
+      "penalty": 0
+    },
+    {
+      "id": 3,
+      "setupStart": 12,
+      "runStart": 15,
+      "finish": 16,
+      "penalty": 0
+    },
+    {
+      "id": 5,
+      "setupStart": 16,
+      "runStart": 16,
+      "finish": 19,
+      "penalty": 63
+    },
+    {
+      "id": 6,
+      "setupStart": 19,
+      "runStart": 19,
+      "finish": 23,
+      "penalty": 48
+    },
+    {
+      "id": 8,
+      "setupStart": 29,
+      "runStart": 33,
+      "finish": 34,
+      "penalty": 156
+    },
+    {
+      "id": 4,
+      "setupStart": 34,
+      "runStart": 34,
+      "finish": 36,
+      "penalty": 0
+    },
+    {
+      "id": 7,
+      "setupStart": 36,
+      "runStart": 36,
+      "finish": 42,
+      "penalty": 0
+    },
+    {
+      "id": 1,
+      "setupStart": 56,
+      "runStart": 59,
+      "finish": 65,
+      "penalty": 80
+    }
+  ],
+  "cost": 347,
+  "end": 65
+}
