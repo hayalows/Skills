@@ -1,15 +1,69 @@
 #!/usr/bin/env node
 // AGORA Persistent CLI: start/status/pause/resume/stop/inspect/report/providers/models/doctor
+import fs from 'node:fs';
+import path from 'node:path';
 import { runController, loadSummary, loadSpec, PROFILES } from './controller.mjs';
-import { loadCheckpoint, touchFlag, clearFlag, saveCheckpoint } from './checkpoint.mjs';
+import { loadCheckpoint, touchFlag, clearFlag, readOwner, pidAlive } from './checkpoint.mjs';
 import { liveSignals } from './signals.mjs';
 import { listAdapters, getAdapter } from './adapters.mjs';
 
-const [cmd, dir, ...rest] = process.argv.slice(2);
+const [cmd, supplied, ...rest] = process.argv.slice(2);
+const dir = supplied || (['start','status','inspect','stop','resume','pause','report'].includes(cmd) ? '.' : undefined);
+async function launch(folder, limits) {
+  const stop = () => touchFlag(folder,'STOP');
+  process.on('SIGINT',stop); process.on('SIGTERM',stop);
+  try {
+    const result = await runController(folder,{limits});
+    console.log(JSON.stringify(result,null,2));
+    if (result.status !== 'complete') process.exitCode=1;
+  } finally { process.off('SIGINT',stop); process.off('SIGTERM',stop); }
+}
 const argVal = name => { const i = rest.indexOf(name); return i >= 0 ? rest[i + 1] : null; };
 
 async function main() {
-  if (!cmd) { console.log('usage: agora <start|status|pause|resume|stop|inspect|report|providers|models|doctor> <projectDir> [--profile X] [--platform P] [--budget N] [--max-cycles N]'); process.exit(2); }
+  if (!cmd || ['help','--help','-h'].includes(cmd)) {
+    console.log(`AGORA Persistent
+  agora run "goal" --platform codex --check node --test
+  agora init "goal" --platform opencode --check python test.py
+  agora start|resume|pause|stop|status|inspect|report [directory]
+  agora doctor|providers|models [platform]
+Run/init use the current directory. Options before --check include --budget USD,
+--profile persistent and --model ID. Everything after --check is command argv.
+Only run in a trusted project. Checks must be safe to rerun.`);
+    return;
+  }
+  if (cmd === 'archive') {
+    const folder = supplied || '.';
+    const state = loadCheckpoint(folder);
+    if (state.status !== 'complete' || pidAlive(readOwner(folder)?.pid)) throw Error('Only completed, inactive goals can be archived');
+    const target = path.join(folder,'.agora-history',String(Date.now()));
+    fs.mkdirSync(target,{recursive:true});
+    fs.renameSync(path.join(folder,'.agora'),path.join(target,'state'));
+    fs.renameSync(path.join(folder,'agora.json'),path.join(target,'agora.json'));
+    console.log('Archived completed goal in '+target);
+    return;
+  }
+  if (cmd === 'run' || cmd === 'init') {
+    const i = rest.indexOf('--check');
+    if (!dir?.trim() || i < 0 || !rest[i+1]) throw Error('Supply a goal and --check followed by a verification command');
+    const options = {};
+    for (let j=0;j<i;j+=2) {
+      const name = rest[j];
+      if (!['--platform','--profile','--budget','--model'].includes(name) || j+1>=i) throw Error('Unexpected option '+name);
+      options[name] = rest[j+1];
+    }
+    const platform = options['--platform'];
+    if (!getAdapter(platform) || platform==='fake') throw Error('Choose --platform codex, opencode, claude, gemini or external');
+    const limits = {profile:options['--profile'] || 'persistent',maxCycles:12,maxAttemptsPerNode:12,budgetUsd:Number(options['--budget'] ?? 1)};
+    if (!Number.isFinite(limits.budgetUsd) || limits.budgetUsd<=0 || !Object.hasOwn(PROFILES,limits.profile) || limits.profile==='custom') throw Error('Invalid profile or budget');
+    const spec = {objective:dir,platform,allowedPlatforms:[platform],limits,
+      models:options['--model'] ? {[platform]:options['--model']} : {},
+      criteria:[{id:'goal',description:dir,check:rest.slice(i+1)}]};
+    if (fs.existsSync('.agora')) throw Error('Existing AGORA directory. Resume that project or use a fresh workspace.');
+    fs.writeFileSync('agora.json',JSON.stringify(spec,null,2)+'\n',{flag:'wx'});
+    if (cmd==='init') { console.log('Created agora.json. Review it before start.'); return; }
+    return launch('.', {});
+  }
   if (cmd === 'providers' || cmd === 'doctor') {
     const list = listAdapters();
     for (const a of list) console.log(`${a.id}: available=${a.available} version=${a.version || 'n/a'} auth=${a.authStatus} caps=${(a.capabilities || []).join(',')}`);
@@ -35,19 +89,17 @@ async function main() {
     const budget = argVal('--budget'); if (budget) limits.budgetUsd = Number(budget);
     const mc = argVal('--max-cycles'); if (mc) limits.maxCycles = Number(mc);
     const platform = argVal('--platform'); if (platform) limits.platform = platform;
-    let stopping = false;
-    const onSig = () => { if (!stopping) { stopping = true; touchFlag(dir, 'STOP'); } };
-    process.on('SIGINT', onSig); process.on('SIGTERM', onSig);
-    const spec = loadSpec(dir);
-    if (spec.limits?.profile && PROFILES[spec.limits.profile] === undefined && spec.limits.profile !== 'custom') {
-      console.error(`unknown profile ${spec.limits.profile}`); process.exit(2);
-    }
-    const s = await runController(dir, { limits });
-    console.log(JSON.stringify(s, null, 1));
+    return launch(dir,limits);
   } else if (cmd === 'status' || cmd === 'report') {
     console.log(JSON.stringify(loadSummary(dir), null, 1));
   } else if (cmd === 'pause') { touchFlag(dir, 'PAUSE'); console.log('paused'); }
-  else if (cmd === 'resume') { clearFlag(dir, 'PAUSE'); try { const st = loadCheckpoint(dir); if (st.status === 'paused') { st.status = 'running'; saveCheckpoint(dir, st); } } catch { /* not started */ } console.log('resumed (run start to continue execution)'); }
+  else if (cmd === 'resume') {
+    loadCheckpoint(dir);
+    clearFlag(dir,'PAUSE');
+    if (pidAlive(readOwner(dir)?.pid)) { console.log('Live controller notified.'); return; }
+    clearFlag(dir,'STOP');
+    return launch(dir,{});
+  }
   else if (cmd === 'stop') { touchFlag(dir, 'STOP'); console.log('stop requested (active sessions cancelled via adapter)'); }
   else if (cmd === 'inspect') {
     const spec = loadSpec(dir); const state = loadCheckpoint(dir); const limits = spec.limits || {};

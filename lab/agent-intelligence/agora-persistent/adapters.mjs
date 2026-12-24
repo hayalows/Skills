@@ -1,21 +1,22 @@
 // Universal execution adapters. Contract per platform:
 //   detect() -> {available, executable, version, authStatus, capabilities}
-//   run({cwd, prompt, title, timeoutMs, model, role}, control)
+//   run({owner,cwd, prompt, title, timeoutMs, model, role}, control)
 //     -> {ok, sessionId, costUsd|null, costKnown, text, error, timedOut, cancelled}
 // control: {register(child), unregister(child)} for cancellation.
 // costUsd null means unknown (never silently zero).
 import { spawn, execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
 
 const activeChildren = new Set();
 export function registerChild(c) { activeChildren.add(c); }
 export function unregisterChild(c) { activeChildren.delete(c); }
 export function activeCount() { return activeChildren.size + activeFakeTokens.size; }
 const activeFakeTokens = new Set();
-export function cancelAllActive(reason = 'cancelled') {
-  for (const c of activeChildren) { c.__agoraCancelReason = reason; killTree(c); }
-  for (const t of activeFakeTokens) { t.cancelled = true; t.reason = reason; }
+export function cancelAllActive(reason = 'cancelled',owner) {
+  for (const c of activeChildren) { if (owner && c.agoraOwner!==owner) continue; c.__agoraCancelReason = reason; killTree(c); }
+  for (const t of activeFakeTokens) { if (owner && t.owner!==owner) continue; t.cancelled = true; t.reason = reason; }
   return activeChildren.size + activeFakeTokens.size;
 }
 function killTree(child) {
@@ -24,7 +25,8 @@ function killTree(child) {
       execFileSync('taskkill', ['/pid', String(child.pid), '/T', '/F'], { stdio: 'pipe', timeout: 10000 });
       return;
     }
-    child.kill('SIGKILL');
+    if (child.pid && process.platform !== 'win32') process.kill(-child.pid,'SIGKILL');
+    else child.kill('SIGKILL');
   } catch { try { child.kill('SIGKILL'); } catch { /* gone */ } }
 }
 
@@ -51,8 +53,18 @@ function probeVersion(exe, args = ['--version'], timeoutMs = 15000) {
   } catch { return null; }
 }
 function findNpmCmd(name) {
-  const p = path.join(process.env.APPDATA || '', 'npm', `${name}.cmd`);
-  return fs.existsSync(p) ? p : null;
+  const dirs = (process.env.PATH || '').split(path.delimiter);
+  if (process.env.APPDATA) dirs.push(path.join(process.env.APPDATA,'npm'));
+  for (const dir of dirs.filter(path.isAbsolute)) {
+    for (const suffix of process.platform === 'win32' ? ['.exe','.cmd'] : ['']) {
+      const p = path.join(dir, name + suffix);
+      try {
+        fs.accessSync(p,fs.constants.X_OK);
+        if (fs.statSync(p).isFile()) return p;
+      } catch { /* keep searching */ }
+    }
+  }
+  return null;
 }
 export function findOpencodeExe() {
   if (process.env.OPENCODE_EXE && fs.existsSync(process.env.OPENCODE_EXE)) return process.env.OPENCODE_EXE;
@@ -67,12 +79,17 @@ export function findOpencodeExe() {
   return null;
 }
 
-function runProcess(exe, args, { cwd, timeoutMs, parse }) {
+function runProcess(exe, args, { owner, cwd, timeoutMs, input, parse }) {
   return new Promise(resolve => {
     let child;
-    try { child = spawnPlatform(exe, args, { cwd, detached: process.platform !== 'win32', stdio: ['ignore', 'pipe', 'pipe'] }); }
+    try { child = spawnPlatform(exe, args, { cwd, detached: process.platform !== 'win32', stdio: [input === undefined ? 'ignore' : 'pipe', 'pipe', 'pipe'] }); }
     catch (e) { return resolve({ ok: false, sessionId: null, costUsd: null, costKnown: false, text: '', error: String(e), timedOut: false, cancelled: false }); }
+    child.agoraOwner = owner;
     registerChild(child);
+    if (child.stdin) {
+      child.stdin.on('error', () => {});
+      child.stdin.end(input);
+    }
     let out = '', err = '', done = false, cancelled = false;
     const finish = r => { if (done) return; done = true; clearTimeout(timer); unregisterChild(child); resolve(r); };
     const timer = setTimeout(() => { killTree(child); finish({ ok: false, sessionId: null, costUsd: null, costKnown: false, text: out.slice(-2000), error: 'timeout', timedOut: true, cancelled: false }); }, timeoutMs);
@@ -98,17 +115,17 @@ export const adapters = {
         authStatus: exe ? 'available via background service (not probed live by doctor)' : 'executable not found',
         capabilities: ['sessions', 'streaming-json', 'cancel-via-process-tree', 'cost-events', 'continue-session'] };
     },
-    run({ cwd, prompt, title, timeoutMs = 600000, model }) {
+    run({ owner, cwd, prompt, title, timeoutMs = 600000, model }) {
       const exe = findOpencodeExe();
       if (!exe) return Promise.resolve({ ok: false, sessionId: null, costUsd: null, costKnown: false, text: '', error: 'opencode executable not found', timedOut: false, cancelled: false });
       const args = ['run', '--title', title, '--auto', '--format', 'json'];
       if (model) args.push('--model', model);
       args.push(prompt);
-      return runProcess(exe, args, { cwd, timeoutMs, parse(out, err, code) {
+      return runProcess(exe, args, { owner, cwd, timeoutMs, parse(out, err, code) {
         let sessionId = null, cost = 0, seen = false, text = '';
         for (const line of out.split(/\r?\n/)) {
           if (!line.trim()) continue;
-          try { const ev = JSON.parse(line); if (ev.sessionID) sessionId = ev.sessionID; if (ev.type === 'text' && ev.part?.text) text += ev.part.text; if (ev.part?.cost) { cost += ev.part.cost; seen = true; } } catch { /* partial */ }
+          try { const ev = JSON.parse(line); if (ev.sessionID) sessionId = ev.sessionID; if (ev.type === 'text' && ev.part?.text) text += ev.part.text; if (Number.isFinite(ev.part?.cost)) { cost += ev.part.cost; seen = true; } } catch { /* partial */ }
         }
         return { ok: code === 0, sessionId, costUsd: seen ? cost : null, costKnown: seen, text, error: code === 0 ? null : (err.slice(-400) || `exit ${code}`) };
       } });
@@ -118,22 +135,20 @@ export const adapters = {
     id: 'codex',
     detect() {
       const exe = findNpmCmd('codex');
-      const cfg = path.join(process.env.USERPROFILE || '', '.codex', 'config.toml');
+      const cfg = path.join(process.env.CODEX_HOME || path.join(os.homedir(), '.codex'), 'config.toml');
       return { id: 'codex', available: !!exe, executable: exe, version: exe ? probeVersion(exe) : null,
         authStatus: fs.existsSync(cfg) ? 'config present; model availability NOT guaranteed (account catalog may reject configured model)' : 'no config found',
-        capabilities: ['sessions', 'streaming-jsonl', 'cancel-via-process-tree', 'resume-session'] };
+        capabilities: ['sessions', 'streaming-jsonl', 'cancel-via-process-tree'] };
     },
-    run({ cwd, prompt, timeoutMs = 600000, model }) {
+    run({ owner, cwd, prompt, timeoutMs = 600000, model }) {
       const exe = findNpmCmd('codex');
       if (!exe) return Promise.resolve({ ok: false, sessionId: null, costUsd: null, costKnown: false, text: '', error: 'codex executable not found', timedOut: false, cancelled: false });
-      const args = ['exec', '--skip-git-repo-check', '--json'];
+      const args = ['exec','--skip-git-repo-check','--sandbox','workspace-write','--json'];
       if (model) args.push('-m', model);
       args.push('-');
-      // prompt via stdin is not supported by runProcess (stdio ignore); pass as arg instead
-      const a2 = ['exec', '--skip-git-repo-check', '--json', ...(model ? ['-m', model] : []), prompt];
-      return runProcess(exe, a2, { cwd, timeoutMs, parse(out, err, code) {
+      return runProcess(exe, args, { owner, cwd, timeoutMs, input:prompt, parse(out, err, code) {
         let sessionId = null, text = '';
-        for (const line of out.split(/\r?\n/)) { try { const ev = JSON.parse(line); if (ev.session_id || ev.sessionId) sessionId = ev.session_id || ev.sessionId; if (ev.type === 'item.completed' && ev.item?.text) text += ev.item.text; } catch { /* next */ } }
+        for (const line of out.split(/\r?\n/)) { try { const ev = JSON.parse(line); sessionId = ev.thread_id || ev.session_id || ev.sessionId || sessionId; if (ev.type === 'item.completed' && ev.item?.text) text += ev.item.text; } catch { /* next */ } }
         return { ok: code === 0, sessionId, costUsd: null, costKnown: false, text, error: code === 0 ? null : (err.slice(-400) || out.slice(-400) || `exit ${code}`) };
       } });
     },
@@ -146,12 +161,12 @@ export const adapters = {
         authStatus: 'login required unless already authenticated (doctor does not probe live)',
         capabilities: ['sessions', 'streaming-json', 'cancel-via-process-tree', 'cost-events'] };
     },
-    run({ cwd, prompt, timeoutMs = 600000, model }) {
+    run({ owner, cwd, prompt, timeoutMs = 600000, model }) {
       const exe = findNpmCmd('claude');
       if (!exe) return Promise.resolve({ ok: false, sessionId: null, costUsd: null, costKnown: false, text: '', error: 'claude executable not found', timedOut: false, cancelled: false });
-      const args = ['-p', prompt, '--output-format', 'json'];
+      const args = ['-p', '--output-format', 'json'];
       if (model) args.push('--model', model);
-      return runProcess(exe, args, { cwd, timeoutMs, parse(out, err, code) {
+      return runProcess(exe, args, { owner, cwd, timeoutMs, input:prompt, parse(out, err, code) {
         let sessionId = null, costUsd = null, text = '', isErr = true;
         try { const o = JSON.parse(out.trim().split(/\r?\n/).filter(Boolean).pop() || '{}'); sessionId = o.session_id || null; costUsd = typeof o.total_cost_usd === 'number' ? o.total_cost_usd : null; text = o.result || ''; isErr = !!o.is_error; } catch { /* fallthrough */ }
         return { ok: code === 0 && !isErr, sessionId, costUsd, costKnown: costUsd !== null, text, error: code === 0 && !isErr ? null : (text.slice(0, 300) || err.slice(-400) || `exit ${code}`) };
@@ -167,23 +182,44 @@ export const adapters = {
         authStatus: authed ? 'auth env present' : 'no auth env (GEMINI_API_KEY/GOOGLE_GENAI_*) detected',
         capabilities: ['headless-prompt', 'cancel-via-process-tree'] };
     },
-    run({ cwd, prompt, timeoutMs = 600000, model }) {
+    run({ owner, cwd, prompt, timeoutMs = 600000, model }) {
       const exe = findNpmCmd('gemini');
       if (!exe) return Promise.resolve({ ok: false, sessionId: null, costUsd: null, costKnown: false, text: '', error: 'gemini executable not found', timedOut: false, cancelled: false });
-      const args = ['-p', prompt];
+      const args = ['-p', 'Complete the project instructions supplied on stdin.'];
       if (model) args.push('-m', model);
-      return runProcess(exe, args, { cwd, timeoutMs, parse(out, err, code) {
+      return runProcess(exe, args, { owner, cwd, timeoutMs, input:prompt, parse(out, err, code) {
         return { ok: code === 0, sessionId: null, costUsd: null, costKnown: false, text: out.slice(-1000), error: code === 0 ? null : (err.slice(-400) || `exit ${code}`) };
       } });
     },
   },
+  external: {
+    id: 'external',
+    detect() {
+      const executable = process.env.AGORA_WORKER;
+      const available = !!executable && path.isAbsolute(executable) && fs.existsSync(executable) && !/\.(cmd|bat)$/i.test(executable);
+      return {id:'external',available,executable,authStatus:'User-managed stdin worker',capabilities:['stdin-json','checkpoint']};
+    },
+    run({owner,cwd, prompt, role, title, model, timeoutMs}) {
+      const {available, executable} = this.detect();
+      if (!available) throw Error('Set AGORA_WORKER to an absolute executable path');
+      return runProcess(executable, [], {owner,cwd,timeoutMs,input:JSON.stringify({prompt,role,title,model})+'\n',
+        parse(out,err,code) {
+          try {
+            const r = JSON.parse(out);
+            const ok = code === 0 && r.ok === true;
+            return {ok,sessionId:r.sessionId || null,costUsd:r.costUsd ?? null,text:String(r.text || ''),
+              error:ok ? null : String(r.error || err || 'worker failed').slice(-400)};
+          } catch { return {ok:false,costUsd:null,error:'Invalid worker JSON'}; }
+        }});
+    }
+  },
   fake: {
     id: 'fake',
     detect() { return { id: 'fake', available: true, executable: null, version: 'deterministic-test-only', authStatus: 'n/a', capabilities: ['scripted-sessions'] }; },
-    async run({ cwd, step, script, timeoutMs, role }) {
+    async run({ owner, cwd, step, script, timeoutMs, role }) {
       let b = script?.[step] || script?.default || {};
       if (b.byRole && role && b.byRole[role]) b = { ...b, ...b.byRole[role] };
-      const token = { cancelled: false, reason: null };
+      const token = { owner, cancelled: false, reason: null };
       activeFakeTokens.add(token);
       try {
         const waitMs = b.timeoutAfterMs !== undefined ? Math.max(b.delayMs || 0, b.timeoutAfterMs + 50) : (b.delayMs || 0);
@@ -207,5 +243,5 @@ export const adapters = {
   },
 };
 
-export function getAdapter(id) { return adapters[id] || null; }
+export function getAdapter(id) { return Object.hasOwn(adapters,id) ? adapters[id] : null; }
 export function listAdapters() { return Object.values(adapters).map(a => a.detect()); }

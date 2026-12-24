@@ -5,10 +5,9 @@ description: Adaptive Graph Orchestration and Recursive Agents. Use when a subst
 
 # AGORA
 
-Adaptive Graph Orchestration and Recursive Agents (research branch
-`research/agora-agent-intelligence`). Executable engine in
-`lab/agent-intelligence/agora/` (`engine.mjs`, `memory.mjs`, `failure.mjs`,
-`ledger.mjs`). This skill grants no tools or permissions.
+For persistent work, read the [runtime guide](../lab/agent-intelligence/agora-persistent/README.md). Use the installed agora command or run node with the absolute path to this skill's scripts/agora.mjs in a trusted target workspace. Keep the repository together. A copied SKILL.md alone cannot run jobs.
+
+When the user authorises execution, select an authorised CLI and an objective check tied to the goal. Use run "goal" --platform codex --check node --test only when that test suite covers the goal. Substitute the actual platform and check. Use init for plan-only work. For existing projects, inspect status and resume the saved plan. Never run inside another AGORA worker. If the host lacks shell access, report that limitation. Do not claim completion from a worker summary.
 
 ## Core loop
 

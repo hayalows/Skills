@@ -7,14 +7,16 @@ export function deliverableState(projectDir, criterion) {
   if (!criterion.deliverable) return { exists: true, valid: true, detail: 'no deliverable declared' };
   const p = path.join(projectDir, criterion.deliverable.file);
   if (!fs.existsSync(p)) return { exists: false, valid: false, detail: `missing ${criterion.deliverable.file}` };
+  if (!fs.statSync(p).isFile()) return {exists:true, valid:false, detail:'Expected regular file'};
   if (criterion.deliverable.file.endsWith('.json')) {
     try {
       const o = JSON.parse(fs.readFileSync(p, 'utf8'));
+      if (criterion.deliverable.schema && (!o || Array.isArray(o) || typeof o !== 'object')) throw Error('Expected JSON object');
       const req = criterion.deliverable.schema?.required || [];
-      const missing = req.filter(k => !(k in o));
+      const missing = req.filter(k => !Object.hasOwn(o,k));
       if (missing.length) return { exists: true, valid: false, detail: `schema missing fields ${missing.join(',')}` };
       for (const [k, t] of Object.entries(criterion.deliverable.schema?.types || {})) {
-        if (k in o && typeof o[k] !== t && !(t === 'array' && Array.isArray(o[k]))) {
+        if (Object.hasOwn(o,k) && (Array.isArray(o[k]) ? 'array' : o[k]===null ? 'null' : typeof o[k]) !== t) {
           return { exists: true, valid: false, detail: `field ${k} wrong type` };
         }
       }
@@ -53,7 +55,7 @@ export function liveSignals(state, criterion, projectDir, limits) {
     complexity: Math.min(1, 0.3 + 0.2 * (criterion.dependsOn || []).length + (criterion.check ? 0.2 : 0)),
     histSuccess: roleAttempts ? roleHistory / Math.max(1, state.ledger.filter(l => l.outcome).length) : null,
     budgetLeft: Math.max(0, (limits.budgetUsd ?? Infinity) - (state.spentUsd || 0)),
-    costPerAgent: limits.estCostPerAgent ?? 0.001,
+    costPerAgent: limits.estCostPerAgent ?? 0.005,
     failedStrategies: node?.failedStrategies || [],
     elapsedSec: Math.floor((Date.now() - state.startedAtMs) / 1000),
   };

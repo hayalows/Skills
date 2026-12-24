@@ -67,7 +67,7 @@ export function clearOwner(projectDir, pid) {
 }
 export function pidAlive(pid) {
   if (!pid) return false;
-  try { process.kill(pid, 0); return true; } catch { return false; }
+  try { process.kill(pid, 0); return true; } catch (e) { return e.code === 'EPERM'; }
 }
 
 export function flagPath(projectDir, name) { return path.join(dirOf(projectDir), name); }

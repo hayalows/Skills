@@ -1,65 +1,63 @@
-# AGORA Persistent controller
+# AGORA Persistent
 
-Standalone Node controller that drives real OpenCode agent sessions
-through observe -> decide -> execute -> verify -> checkpoint cycles
-until the objective is verified or a resource boundary stops it.
+Run an agent against a test you can repeat. The controller saves the outcome of each attempt, checks the output and hands failures to a repair worker. After two failures it asks for a different approach. A job ends when its checks pass together, a stop is requested or its limits are reached.
 
-## Quick start
+## One-time setup
 
-1. Create a project directory with an `agora.json`:
+Use Node.js 20+ and npm. Install and sign in to your preferred coding CLI separately. From a full clone of hayalows/Skills on the research/agora-verified-goals branch, run these commands in PowerShell.
 
-```json
-{
-  "objective": "Fix buggy.py per spec.txt so run_tests.py passes",
-  "adapter": "cli",
-  "limits": { "profile": "standard", "budgetUsd": 0.35, "maxCycles": 4, "maxAttemptsPerNode": 3, "sessionTimeoutSec": 300 },
-  "criteria": [
-    { "id": "fix1", "description": "Write fixed.py per spec", "deliverable": { "file": "fixed.py" }, "check": ["python", "run_tests.py"] }
-  ]
-}
-```
+~~~powershell
+cd agora
+npm.cmd link --ignore-scripts
+agora.cmd doctor
+~~~
 
-Criteria may declare `dependsOn`, a typed `deliverable` (`file` plus JSON
-`schema.required`/`schema.types`), and a `check` argv run after each
-attempt. A node is done only when the worker succeeds, the deliverable
-exists and validates, and the check passes.
+Keep the checkout in place. The link uses the engine in this repository. On macOS and Linux use npm and agora without the .cmd suffix. Without linking, use node followed by the absolute path to agora/scripts/agora.mjs. Doctor detects executables. It cannot prove billing, model availability or working credentials.
 
-2. Run it:
+## Run from your project
 
-```
-node agora.mjs start <projectDir> [--profile standard|deep|persistent|ultra|research|custom] [--budget USD] [--max-cycles N] [--adapter cli|fake]
-node agora.mjs status <projectDir>
-node agora.mjs inspect <projectDir>
-node agora.mjs pause <projectDir>
-node agora.mjs resume <projectDir>
-node agora.mjs stop <projectDir>
-node agora.mjs report <projectDir>
-```
+Open a trusted working copy. Choose a check that fails for the original bug and exercises the exact goal. A test that always passes gives no meaningful evidence. The controller runs the check as an argument array without a shell. Everything after --check is part of that command.
 
-Profiles are maximum wall-clock windows (standard 15m, deep 1h,
-persistent 6h, ultra 24h, research 72h; custom via `limits.windowSec`).
-The controller stops early on verified completion, budget exhaustion,
-STOP flag, or cycle exhaustion, and reports incomplete honestly.
+~~~powershell
+agora.cmd run "Fix the failing seat assignment tests without weakening them" --platform codex --budget 1 --check node --test seating.test.mjs
+~~~
 
-## Execution adapter
+Replace the example with your own objective and test. Use init instead of run to write the plan for review without launching a worker. Review agora.json, then use start. Run and init refuse to overwrite an existing project. For an existing specification, use start directly.
 
-`cli` spawns real sessions with `opencode run --auto --format json`
-(executable discovery: `$OPENCODE_EXE`, then the Rune/OpenCode desktop
-CLI install, then PATH). Session IDs and per-session cost are parsed
-from the JSON event stream into the ledger. `fake` is a deterministic
-scripted worker for tests only; results from it are never live claims.
+~~~powershell
+agora.cmd status
+agora.cmd inspect
+agora.cmd pause
+agora.cmd resume
+agora.cmd stop
+agora.cmd report
+agora.cmd archive
+~~~
 
-## State and recovery
+Use a second terminal in the same project for controls. Pause takes effect between batches. Stop requests cancellation of the local worker process. A provider may continue processing remotely. Resume unpauses a running controller or starts a new one from disk after a stop or interruption. It rechecks completed criteria and invalidates dependent work when a check fails. No daemon is installed. After reboot, run resume. Archive moves a completed inactive goal and its state into .agora-history so you can start a new goal.
 
-State lives in `<project>/.agora/state.json` with a sha256 sidecar and
-`.bak` rotation. Writes are atomic (tmp + rename). A torn/corrupt
-primary falls back to `.bak`. Nodes interrupted in `working` state are
-retried on resume. PAUSE/STOP are operator flag files in `.agora/`;
-STOP takes effect at the next cycle/node boundary (an in-flight model
-session is not hard-killed by the flag; SIGINT/SIGTERM to the controller
-process also raise STOP for graceful checkpointing).
+Keep agora.json, .agora/ and .agora-history/ private. They can contain prompts, commands and test output. Ignore them in Git as appropriate. Use a dedicated worktree and keep authoritative tests outside the worker's write scope where possible. Only accept trusted specifications. Their checks execute locally with your privileges. The OpenCode adapter uses --auto. Consider local approval settings before running.
 
-Scheduling signals are live: deliverable existence/schema, check-command
-results, unresolved dependencies and memory contradictions, failed
-strategies per node, elapsed time, and spent budget from adapter cost
-events. Allocation uses the Phase IV VOI rule in `../agora/engine.mjs`.
+## Controls and limits
+
+Quick goals default to a six-hour elapsed window, 12 cycles, 12 attempts and a USD 1 reservation budget. Set --profile standard (15 minutes), deep (1 hour), persistent (6 hours), ultra (24 hours) or research (72 hours). A window is a ceiling, not proof of endurance. Time spent offline counts. Checks can run up to 120 seconds. A deadline or exhausted attempt count does not reset on resume.
+
+The default reservation is USD 0.005 per worker. For expensive models, set limits.estCostPerAgent in the plan before start. Use a provider spending cap for actual billing protection. Unknown costs are estimates, including Codex and Gemini. A worker may exceed a reservation. The report gives estimatedCharges as a count of estimated entries. Account limits are independent of AGORA.
+
+For several steps, edit the generated plan before first start. Give each criterion a distinct id, description, check and optional dependsOn array. A deliverable may specify file and JSON schema.required and schema.types. A file-only check verifies presence and basic structure, not correctness. Set limits.concurrency above one only for independent writes. Declared shared output paths are serialized. Undeclared file conflicts are still possible. Checks should be deterministic and safe to repeat. After first launch the specification is pinned. Use a fresh worktree for a different plan.
+
+## Providers
+
+Select codex, opencode, claude, gemini or external explicitly. Generated plans allow only the selected platform. Use --model before --check if needed. Each attempt starts a fresh CLI session with project evidence. Continuation uses AGORA checkpoints, not private model context. Never trigger AGORA recursively from a worker.
+
+For another coding model, set AGORA_WORKER to an absolute path to a trusted executable, then choose --platform external. The program runs in the project with no arguments. Read one JSON object from stdin with prompt, role, model and title. Perform the work in the project, then emit one JSON object on stdout, for example {"ok":true,"sessionId":"job-7","costUsd":0.01,"text":"Updated the parser"}. Use stderr for logs and nonzero exit for failure. The executable handles its own authentication. No implicit transfer to another provider occurs. Plain chat interfaces without tool access cannot run this controller.
+
+## Verification
+
+From the repository root run the following.
+
+~~~sh
+node --test lab/agent-intelligence/agora/engine.test.mjs lab/agent-intelligence/agora-persistent/controller.test.mjs lab/agent-intelligence/agora-persistent/verified.test.mjs
+~~~
+
+The external executable and Codex JSONL integration tests use local stand-ins on Unix. They do not call paid models. The runtime requires local filesystem hard links for exclusive controller ownership.

@@ -7,7 +7,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { decideAllocation } from '../agora/engine.mjs';
 import { classifyFailure, recoveryFor } from '../agora/failure.mjs';
-import { saveCheckpoint, loadCheckpoint, hasFlag, clearFlag, writeOwner, readOwner, clearOwner, pidAlive } from './checkpoint.mjs';
+import { saveCheckpoint, loadCheckpoint, hasFlag, clearFlag, ownerPath, writeOwner, readOwner, clearOwner, pidAlive } from './checkpoint.mjs';
 import { deliverableState, runCheck, liveSignals } from './signals.mjs';
 import { getAdapter, cancelAllActive, activeCount } from './adapters.mjs';
 
@@ -38,12 +38,13 @@ export function buildPrompt(spec, criterion, node, memory, role) {
     .map(m => `- ${m.subject} = ${m.value}`).join('\n');
   const roleDef = ROLES[role] || ROLES.worker;
   return [
+    "Stay in this workspace. Do not change agora.json, .agora, verification tests or permissions. Do not start a nested AGORA job, publish or deploy.",
     `Objective: ${spec.objective}`,
     `Your role: ${role}. ${roleDef.instructions}`,
     `Your task (criterion ${criterion.id}): ${criterion.description}`,
     criterion.deliverable ? `Write the deliverable file ${criterion.deliverable.file} in this directory.${criterion.deliverable.schema ? ` It must be JSON with required fields: ${(criterion.deliverable.schema.required || []).join(', ')}.` : ''}` : '',
     criterion.check ? `It will be verified by running: ${criterion.check.join(' ')}` : '',
-    node.attempts > 0 ? `Previous attempts failed. Do NOT repeat these strategies: ${node.failedStrategies.join('; ') || 'same approach'}. Last error: ${node.lastError || 'unknown'}. Use a different approach.` : '',
+    node.attempts > 1 ? `Previous attempts failed. Do NOT repeat these strategies: ${node.failedStrategies.join('; ') || 'same approach'}. Last error: ${node.lastError || 'unknown'}. Use a different approach.` : '',
     mem ? `Verified facts from earlier steps:\n${mem}` : '',
     'Verify your own work before finishing. End with a one-line summary.',
   ].filter(Boolean).join('\n');
@@ -51,62 +52,152 @@ export function buildPrompt(spec, criterion, node, memory, role) {
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-function acquireOwnership(projectDir) {
-  const owner = readOwner(projectDir);
-  if (owner && owner.pid !== process.pid && pidAlive(owner.pid)) {
-    const fresh = Date.now() - new Date(owner.heartbeatAt || 0).getTime() < 20000;
-    if (fresh) throw new Error(`duplicate controller: project owned by pid ${owner.pid} (heartbeat fresh). Stop the other controller or wait for it to go stale.`);
+function validate(spec, limits) {
+  if (!spec.objective?.trim() || !Array.isArray(spec.criteria) || !spec.criteria.length) throw Error('Missing objective or criteria');
+  const ids = new Map();
+  for (const c of spec.criteria) {
+    if (typeof c.id !== 'string' || !/^[a-z0-9_.-]+$/i.test(c.id || '') || c.id in Object.prototype || ids.has(c.id)) throw Error('Invalid or duplicate criterion ID');
+    if (!c.check && !c.deliverable?.file) throw Error('Each criterion needs a check or deliverable');
+    if (c.check && (!Array.isArray(c.check) || !c.check.length || c.check.some(x => typeof x !== 'string'))) throw Error('Use an argv array for check');
+    if (c.deliverable && (!c.deliverable.file || path.isAbsolute(c.deliverable.file) || c.deliverable.file.split(/[\\/]/).includes('..'))) throw Error('Expected relative output path');
+    ids.set(c.id,c);
   }
+  const seen = new Set(), visiting = new Set();
+  function visit(id) {
+    if (!ids.has(id) || visiting.has(id)) throw Error('Unknown or circular dependency: '+id);
+    if (seen.has(id)) return;
+    visiting.add(id);
+    for (const dep of ids.get(id).dependsOn || []) visit(dep);
+    visiting.delete(id); seen.add(id);
+  }
+  ids.forEach(c => visit(c.id));
+  if (spec.allowedPlatforms && !Array.isArray(spec.allowedPlatforms)) throw Error('Invalid platform list');
+  for (const key of ['budgetUsd','estCostPerAgent','windowSec','sessionTimeoutSec','maxCycles','maxAttemptsPerNode','concurrency']) {
+    const v = limits[key];
+    if (v !== undefined && (!Number.isFinite(v) || v < (key==='budgetUsd'?0:0.000001) ||
+        (['maxCycles','maxAttemptsPerNode','concurrency'].includes(key) && !Number.isSafeInteger(v)))) throw Error('Invalid '+key);
+  }
+  if (limits.profile && !Object.hasOwn(PROFILES,limits.profile)) throw Error('Unknown profile');
+  if (limits.sessionTimeoutsSec && !limits.sessionTimeoutsSec.every(x=>Number.isFinite(x)&&x>0)) throw Error('Invalid timeouts');
+}
+
+function acquireOwnership(dir) {
+  const file = ownerPath(dir);
   const controllerId = crypto.randomUUID();
-  writeOwner(projectDir, { pid: process.pid, controllerId, startedAt: new Date().toISOString() });
+  const temp = file + '.' + controllerId;
+  fs.mkdirSync(path.dirname(file), {recursive:true});
+  fs.writeFileSync(temp, JSON.stringify({pid:process.pid,controllerId,heartbeatAt:new Date().toISOString()}), {flag:'wx'});
+  try {
+    try { fs.linkSync(temp,file); }
+    catch (err) {
+      if (err.code !== 'EEXIST') throw err;
+      const old = readOwner(dir);
+      if (!old?.pid || pidAlive(old.pid)) throw Error('duplicate controller or unreadable owner record');
+      // Serialize recovery of a dead owner and recheck after obtaining the guard.
+      const guard = file+'.recover';
+      fs.mkdirSync(guard);
+      try {
+        const current = readOwner(dir);
+        if (!current || current.pid !== old.pid || pidAlive(current.pid)) throw Error('duplicate controller');
+        fs.unlinkSync(file);
+        fs.linkSync(temp,file);
+      } finally { fs.rmdirSync(guard); }
+    }
+  } finally { fs.unlinkSync(temp); }
   return controllerId;
 }
 
 export async function runController(projectDir, opts = {}) {
   const spec = loadSpec(projectDir);
-  const limits = { ...(spec.limits || {}), ...(opts.limits || {}) };
+  const controllerId = acquireOwnership(projectDir);
+  try { return await execute(projectDir, spec, opts, controllerId); }
+  finally { if (readOwner(projectDir)?.controllerId === controllerId) clearOwner(projectDir,process.pid); }
+}
+
+async function execute(projectDir, spec, opts, controllerId) {
+  let state;
+  try { state = loadCheckpoint(projectDir); }
+  catch (err) { if (err.code !== 'ENOENT') throw err; }
+  const limits = { ...spec.limits, ...state?.limits, ...opts.limits };
+  validate(spec,limits);
+  state ??= initState(spec);
+  const signature = crypto.createHash('sha256').update(JSON.stringify(spec)).digest('hex');
+  if (state.signature && state.signature !== signature) throw Error('Project specification changed. Restore it or use a fresh workspace.');
+  if (state.schema !== 1 && state.schema !== 2) throw Error('Unsupported checkpoint schema');
+  if (spec.criteria.some(c=>!Object.hasOwn(state.nodes,c.id)) || Object.keys(state.nodes).length !== spec.criteria.length)
+    throw Error('Checkpoint criteria differ from the project specification');
+  state.signature = signature;
+  state.limits = limits;
   const windowSec = limits.windowSec ?? PROFILES[limits.profile || 'standard'] ?? 900;
   const maxCycles = limits.maxCycles ?? 10;
   const maxAttemptsPerNode = limits.maxAttemptsPerNode ?? 3;
   const concurrency = Math.max(1, limits.concurrency ?? 1);
   const budget = limits.budgetUsd ?? Infinity;
   const estCost = limits.estCostPerAgent ?? 0.005;
-  const controllerId = acquireOwnership(projectDir);
-
-  let state;
-  try { state = loadCheckpoint(projectDir); }
-  catch (e) {
-    if (e.code === 'ENOENT') state = initState(spec);
-    else { clearOwner(projectDir, process.pid); throw e; } // corrupt: never silent reinit
-  }
   // resume any nodes interrupted in 'working' as failed (attempt consumed);
   // charge the reservation conservatively since actual cost is unknown.
   for (const [nid, n] of Object.entries(state.nodes)) if (n.state === 'working') {
     n.state = 'failed'; n.lastError = 'interrupted (controller restart)';
-    state.spentUsd = +(state.spentUsd + estCost).toFixed(6);
-    state.ledger.push({ cycle: state.cycles, node: nid, role: 'worker', platform: null, attempt: n.attempts, sessionId: null, costUsd: estCost, costKnown: false, outcome: 'fail', failureCategory: 'tool_failure', recoveryStrategy: recoveryFor('tool_failure'), error: 'interrupted by controller restart; charged reservation' });
+    state.spentUsd = +(state.spentUsd + (n.reservation ?? estCost)).toFixed(6);
+    state.ledger.push({ cycle: state.cycles, node: nid, role: 'worker', platform: null, attempt: n.attempts, sessionId: null, costUsd: n.reservation ?? estCost, costKnown: false, outcome: 'fail', failureCategory: 'tool_failure', recoveryStrategy: recoveryFor('tool_failure'), error: 'interrupted by controller restart; charged reservation' });
   }
   state.status = 'running';
-  state.reservedUsd = state.reservedUsd || 0;
-  const save = () => { writeOwner(projectDir, { pid: process.pid, controllerId }); saveCheckpoint(projectDir, bump(state)); };
+  state.reservedUsd = 0;
+  const save = () => {
+    if (readOwner(projectDir)?.controllerId !== controllerId) throw Error('Controller ownership lost');
+    saveCheckpoint(projectDir, bump(state));
+  };
   save();
-  const startedAt = Date.now();
+  const remaining = () => state.startedAtMs + windowSec * 1000 - Date.now();
+  // A previously passing node can be invalidated by later writes or an interruption.
+  function recheck() {
+    const dirty = new Set();
+    for (const c of spec.criteria) {
+      const n = state.nodes[c.id];
+      if (n.state !== 'done') continue;
+      const ds = deliverableState(projectDir,c);
+      const check = ds.valid ? runCheck(projectDir,c) : {pass:false,output:ds.detail};
+      if (check.pass === false) {
+        n.lastError = check.output || 'Final check failed'; n.lastCheckPass = false;
+        dirty.add(c.id);
+      }
+    }
+    let changed;
+    do {
+      changed = false;
+      for (const c of spec.criteria) if (!dirty.has(c.id) && (c.dependsOn||[]).some(id=>dirty.has(id))) {
+        dirty.add(c.id); changed = true;
+      }
+    } while (changed);
+    for (const id of dirty) {
+      const n = state.nodes[id];
+      if (n.state === 'done') n.state = 'failed';
+      for (const m of state.memory || []) if (m.subject === id) m.invalidated = true;
+    }
+    if (dirty.size) { state.ledger.push({type:'invalidated',nodes:[...dirty]}); save(); }
+    return spec.criteria.every(c=>state.nodes[c.id].state==='done');
+  }
 
   const finish = status => {
     state.status = status;
     state.reservedUsd = 0;
     save();
-    clearOwner(projectDir, process.pid);
-    clearInterval(stopPoller);
+
+    clearInterval(stopPoller); clearInterval(heartbeat);
     return summary(projectDir, spec, state);
   };
 
   // Mid-flight cancellation: poll STOP flag while workers run.
   let stopSeen = false;
   const stopPoller = setInterval(() => {
-    if (hasFlag(projectDir, 'STOP') && activeCount() > 0) { stopSeen = true; cancelAllActive('operator-stop'); }
+    if (hasFlag(projectDir, 'STOP')) { stopSeen = true; cancelAllActive('operator-stop',controllerId); }
   }, 250);
 
+  const heartbeat = setInterval(() => {
+    if (readOwner(projectDir)?.controllerId === controllerId) {
+      try { fs.utimesSync(ownerPath(projectDir),new Date(),new Date()); } catch { /* checked on save */ }
+    }
+  },5000);
   const timeoutFor = attempt => {
     const arr = limits.sessionTimeoutsSec;
     if (Array.isArray(arr) && arr[attempt - 1] !== undefined) return arr[attempt - 1] * 1000;
@@ -114,12 +205,13 @@ export async function runController(projectDir, opts = {}) {
   };
 
   try {
+    if (!hasFlag(projectDir,'STOP') && recheck()) return finish('complete');
     while (state.cycles < maxCycles) {
       if (hasFlag(projectDir, 'STOP')) return finish('cancelled');
       if (hasFlag(projectDir, 'PAUSE')) {
         state.status = 'paused'; save();
         while (hasFlag(projectDir, 'PAUSE') && !hasFlag(projectDir, 'STOP')) {
-          if (Date.now() - startedAt > windowSec * 1000) return finish('incomplete');
+          if (remaining() <= 0) return finish('incomplete');
           await sleep(200);
         }
         if (hasFlag(projectDir, 'STOP')) return finish('cancelled');
@@ -140,7 +232,7 @@ export async function runController(projectDir, opts = {}) {
       const batches = [];
       const usedFiles = new Set();
       for (const c of ready) {
-        const f = c.deliverable?.file;
+        const f = c.deliverable?.file ? path.resolve(projectDir,c.deliverable.file).toLowerCase() : null;
         if (f && usedFiles.has(f)) { batches.push([c]); continue; }
         if (f) usedFiles.add(f);
         const last = batches[batches.length - 1];
@@ -148,23 +240,32 @@ export async function runController(projectDir, opts = {}) {
         else batches.push([c]);
       }
 
+      const before = state.ledger.length;
       let cycleProgress = false;
       let unaffordable = false;
       for (const batch of batches) {
+        if (hasFlag(projectDir,'STOP')) return finish('cancelled');
+        if (remaining() <= 0) return finish('incomplete');
+        if (hasFlag(projectDir,'PAUSE')) break;
         const jobs = [];
         for (const criterion of batch) {
           const node = state.nodes[criterion.id];
           const signals = liveSignals(state, criterion, projectDir, limits);
-          const decision = decideAllocation({ ...signals, budgetLeft: Math.max(0, budget - state.spentUsd - state.reservedUsd) });
+          const decision = decideAllocation({ ...signals, budgetLeft: Math.max(0, +(budget - state.spentUsd - state.reservedUsd).toFixed(6)) });
+          if (decision.stop) {
+            node.lastError = decision.reason;
+            if (+(state.spentUsd + state.reservedUsd + estCost).toFixed(6) > budget) unaffordable = true;
+            continue;
+          }
           let role = decision.roles[0] || 'worker';
           // Adaptive anti-repetition: same node failed twice -> force fresh approach role.
           const fails = state.ledger.filter(l => l.node === criterion.id && l.outcome === 'fail').length;
           if (fails >= 2) role = 'independent-attempt';
-          if (node.attempts === 0) role = signals.unresolved > 0 ? 'evidence-specialist' : 'worker';
+          if (node.attempts === 0 && !signals.disagreement) role = signals.unresolved > 0 ? 'evidence-specialist' : 'worker';
 
           const platformDefault = limits.platform || spec.platform || (opts.adapter && opts.adapter !== 'fake' ? opts.adapter : null) || (spec.adapter === 'fake' || opts.adapter === 'fake' ? 'fake' : 'opencode');
           const platform = criterion.platform || spec.platforms?.[criterion.id] || platformDefault;
-          const allowed = !spec.allowedPlatforms || spec.allowedPlatforms.includes(platform);
+          const allowed = spec.allowedPlatforms ? spec.allowedPlatforms.includes(platform) : platform === platformDefault;
           const adapter = getAdapter(platform);
           if (!allowed || !adapter) {
             node.attempts++;
@@ -174,43 +275,48 @@ export async function runController(projectDir, opts = {}) {
             continue;
           }
           // Budget reservation before launch.
-          if (state.spentUsd + state.reservedUsd + estCost > budget) { unaffordable = true; continue; }
+          if (+(state.spentUsd + state.reservedUsd + estCost).toFixed(6) > budget) { unaffordable = true; continue; }
           state.reservedUsd = +(state.reservedUsd + estCost).toFixed(6);
           node.attempts++;
-          node.state = 'working';
+          node.state = 'working'; node.reservation = estCost;
           const model = criterion.model || spec.models?.[platform] || limits.models?.[platform] || null;
           const prompt = buildPrompt(spec, criterion, node, state.memory, role);
           const stepKey = node.attempts > 1 ? `${criterion.id}#${node.attempts}` : criterion.id;
           const title = `AgoraP ${path.basename(projectDir)} ${criterion.id} a${node.attempts}`;
-          jobs.push((async () => {
+          jobs.push(async () => {
+            try {
             let result;
             if (platform === 'fake') {
               const script = spec.fakeScript || {};
-              result = await adapter.run({ cwd: projectDir, prompt, step: script[stepKey] ? stepKey : criterion.id, script, timeoutMs: timeoutFor(node.attempts), role });
+              result = await adapter.run({ owner:controllerId, cwd: projectDir, prompt, step: script[stepKey] ? stepKey : criterion.id, script, timeoutMs: Math.max(1, Math.min(remaining(),timeoutFor(node.attempts))), role });
               if (script[stepKey] && criterion.id !== stepKey) { /* step-specific script used */ }
             } else {
-              result = await adapter.run({ cwd: projectDir, prompt, title, timeoutMs: timeoutFor(node.attempts), model, role });
+              result = await adapter.run({ owner:controllerId, cwd: projectDir, prompt, title, timeoutMs: Math.max(1, Math.min(remaining(),timeoutFor(node.attempts))), model, role });
             }
-            return { criterion, node, role, platform, model, decision, result, estCost };
-          })());
+            return { criterion, node, role, platform, model, decision, result, estCost, signals };
+            } catch (err) {
+              return { criterion,node,role,platform,model,decision,estCost,signals,
+                result:{ok:false,costKnown:false,error:String(err)} };
+            }
+          });
         }
         save();
-        const settled = await Promise.allSettled(jobs);
+        const settled = await Promise.allSettled(jobs.map(job=>job()));
         for (const s of settled) {
-          if (s.status === 'rejected') continue; // adapter promises should not reject; ledger gap avoided below via result handling
-          const { criterion, node, role, platform, model, decision, result } = s.value;
+          if (s.status === 'rejected') throw s.reason;
+          const { criterion, node, role, platform, model, decision, result, signals } = s.value;
           state.reservedUsd = Math.max(0, +(state.reservedUsd - estCost).toFixed(6));
-          const costKnown = result.costKnown !== false && result.costUsd !== null && result.costUsd !== undefined;
+          const costKnown = result.costKnown !== false && Number.isFinite(result.costUsd) && result.costUsd >= 0;
           const charged = costKnown ? result.costUsd : estCost; // unknown cost charged at reservation (conservative)
           state.spentUsd = +(state.spentUsd + charged).toFixed(6);
           const ds = deliverableState(projectDir, criterion);
-          const check = runCheck(projectDir, criterion);
+          const check = result.ok && ds.valid ? runCheck(projectDir, criterion) : {pass:false,output:ds.detail};
           const pass = result.ok && ds.valid && check.pass !== false;
           const entry = {
             cycle: state.cycles + 1, node: criterion.id, role, platform, model, attempt: node.attempts,
             sessionId: result.sessionId, costUsd: charged, costKnown,
             outcome: pass ? 'pass' : 'fail',
-            signals: { failedTests: decision.failedTests ?? undefined, expectedGain: +decision.expectedGain.toFixed(4) },
+            signals: { failedTests: signals.failedTests, expectedGain: +decision.expectedGain.toFixed(4) },
             decisionRoles: decision.roles,
             error: result.error || (pass ? null : (ds.detail || check.output || 'check failed').slice(0, 300)),
           };
@@ -233,14 +339,17 @@ export async function runController(projectDir, opts = {}) {
           save();
         }
         if (stopSeen || hasFlag(projectDir, 'STOP')) return finish('cancelled');
+        if (spec.criteria.every(c=>state.nodes[c.id].state==='done') && recheck()) return finish('complete');
         if (state.spentUsd + state.reservedUsd >= budget && state.spentUsd > 0) {
           // only stop if nothing else can be afforded
-          if (state.spentUsd + estCost > budget) return finish('budget-stop');
+          if (+(state.spentUsd + estCost).toFixed(6) > budget) return finish('budget-stop');
         }
       }
+      if (hasFlag(projectDir,'PAUSE')) continue;
       // If remaining ready work can never be afforded (spent + one reservation
       // already exceeds budget), stop now instead of spinning cycles.
-      if (unaffordable && state.spentUsd + estCost > budget) return finish('budget-stop');
+      if (unaffordable && +(state.spentUsd + estCost).toFixed(6) > budget) return finish('budget-stop');
+      if (before === state.ledger.length) return finish('incomplete');
       // Adaptive review after the cycle.
       const doneCount = spec.criteria.filter(c => state.nodes[c.id].state === 'done').length;
       state.ledger.push({
@@ -254,7 +363,7 @@ export async function runController(projectDir, opts = {}) {
     }
     return finish(spec.criteria.every(c => state.nodes[c.id].state === 'done') ? 'complete' : 'incomplete');
   } finally {
-    clearInterval(stopPoller);
+    clearInterval(stopPoller); clearInterval(heartbeat);
   }
 }
 
@@ -263,6 +372,7 @@ export function summary(projectDir, spec, state) {
     status: state.status, cycles: state.cycles, spentUsd: state.spentUsd, reservedUsd: state.reservedUsd || 0,
     heartbeatAt: state.heartbeatAt || null,
     nodes: Object.fromEntries(Object.entries(state.nodes).map(([k, v]) => [k, { state: v.state, attempts: v.attempts }])),
+    estimatedCharges: state.ledger.filter(l=>l.costKnown===false).length,
     sessions: state.ledger.filter(l => l.sessionId).map(l => l.sessionId),
     failures: state.ledger.filter(l => l.outcome === 'fail').length,
     incompleteReasons: spec.criteria.filter(c => state.nodes[c.id].state !== 'done')
