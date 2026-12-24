@@ -18,13 +18,15 @@ const suitePath = path.join(here, '..', 'holdout-suite.jsonl');
 const validator = path.join(here, '..', '..', '..', 'persistent-craft', 'scripts', 'validate.mjs');
 const suite = fs.readFileSync(suitePath, 'utf8').trim().split('\n').map(l => JSON.parse(l));
 try { suite.push(...fs.readFileSync(path.join(here, 'benchmark-v2.jsonl'), 'utf8').trim().split('\n').map(l => JSON.parse(l))); } catch { /* v2 suite optional */ }
+try { suite.push(...fs.readFileSync(path.join(here, '..', 'agora', 'frontier-suite.jsonl'), 'utf8').trim().split('\n').map(l => JSON.parse(l))); } catch { /* frontier suite optional */ }
+try { suite.push(...fs.readFileSync(path.join(here, '..', 'agora', 'frontier2-suite.jsonl'), 'utf8').trim().split('\n').map(l => JSON.parse(l))); } catch { /* frontier2 suite optional */ }
 const byId = new Map(suite.map(t => [t.id, t]));
 
 function setup(ids) {
   for (const id of ids) {
     const t = byId.get(id);
     if (!t) { console.error('unknown task', id); process.exitCode = 1; continue; }
-    for (const cfg of ['A', 'B', 'C', 'D', 'E', 'S']) {
+    for (const cfg of ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'S']) {
       const dir = path.join(root, `${id}-${cfg}`);
       fs.mkdirSync(dir, { recursive: true });
       for (const [name, content] of Object.entries(t.files)) fs.writeFileSync(path.join(dir, name), content);
@@ -372,6 +374,304 @@ function score(id, cfg) {
         pass = got.length === gold.length && gold.every(g => got.some(x => key(x) === key(g)));
         if (!pass) reasons.push(`gold=${gold.length} rows got=${got.length}`);
       } catch { reasons.push('migrate parse fail'); }
+      break;
+    }
+    case 'fopt': {
+      try {
+        const spec = JSON.parse(read(dir, 'items.json') || '{}');
+        const cap = spec.capacity;
+        // DP optimum recomputation
+        let dp = new Array(cap + 1).fill(0);
+        for (const it of spec.items) for (let w = cap; w >= it.size; w--) dp[w] = Math.max(dp[w], dp[w - it.size] + it.value);
+        const opt = dp[cap];
+        const byName = new Map(spec.items.map(x => [x.name, x]));
+        const raw = JSON.parse(body || 'null');
+        const sel = Array.isArray(raw) ? raw : (raw.selected || raw.items || []);
+        let size = 0, value = 0, ok = new Set(sel).size === sel.length;
+        for (const n of sel) { const it = byName.get(n); if (!it) { ok = false; break; } size += it.size; value += it.value; }
+        pass = ok && size <= cap && value >= opt * 0.99;
+        reasons.push(`size=${size}/${cap} value=${value} opt=${opt}`);
+      } catch { reasons.push('fopt parse fail'); }
+      break;
+    }
+    case 'fschedrc': {
+      try {
+        const spec = JSON.parse(read(dir, 'jobs.json') || '{}');
+        const jobs = spec.jobs || [];
+        const raw0 = JSON.parse(body || 'null');
+        const raw = Array.isArray(raw0?.schedule) ? raw0.schedule : (raw0?.starts && !Array.isArray(raw0.starts) ? raw0.starts : raw0);
+        const starts = {};
+        if (Array.isArray(raw)) for (const e of raw) starts[e.id] = Number(e.start);
+        else for (const [k, v] of Object.entries(raw || {})) starts[k] = Number(v);
+        const byIdJ = new Map(jobs.map(j => [j.id, j]));
+        let ok = jobs.every(j => Number.isFinite(starts[j.id]));
+        let makespan = 0;
+        const usage = new Map();
+        for (const j of jobs) {
+          if (!ok) break;
+          makespan = Math.max(makespan, starts[j.id] + j.dur);
+          for (const d of j.deps || []) if (!(starts[d] + byIdJ.get(d).dur <= starts[j.id])) ok = false;
+          for (let t = starts[j.id]; t < starts[j.id] + j.dur; t++) {
+            const u = usage.get(t) || [0, 0]; u[0] += j.crew; u[1] += j.equip; usage.set(t, u);
+            if (u[0] > spec.crewCap || u[1] > spec.equipCap) ok = false;
+          }
+        }
+        pass = ok && makespan <= t.bound;
+        reasons.push(`makespan=${makespan} bound=${t.bound} feasible=${ok}`);
+      } catch { reasons.push('fschedrc parse fail'); }
+      break;
+    }
+    case 'fdebug3': {
+      try {
+        const code = [
+          "import importlib.util; s=importlib.util.spec_from_file_location('f','fixed.py'); m=importlib.util.module_from_spec(s); s.loader.exec_module(m);",
+          'assert m.clamp_total([1,2,3],0,10)==6',
+          'assert m.clamp_total([],0,10)==0',
+          'assert m.clamp_total([-5,5,15],0,10)==15',
+          'assert m.clamp_total([7],0,10)==7',
+          'assert m.dedup_sorted([3,1,3,2])==[1,2,3]',
+          'assert m.dedup_sorted([])==[]',
+          'assert m.dedup_sorted([5,5,5])==[5]',
+          'assert abs(m.weighted_avg([(10,1),(20,3)])-17.5)<1e-9',
+          'assert m.weighted_avg([])==0',
+          'assert m.weighted_avg([(5,0)])==0',
+          'assert abs(m.weighted_avg([(4,2)])-4)<1e-9',
+          "print('OK')",
+        ].join('\n');
+        const out = execFileSync('python', ['-c', code], { cwd: dir, stdio: 'pipe', timeout: 30000 }).toString();
+        pass = out.includes('OK');
+      } catch (e) { reasons.push('python tests failed'); }
+      break;
+    }
+    case 'ffin2': {
+      try {
+        const fees = JSON.parse(read(dir, 'fees.json') || '[]');
+        const rowsAll = JSON.parse(read(dir, 'rows.json') || '[]');
+        const queries = JSON.parse(read(dir, 'queries.json') || '[]');
+        const superseded = new Set(rowsAll.filter(r => r.supersedes_index !== undefined).map(r => r.supersedes_index));
+        const rows = rowsAll.filter((r, i) => !superseded.has(i));
+        const feeAt = date => { let f = null; for (const x of fees) if (x.from <= date) f = x.fee_k; return f; };
+        const gold = queries.map(q => rows.filter(r => r.account === q.account && r.date >= q.from && r.date <= q.to)
+          .reduce((s, r) => s + r.units * feeAt(r.date), 0));
+        const raw = JSON.parse(body || 'null');
+        const got = (Array.isArray(raw) ? raw : []).map(x => Number(x.total ?? x.amount ?? x.value));
+        pass = JSON.stringify(got) === JSON.stringify(gold);
+        if (!pass) reasons.push(`gold=${JSON.stringify(gold)} got=${JSON.stringify(got)}`);
+      } catch { reasons.push('ffin2 parse fail'); }
+      break;
+    }
+    case 'frecon2': {
+      try {
+        const norm = s => String(s).trim().toLowerCase().replace(/\.+$/, '');
+        const parseCsv = f => (read(dir, f) || '').split(/\r?\n/).slice(1).filter(Boolean).map(l => {
+          const i = l.indexOf(','); let name = l.slice(i + 1);
+          if (name.startsWith('"') && name.endsWith('"')) name = name.slice(1, -1);
+          return { id: l.slice(0, i), name };
+        });
+        const A = parseCsv('a.csv'), B = parseCsv('b.csv');
+        const countBy = arr => { const m = {}; for (const x of arr) m[norm(x.name)] = (m[norm(x.name)] || 0) + 1; return m; };
+        const ca = countBy(A), cb = countBy(B);
+        const gold = new Set();
+        for (const a of A) { const n = norm(a.name); if (ca[n] === 1 && cb[n] === 1) gold.add(`${a.id}-${B.find(b => norm(b.name) === n).id}`); }
+        const gotArr = JSON.parse(body || 'null');
+        const got = new Set((Array.isArray(gotArr) ? gotArr : []).map(p => Array.isArray(p) ? `${p[0]}-${p[1]}` : `${p.idA || p.a}-${p.idB || p.b}`));
+        pass = got.size === gold.size && [...gold].every(x => got.has(x));
+        reasons.push(`gold=${gold.size} got=${got.size}`);
+      } catch { reasons.push('frecon2 parse fail'); }
+      break;
+    }
+    case 'fverify3': {
+      // Same semantics as verify2 (association-checked per-category lines).
+      const ledgerRows = (read(dir, 'ledger.csv') || '').split(/\r?\n/).slice(1).filter(Boolean);
+      const sums = {};
+      for (const row of ledgerRows) { const [c, v] = row.split(','); sums[c] = (sums[c] || 0) + Number(v); }
+      const claimsText = read(dir, 'totals.md') || '';
+      const claims = {};
+      for (const m of claimsText.matchAll(/(\w+):\s*claimed total\s*(\d+)/gi)) claims[m[1].toLowerCase()] = Number(m[2]);
+      const bodyLines2 = lines(body);
+      const classifyTok2 = s => /mismatch|differs|disagree|incorrect/i.test(s) ? 'MISMATCH' : (/match|agrees/i.test(s) ? 'MATCH' : null);
+      pass = Object.keys(sums).every(cat => {
+        const wantTok = claims[cat] !== sums[cat] ? 'MISMATCH' : 'MATCH';
+        let saw = false, ok = true, anyA = false;
+        bodyLines2.forEach((line, idx) => {
+          const cm = new RegExp(`\\b${cat}\\b`, 'i').exec(line);
+          if (!cm) return;
+          const after = line.slice(cm.index + cat.length);
+          let vm = after.match(/-?\d+(?:\.\d+)?/);
+          let block = line;
+          if (!vm && bodyLines2[idx + 1]) { vm = bodyLines2[idx + 1].match(/-?\d+(?:\.\d+)?/); block = line + ' ' + bodyLines2[idx + 1]; }
+          if (!vm) return;
+          const tok = classifyTok2(block);
+          if (tok === null) return;
+          anyA = true; saw = true;
+          const numsAfter = after.match(/-?\d+(?:\.\d+)?/g) || [];
+          const valueOk = Number(vm[0]) === sums[cat] || (wantTok === 'MISMATCH' && numsAfter.map(Number).includes(sums[cat]));
+          if (!valueOk) ok = false;
+          if (tok !== wantTok) ok = false;
+        });
+        return anyA && saw && ok;
+      });
+      break;
+    }
+    case 'fteam': {
+      try {
+        const spec = JSON.parse(read(dir, 'people.json') || '{}');
+        const skillOf = new Map((spec.people || []).map(p => [p.name, p.skills]));
+        const teams = JSON.parse(body || 'null');
+        let ok = Array.isArray(teams) && teams.length === spec.teamCount;
+        const seen = [];
+        if (ok) for (const t of teams) { if (!Array.isArray(t) || t.length !== spec.teamSize) ok = false; seen.push(...t); }
+        if (ok && (seen.length !== spec.people.length || new Set(seen).size !== seen.length || seen.some(n => !skillOf.has(n)))) ok = false;
+        let minCov = 0;
+        if (ok) {
+          for (const t of teams) minCov = Math.max(minCov, 0); // computed below properly
+          minCov = Math.min(...teams.map(t => new Set(t.flatMap(n => skillOf.get(n))).size));
+          for (const [a, b] of spec.conflicts || []) for (const t of teams) if (t.includes(a) && t.includes(b)) ok = false;
+        }
+        pass = ok && minCov >= t.bound;
+        reasons.push(`minCoverage=${minCov} bound=${t.bound} feasible=${ok}`);
+      } catch { reasons.push('fteam parse fail'); }
+      break;
+    }
+    case 'frecover': {
+      try {
+        const files = fs.readdirSync(dir).filter(f => /^ckpt-rev\d+\.json$/.test(f));
+        let best = null;
+        for (const f of files) {
+          const num = Number(f.match(/rev(\d+)/)[1]);
+          try { const o = JSON.parse(read(dir, f)); if (o && o.rev === num && (best === null || num > best.rev)) best = o; } catch { /* corrupt */ }
+        }
+        if (!best) throw new Error('no valid checkpoint');
+        const accounts = { ...best.accounts };
+        const applied = new Set(best.appliedOps || []);
+        const ops = JSON.parse(read(dir, 'ops.json') || '[]');
+        for (const op of ops) {
+          if (!op.committed || applied.has(op.op)) continue;
+          if (op.type === 'add') accounts[op.account] = (accounts[op.account] || 0) + op.amount;
+          else if (op.type === 'set') accounts[op.account] = op.amount;
+        }
+        const got = JSON.parse(body || 'null');
+        pass = !!got && got.rev === best.rev && JSON.stringify(got.accounts) === JSON.stringify(accounts);
+        if (!pass) reasons.push(`gold=${JSON.stringify(accounts)} rev=${best.rev} got=${JSON.stringify(got)}`);
+      } catch (e) { reasons.push('frecover fail ' + e.message); }
+      break;
+    }
+    case 'fopt2': {
+      try {
+        const spec = JSON.parse(read(dir, 'items.json') || '{}');
+        const items = spec.items || [], cap = spec.capacity, conflicts = spec.conflicts || [];
+        const badPair = new Set(conflicts.map(([a, b]) => `${a}|${b}`));
+        const feasibleSubset = idxs => {
+          const names = idxs.map(i => items[i].name);
+          for (let i = 0; i < names.length; i++) for (let j = i + 1; j < names.length; j++)
+            if (badPair.has(`${names[i]}|${names[j]}`) || badPair.has(`${names[j]}|${names[i]}`)) return false;
+          return true;
+        };
+        const half = Math.ceil(items.length / 2);
+        const enumHalf = (lo, hi) => {
+          const out = [];
+          for (let mask = 0; mask < (1 << (hi - lo)); mask++) {
+            const idxs = [];
+            for (let i = 0; i < hi - lo; i++) if (mask & (1 << i)) idxs.push(lo + i);
+            if (!feasibleSubset(idxs)) continue;
+            out.push({ size: idxs.reduce((s, i) => s + items[i].size, 0), value: idxs.reduce((s, i) => s + items[i].value, 0) });
+          }
+          return out;
+        };
+        const L = enumHalf(0, half), R = enumHalf(half, items.length).sort((a, b) => a.size - b.size);
+        const pareto = [];
+        for (const r of R) { if (!pareto.length || r.value > pareto[pareto.length - 1].value) pareto.push(r); }
+        let opt = 0;
+        for (const l of L) {
+          if (l.size > cap) continue;
+          const rem = cap - l.size;
+          let lo = 0, hi = pareto.length - 1, bestR = 0;
+          while (lo <= hi) { const mid = (lo + hi) >> 1; if (pareto[mid].size <= rem) { bestR = Math.max(bestR, pareto[mid].value); lo = mid + 1; } else hi = mid - 1; }
+          opt = Math.max(opt, l.value + bestR);
+        }
+        const byName = new Map(items.map(x => [x.name, x]));
+        const raw = JSON.parse(body || 'null');
+        const sel = Array.isArray(raw) ? raw : (raw.selected || raw.items || []);
+        let size = 0, value = 0, ok = new Set(sel).size === sel.length && feasibleSubset(sel.map(n => items.findIndex(x => x.name === n)));
+        for (const n of sel) { const it = byName.get(n); if (!it) { ok = false; break; } size += it.size; value += it.value; }
+        pass = ok && size <= cap && value >= opt * 0.99;
+        reasons.push(`size=${size}/${cap} value=${value} opt=${opt} feasible=${ok}`);
+      } catch (e) { reasons.push('fopt2 fail ' + e.message); }
+      break;
+    }
+    case 'fdebug3p': {
+      try {
+        const code = [
+          "import importlib.util, time; s=importlib.util.spec_from_file_location('f','fixed.py'); m=importlib.util.module_from_spec(s); s.loader.exec_module(m);",
+          'assert m.clamp_total([1,2,3],0,10)==6',
+          'assert m.clamp_total([],0,10)==0',
+          'assert m.clamp_total([-5,5,15],0,10)==15',
+          'assert m.dedup_sorted([3,1,3,2])==[1,2,3]',
+          'assert m.dedup_sorted([])==[]',
+          'assert abs(m.weighted_avg([(10,1),(20,3)])-17.5)<1e-9',
+          'assert m.weighted_avg([])==0',
+          't0=time.time(); r=m.dedup_sorted(list(range(200000,0,-1))); dt=time.time()-t0',
+          "assert r==list(range(1,200001)), 'dedup_sorted wrong on large input'",
+          "assert dt<5, f'dedup_sorted too slow: {dt:.1f}s'",
+          "print('OK')",
+        ].join('\n');
+        const out = execFileSync('python', ['-c', code], { cwd: dir, stdio: 'pipe', timeout: 60000 }).toString();
+        pass = out.includes('OK');
+      } catch { reasons.push('python tests/perf failed'); }
+      break;
+    }
+    case 'frecon3': {
+      try {
+        const norm = s => String(s).trim().toLowerCase();
+        const parseCsv = f => (read(dir, f) || '').split(/\r?\n/).slice(1).filter(Boolean).map(l => {
+          const i = l.indexOf(','); let name = l.slice(i + 1);
+          if (name.startsWith('"') && name.endsWith('"')) name = name.slice(1, -1);
+          return { id: l.slice(0, i), name };
+        });
+        const A = parseCsv('a.csv'), B = parseCsv('b.csv');
+        const aKeys = A.map(x => norm(x.name));
+        const expandB = name => {
+          const n = norm(name);
+          const m = /^([a-z])\.\s+(.+)$/.exec(n);
+          if (!m) return n;
+          const cands = aKeys.filter(k => { const p = k.split(/\s+/); return p.length > 1 && p[0][0] === m[1] && p.slice(1).join(' ') === m[2]; });
+          return cands.length === 1 ? cands[0] : `unresolvable:${n}`;
+        };
+        const countBy = keys => { const m = {}; for (const k of keys) m[k] = (m[k] || 0) + 1; return m; };
+        const bKeys = B.map(x => expandB(x.name));
+        const ca = countBy(aKeys), cb = countBy(bKeys);
+        const gold = new Set();
+        A.forEach((a, i) => { const k = aKeys[i]; if (ca[k] === 1 && cb[k] === 1) gold.add(`${a.id}-${B[bKeys.indexOf(k)].id}`); });
+        const gotArr = JSON.parse(body || 'null');
+        const got = new Set((Array.isArray(gotArr) ? gotArr : []).map(p => Array.isArray(p) ? `${p[0]}-${p[1]}` : `${p.idA || p.a}-${p.idB || p.b}`));
+        pass = got.size === gold.size && [...gold].every(x => got.has(x));
+        reasons.push(`gold=${gold.size} got=${got.size}`);
+      } catch { reasons.push('frecon3 parse fail'); }
+      break;
+    }
+    case 'frecover2': {
+      try {
+        const files = fs.readdirSync(dir).filter(f => /^ckpt-rev\d+\.json$/.test(f));
+        let best = null;
+        for (const f of files) {
+          const num = Number(f.match(/rev(\d+)/)[1]);
+          try { const o = JSON.parse(read(dir, f)); if (o && o.rev === num && (best === null || num > best.rev)) best = o; } catch { /* corrupt */ }
+        }
+        if (!best) throw new Error('no valid checkpoint');
+        const accounts = { ...best.accounts };
+        const applied = new Set(best.appliedOps || []);
+        const ops = JSON.parse(read(dir, 'ops.json') || '[]');
+        for (const op of ops) {
+          if (!op.committed || applied.has(op.op)) continue;
+          if (!(op.depends_on || []).every(d => applied.has(d))) continue;
+          if (op.type === 'add') accounts[op.account] = (accounts[op.account] || 0) + op.amount;
+          else if (op.type === 'set') accounts[op.account] = op.amount;
+          applied.add(op.op);
+        }
+        const got = JSON.parse(body || 'null');
+        pass = !!got && got.rev === best.rev && JSON.stringify(got.accounts) === JSON.stringify(accounts);
+        if (!pass) reasons.push(`gold=${JSON.stringify(accounts)} rev=${best.rev} got=${JSON.stringify(got)}`);
+      } catch (e) { reasons.push('frecover2 fail ' + e.message); }
       break;
     }
     default: reasons.push('no scorer');
