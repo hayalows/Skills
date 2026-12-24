@@ -69,10 +69,41 @@ function detail(x) {
   if (!obj(x)) return '';
   return [str(x.code),str(x.subreason),str(x.message),x.error && detail(x.error)].filter(Boolean).join(': ');
 }
+// A quota failure is terminal for this automatic run, but not proof that no
+// model or tool work occurred. Match only native error envelopes or failed CLI
+// diagnostics, never ordinary assistant messages or a generic transient 429.
+const quotaCode=/^(?:insufficient_quota|usage_limit_reached|usage_limit_exceeded)$/i;
+const quotaMessage=/^(?:Error:\s*)?you(?:['’]ve| have) hit your usage limit\b/i;
+function quotaDetail(value,depth=0){
+  if(depth>6)return false;
+  if(typeof value==='string'){
+    const v=value.trim();if(quotaCode.test(v)||quotaMessage.test(v))return true;
+    try{return quotaDetail(JSON.parse(v),depth+1);}catch{return false;}
+  }
+  if(!obj(value))return false;
+  return [value.code,value.subreason,value.type].some(v=>typeof v==='string'&&quotaCode.test(v))||quotaDetail(value.message,depth+1)||quotaDetail(value.error,depth+1);
+}
+function codexUsageLimited(stdout,stderr,exit){
+  if(exit!==0&&String(stderr||'').split(/\r?\n/).some(v=>quotaDetail(v)))return true;
+  // Scan complete structured errors even if an unrelated malformed event would
+  // otherwise obscure the diagnostic. No raw diagnostic leaves this classifier.
+  for(const line of stdout.split(/\r?\n/))try{
+    const e=JSON.parse(line);
+    if(obj(e)&&['error','turn.failed'].includes(e.type)&&(quotaDetail(e.error)||quotaDetail(e.message)||quotaCode.test(e.code??'')))return true;
+  }catch{/* malformed data is not quota evidence */}
+  return false;
+}
+// The verified native Windows CLI emits this non-fatal configuration notice
+// as an error item before its first turn. Do not generalize that exception to
+// other settings (especially authorization/sandbox), other warning text, or
+// errors encountered during a task; the warning includes a private local path.
+const knownCodexStartupWarning=/^Codex is ignoring 1 unrecognized configuration setting\. Check for typos or deprecated settings\.\r?\n {2}user \([^\r\n\x00-\x1f()]{1,1024}[\\/]\.codex[\\/]config\.toml\): `computer_use\.windows\.always_allowed_app_ids` is ignored\.$/;
+const codexStartupWarning=e=>e.type==='item.completed'&&e.item?.type==='error'&&sid(e.item.id)&&
+  typeof e.item.message==='string'&&knownCodexStartupWarning.test(e.item.message)&&(e.item.severity==null||['warning','warn','error','info'].includes(String(e.item.severity).toLowerCase()));
 export function parseWorkerOutput(platform, stdout, stderr, exit) {
   // Failure does not establish absence of side effects. Only an explicit,
   // initial admission rejection may establish a known non-execution.
-  let executed=false, admissionRejected=false, malformed=false, ambiguousId=false;
+  let executed=false, admissionRejected=false, malformed=false, ambiguousId=false,startupWarnings=0;
   const rejection=s=>{if(knownTerminal.test(s||'')&&!executed)admissionRejected=true;};
   let incompleteNative=null; let id=null, text='', cost=null, reportedModel=null, reportedEffort=null, error=null, complete=false, terminal=false;
   let observedCostLowerBoundUsd=null,costEvidence=null,costDiscrepancy=null,openCodeStreamCost=null,openCodeFinalMessageId=null;
@@ -83,10 +114,10 @@ export function parseWorkerOutput(platform, stdout, stderr, exit) {
   });
   try {
     if(platform === 'codex'){
-      let start=false, active=false;
+      let start=false, active=false,hadTurn=false;
       for(const e of lines()){
         if(e.type==='thread.started'){if(start||!sid(e.thread_id))warn('Invalid or repeated Codex thread start');takeId(e.thread_id);start=true;}
-        if(e.type==='turn.started'){if(!start||active)warn('Unexpected Codex turn start');active=true;complete=false;text='';}
+        if(e.type==='turn.started'){if(!start||active)warn('Unexpected Codex turn start');hadTurn=true;active=true;complete=false;text='';}
         if(e.type==='turn.failed'){const s=detail(e.error)||'Codex turn failed'; rejection(s);warn(s);}
         if(e.type==='error') {
           const s=detail(e.error)||detail(e.message);
@@ -96,7 +127,12 @@ export function parseWorkerOutput(platform, stdout, stderr, exit) {
           // never an arbitrary fatal stream error.
           else if(!/^reconnecting(?:\s|\.|…|$)/i.test(s))warn(s||'Codex stream error');
         }
-        if(typeof e.type==='string' && e.type.startsWith('item.')){executed=true;if(!active)warn('Codex item outside an active turn');}
+        if(typeof e.type==='string' && e.type.startsWith('item.')){
+          if(start&&id&&!hadTurn&&codexStartupWarning(e)&&startupWarnings<10000){startupWarnings++;continue;}
+          executed=true;
+          if(e.item?.type==='error')warn('Codex reported an unrecognized error item');
+          if(!active)warn('Codex item outside an active turn');
+        }
         // Older CLI versions omit phase. Newer versions distinguish interim
         // commentary from a final answer: commentary must not authorize a verdict.
         if(e.type==='item.completed' && e.item?.type==='agent_message' && (e.item.phase==null||e.item.phase==='final_answer') && str(e.item.text)) text=e.item.text;
@@ -208,7 +244,13 @@ export function parseWorkerOutput(platform, stdout, stderr, exit) {
   if(exit!==0){warn((stderr||'').trim().slice(-350)||platform+' exited '+String(exit));}
   if(!id || !complete) warn(platform+' response lacks a completed, identified turn');
   terminal=terminal || (!!error && knownTerminal.test(error));
-  return {ok:!error,outcomeUnknown:!!error && (malformed || executed || !admissionRejected),sessionId:ambiguousId?null:id,costUsd:cost,costKnown:cost!==null,text:textTail(text),error,terminal,incompleteNative,providerReportedModel:label(reportedModel),providerReportedEffort:label(reportedEffort),observedCostLowerBoundUsd,costEvidence,costDiscrepancy,openCodeStreamCost,openCodeFinalMessageId};
+  const providerFailureCategory=platform==='codex'&&error&&codexUsageLimited(stdout,stderr,exit)?'usage-limit':null;
+  if(platform==='codex'&&error&&/insufficient_quota/i.test(error))admissionRejected=false;
+  if(providerFailureCategory){
+    error='Codex reports an account usage limit; wait or change authorized account settings before retrying.';
+    terminal=true;admissionRejected=false;text='';
+  }
+  return {ok:!error,outcomeUnknown:!!error && (malformed || executed || !admissionRejected),sessionId:ambiguousId?null:id,costUsd:cost,costKnown:cost!==null,text:textTail(text),error,terminal,incompleteNative,providerReportedModel:label(reportedModel),providerReportedEffort:label(reportedEffort),observedCostLowerBoundUsd,costEvidence,costDiscrepancy,openCodeStreamCost,openCodeFinalMessageId,...(providerFailureCategory?{providerFailureCategory}:{}),...(startupWarnings?{startupWarnings}:{})};
 }
 
 

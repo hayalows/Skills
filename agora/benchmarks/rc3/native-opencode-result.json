@@ -1,0 +1,258 @@
+{
+  "kind": "native OpenCode CLI (Windows), actual model sessions started by installed Agora controller",
+  "sourceCommit": "b131b5646eb6b13855afa6fbb3c0826aa13df561",
+  "openCodeVersion": "2.6.7",
+  "packageSha256": "e31e99d2e2245e8aea847b8fc73e720ccd8214aa8031b8e5ee78863ed6d682de",
+  "manifestSha256": "88727c4afdce7e22e5f1efd210505b28a440b00ec098f291ba95f4e8e31c4168",
+  "verifiedPayloadFiles": 21,
+  "baselineRun": {
+    "sourceCommit": "4676db15bde0fe8d1d445f9cc129559a8a843b58",
+    "status": "not complete",
+    "reason": "EPERM on atomic Windows state.json replacement during concurrent read, observed one reserved dispatch without durable session ID; protected checker later verified solution.json",
+    "charges": "unknown; no fabricated ID or billing total"
+  },
+  "recovery": {
+    "interruptedReviewer": true,
+    "producerPreserved": true,
+    "uniqueSessionIds": 3,
+    "producerAttempts": 1,
+    "reviewerAttempts": 2,
+    "completedNoOp": true,
+    "statusInspectReportParity": true,
+    "elapsedThroughNoOpMs": 46599,
+    "solution": {
+      "feasible": 66,
+      "optimal": {
+        "ids": "BEGH",
+        "upfrontGhs": 450000,
+        "debtMonthlyGhs": 9200,
+        "annualGhs": 93936,
+        "stressMonthlyGhs": 4345
+      },
+      "runnerUp": {
+        "ids": "DFGH",
+        "upfrontGhs": 450000,
+        "debtMonthlyGhs": 9300,
+        "annualGhs": 93840,
+        "stressMonthlyGhs": 4325
+      }
+    }
+  },
+  "tamper": {
+    "rejected": true,
+    "repaired": true,
+    "verified": true,
+    "sessionCountBefore": 3,
+    "state": {
+      "status": "complete",
+      "reason": "all declared artifacts reviewed and checks passed",
+      "sessionCount": 5,
+      "cycles": 2,
+      "counts": {
+        "dispatches": 5,
+        "producerAttempts": 2,
+        "reviewerAttempts": 3,
+        "withSessionId": 5,
+        "withoutSessionId": 0,
+        "uniqueSessionIds": 5
+      },
+      "costs": {
+        "reportedTotalUsd": 0.005546,
+        "partialLowerBoundUsd": 0,
+        "estimatedChargeUsd": 0.005,
+        "accountedUsd": 0.010546,
+        "reservedUsd": 0
+      },
+      "verification": {
+        "mode": "independent",
+        "reviewProtocol": "scoped-v2",
+        "scope": "declared-artifacts-and-operator-checks",
+        "humanOrModelReview": "fresh adapter session",
+        "costPolicy": "reported plus explicitly estimated unknown charges; not a provider spending cap"
+      },
+      "dispatches": [
+        {
+          "index": 1,
+          "node": "goal",
+          "role": "worker",
+          "platform": "opencode",
+          "attempt": 1,
+          "sessionId": "234068965a6fbe12",
+          "sessionIdStatus": "observed",
+          "outcome": "pass",
+          "adapterOutcome": "returned-success",
+          "reservationUsd": 0.005,
+          "accountedUsd": 0.001494692,
+          "reportedCostUsd": 0.001494692,
+          "observedCostLowerBoundUsd": 0.001494692,
+          "chargeBasis": "reported-total",
+          "costEvidence": "opencode-sanitized-export-covered",
+          "costDiscrepancy": null,
+          "metadataReadbackStatus": "matched",
+          "identityEvidence": {
+            "model": {
+              "requested": "meta/muse-ember-1.1",
+              "reported": "meta/muse-ember-1.1",
+              "source": "opencode-session-export",
+              "status": "match"
+            },
+            "effort": {
+              "requested": null,
+              "reported": "default",
+              "source": "opencode-session-export",
+              "status": "reported"
+            },
+            "independentlyAttested": false
+          },
+          "completionEvidence": "completed-step-stream"
+        },
+        {
+          "index": 2,
+          "node": "goal",
+          "role": "verifier",
+          "platform": "opencode",
+          "attempt": 1,
+          "sessionId": "83ff8cdb6ba93ab1",
+          "sessionIdStatus": "observed",
+          "outcome": "fail",
+          "adapterOutcome": "cancelled",
+          "reservationUsd": 0.005,
+          "accountedUsd": 0.005,
+          "reportedCostUsd": null,
+          "observedCostLowerBoundUsd": null,
+          "chargeBasis": "estimated-reservation",
+          "costEvidence": null,
+          "costDiscrepancy": null,
+          "metadataReadbackStatus": null,
+          "identityEvidence": {
+            "model": {
+              "requested": "meta/muse-ember-1.1",
+              "reported": null,
+              "source": null,
+              "status": "unknown"
+            },
+            "effort": {
+              "requested": null,
+              "reported": null,
+              "source": null,
+              "status": "not-requested"
+            },
+            "independentlyAttested": false
+          },
+          "completionEvidence": "interrupted-session-start-only"
+        },
+        {
+          "index": 3,
+          "node": "goal",
+          "role": "verifier",
+          "platform": "opencode",
+          "attempt": 1,
+          "sessionId": "2e70563c7ee85794",
+          "sessionIdStatus": "observed",
+          "outcome": "pass",
+          "adapterOutcome": "returned-success",
+          "reservationUsd": 0.005,
+          "accountedUsd": 0.0015786079999999998,
+          "reportedCostUsd": 0.0015786079999999998,
+          "observedCostLowerBoundUsd": 0.0015786079999999998,
+          "chargeBasis": "reported-total",
+          "costEvidence": "opencode-sanitized-export-covered",
+          "costDiscrepancy": null,
+          "metadataReadbackStatus": "matched",
+          "identityEvidence": {
+            "model": {
+              "requested": "meta/muse-ember-1.1",
+              "reported": "meta/muse-ember-1.1",
+              "source": "opencode-session-export",
+              "status": "match"
+            },
+            "effort": {
+              "requested": null,
+              "reported": "default",
+              "source": "opencode-session-export",
+              "status": "reported"
+            },
+            "independentlyAttested": false
+          },
+          "completionEvidence": "completed-step-stream"
+        },
+        {
+          "index": 4,
+          "node": "goal",
+          "role": "repair",
+          "platform": "opencode",
+          "attempt": 2,
+          "sessionId": "431676400403dfc4",
+          "sessionIdStatus": "observed",
+          "outcome": "pass",
+          "adapterOutcome": "returned-success",
+          "reservationUsd": 0.005,
+          "accountedUsd": 0.001303266,
+          "reportedCostUsd": 0.001303266,
+          "observedCostLowerBoundUsd": 0.001303266,
+          "chargeBasis": "reported-total",
+          "costEvidence": "opencode-sanitized-export-covered",
+          "costDiscrepancy": null,
+          "metadataReadbackStatus": "matched",
+          "identityEvidence": {
+            "model": {
+              "requested": "meta/muse-ember-1.1",
+              "reported": "meta/muse-ember-1.1",
+              "source": "opencode-session-export",
+              "status": "match"
+            },
+            "effort": {
+              "requested": null,
+              "reported": "default",
+              "source": "opencode-session-export",
+              "status": "reported"
+            },
+            "independentlyAttested": false
+          },
+          "completionEvidence": "completed-step-stream"
+        },
+        {
+          "index": 5,
+          "node": "goal",
+          "role": "verifier",
+          "platform": "opencode",
+          "attempt": 2,
+          "sessionId": "1fa9e0d5f96c2f22",
+          "sessionIdStatus": "observed",
+          "outcome": "pass",
+          "adapterOutcome": "returned-success",
+          "reservationUsd": 0.005,
+          "accountedUsd": 0.0011694360000000003,
+          "reportedCostUsd": 0.0011694360000000003,
+          "observedCostLowerBoundUsd": 0.0011694360000000003,
+          "chargeBasis": "reported-total",
+          "costEvidence": "opencode-sanitized-export-covered",
+          "costDiscrepancy": null,
+          "metadataReadbackStatus": "matched",
+          "identityEvidence": {
+            "model": {
+              "requested": "meta/muse-ember-1.1",
+              "reported": "meta/muse-ember-1.1",
+              "source": "opencode-session-export",
+              "status": "match"
+            },
+            "effort": {
+              "requested": null,
+              "reported": "default",
+              "source": "opencode-session-export",
+              "status": "reported"
+            },
+            "independentlyAttested": false
+          },
+          "completionEvidence": "completed-step-stream"
+        }
+      ],
+      "receipt": {
+        "producer": "431676400403dfc4",
+        "reviewer": "1fa9e0d5f96c2f22"
+      }
+    }
+  },
+  "sessionIds": "SHA-256 truncated to 16 hex characters; original IDs remain in isolated native workspace",
+  "billing": "Provider-reported totals are not independently verified invoices; unknown interrupted charge estimated conservatively."
+}

@@ -1,0 +1,109 @@
+{
+  "kind": "native Codex CLI Windows probe; not a successful model workflow",
+  "sourceCommit": "b131b5646eb6b13855afa6fbb3c0826aa13df561",
+  "codexCliVersion": "0.180.0-alpha.5",
+  "result": {
+    "elapsedMs": 17038,
+    "state": {
+      "status": "incomplete",
+      "reason": "producer outcome unknown after interrupted or unconfirmed execution: goal; inspect external state before authorizing a fresh job",
+      "sessionCount": 1,
+      "cycles": 1,
+      "counts": {
+        "dispatches": 1,
+        "producerAttempts": 1,
+        "reviewerAttempts": 0,
+        "withSessionId": 1,
+        "withoutSessionId": 0,
+        "uniqueSessionIds": 1
+      },
+      "costs": {
+        "reportedTotalUsd": 0,
+        "partialLowerBoundUsd": 0,
+        "estimatedChargeUsd": 0.005,
+        "accountedUsd": 0.005,
+        "reservedUsd": 0
+      },
+      "verification": {
+        "mode": "independent",
+        "reviewProtocol": "scoped-v2",
+        "scope": "declared-artifacts-and-operator-checks",
+        "humanOrModelReview": "fresh adapter session",
+        "costPolicy": "reported plus explicitly estimated unknown charges; not a provider spending cap"
+      },
+      "dispatches": [
+        {
+          "index": 1,
+          "node": "goal",
+          "role": "worker",
+          "platform": "codex",
+          "attempt": 1,
+          "sessionId": "9c8f6e9b07c31fbe",
+          "sessionIdStatus": "observed",
+          "outcome": "fail",
+          "adapterOutcome": "outcome-unknown",
+          "reservationUsd": 0.005,
+          "accountedUsd": 0.005,
+          "reportedCostUsd": null,
+          "observedCostLowerBoundUsd": null,
+          "chargeBasis": "estimated-reservation",
+          "costEvidence": null,
+          "costDiscrepancy": null,
+          "metadataReadbackStatus": null,
+          "identityEvidence": {
+            "model": {
+              "requested": "gpt-6-luna",
+              "reported": null,
+              "source": null,
+              "status": "unknown"
+            },
+            "effort": {
+              "requested": null,
+              "reported": null,
+              "source": null,
+              "status": "not-requested"
+            },
+            "independentlyAttested": false
+          },
+          "completionEvidence": null
+        }
+      ],
+      "receipt": null
+    }
+  },
+  "outputFileExists": false,
+  "independentDirectDiagnostic": {
+    "result": "usage limit reported by native CLI",
+    "message": "Native CLI reported account usage limit and a future reset window.",
+    "exitCode": 1,
+    "noAnswer": true
+  },
+  "purchasedCredits": false,
+  "retriedWithOtherProvider": false,
+  "conclusion": "No native Codex completion claimed. Resource gate from the authenticated account prevented a successful run. One direct diagnostic session was attempted separately, not counted as an Agora dispatch.",
+  "operatorAuthorizedRetry": {
+    "sourceCommit": "b131b5646eb6b13855afa6fbb3c0826aa13df561",
+    "protectedChecker": "PASS, correct Ghana portfolio",
+    "controllerStatus": "incomplete",
+    "dispatches": 1,
+    "observedIds": 1,
+    "reportedModel": null,
+    "providerReportedCost": null,
+    "estimatedChargeUsd": 0.005,
+    "elapsedMs": 168795,
+    "reason": "Native CLI emitted benign pre-turn configuration warnings; strict adapter did not certify completion."
+  },
+  "directStartupDiagnostic": {
+    "eventSequence": [
+      "thread.started",
+      "item.completed error",
+      "item.completed error",
+      "turn.started",
+      "item.completed agent_message final_answer",
+      "turn.completed"
+    ],
+    "exitCode": 0,
+    "warningFamily": "Ignored obsolete configuration setting, two identical notices; no configuration changed",
+    "scope": "Separate diagnostic, not Agora completion"
+  }
+}

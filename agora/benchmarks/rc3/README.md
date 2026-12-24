@@ -29,3 +29,15 @@ for round in 1 2 3; do node frozen-matrix.mjs /absolute/path/to/rc3 > "/tmp/rc3-
 ```
 
 Check the JSON `passed` and individual decisions, not just the process exit code. Each run writes a fresh temporary workspace; no API key or model call is required. The candidate only wins this matrix when all nine newly passing checks improve and none of RC2's eight passes regress.
+
+## Windows sharing-lock follow-up (local candidate commit 15009d8)
+
+The operator's native Windows trial reported an atomic checkpoint replacement sharing error. The candidate was hardened with bounded retries of the same atomic rename, an accounting write-ahead fence, and archive validation. Against that exact candidate, all three frozen comparison repeats again produced the identical hashes and 8/17 → 17/17 decisions. Another 218/218 unchanged RC2 behavioral tests passed, as did both updated package fixtures. The new sharing/recovery tests passed 5/5, seven independent fault holdouts passed 7/7, and CLI parity/archive tests passed 2/2. The independent fault holds cover EPERM/EACCES/EBUSY on seven destination kinds and prolonged denial during each of five durable accounting writes; the controller refuses any fresh dispatch from understated recovery evidence.
+
+- [Pinned RC2 behavioral log](checkpoint-sharing-pinned-rc2.txt)
+- [Package log](checkpoint-sharing-package.txt)
+- [Sharing regression log](checkpoint-sharing-product.txt)
+- [Independent holdout log](checkpoint-sharing-holdouts.txt)
+- [CLI diagnostics and archive log](checkpoint-sharing-archive.txt)
+
+These sharing failure tests inject filesystem errors on Linux; the next native Windows trial must still validate the fix on that platform.

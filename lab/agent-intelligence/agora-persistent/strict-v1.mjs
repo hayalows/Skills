@@ -11,6 +11,9 @@ import { buildReviewPacket, classifyReview } from './review-packet-v1.mjs';
 import { providerIdentityEvidence } from './provider-output.mjs';
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const MAX_TEXT=450;
+const usageLimitReason='Provider reports an account usage limit; wait for the limit to reset. No verified completion; reconcile an unknown producer before retrying.';
+const safeFailureCategory=v=>v==='usage-limit'?'usage-limit':null;
+const safeStartupWarnings=v=>Number.isSafeInteger(v)&&v>=0&&v<=100000?v:null;
 function validateStrict(dir,spec) {
   const protocol=spec.verification?.reviewProtocol;
   if(protocol!==undefined&&!['scoped-v2','rc1-compat'].includes(protocol))throw Error('Unknown independent reviewProtocol');
@@ -101,7 +104,7 @@ export function strictSummary(st) {
       adapterOutcome:l.adapterOutcome??(returned?(returned.ok?'returned-success':'returned-failure'):inFlight?(obs?.sessionId?'session-observed':'reserved'):'historical-unspecified'),
       reservationUsd:l.reservation??null,accountedUsd:inFlight?null:l.costUsd??null,reportedCostUsd:reported,
       observedCostLowerBoundUsd:partial,chargeBasis:l.chargeBasis??(inFlight?'unsettled':l.costKnown?'reported-total':'estimated-reservation'),
-      costEvidence:l.costEvidence??returned?.costEvidence??null,costDiscrepancy:l.costDiscrepancy??null,
+      costEvidence:l.costEvidence??returned?.costEvidence??null,costDiscrepancy:l.costDiscrepancy??null,providerFailureCategory:safeFailureCategory(l.providerFailureCategory??returned?.providerFailureCategory),startupWarnings:l.platform==='codex'?safeStartupWarnings(l.startupWarnings??returned?.startupWarnings):null,
       metadataReadbackStatus:l.metadataReadbackStatus??returned?.metadataReadbackStatus??null,
       identityEvidence:l.identityEvidence??providerIdentityEvidence(l.platform,l.requestedModel??l.model??null,l.requestedEffort??l.effort??null,returned??{}),
       completionEvidence:l.completionEvidence??returned?.completionEvidence??null};
@@ -165,6 +168,8 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
       costDiscrepancy:typeof r.costDiscrepancy==='string'?r.costDiscrepancy:null,
       outcome:r.ok?'returned':'fail',reportedModel:r.providerReportedModel||null,reportedEffort:r.providerReportedEffort||null,completionEvidence:r.completionEvidence||null});
     entry.metadataReadbackStatus=meta(r.metadataReadbackStatus);
+    entry.providerFailureCategory=safeFailureCategory(r.providerFailureCategory);
+    entry.startupWarnings=entry.platform==='codex'?safeStartupWarnings(r.startupWarnings):null;
     entry.identityEvidence=providerIdentityEvidence(entry.platform,entry.requestedModel??entry.model??null,entry.requestedEffort??entry.effort??null,r);
     entry.adapterOutcome=r.adapterOutcome??(r.timedOut?'timed-out':r.cancelled?'cancelled':r.outcomeUnknown?'outcome-unknown':r.ok?'returned-success':'returned-failure');
     // A zero-price settlement is still a durable state transition. Do not
@@ -188,7 +193,7 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
     n.state=n.proposal&&f.role==='verifier'?'review':'failed';
     if(obs?.status==='ambiguous')state.uncertainEffect='ambiguous provider session identity on '+f.node+'; reconcile before continuing';
     if(f.role!=='verifier'&&spec.verification.interruptPolicy!=='retry-repeatable'){
-      state.uncertainEffect='producer outcome unknown after interruption: '+f.node+'; inspect external state before authorizing a fresh job';
+      state.uncertainEffect=row.providerFailureCategory==='usage-limit'?usageLimitReason:'producer outcome unknown after interruption: '+f.node+'; inspect external state before authorizing a fresh job';
     }
   }
   if(fromRc1Checkpoint&&state.status==='cancelled'&&state.stopReason==='operator stop'&&trust()){
@@ -378,11 +383,11 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
           identityEvidenceSource:meta(r.identityEvidenceSource),completionEvidence:meta(r.completionEvidence),metadataReadbackStatus:meta(r.metadataReadbackStatus),
           costKnown:r.costKnown!==false&&finiteCost(r.costUsd)&&!r.costDiscrepancy,
           costUsd:finiteCost(r.costUsd)?r.costUsd:null,observedCostLowerBoundUsd:r.observedCostLowerBoundUsd??null,
-          costDiscrepancy:meta(r.costDiscrepancy),costEvidence:meta(r.costEvidence)};
+          costDiscrepancy:meta(r.costDiscrepancy),costEvidence:meta(r.costEvidence),providerFailureCategory:safeFailureCategory(r.providerFailureCategory),startupWarnings:platform==='codex'?safeStartupWarnings(r.startupWarnings):null};
         state.observationRevision=(state.observationRevision??0)+1;save();
         settle(r,row);
         if(!review&&(r.outcomeUnknown||r.timedOut||r.cancelled)&&spec.verification.interruptPolicy!=='retry-repeatable'){
-          state.uncertainEffect='producer outcome unknown after interrupted or unconfirmed execution: '+c.id+'; inspect external state before authorizing a fresh job';
+          state.uncertainEffect=row.providerFailureCategory==='usage-limit'?usageLimitReason:'producer outcome unknown after interrupted or unconfirmed execution: '+c.id+'; inspect external state before authorizing a fresh job';
         }
         const provenance={identityEvidence:row.identityEvidence,metadataReadbackStatus:row.metadataReadbackStatus,requestedModel:model,requestedEffort:effort,reportedModel:row.reportedModel,reportedEffort:row.reportedEffort,source:platform==='external'?'external-host':'adapter',completionEvidence:row.completionEvidence};
         const identityMismatch=(model && row.reportedModel && model!==row.reportedModel) || (effort && row.reportedEffort && effort!==row.reportedEffort);
@@ -436,7 +441,7 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
         }
         save();
         if(identityMismatch)return finish('incomplete','provider-reported model or effort did not match the authorized request');
-        if(r.terminal)return finish('incomplete',row.costDiscrepancy?'provider charge evidence discrepancy; reconcile before continuing':'provider reports terminal failure');
+        if(r.terminal)return finish('incomplete',row.costDiscrepancy?'provider charge evidence discrepancy; reconcile before continuing':row.providerFailureCategory==='usage-limit'?usageLimitReason:'provider reports terminal failure');
       }finally{if(tmp)fs.rmSync(tmp,{recursive:true,force:true});}
     }
   }finally{clearInterval(pulse);}

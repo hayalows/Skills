@@ -159,3 +159,17 @@ test('Settled zero-cost verifier cannot be replayed using backup from the return
  const diagnostic=loadCheckpointDiagnostic(dir);assert.equal(diagnostic.source,'backup');assert.equal(diagnostic.executionSafe,false);assert.equal(diagnostic.state.spentUsd,0);
  await assert.rejects(runController(dir),/watermark/);assert.equal(calls,2);
 });
+
+test('Usage limit is explicit, conservatively charged, and never automatically retries a producer with unknown outcome',async t=>{
+ const dir=project(t);let calls=0;t.mock.method(adapters.external,'run',async()=>{calls++;return {ok:false,sessionId:'quota-thread',costKnown:false,terminal:true,outcomeUnknown:true,providerFailureCategory:'usage-limit',error:'safe usage-limit diagnostic'};});
+ const r=await runController(dir);assert.equal(r.status,'incomplete');assert.match(r.stopReason,/account usage limit/);assert.equal(r.dispatches[0].providerFailureCategory,'usage-limit');assert.equal(r.dispatches[0].reportedCostUsd,null);assert.equal(r.estimatedUsd,.005);assert.equal(r.sessionCount,1);assert.equal((await runController(dir)).sessionCount,1);assert.equal(calls,1);
+});
+test('Reviewer usage limit retains producer evidence and stops until an explicit resume',async t=>{
+ const dir=project(t);let calls=0;t.mock.method(adapters.external,'run',async ctx=>{calls++;if(calls===2)return {ok:false,sessionId:'quota-reviewer',costKnown:false,terminal:true,outcomeUnknown:true,providerFailureCategory:'usage-limit',error:'safe usage-limit diagnostic'};return good(ctx,'session-'+calls);});
+ const r=await runController(dir);assert.equal(r.status,'incomplete');assert.match(r.stopReason,/account usage limit/);assert.equal(r.sessionCount,2);assert.equal(r.dispatches[1].providerFailureCategory,'usage-limit');assert.equal(r.nodes.answer.state,'review');assert.equal(calls,2);const done=await runController(dir);assert.equal(done.status,'complete');assert.equal(done.sessionCount,3);assert.equal(done.nodes.answer.receipt.workerSession,'session-1');assert.equal(calls,3);
+});
+test('Benign Codex startup warnings remain bounded count evidence, never a served-model claim',async t=>{
+ const dir=project(t),spec=JSON.parse(fs.readFileSync(path.join(dir,'agora.json')));spec.platform='codex';spec.allowedPlatforms=['codex'];fs.writeFileSync(path.join(dir,'agora.json'),JSON.stringify(spec));
+ t.mock.method(adapters.codex,'detect',()=>({available:true}));t.mock.method(adapters.codex,'run',async ctx=>({...good(ctx,'codex-'+ctx.role),startupWarnings:2}));
+ const r=await runController(dir);assert.equal(r.status,'complete');assert.deepEqual(r.dispatches.map(x=>x.startupWarnings),[2,2]);assert.ok(r.dispatches.every(x=>x.identityEvidence.model.reported===null));assert.deepEqual(loadSummary(dir).dispatches,r.dispatches);
+});

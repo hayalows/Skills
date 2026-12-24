@@ -119,3 +119,37 @@ test('stale text, unbound stop, missing session, and an earlier message ID canno
   ev('step_start',{messageID:'new'}),newText,ev('step_finish',{messageID:'new',reason:'stop'})]),'',0);
  assert.equal(legitimate.ok,true);assert.equal(legitimate.text,'new fail');assert.equal(legitimate.openCodeFinalMessageId,'new');
 });
+test('native Codex account quota is a sanitized terminal unknown outcome, including when prior tools may have run',()=>{
+ const diagnostic='You’ve hit your usage limit. Account detail PRIVATE_TOKEN or try again at Dec 25th, 2026 12:48 AM.';
+ const start=[{type:'thread.started',thread_id:'native-thread'},{type:'turn.started'},{type:'item.completed',item:{type:'command_execution',command:'may-have-written'}}];
+ const errors=[{type:'error',message:diagnostic},{type:'turn.failed',error:{message:diagnostic}}];
+ const inputs=[[lines([...start,...errors]),''],[lines(errors),''],
+  [lines([...start,...errors])+'{',''],[lines(start),diagnostic],
+  [lines([{type:'turn.failed',error:{message:JSON.stringify({error:{code:'insufficient_quota',message:'PRIVATE_TOKEN'}})}}]),'']];
+ for(const [stdout,stderr] of inputs){
+  const r=parseWorkerOutput('codex',stdout,stderr,1);
+  assert.equal(r.ok,false);assert.equal(r.terminal,true);assert.equal(r.outcomeUnknown,true);
+  assert.equal(r.providerFailureCategory,'usage-limit');assert.equal(r.costKnown,false);assert.equal(r.text,'');
+  assert.match(r.error,/account usage limit/);assert.doesNotMatch(JSON.stringify(r),/PRIVATE_TOKEN|Dec 25th/);
+ }
+ const completed=parseWorkerOutput('codex',lines([start[0],start[1],{type:'item.completed',item:{type:'agent_message',text:diagnostic}},{type:'turn.completed'}]),'',0);
+ assert.equal(completed.ok,true);assert.equal(completed.providerFailureCategory,undefined);
+ const transient=parseWorkerOutput('codex',lines([...start,{type:'turn.failed',error:{message:'429 transient rate limit hit'}}]),'',1);
+ assert.equal(transient.providerFailureCategory,undefined);assert.equal(transient.terminal,false);
+ for(const [stdout,stderr] of [[lines([{type:'turn.failed',error:{message:'Parser rejected sample string: You’ve hit your usage limit'}}]),''],[lines([{type:'turn.failed',error:{message:'Permission denied'}}]),'Debug: tool output: You’ve hit your usage limit'],[lines([{type:'turn.failed',error:{message:'Parser rejected sample insufficient_quota'}}]),'']]){const r=parseWorkerOutput('codex',stdout,stderr,1);assert.notEqual(r.providerFailureCategory,'usage-limit');assert.equal(r.outcomeUnknown,true);}
+
+});
+test('only the verified benign pre-turn Windows Codex config notice is accepted, and its private path is never retained',()=>{
+ const start={type:'thread.started',thread_id:'native-thread'},turn={type:'turn.started'},answer={type:'item.completed',item:{id:'answer',type:'agent_message',phase:'final_answer',text:'PING'}},done={type:'turn.completed'};
+ const message='Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.\n  user (C:\\Users\\PRIVATE_PROFILE\\.codex\\config.toml): `computer_use.windows.always_allowed_app_ids` is ignored.';
+ const notice={type:'item.completed',item:{id:'warning0',type:'error',message}};
+ const read=(ev,code=0)=>parseWorkerOutput('codex',lines(ev),'',code);
+ const r=read([start,notice,{...notice,item:{...notice.item,id:'warning1'}},turn,answer,done]);
+ assert.equal(r.ok,true);assert.equal(r.startupWarnings,2);assert.equal(r.text,'PING');assert.equal(r.outcomeUnknown,false);assert.doesNotMatch(JSON.stringify(r),/PRIVATE_PROFILE|always_allowed_app_ids/);
+ for(const x of [notice, {...notice,item:{...notice.item,message:message+'\nFatal error'}}, {...notice,item:{...notice.item,message:message.replace('computer_use.windows.always_allowed_app_ids','sandbox_mode')}}, {...notice,item:{...notice.item,message:'Authentication denied'}}, {...notice,item:{...notice.item,id:undefined}}, {...notice,item:{...notice.item,severity:'fatal'}}, {...notice,item:{...notice.item,severity:'FATAL'}}]){
+  const outside=read([start,turn,answer,done,x]);assert.equal(outside.ok,false);
+  if(x!==notice){const before=read([start,x,turn,answer,done]);assert.equal(before.ok,false);assert.doesNotMatch(JSON.stringify(before),/PRIVATE_PROFILE/);}
+ }
+ for(const records of [[notice,start,turn,answer,done],[start,turn,notice,answer,done],[start,notice],[start,notice,turn,done],[start,notice,turn,answer]])assert.equal(read(records).ok,false);
+ assert.equal(read([start,notice,turn,answer,done],1).ok,false);
+});
