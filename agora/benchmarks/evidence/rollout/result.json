@@ -1,0 +1,54 @@
+{
+  "weightedLateness": 473,
+  "makespan": 59,
+  "schedule": [
+    {
+      "id": "ingest",
+      "blockStart": 7,
+      "workStart": 9,
+      "finish": 13
+    },
+    {
+      "id": "index",
+      "blockStart": 17,
+      "workStart": 17,
+      "finish": 24
+    },
+    {
+      "id": "catalog",
+      "blockStart": 24,
+      "workStart": 26,
+      "finish": 29
+    },
+    {
+      "id": "replica",
+      "blockStart": 35,
+      "workStart": 37,
+      "finish": 39
+    },
+    {
+      "id": "notify",
+      "blockStart": 39,
+      "workStart": 39,
+      "finish": 42
+    },
+    {
+      "id": "backfill",
+      "blockStart": 42,
+      "workStart": 42,
+      "finish": 45
+    },
+    {
+      "id": "reconcile",
+      "blockStart": 45,
+      "workStart": 47,
+      "finish": 51
+    },
+    {
+      "id": "cutover",
+      "blockStart": 51,
+      "workStart": 53,
+      "finish": 59
+    }
+  ]
+}

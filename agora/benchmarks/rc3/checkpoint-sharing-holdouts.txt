@@ -1,0 +1,15 @@
+✔ transient locks on every checkpoint destination retry the same atomic rename without unlinking destination (266.118168ms)
+✔ unrelated EIO from atomic replace is not retried or hidden by temp cleanup (3.283755ms)
+✔ permanent state.json replacement denial cannot restart the paid run on an older charge floor (808.10834ms)
+✔ permanent state.json.sha256 replacement denial cannot restart the paid run on an older charge floor (757.286985ms)
+✔ permanent state.json.bak replacement denial cannot restart the paid run on an older charge floor (758.248961ms)
+✔ permanent state.json.bak.sha256 replacement denial cannot restart the paid run on an older charge floor (756.112797ms)
+✔ permanent dispatch-watermark.json replacement denial cannot restart the paid run on an older charge floor (754.014382ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4320.507078

@@ -1,0 +1,76 @@
+{
+  "mode": "Actual fresh Astra Ultra model tasks, explicitly host-relayed external requests from installed tarball, not native CLI. Aliases replace actual host task identifiers; provider billing unavailable.",
+  "seed": 110293,
+  "task": "rollout",
+  "startedAt": "2026-12-24T21:07:06.538000+00:00",
+  "verifiedAt": "2026-12-24T21:08:27.234Z",
+  "wallSeconds": 80.696,
+  "packageSha256": "445249de4d32a3b9992aeb4d3688ebd132377f0d54550b385d092f29e969fcf9",
+  "result": {
+    "status": "complete",
+    "stopReason": "all declared artifacts reviewed and checks passed",
+    "verification": {
+      "mode": "independent",
+      "scope": "declared-artifacts-and-operator-checks",
+      "humanOrModelReview": "fresh adapter session",
+      "costPolicy": "reported plus explicitly estimated unknown charges; not a provider spending cap"
+    },
+    "cycles": 1,
+    "spentUsd": 0.01,
+    "reservedUsd": 0,
+    "reportedUsd": 0,
+    "estimatedUsd": 0.01,
+    "estimatedCharges": 2,
+    "sessionCount": 2,
+    "maxSessions": 4,
+    "sessions": [
+      "installed-host-task-1",
+      "installed-host-task-2"
+    ],
+    "failures": 0,
+    "nodes": {
+      "goal": {
+        "state": "done",
+        "attempts": 1,
+        "receipt": {
+          "digest": "1288f5bfcab8e07272a25beee406dfd8c97089d9621354ef332035f3f4a2bab0",
+          "files": {
+            "result.json": "caae1fc8740a7c92f7b6316718dc3e35775f7a3023ca53dd01e5c340511d9c2f",
+            "solve.mjs": "fa4c2d1171817312b1c1fafe725ee1b14e21a20abaefc443db634e16e887658b"
+          },
+          "reviewInputDigest": "eaae2a320fc1f4851544be044d016dce59962ada1dfe3531153d4449c18a806e",
+          "checkDigest": "73c5bc46bd9f4df0f517bab82816718443290c071c468a3654ad0702b81383de",
+          "protectedDigest": "11d54a8444563ae0b4b1e3dd421ff7d7f7b97e1e7ffb33a898b98b08ce78a18c",
+          "specDigest": "b9f694f65eb6c2037a7d5194f7d882427e9f3827bcb9224fa3ad59e8f48f5d04",
+          "workerSession": "installed-host-task-1",
+          "reviewerSession": "installed-host-task-2",
+          "platform": "external",
+          "requestedModel": "gpt-6.2-astra",
+          "requestedEffort": "ultra",
+          "producerIdentity": {
+            "requestedModel": "gpt-6.2-astra",
+            "requestedEffort": "ultra",
+            "reportedModel": "gpt-6.2-astra",
+            "reportedEffort": "ultra",
+            "source": "external-host",
+            "completionEvidence": null
+          },
+          "reviewerIdentity": {
+            "requestedModel": "gpt-6.2-astra",
+            "requestedEffort": "ultra",
+            "reportedModel": "gpt-6.2-astra",
+            "reportedEffort": "ultra",
+            "source": "external-host",
+            "completionEvidence": null
+          },
+          "reason": "Independent exhaustive enumeration of all 280 dependency-valid orders confirmed unique minimum weighted lateness 254, makespan 72 and every reported start and finish. Offline CLI reproduced it; separate 24-order fixture tested tie-breaking.",
+          "verifiedAt": "2026-12-24T21:08:27.234Z"
+        }
+      }
+    },
+    "heartbeatAt": "2026-12-24T21:08:41.205Z",
+    "incompleteReasons": []
+  },
+  "resumeVerified": true,
+  "newSessionsAfterResume": 0
+}

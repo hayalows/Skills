@@ -16,3 +16,6 @@ Start at [Master Craft](master-craft/SKILL.md). Load only guides for the request
 - [Reports and presentations](master-craft/modules/reports/guide.md) Build a decision document from traceable evidence.
 - [Release readiness](master-craft/modules/release/guide.md) Separate readiness, publication and verification of a live revision.
 - [Professional outreach](master-craft/modules/outreach/guide.md) Identify a relevant opportunity and write a specific first contact.
+
+- [Agora standalone](agora/SKILL.md) Execute an authorized, independently verified goal with one coding host.
+

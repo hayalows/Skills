@@ -1,0 +1,42 @@
+﻿F2-OPT-01-A PASS | size=1413/1466 value=522 opt=522 feasible=true
+F2-OPT-01-B PASS | size=1413/1466 value=522 opt=522 feasible=true
+F2-OPT-01-C PASS | size=1415/1466 value=522 opt=522 feasible=true
+F2-OPT-01-D PASS | size=1413/1466 value=522 opt=522 feasible=true
+F2-OPT-01-E PASS | size=1413/1466 value=522 opt=522 feasible=true
+F2-OPT-01-F PASS | size=1413/1466 value=522 opt=522 feasible=true
+F2-OPT-01-G PASS | size=1415/1466 value=522 opt=522 feasible=true
+F2-SCHEDRC-01-A PASS | makespan=33 bound=36 feasible=true
+F2-SCHEDRC-01-B PASS | makespan=33 bound=36 feasible=true
+F2-SCHEDRC-01-C PASS | makespan=33 bound=36 feasible=true
+F2-SCHEDRC-01-D PASS | makespan=33 bound=36 feasible=true
+F2-SCHEDRC-01-E PASS | makespan=33 bound=36 feasible=true
+F2-SCHEDRC-01-F PASS | makespan=33 bound=36 feasible=true
+F2-SCHEDRC-01-G PASS | makespan=33 bound=36 feasible=true
+F2-FIN2-01-A PASS
+F2-FIN2-01-B PASS
+F2-FIN2-01-C PASS
+F2-FIN2-01-D PASS
+F2-FIN2-01-E PASS
+F2-FIN2-01-F PASS
+F2-FIN2-01-G PASS
+F2-RECON2-01-A PASS | gold=19 got=19
+F2-RECON2-01-B PASS | gold=19 got=19
+F2-RECON2-01-C PASS | gold=19 got=19
+F2-RECON2-01-D PASS | gold=19 got=19
+F2-RECON2-01-E PASS | gold=19 got=19
+F2-RECON2-01-F PASS | gold=19 got=19
+F2-RECON2-01-G PASS | gold=19 got=19
+F2-TEAM-01-A PASS | minCoverage=11 bound=11 feasible=true
+F2-TEAM-01-B PASS | minCoverage=11 bound=11 feasible=true
+F2-TEAM-01-C PASS | minCoverage=11 bound=11 feasible=true
+F2-TEAM-01-D PASS | minCoverage=11 bound=11 feasible=true
+F2-TEAM-01-E PASS | minCoverage=11 bound=11 feasible=true
+F2-TEAM-01-F PASS | minCoverage=11 bound=11 feasible=true
+F2-TEAM-01-G PASS | minCoverage=11 bound=11 feasible=true
+F2-RECOVER-01-A PASS
+F2-RECOVER-01-B PASS
+F2-RECOVER-01-C PASS
+F2-RECOVER-01-D PASS
+F2-RECOVER-01-E PASS
+F2-RECOVER-01-F PASS
+F2-RECOVER-01-G PASS

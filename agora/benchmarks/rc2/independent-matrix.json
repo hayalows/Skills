@@ -1,0 +1,134 @@
+{
+  "method": "Three original-first repetitions of 19 predeclared acceptance cases and 2 independent timing holdouts against RC1 a04a613 and the RC2 candidate. Actual controller, byte snapshots, checkpoint and subprocess checks; deterministic in-process adapters, separate from native or hosted model evidence. This is a correctness comparison, not a speed benchmark.",
+  "test_sources": {
+    "rc2-independent.test.mjs": "2b776a8b337502e394ab26fe4dfb1640178bac7b501e54f6c9c44e8807e31e78",
+    "rc2-inflight-checks.test.mjs": "8be93582b2caa79b18f9d279ba231d3aa667cf561187f691148ec5ec41e10509"
+  },
+  "runs": [
+    {
+      "run": 1,
+      "original_passed": 11,
+      "candidate_passed": 21,
+      "newly_failed": []
+    },
+    {
+      "run": 2,
+      "original_passed": 11,
+      "candidate_passed": 21,
+      "newly_failed": []
+    },
+    {
+      "run": 3,
+      "original_passed": 11,
+      "candidate_passed": 21,
+      "newly_failed": []
+    }
+  ],
+  "cases": [
+    {
+      "case": "after stopping an active reviewer the last permitted producer cycle remains accepted; resume only reviews",
+      "baseline_passes": 0,
+      "candidate_passes": 3
+    },
+    {
+      "case": "changed output while reviewer is stopped cannot inherit the previous proof, even when its deterministic check still passes",
+      "baseline_passes": 3,
+      "candidate_passes": 3
+    },
+    {
+      "case": "a verified access block belongs to the reviewer, not the producer; retry with a fresh reviewer only",
+      "baseline_passes": 3,
+      "candidate_passes": 3
+    },
+    {
+      "case": "continuously blocked reviewers can never approve; bounded and no duplicate producer",
+      "baseline_passes": 3,
+      "candidate_passes": 3
+    },
+    {
+      "case": "a real artifact mismatch, unlike missing reviewer tools, still triggers fresh production",
+      "baseline_passes": 3,
+      "candidate_passes": 3
+    },
+    {
+      "case": "initial-stage review never requires future-stage output; predecessor bytes are present for the downstream review",
+      "baseline_passes": 0,
+      "candidate_passes": 3
+    },
+    {
+      "case": "unknown producer outcome from thrown transport exception cannot silently repeat effects",
+      "baseline_passes": 0,
+      "candidate_passes": 3
+    },
+    {
+      "case": "unknown producer outcome from absent adapter response cannot silently repeat effects",
+      "baseline_passes": 0,
+      "candidate_passes": 3
+    },
+    {
+      "case": "unknown producer outcome from malformed adapter response cannot silently repeat effects",
+      "baseline_passes": 0,
+      "candidate_passes": 3
+    },
+    {
+      "case": "orphaned checkpoint sidecars do not start a fresh job or duplicate paid work",
+      "baseline_passes": 0,
+      "candidate_passes": 3
+    },
+    {
+      "case": "corrupt primary restores last good generation; two damaged generations fail closed",
+      "baseline_passes": 3,
+      "candidate_passes": 3
+    },
+    {
+      "case": "two simultaneous starts never launch two workers for the same objective",
+      "baseline_passes": 3,
+      "candidate_passes": 3
+    },
+    {
+      "case": "duplicate reviewer identity and invalid verdict cannot certify",
+      "baseline_passes": 3,
+      "candidate_passes": 3
+    },
+    {
+      "case": "bad input choices fail before paid work",
+      "baseline_passes": 3,
+      "candidate_passes": 3
+    },
+    {
+      "case": "a one-session budget may produce but cannot certify without a fresh reviewer",
+      "baseline_passes": 3,
+      "candidate_passes": 3
+    },
+    {
+      "case": "true multi-stage failure preserves upstream acceptance and does not certify a partial job",
+      "baseline_passes": 3,
+      "candidate_passes": 3
+    },
+    {
+      "case": "malformed external wire replies are not proof that an external producer completed or did nothing",
+      "baseline_passes": 3,
+      "candidate_passes": 3
+    },
+    {
+      "case": "legacy reviewer reports cannot open evidence: keep good work, never treat unsubstantiated rejection as a product defect",
+      "baseline_passes": 0,
+      "candidate_passes": 3
+    },
+    {
+      "case": "reviewer cites a future deliverable as a defect: the current verified producer must not be discarded or prematurely accepted",
+      "baseline_passes": 0,
+      "candidate_passes": 3
+    },
+    {
+      "case": "STOP during a pre-review evidence recheck does not trigger duplicate production when the frozen check later passes",
+      "baseline_passes": 0,
+      "candidate_passes": 3
+    },
+    {
+      "case": "STOP during the final sweep of already-reviewed evidence does not trigger duplicate production when the frozen check later passes",
+      "baseline_passes": 0,
+      "candidate_passes": 3
+    }
+  ]
+}

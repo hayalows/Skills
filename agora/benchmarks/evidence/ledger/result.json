@@ -1,0 +1,166 @@
+{
+  "E2/test": {
+    "paid": 54600,
+    "refunded": 9774,
+    "net": 44826,
+    "issued": 44,
+    "revoked": 10,
+    "arrived": 11,
+    "held": 6,
+    "tiers": {
+      "regular": {
+        "paid": 20275,
+        "refunded": 4362,
+        "net": 15913,
+        "issued": 16,
+        "revoked": 5,
+        "arrived": 3,
+        "held": 3,
+        "available": 78
+      },
+      "gate": {
+        "paid": 16850,
+        "refunded": 3312,
+        "net": 13538,
+        "issued": 14,
+        "revoked": 3,
+        "arrived": 4,
+        "held": 1,
+        "available": 79
+      },
+      "early": {
+        "paid": 17475,
+        "refunded": 2100,
+        "net": 15375,
+        "issued": 14,
+        "revoked": 2,
+        "arrived": 4,
+        "held": 2,
+        "available": 66
+      }
+    }
+  },
+  "E1/test": {
+    "paid": 44550,
+    "refunded": 12137,
+    "net": 32413,
+    "issued": 37,
+    "revoked": 12,
+    "arrived": 9,
+    "held": 6,
+    "tiers": {
+      "early": {
+        "paid": 14425,
+        "refunded": 3000,
+        "net": 11425,
+        "issued": 12,
+        "revoked": 3,
+        "arrived": 4,
+        "held": 3,
+        "available": 60
+      },
+      "regular": {
+        "paid": 15300,
+        "refunded": 3837,
+        "net": 11463,
+        "issued": 12,
+        "revoked": 4,
+        "arrived": 3,
+        "held": 1,
+        "available": 72
+      },
+      "gate": {
+        "paid": 14825,
+        "refunded": 5300,
+        "net": 9525,
+        "issued": 13,
+        "revoked": 5,
+        "arrived": 2,
+        "held": 2,
+        "available": 72
+      }
+    }
+  },
+  "E2/live": {
+    "paid": 43925,
+    "refunded": 7449,
+    "net": 36476,
+    "issued": 32,
+    "revoked": 7,
+    "arrived": 8,
+    "held": 8,
+    "tiers": {
+      "regular": {
+        "paid": 11975,
+        "refunded": 2225,
+        "net": 9750,
+        "issued": 9,
+        "revoked": 2,
+        "arrived": 1,
+        "held": 3,
+        "available": 60
+      },
+      "gate": {
+        "paid": 12725,
+        "refunded": 1787,
+        "net": 10938,
+        "issued": 9,
+        "revoked": 2,
+        "arrived": 3,
+        "held": 1,
+        "available": 82
+      },
+      "early": {
+        "paid": 19225,
+        "refunded": 3437,
+        "net": 15788,
+        "issued": 14,
+        "revoked": 3,
+        "arrived": 4,
+        "held": 4,
+        "available": 62
+      }
+    }
+  },
+  "E1/live": {
+    "paid": 43900,
+    "refunded": 9711,
+    "net": 34189,
+    "issued": 36,
+    "revoked": 10,
+    "arrived": 10,
+    "held": 9,
+    "tiers": {
+      "regular": {
+        "paid": 13000,
+        "refunded": 2687,
+        "net": 10313,
+        "issued": 10,
+        "revoked": 3,
+        "arrived": 3,
+        "held": 2,
+        "available": 67
+      },
+      "gate": {
+        "paid": 18350,
+        "refunded": 5237,
+        "net": 13113,
+        "issued": 14,
+        "revoked": 5,
+        "arrived": 3,
+        "held": 3,
+        "available": 81
+      },
+      "early": {
+        "paid": 12550,
+        "refunded": 1787,
+        "net": 10763,
+        "issued": 12,
+        "revoked": 2,
+        "arrived": 4,
+        "held": 4,
+        "available": 73
+      }
+    }
+  }
+}

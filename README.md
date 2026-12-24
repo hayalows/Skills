@@ -4,6 +4,12 @@ Tell your assistant what you need. [Master Craft](master-craft/SKILL.md) chooses
 
 **Master Craft 3.4.3** · [How it works and what passed](lab/local/README.md) · [Host integration](lab/guard4/README.md) · [Migration](master-craft/README.md)
 
+## Standalone Agora
+
+[Agora](agora/README.md) is a separate, checkpointed local goal runner with independent verification. It is not a Master Craft integration and does not require another coding host.
+
+See [installation and invocation](agora/README.md), [the skill guide](agora/SKILL.md), and the documented provider limits. Verify with `npm run test:agora`.
+
 ## Start in a minute
 
 With a file-reading assistant, open this checkout and ask it to read `master-craft/SKILL.md` and follow the relevant guides. For example,
@@ -83,3 +89,4 @@ The CLI suggests routes from English cues. An assistant should use the meaning o
 - [Inventory of all 81 previous entries](lab/audit/inventory.md) and [provenance](lab/audit/README.md)
 
 Run `npm test` for regression and package checks, `npm run build` for the local directory and `npm run benchmark` for the routing comparison. The benchmark needs Git history and tar. Do not publish a full checkout as a public skill pack. Original work uses the [MIT licence](LICENSE). Retained sources carry their own notices and restrictions.
+

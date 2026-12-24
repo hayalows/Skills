@@ -1,0 +1,108 @@
+{
+  "release": "1.0.0-rc.3",
+  "archiveSHA256": "e31e99d2e2245e8aea847b8fc73e720ccd8214aa8031b8e5ee78863ed6d682de",
+  "installedManifestSHA256": "88727c4afdce7e22e5f1efd210505b28a440b00ec098f291ba95f4e8e31c4168",
+  "verifiedFiles": 21,
+  "host": "external host-relayed collaboration tasks, not native CLI or an unattended dispatcher. Separate fresh contexts for worker and reviewer; requested gpt-6.2-astra/ultra. No independent provider billing or model attestation, no paid API used.",
+  "task": "School repair allocation: enumerate 12 sites, budgets, prerequisite, incompatibility, district limits, top two and feasible count. Synthetic teaching data; not personal data.",
+  "status": "complete",
+  "receiptMode": "independent",
+  "reviewProtocol": "scoped-v2",
+  "outputs": {
+    "winner": {
+      "ids": "BEFGL",
+      "days": 14,
+      "materials": 240,
+      "students": 1195
+    },
+    "runnerUp": {
+      "ids": "BFGHI",
+      "days": 14,
+      "materials": 239,
+      "students": 1179
+    },
+    "feasible": 158
+  },
+  "inputDigest": "20f6ddd9c951974057b262c6f4b1eb1de96f183ed5ed31afab5103bfdab330a1",
+  "acceptanceDigest": "5a726b4878e43e834c7cfaf65291173a1388ca40c73e95adcb8fb4e6580d01c4",
+  "outputDigest": "ca3dfeb61e1a888b50b94a70fafb5df4331bf2b51e8c1c42e59158b580b074ee",
+  "independentReviewVerdict": {
+    "verdict": "pass",
+    "criterion": "goal",
+    "evidenceDigest": "9d981bc58ad21e15b781e612d416db0077d75745920510effcd8255e60d7500f",
+    "reason": "Independent enumeration found 158 feasible unordered subsets. Ranking them by all three tie-break rules reproduced every field in allocation.json. The runner-up serves 13 more students than third place."
+  },
+  "counts": {
+    "dispatches": 2,
+    "producerAttempts": 1,
+    "reviewerAttempts": 1,
+    "withSessionId": 2,
+    "withoutSessionId": 0,
+    "uniqueSessionIds": 2
+  },
+  "cycles": 1,
+  "costs": {
+    "reportedTotalUsd": 0,
+    "partialLowerBoundUsd": 0,
+    "estimatedChargeUsd": 0.01,
+    "accountedUsd": 0.01,
+    "reservedUsd": 0
+  },
+  "dispatches": [
+    {
+      "index": 1,
+      "role": "worker",
+      "outcome": "pass",
+      "adapterOutcome": "returned-success",
+      "sessionIdStatus": "observed",
+      "reportedCostUsd": null,
+      "accountedUsd": 0.005,
+      "chargeBasis": "estimated-reservation",
+      "identityEvidence": {
+        "model": {
+          "requested": "gpt-6.2-astra",
+          "reported": null,
+          "source": null,
+          "status": "unknown"
+        },
+        "effort": {
+          "requested": "ultra",
+          "reported": null,
+          "source": null,
+          "status": "unknown"
+        },
+        "independentlyAttested": false
+      }
+    },
+    {
+      "index": 2,
+      "role": "verifier",
+      "outcome": "pass",
+      "adapterOutcome": "returned-success",
+      "sessionIdStatus": "observed",
+      "reportedCostUsd": null,
+      "accountedUsd": 0.005,
+      "chargeBasis": "estimated-reservation",
+      "identityEvidence": {
+        "model": {
+          "requested": "gpt-6.2-astra",
+          "reported": null,
+          "source": null,
+          "status": "unknown"
+        },
+        "effort": {
+          "requested": "ultra",
+          "reported": null,
+          "source": null,
+          "status": "unknown"
+        },
+        "independentlyAttested": false
+      }
+    }
+  ],
+  "completeResume": {
+    "newDispatches": 0,
+    "extraEstimatedSpendUsd": 0,
+    "noChangedDispatches": true
+  }
+}
