@@ -17,6 +17,7 @@ A skill is instructions. It never grants tools, credentials or permission. The u
 - Keep `SKILL.md` short and move detail into `references/`. Link every reference from the entrypoint.
 - Write plain English. Short sentences. No hype. No em dashes.
 - Do not invent sources, test results or measurements in skill text.
+- Predict and preemptively address the user's criticisms. Review your work from their perspective, identify likely objections, and resolve them before presenting the result.
 - `collections/` and `security-audit/` are third-party copies with their own licences. Do not edit them without being asked, and keep their notices.
 - Run the checks before you finish:
 

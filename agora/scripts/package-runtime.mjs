@@ -16,7 +16,7 @@ function safe(rel) {
     !rel.split('/').some(s => !s || s === '.' || s === '..');
 }
 function manifestContent() {
-  const names=['package.json','README.md','LICENSE','SKILL.md','scripts/agora.mjs','scripts/cli-v1.mjs','scripts/verify-install.mjs','examples/host-bridge.mjs'];
+  const names=['package.json','README.md','LICENSE','SKILL.md','AGENTS.md','scripts/agora.mjs','scripts/cli-v1.mjs','scripts/verify-install.mjs','examples/host-bridge.mjs'];
   function walk(d, rel) {for(const ent of fs.readdirSync(d,{withFileTypes:true})){const f=rel+'/'+ent.name;if(ent.isDirectory())walk(path.join(d,ent.name),f);else if(ent.isFile())names.push(f);else throw Error('Linked package item: '+f);}}
   walk(target,'runtime');
   const files=Object.fromEntries(names.sort().map(n=>[n,createHash('sha256').update(fs.readFileSync(path.join(pkg,n))).digest('hex')]));

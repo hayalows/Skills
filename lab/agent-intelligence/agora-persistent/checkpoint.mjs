@@ -55,13 +55,13 @@ export function saveCheckpoint(projectDir, state) {
   safeDir(dir);
   const sp = statePath(projectDir);
   if (state.schema===3) {
-    if(!Number.isSafeInteger(state.sessionCount)||state.sessionCount<0||typeof state.signature!=='string'||!Number.isFinite(state.spentUsd??0)||(state.spentUsd??0)<0)throw Error('Invalid strict checkpoint dispatch counter or settled cost');
+    if(!Number.isSafeInteger(state.observationRevision??0)||(state.observationRevision??0)<0||!Number.isSafeInteger(state.sessionCount)||state.sessionCount<0||typeof state.signature!=='string'||!Number.isFinite(state.spentUsd??0)||(state.spentUsd??0)<0)throw Error('Invalid strict checkpoint dispatch counter or settled cost');
     state.dispatchWatermarkVersion=1;
     // Never decrease previously durable authorization usage.
     const wp=dispatchPath(projectDir);
     if(fs.existsSync(wp)){
       const previous=readWatermark(projectDir);
-      if(previous.signature!==state.signature||previous.sessionCount>state.sessionCount||(previous.costFloorUsd??0)>(state.spentUsd??0))throw new StateCorruptError('Strict checkpoint would rewind the durable dispatch watermark');
+      if(previous.signature!==state.signature||previous.sessionCount>state.sessionCount||(previous.observationRevision??0)>(state.observationRevision??0)||(previous.costFloorUsd??0)>(state.spentUsd??0))throw new StateCorruptError('Strict checkpoint would rewind the durable dispatch watermark');
     }
   }
   const body = JSON.stringify(state, null, 1);
@@ -80,7 +80,7 @@ export function saveCheckpoint(projectDir, state) {
   // independently persisted watermark must succeed before that save returns.
   // A torn/corrupt primary cannot make an older backup authorize more work.
   if(state.schema===3){
-    const record={schema:1,signature:state.signature,sessionCount:state.sessionCount,costFloorUsd:state.spentUsd??0};
+    const record={schema:1,signature:state.signature,sessionCount:state.sessionCount,costFloorUsd:state.spentUsd??0,observationRevision:state.observationRevision??0};
     const payload=JSON.stringify(record);
     atomicWrite(dispatchPath(projectDir),JSON.stringify({record,sha256:hash(payload)})+'\n');
   }
@@ -96,7 +96,7 @@ function readVerified(sp) {
 }
 
 function readWatermark(projectDir){
-  try{const f=dispatchPath(projectDir);regular(f);const o=JSON.parse(fs.readFileSync(f,'utf8'));const r=o.record;if(!r||r.schema!==1||typeof r.signature!=='string'||!Number.isSafeInteger(r.sessionCount)||r.sessionCount<0||!Number.isFinite(r.costFloorUsd??0)||(r.costFloorUsd??0)<0||hash(JSON.stringify(r))!==o.sha256)throw Error('invalid watermark');return r;}catch(e){throw new StateCorruptError('Invalid durable dispatch watermark: '+e.message);}
+  try{const f=dispatchPath(projectDir);regular(f);const o=JSON.parse(fs.readFileSync(f,'utf8'));const r=o.record;if(!r||r.schema!==1||!Number.isSafeInteger(r.observationRevision??0)||(r.observationRevision??0)<0||typeof r.signature!=='string'||!Number.isSafeInteger(r.sessionCount)||r.sessionCount<0||!Number.isFinite(r.costFloorUsd??0)||(r.costFloorUsd??0)<0||hash(JSON.stringify(r))!==o.sha256)throw Error('invalid watermark');return r;}catch(e){throw new StateCorruptError('Invalid durable dispatch watermark: '+e.message);}
 }
 function loadWithSource(projectDir) {
   const sp = statePath(projectDir);
@@ -124,18 +124,39 @@ export function loadCheckpoint(projectDir){return loadWithSource(projectDir).sta
 // Execution and read-only status deliberately differ: status may report the
 // validated backup for diagnosis, but strict execution must not infer missing
 // launch records or restore previously consumed resource authorization.
-export function loadCheckpointForRun(projectDir){
-  const {state,source}=loadWithSource(projectDir);
+function validateForRun(projectDir,{state,source}){
   if(state.schema!==3)return state; // legacy accounting remains explicitly separate
+  // Older low-level checkpoint-only consumers need not have a graph. Real
+  // strict jobs do, and cannot safely spend an unaccounted dispatch slot.
+  if(state.nodes){
+    if(!Array.isArray(state.ledger)||state.ledger.length!==state.sessionCount||
+      state.ledger.some((row,i)=>!row||row.index!==i+1||!Object.hasOwn(state.nodes,row.node)||
+        !['worker','repair','independent-attempt','verifier'].includes(row.role)))throw new StateCorruptError('Incomplete or inconsistent dispatch ledger; reconcile before continuing');
+    const producers=state.ledger.filter(l=>l.role!=='verifier').length;
+    if(!Number.isSafeInteger(state.cycles)||state.cycles<0||state.cycles>producers)throw new StateCorruptError('Inconsistent producer cycle count; refusing to refund attempts');
+  }
   const wp=dispatchPath(projectDir), exists=fs.existsSync(wp);
   if(!exists){
     if(source==='backup'||(state.dispatchWatermarkVersion===1&&state.sessionCount>0))throw new StateCorruptError('Strict backup or watermark missing: cannot prove dispatch accounting. Inspect status and reconcile provider sessions before starting a fresh authorized job.');
     return state; // valid primary from RC1, or untouched zero-session RC2
   }
   const wm=readWatermark(projectDir);
-  if(wm.signature!==state.signature||wm.sessionCount>state.sessionCount||(wm.costFloorUsd??0)>(state.spentUsd??0))throw new StateCorruptError('Recovered checkpoint predates durable dispatch watermark or settled cost; refusing to replay or refund a model session.');
+  if(wm.signature!==state.signature||wm.sessionCount>state.sessionCount||(wm.observationRevision??0)>(state.observationRevision??0)||(wm.costFloorUsd??0)>(state.spentUsd??0))throw new StateCorruptError('Recovered checkpoint predates durable dispatch watermark or settled cost; refusing to replay or refund a model session.');
   if(source==='backup'&&wm.sessionCount!==state.sessionCount)throw new StateCorruptError('Backup and dispatch watermark differ; operator reconciliation required.');
   return state;
+}
+
+export function loadCheckpointForRun(projectDir){
+  return validateForRun(projectDir,loadWithSource(projectDir));
+}
+// Read exactly one integrity-checked generation. "executionSafe" means that
+// the dispatch/billing watermark check passed, NOT that artifacts were checked
+// or that retry is authorized. The CLI must not present stale backup data as
+// a live verified outcome. Neither reader mutates the checkpoint.
+export function loadCheckpointDiagnostic(projectDir){
+  const loaded=loadWithSource(projectDir);
+  try{validateForRun(projectDir,loaded);return {...loaded,executionSafe:true,reason:null};}
+  catch(e){if(e.code!=='STATE_CORRUPT')throw e;return {...loaded,executionSafe:false,reason:e.message};}
 }
 
 // Ownership: one live controller per project. owner.json {pid, startedAt, heartbeatAt}

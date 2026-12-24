@@ -1,8 +1,20 @@
-# Agora · standalone goal runner (1.0 RC2)
+# Agora · standalone goal runner (1.0 RC3)
 
-[RC2 release notes and native/controlled evidence](RELEASE-RC2.md)
+[Earlier RC2 evidence and its limits](https://github.com/hayalows/Skills/blob/7d44686818c4bb202da33320bb2cb2d7d626f6d4/agora/RELEASE-RC2.md)
 
 Ask one coding host to do a job, check the artifacts, then have a fresh session review them. You do **not** need Codex and OpenCode open together. Choose just the host you're already using. No MasterCraft, API gateway, database, or npm runtime dependency is required.
+
+## Say “use Agora”
+
+Once the CLI is installed and on your host's PATH, paste this into OpenCode, Codex, or another authorized terminal-capable host:
+
+> Use Agora for this task: [your objective]. Run `agora skill` and use the actual controller with this host only. Work within [session/time limits]. Return the deliverable, what a fresh reviewer verified, and what remains uncertain.
+
+`agora skill` prints the installed guidance. `agora skill --path` locates its Markdown file. Both are offline and start no jobs. The CLI does not register itself as a host-native skill or change your host settings. If you want the short phrase “use Agora” to be enough in future chats, add the following one-line rule to the **project instructions your host already reads**, in projects where you want it:
+
+> When I say “use Agora”, read `agora skill` and run the actual controller in this workspace with the current host, authorized resources and independent review; do not substitute a hand-run workflow.
+
+This rule is a convenience, not authorization to spend, install, publish, or use another provider. The [operator rules](AGENTS.md) and [skill instructions](SKILL.md) are included in the verified package.
 
 ## Use it from a checkout
 
@@ -27,7 +39,7 @@ npm run pack:repro
 This creates a self-contained canonical `.tgz` with a fixed archive format and UTF-8 LF text, independent of checkout folder, file mode and ordinary CRLF conversion. It prints the archive and installed-manifest SHA-256. Conventional `npm pack` also works but archive metadata can vary. Compare the canonical archive hash or use the trusted manifest digest: Copy that file to the target machine if needed. Install **that tarball**, not an unrelated npm-registry package named “agora”:
 
 ```sh
-npm install --global --offline --ignore-scripts --no-audit --no-fund ./hayalows-agora-local-1.0.0-rc.2.tgz
+npm install --global --offline --ignore-scripts --no-audit --no-fund ./hayalows-agora-local-1.0.0-rc.3.tgz
 agora --version
 agora verify-install
 # Optionally pin the trusted release manifest SHA-256 printed when the archive was built:
@@ -48,10 +60,6 @@ agora init "Fix leading-zero loss in the importer; keep existing formats working
 
 For **Codex**, use the same command with `--platform codex` and a model you know your account can run (`--model <id>` before `--check`). If your adapter and account support a reasoning level, pin it too, e.g. `--model gpt-6.2-astra --effort ultra` for a compatible Codex account. The requested level is not evidence of the actual model or level served. Unsupported model choices fail instead of silently switching providers. For **Claude Code**, choose `--platform claude`. Each starts fresh sessions of **that host alone**. Another coding environment can invoke the binary through its terminal; for a new provider, supply an approved external adapter. Provider authentication is separate. A plain chat surface without command execution cannot run Agora.
 
-**A prompt you can use inside your coding host:**
-
-> Use standalone Agora with this host only. Define my goal as verifiable output files and a trusted acceptance check. Show me the plan without running a model. Once I approve it and a session limit, run it, resume after recoverable failures, and return the artifacts, the check results, and what a fresh reviewer found. Don't change providers or publish anything.
-
 ## Working with a run
 
 | I want to… | Run |
@@ -63,13 +71,13 @@ For **Codex**, use the same command with `--platform codex` and a model you know
 | Read the saved outcome | `agora report` |
 | Archive a completed inactive goal | `agora archive` |
 
-The normal model caller stays in the foreground. There is no automatic machine-reboot service. If a worker was interrupted and the effect of a previous action is uncertain, don't blindly replay it. Check the resulting system state. The default is `--interrupt-policy stop-on-unknown`. Opt in to `--interrupt-policy retry-repeatable` only when another attempt **cannot** create duplicate side effects. An interrupted reviewer can resume without rerunning the producer. RC2 distinguishes a stopped reviewer, blocked/unreadable evidence and an actual current-output defect. A stale fallback checkpoint cannot refund already-dispatched sessions or settled cost; if it predates the durable watermark, status remains readable but execution stops for reconciliation. If upgrading a valid RC1 checkpoint, existing compatible receipts remain historical unscoped evidence, not newly scoped certification. Remote provider work might outlive cancellation of a local process. Use the same working directory to resume. Don't edit a pinned plan mid-run.
+The normal model caller stays in the foreground. There is no automatic machine-reboot service. If a worker was interrupted and the effect of a previous action is uncertain, don't blindly replay it. Check the resulting system state. The default is `--interrupt-policy stop-on-unknown`. Opt in to `--interrupt-policy retry-repeatable` only when another attempt **cannot** create duplicate side effects. An interrupted reviewer can resume without rerunning the producer. Agora distinguishes a stopped reviewer, blocked/unreadable evidence and an actual current-output defect. A stale fallback checkpoint cannot refund already-dispatched sessions or settled cost; if it predates the durable watermark, status remains readable but execution stops for reconciliation. If upgrading a valid RC1 checkpoint, existing compatible receipts remain historical unscoped evidence, not newly scoped certification. Remote provider work might outlive cancellation of a local process. Use the same working directory to resume. Don't edit a pinned plan mid-run.
 
 **Automation:** `info --json` describes the commands; `doctor <host> --json` returns versioned executable observations. `init`, `status`, `inspect`, `report` and a finished `start` produce JSON. An incomplete run is not success, even when it produced useful files. In strict mode, look for both `status: "complete"` and `verification.mode: "independent"`. Exit code 0 from discovery or init means only that discovery or planning succeeded. A tool being installed is not a verified live-model run.
 
 ## Verification and limits
 
-RC2 quick goals default to scoped-v2 independent mode: a worker produces declared artifacts; trusted checks judge them; a separate reviewer must explicitly bind pass or a substantive defect to the current criterion and exact reviewed evidence digest. Future dependent artifacts are not current requirements. A blocked reviewer cannot send a correct producer back to work; a fresh reviewer gets the unchanged copies. If small current-output UTF-8 files are included as inline evidence, their contents may appear in the already authorized review host transcript; use `--inline-review-text false` for sensitive outputs. Protected and predecessor files are not inlined. Use a real sandbox when handling sensitive material. Fresh sessions can use the **same model** and can share the same blind spots. Independent review is not proof that a weak test establishes correctness. Review the frozen inputs, artifact coverage, verification report, and the provider's evidence.
+New quick goals default to scoped-v2 independent mode: a worker produces declared artifacts; trusted checks judge them; a separate reviewer must explicitly bind pass or a substantive defect to the current criterion and exact reviewed evidence digest. Future dependent artifacts are not current requirements. A blocked reviewer cannot send a correct producer back to work; a fresh reviewer gets the unchanged copies. If small current-output UTF-8 files are included as inline evidence, their contents may appear in the already authorized review host transcript; use `--inline-review-text false` for sensitive outputs. Protected and predecessor files are not inlined. Use a real sandbox when handling sensitive material. Fresh sessions can use the **same model** and can share the same blind spots. Independent review is not proof that a weak test establishes correctness. Review the frozen inputs, artifact coverage, verification report, and the provider's evidence.
 
 Set `--max-sessions` explicitly for work with resource constraints; quick goals default to six sessions. `--profile` selects an elapsed-time ceiling, not a promise of unattended uptime. `--budget` overrides the default **USD 1 estimated reservation ceiling**. It is not a billing authorization and **cannot cap the provider's bill**. Use a hard provider spending limit if money is involved. Reserve enough sessions for review and repair. Longer multistep jobs use a trusted, hand-authored `agora.json` with per-criterion artifacts, checks and dependencies. Each scoped criterion must own distinct portable output paths; a dependent stage should write a new artifact rather than changing accepted predecessor outputs.
 

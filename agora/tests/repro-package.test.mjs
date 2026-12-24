@@ -15,7 +15,7 @@ test('canonical package bytes repeat across separate folder copies and CRLF chec
  const archives=[];
  for(const [tag,crlf] of [['a',false],['b',true]]){
   const stage=path.join(d,tag),p=path.join(stage,'agora'),src=path.join(stage,'lab','agent-intelligence');fs.mkdirSync(p,{recursive:true});fs.mkdirSync(src,{recursive:true});
-  for(const n of ['package.json','scripts','README.md','SKILL.md','LICENSE','examples'])fs.cpSync(path.join(pkg,n),path.join(p,n),{recursive:true});
+  for(const n of ['package.json','scripts','README.md','SKILL.md','AGENTS.md','LICENSE','examples'])fs.cpSync(path.join(pkg,n),path.join(p,n),{recursive:true});
   for(const n of ['agora','agora-persistent'])fs.cpSync(path.join(lab,n),path.join(src,n),{recursive:true,filter:f=>fs.statSync(f).isDirectory()||f.endsWith('.mjs')});
   if(crlf){function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){const f=path.join(dir,e.name);if(e.isDirectory())walk(f);else{const s=fs.readFileSync(f,'utf8');fs.writeFileSync(f,s.replace(/\r?\n/g,'\r\n'));}}}walk(stage);}
   const a=path.join(d,tag+'.tgz');const r=spawnSync(process.execPath,[path.join(p,'scripts/pack-repro.mjs'),a],{cwd:p,encoding:'utf8',timeout:30000});assert.equal(r.status,0,r.stderr);assert(!fs.existsSync(path.join(p,'runtime')));assert(!fs.existsSync(path.join(p,'PACKAGE-MANIFEST.json')));archives.push(fs.readFileSync(a));
@@ -25,4 +25,5 @@ test('canonical package bytes repeat across separate folder copies and CRLF chec
  assert.equal(tar.size,Object.keys(manifest.files).length+1);
  for(const [n,v]of Object.entries(manifest.files))assert.equal(hash(tar.get(n)),v,n);
  assert(tar.has('runtime/agora-persistent/review-packet-v1.mjs'));
+ for(const n of ['AGENTS.md','SKILL.md'])assert(tar.has(n)&&manifest.files[n],n+' must be shipped and verified');
 });

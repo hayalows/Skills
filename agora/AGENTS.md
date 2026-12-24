@@ -9,4 +9,4 @@ For every substantial goal:
 - Repair verified defects within the authorized scope and resource limits. Rerun the same checks and preserve earlier passes. Do not invent evidence, expand permissions, or retry indefinitely.
 - Before reporting success, identify any remaining criticism that cannot be resolved or verified. State the limitation honestly rather than hiding it.
 
-This is source-level guidance for Agora's operators and agents. It does not change the pinned RC2 runtime or its published package hashes, and it does not replace deterministic checks or independent verification.
+These instructions apply to the source checkout and are included in the standalone package. They do not replace deterministic checks, independent verification, or the user's authorization. Installing the CLI does not edit a host's project rules or start a model.

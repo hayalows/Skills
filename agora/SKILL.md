@@ -1,46 +1,21 @@
 ---
 name: agora
-description: Adaptive Graph Orchestration and Recursive Agents. Use when a substantial task should be decomposed into a dependency graph, executed by real spawned specialist agents under master control, with cost-aware allocation, structured collective memory, failure recovery routing, and independent verification. Triggers on agora, recursive orchestration, adaptive agent allocation, value-of-information agent recruitment, "work recursively until verified".
+description: Use the standalone Agora CLI when the user says "use Agora" or asks for bounded, persistent multi-agent execution with independently verified deliverables. Run in one authorized terminal-capable host; no other host or MasterCraft required.
 ---
 
-# AGORA
+# Use Agora
 
-Read the [standalone runtime guide](README.md). Use the installed `agora` command in a trusted workspace or `node` with the absolute path to this skill's `scripts/agora.mjs` in a full source checkout. For offline installation, pack the self-contained tarball as documented. A copied SKILL.md alone cannot execute a job.
+“Use Agora” means **invoke the actual controller**. Do not just imitate its workflow, manually perform the task and call it an Agora run, or count ordinary assistant messages as worker sessions. If the controller is unavailable, say so. Do not install unrelated packages or silently substitute a host.
 
-Select the one host the user authorized: Codex, OpenCode, Claude Code, Gemini or a trusted external executable. Other coding hosts and MasterCraft are not required. Run `agora doctor <host> --json` to discover that host; it is not a live-model test. Translate the user's goal into reviewed artifacts, protected checks, and an explicit session limit. Prefer `init` for proposals, `run` only after authorization; do not invent permissions or use a different provider on failure. If strict-mode evidence is incomplete, state the unresolved gate. Legacy check-only mode is not independent verification.
+1. From the user's trusted project, check `agora --version` and `agora doctor <host> --json`. Use only the selected host: `codex`, `opencode`, `claude`, `gemini`, or an explicitly approved external adapter. A discovery result is not a model launch. If the CLI is not on PATH, use `node /absolute/path/to/agora/scripts/agora.mjs` from a trusted full checkout or installed package.
+2. **Anticipate the user's criticisms before dispatch.** Turn likely objections into concrete acceptance checks for this task. State what's out of scope. Pick distinct output files, protect trusted checks and inputs, and set an authorized session limit. A quick goal uses one criterion with a producer and a fresh reviewer. For multiple dependent outputs, plan separate criteria. Do not ask a reviewer to prove a later stage.
+3. Use `agora init` to propose a plan without launching a model. Use `agora start` on an approved plan or `agora run` when immediate execution is already authorized. From a project containing an existing job, inspect `agora status` and use `agora resume` rather than creating a duplicate. Do not automatically repeat a purchase, message, or other nonrepeatable effect. Keep the default stop-on-unknown policy unless a retry is demonstrably safe.
+4. Check the actual `agora report`: did the declared artifacts pass the protected checks and a fresh review for that criterion and evidence digest? Report which objections were tested, what failed or needed repair, what remains unknown, and what stopped the run. Distinguish estimates, observed sessions, and successful verification. A missing check or a shared blind spot does not become proof because two agents agreed.
 
-`agora init "goal" --platform codex --artifact output.json --protect check.mjs --max-sessions 6 --check node check.mjs` is an example, not a universal test. Choose appropriate artifacts, checks, and your account's authorized model. Stop between jobs if no actionable success criterion exists. On interrupted work, keep the default `stop-on-unknown` unless a retry is actually repeatable/idempotent. Never automatically repeat purchases, messages or other nonrepeatable effects. Do not recursively invoke the controller inside a worker. If this host cannot execute commands, report that limitation. Use `status` and `resume` for an existing goal.
+Example: `agora init "Fix the importer" --platform opencode --artifact src/importer.js --protect test/importer.test.js --max-sessions 6 --check node --test test/importer.test.js`. Supply real paths and a trusted check for the user's objective. An estimated budget is not a bill cap.
 
-## Core loop
+Do not recursively call the controller from a worker. When the user asks for more agents, give each a distinct deliverable or review question. Stop after verification, at a resource limit, or when another attempt cannot responsibly improve the result. A stopped or legacy check-only run is not independently verified.
 
-For autonomous Codex execution, inspect `agora models codex` and choose an authorized model explicitly with `--model`. The bundled desktop CLI takes precedence over PATH unless AGORA_CODEX_EXE is set. A dependent criterion can request `"role":"verifier"` for a fresh independent session. Validate the resulting files and session IDs in the ledger.
+For substantial plans, prioritize the dependency chain that determines finish time. Recruit another specialist only for a distinct gap, a failing check, or unresolved independent disagreement. Preserve claim-level evidence and attempt history; a deterministic check is stronger than agreement within one shared context. Classify failures before changing tactics and distinguish first-attempt success from success after repair.
 
-1. Build the dependency graph (objective, subproblems, evidence,
-   constraints, deliverable). Run `AgoraGraph.criticalPath()`.
-2. Before spawning anyone, run `decideAllocation(signals)` with observable
-   signals only (failed deterministic tests, independent disagreement,
-   unresolved contradictions, verified flag, remaining budget). Spawn only
-   positive-marginal-value roles.
-3. Execute with real independent sessions under master control. Record
-   every session in the ledger (`appendLedger`) with config, task,
-   generation, and cost.
-4. Record claims in structured memory with evidence tiers. Deterministic
-   checks outrank agent agreement. Agreement inside one shared-context
-   group counts once.
-5. On failure, classify it (`classifyFailure`) and route to the matching
-   recovery strategy. Never retry the same approach unchanged; escalate
-   on repetition (`recoveryPlan`).
-6. Stop when independently verified, when marginal benefit is not worth
-   cost, or when budget is exhausted. Report partial results honestly.
-
-## Evidence discipline
-
-- Participation is proven by harness session IDs and deliverable files,
-  never by agent self-report.
-- First-attempt success and after-repair success are reported separately.
-- A breakthrough is claimed only with paired evidence at equal budget,
-  independently replicated. See `lab/agent-intelligence/agora/` results.
-
-## RC2 review and recovery contract
-
-Use scoped-v2 for new strict tasks. A fresh review must bind the exact criterion and digest; unavailable evidence is blocked rather than a defect. Future dependent outputs are not requirements of the current stage. Do not automatically rerun a producer after an interrupted reviewer, or replay a backup that lost a recorded dispatch or settled charge. Existing RC1 checkpoints retain clearly labeled legacy receipt status. Use `agora verify-install [manifest-sha256]` for checked package identity, not provider identity.
+The [runtime guide](README.md) covers installation, host selection, model and effort options, legacy plans and checkpoint recovery. The [operator rules](AGENTS.md) apply here too. From an installed CLI, `agora skill --path` locates this file and its sibling guides.

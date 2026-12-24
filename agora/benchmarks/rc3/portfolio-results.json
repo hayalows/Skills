@@ -1,0 +1,19 @@
+{
+  "feasible": 66,
+  "winners": [
+    {
+      "properties": "BEGH",
+      "capitalGHS": 450000,
+      "debtGHS": 9200,
+      "baseAnnualGHS": 93936,
+      "stressMonthlyGHS": 4345
+    },
+    {
+      "properties": "DFGH",
+      "capitalGHS": 450000,
+      "debtGHS": 9300,
+      "baseAnnualGHS": 93840,
+      "stressMonthlyGHS": 4325
+    }
+  ]
+}

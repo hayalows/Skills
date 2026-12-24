@@ -8,7 +8,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { decideAllocation } from '../agora/engine.mjs';
 import { classifyFailure, recoveryFor } from '../agora/failure.mjs';
-import { saveCheckpoint, loadCheckpoint, hasFlag, clearFlag, ownerPath, writeOwner, readOwner, clearOwner, pidAlive } from './checkpoint.mjs';
+import { saveCheckpoint, loadCheckpoint, loadCheckpointDiagnostic, hasFlag, clearFlag, ownerPath, writeOwner, readOwner, clearOwner, pidAlive } from './checkpoint.mjs';
 import { deliverableState, runCheck, liveSignals } from './signals.mjs';
 import { getAdapter, cancelAllActive, activeCount } from './adapters.mjs';
 
@@ -412,8 +412,18 @@ export function summary(projectDir, spec, state) {
   };
 }
 
+export function diagnosticSummary(projectDir, spec, diagnostic) {
+  const s=summary(projectDir,spec,diagnostic.state);
+  if(diagnostic.state.schema!==3)return s;
+  s.checkpoint={source:diagnostic.source,accountingConsistent:diagnostic.executionSafe,reason:diagnostic.reason};
+  if(!diagnostic.executionSafe){
+    s.status='incomplete';s.stopReason=diagnostic.reason;
+    s.verification={...s.verification,verified:false,historicalSnapshot:true};
+    s.nodes=Object.fromEntries(Object.entries(s.nodes).map(([id,n])=>[id,{...n,receipt:null,historicalReceipt:n.receipt??null}]));
+  }
+  return s;
+}
 export function loadSummary(projectDir) {
   const spec = loadSpec(projectDir);
-  const state = loadCheckpoint(projectDir);
-  return summary(projectDir, spec, state);
+  return diagnosticSummary(projectDir, spec, loadCheckpointDiagnostic(projectDir));
 }

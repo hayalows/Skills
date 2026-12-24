@@ -3,7 +3,8 @@
 import { spawn, execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { parseWorkerOutput, confirmOpenCodeExport, interruptedSessionId } from './provider-output.mjs';
+import { StringDecoder } from 'node:string_decoder';
+import { parseWorkerOutput, confirmOpenCodeExport, nativeObservationTracker } from './provider-output.mjs';
 
 const activeChildren=new Set(),activeFakeTokens=new Set();
 export function registerChild(c){activeChildren.add(c);}
@@ -71,20 +72,38 @@ function probeVersion(exe){
   try{return execFileSync(cmd.bin,[...cmd.prefix,'--version'],{stdio:['ignore','pipe','ignore'],encoding:'utf8',timeout:3000,maxBuffer:32768,windowsHide:true}).trim().split(/\r?\n/)[0]||null;}catch{return null;}
 }
 export const MAX_PROVIDER_BYTES=4*1024*1024;
-function runProcess(platform,exe,args,{owner,cwd,timeoutMs,input,model,effort,parser}){
+function runProcess(platform,exe,args,{owner,cwd,timeoutMs,input,model,effort,parser,onObservation}){
   const cmd=resolveWorkerCommand(exe);if(!cmd)return Promise.resolve(failure('Unsupported executable or Windows shim',{terminal:true}));
   if(!Number.isFinite(timeoutMs)||timeoutMs<=0||timeoutMs>2147483647)return Promise.resolve(failure('Invalid worker timeout',{terminal:true}));
   return new Promise(resolve=>{
     let child,launched=false,done=false,abort,killWait,timer,bytes=0;
     const stdout=[],stderr=[];
+    const tracker=!parser&&['opencode','codex','gemini'].includes(platform)?nativeObservationTracker(platform):null;
+    const decoder=new StringDecoder('utf8');let pending='',last=null;
+    const track=b=>{
+      if(!tracker)return;
+      pending+=decoder.write(b);const end=pending.lastIndexOf('\n');if(end<0)return;
+      for(const line of pending.slice(0,end).split('\n'))tracker.observe(line);
+      pending=pending.slice(end+1);
+      const observation=tracker.snapshot();
+      if(typeof onObservation!=='function'||(!observation.sessionId&&observation.observationStatus!=='ambiguous'))return;
+      const identityChanged=!last||last.sessionId!==observation.sessionId||last.observationStatus!==observation.observationStatus;
+      // Every changed charge floor must be checkpointed before a hard kill can
+      // erase it; stream size already bounds the number of observations.
+      if(!identityChanged&&last.observedCostLowerBoundUsd===observation.observedCostLowerBoundUsd)return;
+      onObservation(observation);
+      last=observation;
+    };
     const finish=r=>{if(done)return;done=true;clearTimeout(timer);clearTimeout(killWait);if(child)unregisterChild(child);
       resolve({...r,requestedModel:model||null,requestedEffort:effort||null});};
     try{child=spawn(cmd.bin,[...cmd.prefix,...args],{cwd,env:{...process.env,AGORA_WORKER_CONTEXT:'1'},shell:false,detached:process.platform!=='win32',windowsHide:true,stdio:[input===undefined?'ignore':'pipe','pipe','pipe']});}
     catch(e){finish(failure('Worker could not start: '+e.message));return;}
     const stop=(reason,timedOut=false,cancelled=false)=>{
-      if(abort||done)return;const sessionId=parser?null:interruptedSessionId(platform,Buffer.concat(stdout).toString('utf8'));
+      if(abort||done)return;const obs=tracker?.snapshot()??{},sessionId=obs.sessionId??null;
       abort=failure(reason,{timedOut,cancelled,outcomeUnknown:launched||!!child.pid,sessionId,
-        ...(sessionId?{completionEvidence:'interrupted-session-start-only'}:{})});
+        ...(sessionId?{completionEvidence:'interrupted-session-start-only',observedCostLowerBoundUsd:obs.observedCostLowerBoundUsd,
+          costEvidence:obs.observedCostLowerBoundUsd!=null?'opencode-interrupted-step-floor':null}:{}),
+        ...(obs.observationStatus==='ambiguous'?{observationStatus:'ambiguous'}:{})});
       killTree(child);
       // Wait for stdio close before reporting/crossing into the next retry. A remote
       // provider service can outlive its client; a lost close is not proof of cleanup.
@@ -93,7 +112,9 @@ function runProcess(platform,exe,args,{owner,cwd,timeoutMs,input,model,effort,pa
     child.once('spawn',()=>{launched=true;});
     child.agoraOwner=owner;child.agoraCancel=reason=>stop('cancelled: '+reason,false,true);registerChild(child);
     const add=(b,target)=>{if(abort||done)return;bytes+=b.length;if(bytes>MAX_PROVIDER_BYTES){stop('Worker output exceeded 4 MiB limit');return;}target.push(b);};
-    child.stdout.on('data',b=>add(b,stdout));child.stderr.on('data',b=>add(b,stderr));
+    child.stdout.on('data',b=>{add(b,stdout);if(!abort&&!done)try{track(b);}catch{
+      stop('Could not checkpoint native session observation');if(abort)abort.terminal=true;
+    }});child.stderr.on('data',b=>add(b,stderr));
     child.on('error',e=>finish(failure('Worker could not start: '+e.message,{terminal:true,outcomeUnknown:launched||!!child.pid})));
     child.on('close',code=>{
       if(abort)return finish(abort);
@@ -160,10 +181,18 @@ function makeAdapter(id){
     const exe=getExe();if(!exe)return Promise.resolve(failure(id+' executable not available; no fallback',{terminal:true}));
     try{const {args,input}=workerInvocation(id,t),timeoutMs=t.timeoutMs??600000, started=Date.now();
       const r=await runProcess(id,exe,args,{...t,input,timeoutMs});
-      if(id!=='opencode'||!r.incompleteNative||r.cancelled||r.timedOut)return r;
-      const left=Math.min(10000,timeoutMs-(Date.now()-started));if(left<=0)return r;
+      const optional=r.ok===true&&!!r.openCodeFinalMessageId;
+      if(id!=='opencode'||(!r.incompleteNative&&!optional)||r.cancelled||r.timedOut||!/^ses_[a-zA-Z0-9]+$/.test(r.sessionId||''))return r;
+      const left=Math.min(optional?3000:10000,timeoutMs-(Date.now()-started));if(left<=0)return optional?{...r,metadataReadbackStatus:'time-budget-exhausted'}:r;
       const readback=await runProcess(id,exe,['session','export',r.sessionId,'--sanitize'],{...t,input:undefined,timeoutMs:left,parser:(out,code)=>confirmOpenCodeExport(r,out,code)});
-      return readback.ok?readback:{...readback,sessionId:r.sessionId,outcomeUnknown:true};}
+      if(readback.cancelled)return {...r,ok:false,text:'',cancelled:true,terminal:true,
+        error:'cancelled during OpenCode session metadata readback',metadataReadbackStatus:'cancelled'};
+      if(readback.metadataReadbackStatus==='contradictory'||(readback.metadataReadbackStatus==='mixed-identity'&&!readback.ok))return readback;
+      if(optional&&!readback.ok)return {...r,metadataReadbackStatus:'unavailable'};
+      return readback.ok?readback:{...r,...readback,sessionId:r.sessionId,
+        costEvidence:readback.costEvidence??r.costEvidence??null,
+        observedCostLowerBoundUsd:readback.observedCostLowerBoundUsd??r.observedCostLowerBoundUsd??null,
+        outcomeUnknown:true};}
     catch(e){return Promise.resolve(failure(e.message,{terminal:true}));}
   }};
 }

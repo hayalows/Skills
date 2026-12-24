@@ -84,11 +84,37 @@ function validateScopedSpec(spec) {
 }
 const projectPlatform=(s,c,l)=>c.platform || s.platforms?.[c.id] || l.platform || s.platform || s.adapter || 'opencode';
 const freshId=v=>typeof v==='string'&&v.trim().length>0&&v.length<=512&&v.trim()===v;
+const meta=s=>typeof s==='string'&&s.length>0&&s.length<=512&&!/[\u0000-\u001f\u007f]/.test(s)?s:null;
+const finiteCost=n=>typeof n==='number'&&Number.isFinite(n)&&n>=0;
+const money=n=>Math.round(n*1e6)/1e6;
+// Rows represent authorized dispatch attempts, NOT necessarily a started or paid
+// model session. The historical sessions[] remains a list of observed IDs only.
 export function strictSummary(st) {
+  const rows=st.ledger.map(l=>{
+    const obs=l.observation, ambiguous=obs?.status==='ambiguous';
+    const inFlight=l.outcome==='in-flight', returned=l.returnEvidence;
+    const sessionId=ambiguous?null:l.sessionId??returned?.sessionId??obs?.sessionId??null;
+    const reported=l.costKnown===true&&finiteCost(l.costUsd)?l.costUsd:inFlight&&returned?.costKnown===true?returned.costUsd:null;
+    const partial=l.observedCostLowerBoundUsd??obs?.lowerBoundUsd??null;
+    return {index:l.index,node:l.node,role:l.role,platform:l.platform,attempt:l.attempt,sessionId,
+      sessionIdStatus:ambiguous?'ambiguous':sessionId?'observed':'unobserved',outcome:l.outcome,
+      adapterOutcome:l.adapterOutcome??(returned?(returned.ok?'returned-success':'returned-failure'):inFlight?(obs?.sessionId?'session-observed':'reserved'):'historical-unspecified'),
+      reservationUsd:l.reservation??null,accountedUsd:inFlight?null:l.costUsd??null,reportedCostUsd:reported,
+      observedCostLowerBoundUsd:partial,chargeBasis:l.chargeBasis??(inFlight?'unsettled':l.costKnown?'reported-total':'estimated-reservation'),
+      costEvidence:l.costEvidence??returned?.costEvidence??null,costDiscrepancy:l.costDiscrepancy??null,
+      metadataReadbackStatus:l.metadataReadbackStatus??returned?.metadataReadbackStatus??null,
+      identityEvidence:l.identityEvidence??providerIdentityEvidence(l.platform,l.requestedModel??l.model??null,l.requestedEffort??l.effort??null,returned??{}),
+      completionEvidence:l.completionEvidence??returned?.completionEvidence??null};
+  });
+  const sessions=rows.map(l=>l.sessionId).filter(Boolean);
+  const producerAttempts=rows.filter(l=>l.role!=='verifier').length;
+  const partial=rows.reduce((sum,l)=>sum+(l.reportedCostUsd===null&&finiteCost(l.observedCostLowerBoundUsd)?l.observedCostLowerBoundUsd:0),0);
   return {status:st.status,stopReason:st.stopReason,verification:{mode:'independent',reviewProtocol:st.reviewProtocol??'rc1-compat',scope:'declared-artifacts-and-operator-checks',humanOrModelReview:'fresh adapter session',costPolicy:'reported plus explicitly estimated unknown charges; not a provider spending cap'},
-    cycles:st.cycles,spentUsd:st.spentUsd,reservedUsd:st.reservedUsd,reportedUsd:st.reportedUsd,estimatedUsd:st.estimatedUsd,
+    cycles:producerAttempts,cycleDefinition:'lifetime producer dispatch attempts; excludes reviewers',spentUsd:st.spentUsd,reservedUsd:st.reservedUsd,reportedUsd:st.reportedUsd,estimatedUsd:st.estimatedUsd,
     estimatedCharges:st.ledger.filter(l=>l.costKnown===false).length,sessionCount:st.sessionCount,maxSessions:st.maxSessions,
-    sessions:st.ledger.map(l=>l.sessionId).filter(Boolean),failures:st.ledger.filter(l=>l.outcome==='fail').length,
+    sessions,dispatches:rows,counts:{dispatches:rows.length,producerAttempts,reviewerAttempts:rows.length-producerAttempts,withSessionId:sessions.length,withoutSessionId:rows.length-sessions.length,uniqueSessionIds:new Set(sessions).size},
+    costs:{reportedTotalUsd:st.reportedUsd,partialLowerBoundUsd:money(partial),estimatedChargeUsd:st.estimatedUsd,accountedUsd:st.spentUsd,reservedUsd:st.reservedUsd},
+    failures:st.ledger.filter(l=>l.outcome==='fail').length,
     nodes:Object.fromEntries(Object.entries(st.nodes).map(([id,n])=>[id,{state:n.state,attempts:n.attempts,receipt:n.receipt??null}])),
     heartbeatAt:st.heartbeatAt,incompleteReasons:Object.entries(st.nodes).filter(([,n])=>n.state!=='done').map(([id,n])=>id+': '+(n.lastError||n.state))};
 }
@@ -115,6 +141,9 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
   const pin=()=>hash(fingerprint(dir,pinnedPaths).digest+':'+externalDigest(externalPaths));
   const pinned=pin();
   state??={schema:3,signature,rev:0,startedAtMs:Date.now(),nodes:nodeList,cycles:0,status:'running',stopReason:null,sessionCount:0,ledger:[],memory:[],reportedUsd:0,estimatedUsd:0,spentUsd:0,reservedUsd:0,pinned};
+  // Migrate a conservatively low historical UI counter from its complete
+  // validated ledger. validateForRun never permits lowering authorization use.
+  state.cycles=state.ledger.filter(l=>l.role!=='verifier').length;
   if(!state.reviewProtocol&&reviewProtocol==='rc1-compat'){
     for(const n of Object.values(state.nodes))if(n.receipt&&!n.receipt.reviewProtocol)n.receipt.reviewProtocol='rc1-unscoped';
   }
@@ -122,9 +151,9 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
   const remaining=()=>state.startedAtMs+window*1000-Date.now();
   function save(){if(readOwner(dir)?.controllerId!==controllerId)throw Error('Controller ownership lost');state.rev++;saveCheckpoint(dir,state);}
   const finish=(status,reason)=>{state.status=status;state.stopReason=reason;save();return strictSummary(state);};
-  const money=(n)=>Math.round(n*1e6)/1e6;
+
   function settle(r,entry) {
-    const finiteCost=n=>typeof n==='number'&&Number.isFinite(n)&&n>=0;
+
     const lower=finiteCost(r.observedCostLowerBoundUsd)?r.observedCostLowerBoundUsd:null;
     const known=!r.costDiscrepancy&&r.costKnown!==false&&finiteCost(r.costUsd);
     const cost=known?r.costUsd:Math.max(entry.reservation,lower??0,r.costDiscrepancy&&finiteCost(r.costUsd)?r.costUsd:0);
@@ -135,15 +164,29 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
       observedCostLowerBoundUsd:lower,chargeBasis:basis,costEvidence:typeof r.costEvidence==='string'?r.costEvidence:null,
       costDiscrepancy:typeof r.costDiscrepancy==='string'?r.costDiscrepancy:null,
       outcome:r.ok?'returned':'fail',reportedModel:r.providerReportedModel||null,reportedEffort:r.providerReportedEffort||null,completionEvidence:r.completionEvidence||null});
+    entry.metadataReadbackStatus=meta(r.metadataReadbackStatus);
     entry.identityEvidence=providerIdentityEvidence(entry.platform,entry.requestedModel??entry.model??null,entry.requestedEffort??entry.effort??null,r);
+    entry.adapterOutcome=r.adapterOutcome??(r.timedOut?'timed-out':r.cancelled?'cancelled':r.outcomeUnknown?'outcome-unknown':r.ok?'returned-success':'returned-failure');
+    // A zero-price settlement is still a durable state transition. Do not
+    // allow an equal-cost fallback to resurrect its pre-settlement in-flight row.
+    state.observationRevision=(state.observationRevision??0)+1;
     delete state.inFlight;
   }
   if(state.inFlight) {
     const f=state.inFlight,n=state.nodes[f.node];const row=state.ledger.find(x=>x.index===f.index);
     if(!row||!n)throw Error('Inconsistent interrupted checkpoint');
-    settle({ok:false},row);row.error='interrupted before durable result; reserved charge estimated';n.lastError=row.error;
+    // An observed ID / billing floor proves neither completion nor admission.
+    // A returned envelope can survive a kill during the local evidence checks,
+    // but cannot substitute for the lost independent verdict or trusted checks.
+    const obs=row.observation, known=row.returnEvidence;
+    const recovered={...(known??{}),ok:false,sessionId:obs?.status==='ambiguous'?null:known?.sessionId??obs?.sessionId??null,
+      observedCostLowerBoundUsd:known?.observedCostLowerBoundUsd??obs?.lowerBoundUsd??null,
+      completionEvidence:known?.completionEvidence??(obs?.sessionId?'interrupted-session-start-only':null),
+      adapterOutcome:known?(known.ok?'returned-success':'returned-failure'):'controller-interrupted'};
+    settle(recovered,row);row.error='controller interrupted before durable verification; '+(row.costKnown?'reported charge retained':'conservative charge retained');n.lastError=row.error;
     // A completed worker is never replayed just because its reviewer was interrupted.
     n.state=n.proposal&&f.role==='verifier'?'review':'failed';
+    if(obs?.status==='ambiguous')state.uncertainEffect='ambiguous provider session identity on '+f.node+'; reconcile before continuing';
     if(f.role!=='verifier'&&spec.verification.interruptPolicy!=='retry-repeatable'){
       state.uncertainEffect='producer outcome unknown after interruption: '+f.node+'; inspect external state before authorizing a fresh job';
     }
@@ -276,12 +319,30 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
         const reservation=estimate;
         const row={index,node:c.id,role,platform,model,effort,requestedModel:model,requestedEffort:effort,attempt:node.attempts,reservation,outcome:'in-flight'};
         state.inFlight={index,node:c.id,role};state.reservedUsd=reservation;state.ledger.push(row);save();
-        const prior=new Set(state.ledger.slice(0,-1).map(l=>l.sessionId).filter(Boolean));
+        const prior=new Set(state.ledger.slice(0,-1).flatMap(l=>[l.sessionId,l.observation?.sessionId]).filter(Boolean));
         const step=review?c.id+'#review'+node.attempts:node.attempts>1?c.id+'#'+node.attempts:c.id;
         const sessionSec=limits.sessionTimeoutsSec?.[node.attempts-1]??limits.sessionTimeoutSec??600;
         const args={owner:controllerId,cwd:tmp||dir,role,prompt,model,effort,title:'Agora '+c.id+' '+role+' '+index,
           timeoutMs:Math.max(1,Math.min(remaining(),sessionSec*1000)),step,script:spec.fakeScript||{}};
-        let r;
+        let r,observationOpen=true,observationWriteError=null;
+        // Only retain bounded native metadata, never free-form provider output.
+        // Persist synchronously before returning to the stream; a hard kill can
+        // then lose at most an observation not yet received / flushed.
+        args.onObservation=(o)=>{
+          if(!observationOpen||state.inFlight?.index!==index)return;
+          if(!o || !['observed','ambiguous'].includes(o.observationStatus) ||
+              (o.sessionId!=null&&!freshId(o.sessionId)) ||
+              (o.observedCostLowerBoundUsd!=null&&!finiteCost(o.observedCostLowerBoundUsd)))throw Error('Invalid provider observation');
+          const prev=row.observation, ambiguous=prev?.status==='ambiguous'||o.observationStatus==='ambiguous'||
+            (prev?.sessionId&&o.sessionId&&o.sessionId!==prev.sessionId);
+          const id=ambiguous?null:o.sessionId??prev?.sessionId??null;
+          const lower=finiteCost(o.observedCostLowerBoundUsd)?Math.max(prev?.lowerBoundUsd??0,o.observedCostLowerBoundUsd):prev?.lowerBoundUsd??null;
+          const next={status:ambiguous?'ambiguous':'observed',sessionId:id,lowerBoundUsd:lower};
+          if(prev?.status===next.status&&prev?.sessionId===id&&prev?.lowerBoundUsd===lower)return;
+          row.observation=next;
+          state.observationRevision=(state.observationRevision??0)+1;
+          try{save();}catch(e){observationWriteError=e;throw e;}
+        };
         try{
           r=await getAdapter(platform).run(args);
           if(!r||typeof r!=='object'||typeof r.ok!=='boolean')throw Error('Invalid or missing adapter execution outcome');
@@ -290,18 +351,40 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
           // that a producer did nothing. Fail closed unless replay was authorized.
           r={ok:false,error:String(e?.message||e).slice(0,MAX_TEXT),costKnown:false,outcomeUnknown:true};
         }
+        observationOpen=false;
+        if(observationWriteError)throw observationWriteError;
+        const obs=row.observation;
+        const idConflict=obs?.status==='ambiguous'||(obs?.sessionId&&r.sessionId&&obs.sessionId!==r.sessionId);
+        if(idConflict){
+          row.observation={status:'ambiguous',sessionId:null,lowerBoundUsd:obs.lowerBoundUsd};
+          r={...r,ok:false,sessionId:null,costKnown:false,outcomeUnknown:true,terminal:true,error:'ambiguous provider session identity'};
+          state.uncertainEffect='ambiguous provider session identity on '+c.id+'; reconcile before continuing';
+        } else if(obs?.sessionId&&!r.ok&&!r.sessionId) {
+          r={...r,sessionId:obs.sessionId,completionEvidence:r.completionEvidence??'interrupted-session-start-only'};
+        }
+        const observedFloor=[r.observedCostLowerBoundUsd,obs?.lowerBoundUsd].filter(finiteCost);
+        if(observedFloor.length)r={...r,observedCostLowerBoundUsd:Math.max(...observedFloor)};
         const costMismatch=typeof r.costDiscrepancy==='string'&&r.costDiscrepancy.trim()||
-          (r.costKnown!==false&&Number.isFinite(r.costUsd)&&r.costUsd>=0&&Number.isFinite(r.observedCostLowerBoundUsd)&&r.observedCostLowerBoundUsd>r.costUsd?
+          (r.costKnown!==false&&Number.isFinite(r.costUsd)&&r.costUsd>=0&&Number.isFinite(r.observedCostLowerBoundUsd)&&r.observedCostLowerBoundUsd-r.costUsd>Math.max(1e-12,Math.max(r.costUsd,r.observedCostLowerBoundUsd)*Number.EPSILON*16)?
             'reported total below observed provider charge minimum':null);
         if(costMismatch){
           r={...r,ok:false,costKnown:false,costDiscrepancy:costMismatch,error:'provider charge evidence discrepancy: '+costMismatch,outcomeUnknown:true,terminal:true};
           state.uncertainCost='provider charge evidence discrepancy on '+c.id+'; reconcile billing before authorizing a fresh job';
         }
+        // Save final bounded adapter metadata before executing potentially long
+        // user checks; no review text, prompts, task details, or raw stream.
+        row.returnEvidence={ok:r.ok,sessionId:freshId(r.sessionId)?r.sessionId:null,
+          providerReportedModel:meta(r.providerReportedModel),providerReportedEffort:meta(r.providerReportedEffort),
+          identityEvidenceSource:meta(r.identityEvidenceSource),completionEvidence:meta(r.completionEvidence),metadataReadbackStatus:meta(r.metadataReadbackStatus),
+          costKnown:r.costKnown!==false&&finiteCost(r.costUsd)&&!r.costDiscrepancy,
+          costUsd:finiteCost(r.costUsd)?r.costUsd:null,observedCostLowerBoundUsd:r.observedCostLowerBoundUsd??null,
+          costDiscrepancy:meta(r.costDiscrepancy),costEvidence:meta(r.costEvidence)};
+        state.observationRevision=(state.observationRevision??0)+1;save();
         settle(r,row);
         if(!review&&(r.outcomeUnknown||r.timedOut||r.cancelled)&&spec.verification.interruptPolicy!=='retry-repeatable'){
           state.uncertainEffect='producer outcome unknown after interrupted or unconfirmed execution: '+c.id+'; inspect external state before authorizing a fresh job';
         }
-        const provenance={identityEvidence:row.identityEvidence,requestedModel:model,requestedEffort:effort,reportedModel:row.reportedModel,reportedEffort:row.reportedEffort,source:platform==='external'?'external-host':'adapter',completionEvidence:row.completionEvidence};
+        const provenance={identityEvidence:row.identityEvidence,metadataReadbackStatus:row.metadataReadbackStatus,requestedModel:model,requestedEffort:effort,reportedModel:row.reportedModel,reportedEffort:row.reportedEffort,source:platform==='external'?'external-host':'adapter',completionEvidence:row.completionEvidence};
         const identityMismatch=(model && row.reportedModel && model!==row.reportedModel) || (effort && row.reportedEffort && effort!==row.reportedEffort);
         let reason, a, explicitRejection=false;
         if(r.ok!==true)reason=String(r.error||'adapter failed');

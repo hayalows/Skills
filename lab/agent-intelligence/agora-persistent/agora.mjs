@@ -2,8 +2,8 @@
 // AGORA Persistent CLI: start/status/pause/resume/stop/inspect/report/providers/models/doctor
 import fs from 'node:fs';
 import path from 'node:path';
-import { runController, loadSummary, loadSpec, PROFILES } from './controller.mjs';
-import { loadCheckpoint, touchFlag, clearFlag, readOwner, pidAlive } from './checkpoint.mjs';
+import { runController, loadSummary, loadSpec, diagnosticSummary, PROFILES } from './controller.mjs';
+import { loadCheckpoint, loadCheckpointDiagnostic, touchFlag, clearFlag, readOwner, pidAlive } from './checkpoint.mjs';
 import { liveSignals } from './signals.mjs';
 import { listAdapters, getAdapter } from './adapters.mjs';
 
@@ -102,13 +102,14 @@ Only run in a trusted project. Checks must be safe to rerun.`);
   }
   else if (cmd === 'stop') { touchFlag(dir, 'STOP'); console.log('stop requested (active sessions cancelled via adapter)'); }
   else if (cmd === 'inspect') {
-    const spec = loadSpec(dir); const state = loadCheckpoint(dir); const limits = spec.limits || {};
+    const spec = loadSpec(dir); const diagnostic = loadCheckpointDiagnostic(dir); const state = diagnostic.state; const limits = spec.limits || {};
+    const canonical = state.schema === 3 ? diagnosticSummary(dir, spec, diagnostic) : {status: state.status, spentUsd: state.spentUsd, reservedUsd: state.reservedUsd || 0, heartbeatAt: state.heartbeatAt, cycles: state.cycles};
     const out = {};
     for (const c of spec.criteria) {
       const s = liveSignals(state, c, dir, limits);
-      out[c.id] = { state: state.nodes[c.id].state, attempts: state.nodes[c.id].attempts, failedStrategies: state.nodes[c.id].failedStrategies, signals: { failedTests: s.failedTests, unresolved: s.unresolved, disagreement: s.disagreement, complexity: s.complexity, budgetLeft: s.budgetLeft } };
+      out[c.id] = { state: state.nodes[c.id].state, attempts: state.nodes[c.id].attempts, ...(state.schema === 3 ? canonical.nodes[c.id] : {}), failedStrategies: state.nodes[c.id].failedStrategies, signals: { failedTests: s.failedTests, unresolved: s.unresolved, disagreement: s.disagreement, complexity: s.complexity, budgetLeft: s.budgetLeft } };
     }
-    console.log(JSON.stringify({ status: state.status, spentUsd: state.spentUsd, reservedUsd: state.reservedUsd || 0, heartbeatAt: state.heartbeatAt, cycles: state.cycles, nodes: out }, null, 1));
+    console.log(JSON.stringify({...canonical,nodes:out}, null, 1));
   } else { console.error(`unknown command ${cmd}`); process.exit(2); }
 }
 main().catch(e => { console.error(String(e)); process.exit(1); });

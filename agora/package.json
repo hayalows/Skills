@@ -1,6 +1,6 @@
 {
   "name": "hayalows-agora-local",
-  "version": "1.0.0-rc.2",
+  "version": "1.0.0-rc.3",
   "private": true,
   "description": "A standalone, checkpointed local goal runner with independent verification.",
   "license": "MIT",
@@ -18,6 +18,7 @@
     "README.md",
     "LICENSE",
     "SKILL.md",
+    "AGENTS.md",
     "examples/host-bridge.mjs",
     "scripts/verify-install.mjs",
     "PACKAGE-MANIFEST.json"

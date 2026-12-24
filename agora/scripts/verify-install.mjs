@@ -15,7 +15,7 @@ export function verifyInstalled(root=pkg){
       const st=fs.lstatSync(f);if(!st.isFile())throw Error('Not a regular file');if(sha(fs.readFileSync(f))!==digest)throw Error('Digest mismatch');n++;
     }catch(e){issues.push(name+': '+e.message)}
   }
-  const required=['package.json','scripts/agora.mjs','scripts/cli-v1.mjs','scripts/verify-install.mjs','examples/host-bridge.mjs','runtime/.agora-generated.json'];
+  const required=['package.json','README.md','LICENSE','SKILL.md','AGENTS.md','scripts/agora.mjs','scripts/cli-v1.mjs','scripts/verify-install.mjs','examples/host-bridge.mjs','runtime/.agora-generated.json'];
   for(const f of required)if(!Object.hasOwn(m.files,f))issues.push('Missing required manifest entry: '+f);
   return {ok:issues.length===0,manifestSchema:1,verifiedFiles:n,totalFiles:Object.keys(m.files).length,manifestDigest:sha(fs.readFileSync(manifestFile)),issues,
     assurance:'Installed content equals this package manifest; compare its digest to a trusted release. Not a signature or provider attestation.'};

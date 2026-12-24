@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import {fileURLToPath} from 'node:url';
 
 const pkg=JSON.parse(fs.readFileSync(new URL('../package.json',import.meta.url),'utf8'));
 const hosts=['codex','opencode','claude','gemini','external'];
@@ -11,6 +12,7 @@ Start in a trusted project. The selected platform runs its own sessions; no othe
   agora start
 Use run instead of init + start for immediate execution. init is always offline.
   agora status | inspect | report | pause | resume | stop | archive [directory]
+  agora skill [--path]              read this installation's agent guidance or print its path
   agora info --json                 machine-readable contract
   agora models [platform]           executable discovery, not a live model catalogue
   agora legacy run|init ...         old single-check behavior; not independent verification
@@ -23,7 +25,8 @@ Everything after --check is the exact executable and its arguments. Choose trust
 Use a disposable worktree or real sandbox. A file integrity check is not an OS permission boundary.`;
 const info = {schemaVersion:1,name:pkg.name,version:pkg.version,node:pkg.engines.node,
   hosts,requiresOtherHosts:false,quickGoalMode:'independent',freshVerifier:true,reviewProtocolDefault:'scoped-v2',
-  commands:['init','run','start','status','inspect','report','pause','resume','stop','archive','doctor','providers','models','info','legacy','verify-install'],
+  skillCommand:'agora skill',
+  commands:['skill','init','run','start','status','inspect','report','pause','resume','stop','archive','doctor','providers','models','info','legacy','verify-install'],
   extractions:{success:'status === "complete" and verification.mode === "independent" for strict goals',financial:'budgetUsd is a reservation estimate, not an enforceable provider spending cap'},
   protocol:{external:'AGORA_WORKER: absolute trusted executable, stdin JSON request, stdout JSON result; diagnostics go to stderr'}};
 function relPath(v){
@@ -69,6 +72,13 @@ export async function main(args,base) {
   const [cmd,...rest]=args;
   if(process.env.AGORA_WORKER_CONTEXT==='1' && ['init','run','start','resume','stop','pause','archive','legacy'].includes(cmd)) throw Error('Nested AGORA orchestration is disabled inside worker sessions.');
   if(!cmd||['help','-h','--help'].includes(cmd)) {console.log(help);return;}
+  if(cmd==='skill') {
+    if(rest.length>1||(rest.length===1&&rest[0]!=='--path')) throw Error('Usage: agora skill [--path]');
+    const file=fileURLToPath(new URL('../SKILL.md',import.meta.url));
+    if(rest[0]==='--path') console.log(file);
+    else process.stdout.write(fs.readFileSync(file,'utf8'));
+    return;
+  }
   if(cmd==='verify-install') {
     if(rest.length>1 || (rest[0] && !/^[a-f0-9]{64}$/i.test(rest[0])))throw Error('Usage: agora verify-install [trusted manifest SHA-256]');
     const {verifyInstalled}=await import('./verify-install.mjs');
@@ -98,7 +108,16 @@ export async function main(args,base) {
     const dir=parts[0]||'.',config=path.join(dir,'agora.json');
     if(!fs.existsSync(path.join(dir,'.agora'))&&fs.existsSync(config)){
       const spec=JSON.parse(fs.readFileSync(config,'utf8'));
-      console.log(JSON.stringify({schemaVersion:1,status:'planned',verification:{requestedMode:spec.verification?.mode??'legacy',verified:false},sessionCount:0,nodes:Object.fromEntries((spec.criteria??[]).map(c=>[c.id,{state:'pending',attempts:0}]))},null,2));return;
+      const requestedMode=spec.verification?.mode??'legacy';
+      const nodes=Object.fromEntries((spec.criteria??[]).map(c=>[c.id,{state:'pending',attempts:0}]));
+      if(requestedMode==='independent'){
+        // Match the durable runtime report schema, but never report a plan as verified.
+        const {strictSummary}=await import(new URL('strict-v1.mjs',base));
+        const summary=strictSummary({status:'planned',stopReason:null,reviewProtocol:spec.verification?.reviewProtocol??'scoped-v2',
+          cycles:0,spentUsd:0,reservedUsd:0,reportedUsd:0,estimatedUsd:0,sessionCount:0,maxSessions:spec.limits?.maxSessions??16,ledger:[],nodes});
+        console.log(JSON.stringify({schemaVersion:1,...summary,verification:{...summary.verification,requestedMode,verified:false}},null,2));
+      } else console.log(JSON.stringify({schemaVersion:1,status:'planned',verification:{requestedMode,verified:false},sessionCount:0,nodes},null,2));
+      return;
     }
     process.argv=[process.argv[0],process.argv[1],cmd,dir];
   }

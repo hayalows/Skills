@@ -9,7 +9,7 @@ const label = x => str(x) && x === x.trim() && x.length <= 256 && !/[\x00-\x1f\x
 // These are statements by the local CLI or configured bridge, not signed upstream attestations.
 export function providerIdentityEvidence(platform, requestedModel, requestedEffort, result={}) {
   const source = platform === 'external' ? 'external-host-envelope'
-    : platform === 'opencode' && result.completionEvidence==='sanitized-session-export' ? 'opencode-session-export'
+    : platform === 'opencode' && (result.identityEvidenceSource==='opencode-session-export'||result.completionEvidence==='sanitized-session-export') ? 'opencode-session-export'
     : platform === 'gemini' ? 'gemini-init-envelope'
     : platform === 'claude' ? 'claude-result-envelope' : null;
   const value=(requested, raw, allowed)=>{
@@ -22,22 +22,42 @@ export function providerIdentityEvidence(platform, requestedModel, requestedEffo
 }
 // On cancel/timeout a native CLI may already have emitted its ID. Extract only
 // complete native envelope lines: never retain partial output, a claim inside the
-// answer, a candidate verdict, billing or a completion inference.
-export function interruptedSessionId(platform,stdout) {
-  if(!['codex','gemini','opencode'].includes(platform))return null;
-  const lines=stdout.split(/\r?\n/);lines.pop();
-  let id=null;
-  for(const line of lines){ if(!line.trim())continue;
-    let e;try{e=JSON.parse(line);}catch{return null;}
-    if(!obj(e))return null;
-    if(platform==='opencode'&&e.sessionID!=null&&e.part?.sessionID!=null&&e.sessionID!==e.part.sessionID)return null;
+// answer, a candidate verdict or a completion inference.
+const openEventTypes=new Set(['session','step_start','step_finish','text','reasoning','tool_use','tool_result','error']);
+// Receives complete native JSONL lines only. No prompt, reply, tool arguments
+// or speculative model identity crosses this boundary. A charge on an
+// interrupted session is only a lower bound, never a completed total.
+export function nativeObservationTracker(platform){
+  let id=null,invalid=false,lower=null,unkeyed=0,keyed=0;
+  const charges=new Map();
+  const observe=line=>{
+    if(invalid||!line.trim()||!['codex','gemini','opencode'].includes(platform))return;
+    let e;try{e=JSON.parse(line);}catch{invalid=true;return;}
+    if(!obj(e)){invalid=true;return;}
+    if(platform==='opencode'&&!openEventTypes.has(e.type))return;
+    if(platform==='opencode'&&e.sessionID!=null&&e.part?.sessionID!=null&&e.sessionID!==e.part.sessionID){invalid=true;return;}
     const candidate=platform==='codex'?(e.type==='thread.started'?e.thread_id:undefined):
       platform==='gemini'?(e.type==='init'?e.session_id:undefined):e.sessionID??e.part?.sessionID;
-    if(candidate===undefined)continue;
-    if(!sid(candidate)||(id&&id!==candidate))return null;
+    if(candidate===undefined)return;
+    if(!sid(candidate)||(id&&id!==candidate)){invalid=true;return;}
     id=candidate;
-  }
-  return id;
+    if(platform!=='opencode'||e.type!=='step_finish'||money(e.part?.cost)===null)return;
+    const cost=e.part.cost,key=sid(e.part.id);
+    // One occurrence per part, never count a replay twice. Conflicting
+    // observations bound the same step by their maximum, not their sum.
+    if(key){const old=charges.get(key)??0;charges.set(key,Math.max(old,cost));
+      keyed=Math.min(Number.MAX_VALUE,keyed+Math.max(0,cost-old));}
+    else unkeyed=Math.max(unkeyed,cost);
+    lower=Math.max(keyed,unkeyed);
+  };
+  const snapshot=()=>({sessionId:invalid?null:id,observedCostLowerBoundUsd:invalid?null:lower,
+    observationStatus:invalid?'ambiguous':'observed'});
+  return {observe,snapshot};
+}
+export function interruptedSessionId(platform,stdout) {
+  const tracker=nativeObservationTracker(platform),lines=stdout.split(/\r?\n/);lines.pop();
+  for(const line of lines)tracker.observe(line);
+  return tracker.snapshot().sessionId;
 }
 const textTail = x => String(x || '').slice(-12000);
 const knownTerminal = /model_not_found|model_not_in_accessible_catalog|model unavailable|model not found|not supported when using|authentication required|not logged in|invalid_api_key|insufficient_quota/i;
@@ -52,12 +72,12 @@ function detail(x) {
 export function parseWorkerOutput(platform, stdout, stderr, exit) {
   // Failure does not establish absence of side effects. Only an explicit,
   // initial admission rejection may establish a known non-execution.
-  let executed=false, admissionRejected=false, malformed=false;
+  let executed=false, admissionRejected=false, malformed=false, ambiguousId=false;
   const rejection=s=>{if(knownTerminal.test(s||'')&&!executed)admissionRejected=true;};
   let incompleteNative=null; let id=null, text='', cost=null, reportedModel=null, reportedEffort=null, error=null, complete=false, terminal=false;
-  let observedCostLowerBoundUsd=null,costEvidence=null,costDiscrepancy=null,openCodeStreamCost=null;
+  let observedCostLowerBoundUsd=null,costEvidence=null,costDiscrepancy=null,openCodeStreamCost=null,openCodeFinalMessageId=null;
   const warn = s => { error ||= String(s || 'Provider failure').slice(0,400); };
-  const takeId = s => { const v=sid(s); if(!v) return; if(id && v!==id) warn('Inconsistent session identifiers in provider response'); else id=v; };
+  const takeId = s => { if(s==null)return;const v=sid(s); if(!v || (id&&v!==id)){ambiguousId=true;warn('Invalid or inconsistent session identifiers in provider response');} else id=v; };
   const lines = () => stdout.split(/\r?\n/).filter(x=>x.trim()).map(line=>{
     const e=JSON.parse(line); if(!obj(e)) throw new Error('Expected JSON event');return e;
   });
@@ -85,9 +105,11 @@ export function parseWorkerOutput(platform, stdout, stderr, exit) {
       complete = complete && start && !!text;
     } else if(platform==='opencode'){
       let seenTerminal=false, lastMessage=null, starts=0, nonStopTerminal=false, sum=0, costSteps=0, steps=0, finalMessage=null;
-      const charged=new Map(); const spoken=new Map(),messages=new Map();
+      const charged=new Map(),messages=new Map();
+      let anyMessageId=false,finalBound=false,textEvents=0;
       let keyedLower=0,unkeyedLower=0,observedCharge=false,unbound=false;
       for(const e of lines()){
+        if(!openEventTypes.has(e.type))continue;
         takeId(e.sessionID);takeId(e.part?.sessionID);
         if(e.type==='error'){const s=detail(e.error)||'OpenCode reported an error';rejection(s);warn(s);}
         if(['text','tool_use','step_finish','reasoning'].includes(e.type))executed=true;
@@ -102,9 +124,16 @@ export function parseWorkerOutput(platform, stdout, stderr, exit) {
         if((seenTerminal||nonStopTerminal)&&['step_start','step_finish','text','reasoning','tool_use','tool_result'].includes(e.type)){
           warn('OpenCode semantic event after terminal completion');continue;
         }
-        if(['step_start','text','reasoning','tool_use','tool_result','step_finish'].includes(e.type)&&sid(e.part?.messageID)&&!messages.has(e.part.messageID))messages.set(e.part.messageID,0);
+        if(['step_start','text','reasoning','tool_use','tool_result','step_finish'].includes(e.type)){
+          if(e.part?.messageID!=null){
+            anyMessageId=true;
+            if(!sid(e.part.messageID))warn('Invalid OpenCode message identifier');
+            else if(!messages.has(e.part.messageID))messages.set(e.part.messageID,0);
+          }
+          if(['text','step_finish'].includes(e.type)&&!sid(e.sessionID??e.part?.sessionID))warn('Unbound OpenCode semantic event');
+        }
         if(e.type==='step_start'){starts++;finalMessage=null;text='';lastMessage=null;}
-        if(e.type==='text' && str(e.part?.text)){text=e.part.text;lastMessage=e.part.messageID; if(e.part.messageID) spoken.set(e.part.messageID,e.part.text);}
+        if(e.type==='text' && str(e.part?.text)){textEvents++;text=e.part.text;lastMessage=sid(e.part.messageID);}
         if(e.type==='step_finish'){
           const p=e.part||{}, key=str(p.id), message=sid(p.messageID), charge=money(p.cost);
           if(key)charged.set(key,JSON.stringify(e));
@@ -119,14 +148,20 @@ export function parseWorkerOutput(platform, stdout, stderr, exit) {
               if(message)messages.set(message,Math.min(Number.MAX_VALUE,messages.get(message)+charge));}
             else unkeyedLower=Math.max(unkeyedLower,charge);
           }
-          seenTerminal=p.reason==='stop'; nonStopTerminal=['length','error','content-filter'].includes(p.reason); finalMessage=p.messageID||null;
+          seenTerminal=p.reason==='stop'; nonStopTerminal=['length','error','content-filter'].includes(p.reason); finalMessage=message;
+          if(seenTerminal){
+            // A terminal step may certify only the current step's observed
+            // assistant message, never text from a prior tool-call turn.
+            finalBound=anyMessageId?!!finalMessage&&lastMessage===finalMessage:starts===1&&steps===1&&textEvents===1;
+            if(!finalBound)warn('OpenCode final text is not bound to its terminal step');
+          }else {text='';lastMessage=null;}
         }
       }
-      if(finalMessage) text=spoken.get(finalMessage)||'';
-      complete=seenTerminal && !!str(text);
+      complete=seenTerminal && finalBound && !!str(text);
       if(!error && !seenTerminal && !nonStopTerminal && exit===0 && str(text) && sid(lastMessage) && /^ses_[a-zA-Z0-9]+$/.test(id||''))incompleteNative={messageId:lastMessage};
       observedCostLowerBoundUsd=observedCharge?Math.max(keyedLower,unkeyedLower):null;
-      if(incompleteNative)openCodeStreamCost={messages:[...messages],unbound};
+      if(incompleteNative||complete)openCodeStreamCost={messages:[...messages],unbound};
+      if(complete)openCodeFinalMessageId=sid(finalMessage);
       // Partial steps are not a known total; callers use their reservation instead.
       if(!error && complete && !unbound && steps>0 && starts===steps && costSteps===steps)cost=money(sum);
       costEvidence=cost!==null?'opencode-complete-step-stream':'opencode-partial-step-stream';
@@ -173,7 +208,7 @@ export function parseWorkerOutput(platform, stdout, stderr, exit) {
   if(exit!==0){warn((stderr||'').trim().slice(-350)||platform+' exited '+String(exit));}
   if(!id || !complete) warn(platform+' response lacks a completed, identified turn');
   terminal=terminal || (!!error && knownTerminal.test(error));
-  return {ok:!error,outcomeUnknown:!!error && (malformed || executed || !admissionRejected),sessionId:id,costUsd:cost,costKnown:cost!==null,text:textTail(text),error,terminal,incompleteNative,providerReportedModel:reportedModel,providerReportedEffort:reportedEffort,observedCostLowerBoundUsd,costEvidence,costDiscrepancy,openCodeStreamCost};
+  return {ok:!error,outcomeUnknown:!!error && (malformed || executed || !admissionRejected),sessionId:ambiguousId?null:id,costUsd:cost,costKnown:cost!==null,text:textTail(text),error,terminal,incompleteNative,providerReportedModel:label(reportedModel),providerReportedEffort:label(reportedEffort),observedCostLowerBoundUsd,costEvidence,costDiscrepancy,openCodeStreamCost,openCodeFinalMessageId};
 }
 
 
@@ -183,15 +218,25 @@ export function parseWorkerOutput(platform, stdout, stderr, exit) {
 // the text already observed for the exact same session + assistant message.
 // https://github.com/anomalyco/opencode/issues/53207
 export function confirmOpenCodeExport(known,stdout,exit){
-  const failed=()=>({...known,ok:false,outcomeUnknown:true,error:'OpenCode completion could not be confirmed from its sanitized session record'});
+  const alreadyComplete=known.ok===true&&!!sid(known.openCodeFinalMessageId);
+  const target=alreadyComplete?known.openCodeFinalMessageId:known.incompleteNative?.messageId;
+  // Optional metadata lookup failure must not erase a valid stream result.
+  // Contradictory, positively bound terminal evidence is a different case.
+  const failed=(status='unavailable')=>alreadyComplete?{...known,metadataReadbackStatus:status}
+    :({...known,ok:false,outcomeUnknown:true,metadataReadbackStatus:status,error:'OpenCode completion could not be confirmed from its sanitized session record'});
   try {
-    if(exit!==0||!known.incompleteNative || !known.sessionId || !known.text)return failed();
+    if(exit!==0||!target||!known.sessionId||!known.text)return failed();
     const data=JSON.parse(stdout);
-    if(data?.info?.id!==known.sessionId || !Array.isArray(data.messages))return failed();
+    if(data?.info?.id!==known.sessionId || !Array.isArray(data.messages))return failed('unbound');
     const relevant=data.messages.filter(m=>['assistant','user','synthetic'].includes(m?.type));
     const assistant=relevant.filter(m=>m.type==='assistant'),final=relevant.at(-1);
-    if(final?.type!=='assistant'||final.id!==known.incompleteNative.messageId||
-       final.finish!=='stop'||final.error||new Set(assistant.map(m=>m.id)).size!==assistant.length)return failed();
+    if(final?.type!=='assistant'||final.id!==target||new Set(assistant.map(m=>m.id)).size!==assistant.length||
+        assistant.some(m=>m.sessionID!=null&&m.sessionID!==known.sessionId))return failed('unbound');
+    if(final.finish!=='stop'||final.error){
+      if(alreadyComplete&&(final.error||str(final.finish)))return {...known,ok:false,outcomeUnknown:true,terminal:true,
+        metadataReadbackStatus:'contradictory',error:'OpenCode terminal stream and exact-session export disagree'};
+      return failed('unconfirmed');
+    }
     if(!Array.isArray(final.content)||!final.content.some(p=>p?.type==='text'))return failed();
     const sum=assistant.every(m=>money(m.cost)!==null)?money(assistant.reduce((a,m)=>a+m.cost,0)):null;
     const stream=known.openCodeStreamCost,byId=new Map(assistant.map(m=>[m.id,m]));
@@ -213,13 +258,30 @@ export function confirmOpenCodeExport(known,stdout,exit){
     const merged=[...union.values()].reduce((a,n)=>Math.min(Number.MAX_VALUE,a+n),0);
     const floor=Math.max(known.observedCostLowerBoundUsd||0,merged,sum||0);
     const anyCharge=known.observedCostLowerBoundUsd!=null||assistant.some(m=>money(m.cost)!==null);
-    const costKnown=covered&&!discrepancy;
+    if(alreadyComplete&&known.costKnown&&sum!==null&&covered&&below(known.costUsd,sum)){
+      discrepancy='Sanitized export total above complete streamed charge total';
+    }
+    // Missing cost in an optional readback cannot invalidate a full priced
+    // stream. If we saw a greater partial charge, preserve it as a discrepancy.
+    if(alreadyComplete&&known.costKnown&&below(known.costUsd,floor))discrepancy='Sanitized export evidence exceeds complete streamed charge';
+    const preserveStream=alreadyComplete&&known.costKnown&&!covered&&!discrepancy;
+    const costKnown=(covered||preserveStream)&&!discrepancy;
     const model=final.model;
-    return {...known,ok:true,outcomeUnknown:false,error:null,incompleteNative:null,completionEvidence:'sanitized-session-export',
-      costUsd:costKnown?sum:null,costKnown,costEvidence:costKnown?'opencode-sanitized-export-covered':'opencode-sanitized-export-incomplete',
-      costDiscrepancy:discrepancy,streamCostLowerBoundUsd:known.observedCostLowerBoundUsd,observedCostLowerBoundUsd:anyCharge?floor:null,
-      openCodeStreamCost:null,providerReportedModel:str(model?.providerID)&&str(model?.id)?model.providerID+'/'+model.id:null,
-      providerReportedEffort:str(model?.variant)};
+    const name=m=>label(m?.providerID)&&label(m?.id)?label(m.providerID+'/'+m.id):null;
+    // Only a typed, session-bound assistant envelope can report identity;
+    // replies, user preferences, defaults and aggregate helper usage cannot.
+    const variants=new Set(assistant.map(m=>label(m.model?.variant)).filter(Boolean));
+    const models=new Set(assistant.map(m=>name(m.model)).filter(Boolean));
+    const mixed=models.size>1, mixedVariant=variants.size>1;
+    const pinnedConflict=(mixed&&known.requestedModel)||(mixedVariant&&known.requestedEffort);
+    return {...known,ok:true,outcomeUnknown:false,error:null,incompleteNative:null,completionEvidence:alreadyComplete?'completed-step-stream':'sanitized-session-export',
+      identityEvidenceSource:'opencode-session-export',metadataReadbackStatus:'matched',
+      costUsd:preserveStream?known.costUsd:costKnown?sum:null,costKnown,costEvidence:preserveStream?known.costEvidence:costKnown?'opencode-sanitized-export-covered':'opencode-sanitized-export-incomplete',
+      costDiscrepancy:discrepancy,streamCostLowerBoundUsd:known.observedCostLowerBoundUsd,observedCostLowerBoundUsd:anyCharge?(costKnown?Math.min(floor,preserveStream?known.costUsd:sum):floor):null,
+      openCodeStreamCost:null,providerReportedModel:mixed?null:name(model),
+      providerReportedEffort:mixed||mixedVariant?null:label(model?.variant),
+      ...(mixed||mixedVariant?{metadataReadbackStatus:'mixed-identity'}:{}),
+      ...(pinnedConflict?{ok:false,terminal:true,outcomeUnknown:true,error:'OpenCode reported mixed identities for a pinned request'}:{})};
   }catch{return failed();}
 }
 
