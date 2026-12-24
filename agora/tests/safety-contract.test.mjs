@@ -29,9 +29,10 @@ function scenario(t, {limits={}, review='pass', ids, cost=.001, roles,artifacts=
     const n=calls.length, verifier=ctx.role==='verifier';
     calls.push({role:ctx.role,cwd:ctx.cwd});
     if (!verifier) fs.writeFileSync(p('summary.json'),JSON.stringify({count:2,total:10618}));
+    const binding=verifier?JSON.parse(ctx.prompt.split('\n').find(l=>l.startsWith('Review binding: ')).slice(16)):{};
     const verdict=typeof review==='function'?review(n):review;
     return {ok:true,sessionId:ids?ids(n,ctx):'independent-case-'+n,costUsd:cost,costKnown:true,
-      text:verifier?(verdict==='prose'?'Looks mostly okay':JSON.stringify({verdict,reason:'Recomputed the settled total independently.'})):'Wrote summary.'};
+      text:verifier?(verdict==='prose'?'Looks mostly okay':JSON.stringify({...binding,verdict,...(verdict==='fail'?{artifact:'summary.json'}:{}),reason:'Recomputed the settled total independently.'})):'Wrote summary.'};
   });
   return {dir,calls,p,run:()=>runController(dir),state:()=>loadCheckpoint(dir)};
 }

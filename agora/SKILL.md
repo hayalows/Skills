@@ -40,3 +40,7 @@ For autonomous Codex execution, inspect `agora models codex` and choose an autho
 - First-attempt success and after-repair success are reported separately.
 - A breakthrough is claimed only with paired evidence at equal budget,
   independently replicated. See `lab/agent-intelligence/agora/` results.
+
+## RC2 review and recovery contract
+
+Use scoped-v2 for new strict tasks. A fresh review must bind the exact criterion and digest; unavailable evidence is blocked rather than a defect. Future dependent outputs are not requirements of the current stage. Do not automatically rerun a producer after an interrupted reviewer, or replay a backup that lost a recorded dispatch or settled charge. Existing RC1 checkpoints retain clearly labeled legacy receipt status. Use `agora verify-install [manifest-sha256]` for checked package identity, not provider identity.

@@ -1,0 +1,169 @@
+{
+  "status": "complete",
+  "stopReason": "all declared artifacts reviewed and checks passed",
+  "verification": {
+    "mode": "independent",
+    "reviewProtocol": "scoped-v2",
+    "scope": "declared-artifacts-and-operator-checks",
+    "humanOrModelReview": "fresh adapter session",
+    "costPolicy": "reported plus explicitly estimated unknown charges; not a provider spending cap"
+  },
+  "cycles": 3,
+  "spentUsd": 0.03,
+  "reservedUsd": 0,
+  "reportedUsd": 0,
+  "estimatedUsd": 0.03,
+  "estimatedCharges": 6,
+  "sessionCount": 6,
+  "maxSessions": 9,
+  "sessions": [
+    "rc2-host-task-1",
+    "rc2-host-task-2",
+    "rc2-host-task-3",
+    "rc2-host-task-4",
+    "rc2-host-task-5"
+  ],
+  "failures": 2,
+  "nodes": {
+    "solver": {
+      "state": "done",
+      "attempts": 2,
+      "receipt": {
+        "reviewProtocol": "scoped-v2",
+        "digest": "dfbf8a7b27a0b0c45d4b90b817a31734bfd9142d051c30914ab3f319d159b0a3",
+        "files": {
+          "schedule.json": "415da69f8468454a8513a08ffe4340ba10b50b4ce856e9c71b1be21906f05a6f",
+          "solve.mjs": "0dec6d73fe8c6fd99ac2bc2f50fd33fd0b19dfc2a34b21ebb8051a8488ccff46"
+        },
+        "reviewInputDigest": "e357cab206c7119b4b47ad0e4f820e0a0c7b1c08f6aa7316c32d2bc83b5a3250",
+        "checkDigest": "705972cdbf29f3178fa4dc544a1c90487c5427e89e8fb5242c9589792d8598f4",
+        "protectedDigest": "19f878986387bc4534a1850d803d43f8d9f97beaa98beadd149ebc17a259688e",
+        "specDigest": "75bb0e7f882854f0c030317741e9483894764474ebf2f3784a75244c62c955a1",
+        "workerSession": "rc2-host-task-2",
+        "reviewerSession": "rc2-host-task-3",
+        "platform": "external",
+        "requestedModel": "gpt-6.2-astra",
+        "requestedEffort": "ultra",
+        "producerIdentity": {
+          "identityEvidence": {
+            "model": {
+              "requested": "gpt-6.2-astra",
+              "reported": null,
+              "source": null,
+              "status": "unknown"
+            },
+            "effort": {
+              "requested": "ultra",
+              "reported": null,
+              "source": null,
+              "status": "unknown"
+            },
+            "independentlyAttested": false
+          },
+          "requestedModel": "gpt-6.2-astra",
+          "requestedEffort": "ultra",
+          "reportedModel": null,
+          "reportedEffort": null,
+          "source": "external-host",
+          "completionEvidence": null
+        },
+        "reviewerIdentity": {
+          "identityEvidence": {
+            "model": {
+              "requested": "gpt-6.2-astra",
+              "reported": null,
+              "source": null,
+              "status": "unknown"
+            },
+            "effort": {
+              "requested": "ultra",
+              "reported": null,
+              "source": null,
+              "status": "unknown"
+            },
+            "independentlyAttested": false
+          },
+          "requestedModel": "gpt-6.2-astra",
+          "requestedEffort": "ultra",
+          "reportedModel": null,
+          "reportedEffort": null,
+          "source": "external-host",
+          "completionEvidence": null
+        },
+        "reason": "An independent exhaustive check of all 90,720 precedence-feasible orders, using integer-by-integer maintenance checks, confirmed the optimum: cost 317, finish 59, order [2,0,3,5,6,8,4,7,1]. This matches schedule.json. The dependency-free solver reads its input, accounts for setup and release times, and retains the first numeric lexicographic order on ties.",
+        "verifiedAt": "2026-12-24T21:46:07.734Z"
+      }
+    },
+    "dispatch": {
+      "state": "done",
+      "attempts": 1,
+      "receipt": {
+        "reviewProtocol": "scoped-v2",
+        "digest": "d48ce93ad99f13527f4142dbc4d723fc877b771231cd96b23626f5fc4109fb84",
+        "files": {
+          "plan.json": "020b0b440cbf017acb6fde99d6806bf7ecf9a8fc29b73bca2228e7f2e3301c7d"
+        },
+        "reviewInputDigest": "7b9b97556475d33b42cb8133a1aafe1828224b063fa2fdfff1ce5d2c8ddcabe2",
+        "checkDigest": "96a7d8effc4bf8afbc00e18d38eb0b3e605e6d4d400dc8793cf4c956e941f78d",
+        "protectedDigest": "19f878986387bc4534a1850d803d43f8d9f97beaa98beadd149ebc17a259688e",
+        "specDigest": "75bb0e7f882854f0c030317741e9483894764474ebf2f3784a75244c62c955a1",
+        "workerSession": "rc2-host-task-4",
+        "reviewerSession": "rc2-host-task-5",
+        "platform": "external",
+        "requestedModel": "gpt-6.2-astra",
+        "requestedEffort": "ultra",
+        "producerIdentity": {
+          "identityEvidence": {
+            "model": {
+              "requested": "gpt-6.2-astra",
+              "reported": null,
+              "source": null,
+              "status": "unknown"
+            },
+            "effort": {
+              "requested": "ultra",
+              "reported": null,
+              "source": null,
+              "status": "unknown"
+            },
+            "independentlyAttested": false
+          },
+          "requestedModel": "gpt-6.2-astra",
+          "requestedEffort": "ultra",
+          "reportedModel": null,
+          "reportedEffort": null,
+          "source": "external-host",
+          "completionEvidence": null
+        },
+        "reviewerIdentity": {
+          "identityEvidence": {
+            "model": {
+              "requested": "gpt-6.2-astra",
+              "reported": null,
+              "source": null,
+              "status": "unknown"
+            },
+            "effort": {
+              "requested": "ultra",
+              "reported": null,
+              "source": null,
+              "status": "unknown"
+            },
+            "independentlyAttested": false
+          },
+          "requestedModel": "gpt-6.2-astra",
+          "requestedEffort": "ultra",
+          "reportedModel": null,
+          "reportedEffort": null,
+          "source": "external-host",
+          "completionEvidence": null
+        },
+        "reason": "Verified snapshot hashes and exact baseline (order 2,0,3,5,6,8,4,7,1; cost 317; end 59). An independent integer-time replay with the extra [51,56) window matched all nine operations field for field. Job 1 starts setup at 56, runs at 59, finishes at 65 and incurs 80. New total cost 347; end 65.",
+        "verifiedAt": "2026-12-24T21:48:00.368Z"
+      }
+    }
+  },
+  "heartbeatAt": "2026-12-24T21:49:52.388Z",
+  "incompleteReasons": [],
+  "hostTaskIdentitiesAliased": true
+}

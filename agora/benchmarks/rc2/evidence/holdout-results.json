@@ -1,0 +1,99 @@
+{
+  "case": "rc2-two-stage-scheduler",
+  "solverSha256": "0dec6d73fe8c6fd99ac2bc2f50fd33fd0b19dfc2a34b21ebb8051a8488ccff46",
+  "runs": [
+    {
+      "seed": 4817363,
+      "matched": true,
+      "elapsedMs": 157
+    },
+    {
+      "seed": 2555588711,
+      "matched": true,
+      "elapsedMs": 118
+    },
+    {
+      "seed": 2180724423,
+      "matched": true,
+      "elapsedMs": 118
+    },
+    {
+      "seed": 4121921635,
+      "matched": true,
+      "elapsedMs": 90
+    },
+    {
+      "seed": 3442566038,
+      "matched": true,
+      "elapsedMs": 72
+    },
+    {
+      "seed": 1045837799,
+      "matched": true,
+      "elapsedMs": 93
+    },
+    {
+      "seed": 586251117,
+      "matched": true,
+      "elapsedMs": 97
+    },
+    {
+      "seed": 3762566437,
+      "matched": true,
+      "elapsedMs": 65
+    },
+    {
+      "seed": 1797700621,
+      "matched": true,
+      "elapsedMs": 92
+    },
+    {
+      "seed": 2629439644,
+      "matched": true,
+      "elapsedMs": 75
+    },
+    {
+      "seed": 1950574358,
+      "matched": true,
+      "elapsedMs": 102
+    },
+    {
+      "seed": 982950238,
+      "matched": true,
+      "elapsedMs": 105
+    },
+    {
+      "seed": 383356325,
+      "matched": true,
+      "elapsedMs": 74
+    },
+    {
+      "seed": 3541777854,
+      "matched": true,
+      "elapsedMs": 68
+    },
+    {
+      "seed": 1541774569,
+      "matched": true,
+      "elapsedMs": 74
+    },
+    {
+      "seed": 2481603657,
+      "matched": true,
+      "elapsedMs": 70
+    },
+    {
+      "seed": 2658558872,
+      "matched": true,
+      "elapsedMs": 73
+    },
+    {
+      "seed": 3730726579,
+      "matched": true,
+      "elapsedMs": 78
+    }
+  ],
+  "score": "18/18",
+  "timing": "sandbox startup + solver; not model or human time",
+  "isolation": "minimal mount namespace; workload has only fixture, solver and output; seccomp denies socket creation/network syscalls; Node filesystem permission allowlist"
+}

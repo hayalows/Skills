@@ -6,10 +6,20 @@ import os from 'node:os';
 import { createHash } from 'node:crypto';
 import { spawn } from 'node:child_process';
 export const hash = value => createHash('sha256').update(value).digest('hex');
+// Keep evidence names portable across host filesystems. NTFS/Win32 accepts
+// alternate spellings and device paths that Unix treats as ordinary filenames.
+// Fail closed instead of reviewing one file and touching another on Windows.
 export function safeRelative(name) {
-  if (typeof name !== 'string' || !name || name.length>1024 || name.includes('\0') || name.includes('\\') || path.posix.isAbsolute(name) || /^[a-z]:/i.test(name) ||
-    name.split('/').some(p => !p || p==='.' || p==='..' || /^\.agora(?:$|-)/.test(p) || p==='.git' || p==='agora.json'))
-    throw Error('Expected a relative, non-control evidence path: '+String(name));
+  if (typeof name !== 'string' || !name || name.length>1024 ||
+      /[\u0000-\u001f\u007f-\u009f<>:"|?*\\]/.test(name) || path.posix.isAbsolute(name) ||
+      name.split('/').some(p => {
+        if(!p||p==='.'||p==='..'||/[. ]$/.test(p)||/^\.agora(?:$|-)/i.test(p)||/^\.git$/i.test(p)||/^agora\.json$/i.test(p))return true;
+        // DOS device names remain reserved when given a file extension, and
+        // include Windows' documented superscript COM/LPT digits.
+        const stem=p.split('.')[0].replace(/ +$/,'');
+        return /^(?:CON|PRN|AUX|NUL|COM[1-9¹²³]|LPT[1-9¹²³]|CONIN\$|CONOUT\$)$/i.test(stem);
+      }))
+    throw Error('Expected a relative, portable, non-control evidence path: '+String(name));
   return name;
 }
 export function fileBytes(root,name) {

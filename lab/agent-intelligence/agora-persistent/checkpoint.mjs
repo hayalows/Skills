@@ -11,6 +11,7 @@ export class StateCorruptError extends Error {
 
 const dirOf = p => path.join(p, '.agora');
 export const statePath = p => path.join(dirOf(p), 'state.json');
+const dispatchPath = p => path.join(dirOf(p),'dispatch-watermark.json');
 const hash = s => crypto.createHash('sha256').update(s).digest('hex');
 
 // Every generation is fully written and fsynced before it is published.
@@ -53,6 +54,16 @@ export function saveCheckpoint(projectDir, state) {
   const dir = dirOf(projectDir);
   safeDir(dir);
   const sp = statePath(projectDir);
+  if (state.schema===3) {
+    if(!Number.isSafeInteger(state.sessionCount)||state.sessionCount<0||typeof state.signature!=='string'||!Number.isFinite(state.spentUsd??0)||(state.spentUsd??0)<0)throw Error('Invalid strict checkpoint dispatch counter or settled cost');
+    state.dispatchWatermarkVersion=1;
+    // Never decrease previously durable authorization usage.
+    const wp=dispatchPath(projectDir);
+    if(fs.existsSync(wp)){
+      const previous=readWatermark(projectDir);
+      if(previous.signature!==state.signature||previous.sessionCount>state.sessionCount||(previous.costFloorUsd??0)>(state.spentUsd??0))throw new StateCorruptError('Strict checkpoint would rewind the durable dispatch watermark');
+    }
+  }
   const body = JSON.stringify(state, null, 1);
   if (fs.existsSync(sp)) {
     let old;
@@ -65,6 +76,14 @@ export function saveCheckpoint(projectDir, state) {
   }
   atomicWrite(sp + '.sha256',hash(body));
   atomicWrite(sp,body);
+  // Controller reserves and saves a session before dispatch. This second
+  // independently persisted watermark must succeed before that save returns.
+  // A torn/corrupt primary cannot make an older backup authorize more work.
+  if(state.schema===3){
+    const record={schema:1,signature:state.signature,sessionCount:state.sessionCount,costFloorUsd:state.spentUsd??0};
+    const payload=JSON.stringify(record);
+    atomicWrite(dispatchPath(projectDir),JSON.stringify({record,sha256:hash(payload)})+'\n');
+  }
   return state;
 }
 
@@ -76,21 +95,47 @@ function readVerified(sp) {
   return JSON.parse(body);
 }
 
-export function loadCheckpoint(projectDir) {
+function readWatermark(projectDir){
+  try{const f=dispatchPath(projectDir);regular(f);const o=JSON.parse(fs.readFileSync(f,'utf8'));const r=o.record;if(!r||r.schema!==1||typeof r.signature!=='string'||!Number.isSafeInteger(r.sessionCount)||r.sessionCount<0||!Number.isFinite(r.costFloorUsd??0)||(r.costFloorUsd??0)<0||hash(JSON.stringify(r))!==o.sha256)throw Error('invalid watermark');return r;}catch(e){throw new StateCorruptError('Invalid durable dispatch watermark: '+e.message);}
+}
+function loadWithSource(projectDir) {
   const sp = statePath(projectDir);
   const dir = dirOf(projectDir);
   if (fs.existsSync(dir) && (fs.lstatSync(dir).isSymbolicLink() || !fs.lstatSync(dir).isDirectory())) throw new StateCorruptError('Invalid checkpoint directory');
   const primaryExists = fs.existsSync(sp);
   const bakExists = fs.existsSync(sp + '.bak');
   if (!primaryExists && !bakExists) {
+    // An interrupted publication or deleted body with surviving sidecars is
+    // evidence that a prior checkpoint existed. Never create a new paid run.
+    if (fs.existsSync(dir) && fs.readdirSync(dir).some(name => name === 'state.json' || name.startsWith('state.json.') || name === 'dispatch-watermark.json')) {
+      throw new StateCorruptError('Orphaned checkpoint generation or integrity sidecar. Refusing to reinitialise; recover the original project state.');
+    }
     const e = new Error('no checkpoint exists'); e.code = 'ENOENT'; throw e;
   }
   const errors = [];
   for (const cand of [sp, sp + '.bak']) {
     if (!fs.existsSync(cand)) continue;
-    try { return readVerified(cand); } catch (e) { errors.push(`${cand}: ${e.message}`); }
+    try { return {state:readVerified(cand),source:cand===sp?'primary':'backup'}; } catch (e) { errors.push(`${cand}: ${e.message}`); }
   }
   throw new StateCorruptError(`all checkpoints corrupt (${errors.join('; ')}). Refusing to reinitialise silently; inspect ${sp} or remove .agora/state.json* deliberately to start over.`);
+}
+
+export function loadCheckpoint(projectDir){return loadWithSource(projectDir).state;}
+// Execution and read-only status deliberately differ: status may report the
+// validated backup for diagnosis, but strict execution must not infer missing
+// launch records or restore previously consumed resource authorization.
+export function loadCheckpointForRun(projectDir){
+  const {state,source}=loadWithSource(projectDir);
+  if(state.schema!==3)return state; // legacy accounting remains explicitly separate
+  const wp=dispatchPath(projectDir), exists=fs.existsSync(wp);
+  if(!exists){
+    if(source==='backup'||(state.dispatchWatermarkVersion===1&&state.sessionCount>0))throw new StateCorruptError('Strict backup or watermark missing: cannot prove dispatch accounting. Inspect status and reconcile provider sessions before starting a fresh authorized job.');
+    return state; // valid primary from RC1, or untouched zero-session RC2
+  }
+  const wm=readWatermark(projectDir);
+  if(wm.signature!==state.signature||wm.sessionCount>state.sessionCount||(wm.costFloorUsd??0)>(state.spentUsd??0))throw new StateCorruptError('Recovered checkpoint predates durable dispatch watermark or settled cost; refusing to replay or refund a model session.');
+  if(source==='backup'&&wm.sessionCount!==state.sessionCount)throw new StateCorruptError('Backup and dispatch watermark differ; operator reconciliation required.');
+  return state;
 }
 
 // Ownership: one live controller per project. owner.json {pid, startedAt, heartbeatAt}

@@ -1,4 +1,6 @@
-# Agora · standalone goal runner
+# Agora · standalone goal runner (1.0 RC2)
+
+[RC2 release notes and native/controlled evidence](RELEASE-RC2.md)
 
 Ask one coding host to do a job, check the artifacts, then have a fresh session review them. You do **not** need Codex and OpenCode open together. Choose just the host you're already using. No MasterCraft, API gateway, database, or npm runtime dependency is required.
 
@@ -19,14 +21,17 @@ From the trusted clone:
 
 ```sh
 cd agora
-npm pack
+npm run pack:repro
 ```
 
-This creates a self-contained `.tgz`. Copy that file to the target machine if needed. Install **that tarball**, not an unrelated npm-registry package named “agora”:
+This creates a self-contained canonical `.tgz` with a fixed archive format and UTF-8 LF text, independent of checkout folder, file mode and ordinary CRLF conversion. It prints the archive and installed-manifest SHA-256. Conventional `npm pack` also works but archive metadata can vary. Compare the canonical archive hash or use the trusted manifest digest: Copy that file to the target machine if needed. Install **that tarball**, not an unrelated npm-registry package named “agora”:
 
 ```sh
-npm install --global --offline --ignore-scripts --no-audit --no-fund ./hayalows-agora-local-1.0.0-rc.1.tgz
+npm install --global --offline --ignore-scripts --no-audit --no-fund ./hayalows-agora-local-1.0.0-rc.2.tgz
 agora --version
+agora verify-install
+# Optionally pin the trusted release manifest SHA-256 printed when the archive was built:
+agora verify-install <manifest-sha256>
 ```
 
 No network or installation scripts are needed **to install the built tarball**. Packing the source needs its build scripts enabled. The source checkout and the published tarball contain identical runtime modules, not an npm link back to the author’s machine. On Windows PowerShell use `npm.cmd` and `agora.cmd` if local script policy blocks the PowerShell shims. If global installation isn't permitted, use `npm install --prefix <your-tools-directory> --offline --ignore-scripts <tarball>`, then call that directory's `node_modules/.bin/agora`.
@@ -58,15 +63,15 @@ For **Codex**, use the same command with `--platform codex` and a model you know
 | Read the saved outcome | `agora report` |
 | Archive a completed inactive goal | `agora archive` |
 
-The normal model caller stays in the foreground. There is no automatic machine-reboot service. If a worker was interrupted and the effect of a previous action is uncertain, don't blindly replay it. Check the resulting system state. The default is `--interrupt-policy stop-on-unknown`. Opt in to `--interrupt-policy retry-repeatable` only when another attempt **cannot** create duplicate side effects. An interrupted reviewer can resume without rerunning the producer. Remote provider work might outlive cancellation of a local process. Use the same working directory to resume. Don't edit a pinned plan mid-run.
+The normal model caller stays in the foreground. There is no automatic machine-reboot service. If a worker was interrupted and the effect of a previous action is uncertain, don't blindly replay it. Check the resulting system state. The default is `--interrupt-policy stop-on-unknown`. Opt in to `--interrupt-policy retry-repeatable` only when another attempt **cannot** create duplicate side effects. An interrupted reviewer can resume without rerunning the producer. RC2 distinguishes a stopped reviewer, blocked/unreadable evidence and an actual current-output defect. A stale fallback checkpoint cannot refund already-dispatched sessions or settled cost; if it predates the durable watermark, status remains readable but execution stops for reconciliation. If upgrading a valid RC1 checkpoint, existing compatible receipts remain historical unscoped evidence, not newly scoped certification. Remote provider work might outlive cancellation of a local process. Use the same working directory to resume. Don't edit a pinned plan mid-run.
 
 **Automation:** `info --json` describes the commands; `doctor <host> --json` returns versioned executable observations. `init`, `status`, `inspect`, `report` and a finished `start` produce JSON. An incomplete run is not success, even when it produced useful files. In strict mode, look for both `status: "complete"` and `verification.mode: "independent"`. Exit code 0 from discovery or init means only that discovery or planning succeeded. A tool being installed is not a verified live-model run.
 
 ## Verification and limits
 
-V1 quick goals request independent mode: a worker produces declared artifacts; trusted checks judge them; a separate reviewer session must pass for completion. Fresh sessions can use the **same model** and can share the same blind spots. Independent review is not proof that a weak test establishes correctness. Review the frozen inputs, artifact coverage, verification report, and the provider's evidence.
+RC2 quick goals default to scoped-v2 independent mode: a worker produces declared artifacts; trusted checks judge them; a separate reviewer must explicitly bind pass or a substantive defect to the current criterion and exact reviewed evidence digest. Future dependent artifacts are not current requirements. A blocked reviewer cannot send a correct producer back to work; a fresh reviewer gets the unchanged copies. If small current-output UTF-8 files are included as inline evidence, their contents may appear in the already authorized review host transcript; use `--inline-review-text false` for sensitive outputs. Protected and predecessor files are not inlined. Use a real sandbox when handling sensitive material. Fresh sessions can use the **same model** and can share the same blind spots. Independent review is not proof that a weak test establishes correctness. Review the frozen inputs, artifact coverage, verification report, and the provider's evidence.
 
-Set `--max-sessions` explicitly for work with resource constraints; quick goals default to six sessions. `--profile` selects an elapsed-time ceiling, not a promise of unattended uptime. `--budget` overrides the default **USD 1 estimated reservation ceiling**. It is not a billing authorization and **cannot cap the provider's bill**. Use a hard provider spending limit if money is involved. Reserve enough sessions for review and repair. Longer multistep jobs may need a trusted, hand-authored `agora.json` with per-criterion artifacts, checks and dependencies.
+Set `--max-sessions` explicitly for work with resource constraints; quick goals default to six sessions. `--profile` selects an elapsed-time ceiling, not a promise of unattended uptime. `--budget` overrides the default **USD 1 estimated reservation ceiling**. It is not a billing authorization and **cannot cap the provider's bill**. Use a hard provider spending limit if money is involved. Reserve enough sessions for review and repair. Longer multistep jobs use a trusted, hand-authored `agora.json` with per-criterion artifacts, checks and dependencies. Each scoped criterion must own distinct portable output paths; a dependent stage should write a new artifact rather than changing accepted predecessor outputs.
 
 Your check and CLI run as your operating-system user. Use only trusted checks and executables and isolate the worktree, accounts and permissions accordingly. File hashes can detect changes; they cannot sandbox malicious code. Protect and avoid sharing `agora.json`, `.agora/` and any `.agora-history/`: they can contain work details and output. Never put credentials in goals or output artifacts.
 
@@ -74,10 +79,10 @@ Your check and CLI run as your operating-system user. Use only trusted checks an
 
 Previously generated plans can still be run with `agora start` or `agora resume`. To deliberately create a legacy check-only plan, use `agora legacy init ...` (or `legacy run`). Legacy completion does not establish fresh independent verification. No compatibility mode silently receives a strict-mode stamp.
 
-For a non-bundled local model harness, set `AGORA_WORKER` to an absolute, trusted executable and select `--platform external`. It receives a single JSON request on stdin, including prompt, role, model and title. Return a single JSON result on stdout with `ok`, a real provider `sessionId`, `text`, and known `costUsd` if available. Send diagnostics to stderr. The adapter owns its authentication. For independent review the reviewer must use an actual distinct session; never invent session IDs or use a local test stand-in as evidence of live-model execution.
+For a non-bundled local model harness, set `AGORA_WORKER` to an absolute, trusted executable and select `--platform external`. It receives a single JSON request on stdin, including prompt, role, model and title. Return a single JSON result on stdout with `ok`, a real provider `sessionId` (or truthfully labeled external-host task identity), `text`, and known `costUsd` if available. Scoped reviewer text must finish with the exact criterion and evidenceDigest from the Review binding line: `{"verdict":"pass","criterion":"...","evidenceDigest":"...","reason":"specific verified evidence"}`. A substantive fail names an exact current artifact; blocked/unreadable evidence is `{"verdict":"blocked","reason":"..."}`. Legacy bridge compatibility requires the explicit `--review-protocol rc1-compat` for a new plan; historical RC1 manifests with durable checkpoints are migrated without silently claiming scoped verification. Send diagnostics to stderr. The adapter owns its authentication. For independent review the reviewer must use an actual distinct session; never invent session IDs or use a local test stand-in as evidence of live-model execution.
 
 The package includes `examples/host-bridge.mjs`, an optional, explicitly host-relayed reference adapter. With an owner-controlled absolute `AGORA_BRIDGE_DIR`, it writes a request and waits for its matching response. It does **not** dispatch a model, transmit to another provider, guarantee cancellation, or independently authenticate a receipt. A trusted host must perform the work in the authorized single host and return actual session evidence. Never treat this example or a constructed receipt as proof of native model execution.
 
 ## Package verification
 
-From the package directory run `npm run test:package`. This builds from a temporary source copy, installs the resulting tarball into a fresh offline prefix (with no sibling Skills checkout), launches the installed binary, and validates discovery and planning contracts. On Unix it also runs an installed strict worker/reviewer cycle against a deterministic local adapter and reopens its saved report. This is **packaging and CLI evidence**, not a provider benchmark. See the branch's separate benchmark and release evidence for actual model runs and limitations.
+From the package directory run `npm run test:package` and `node --test tests/repro-package.test.mjs`. This builds from a temporary source copy, installs the resulting tarball into a fresh offline prefix (with no sibling Skills checkout), launches the installed binary, and validates discovery and planning contracts. On Unix it also runs an installed strict worker/reviewer cycle against a deterministic local adapter and reopens its saved report. This is **packaging and CLI evidence**, not a provider benchmark. See the branch's separate benchmark and release evidence for actual model runs and limitations.

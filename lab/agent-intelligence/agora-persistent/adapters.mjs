@@ -3,7 +3,7 @@
 import { spawn, execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { parseWorkerOutput, confirmOpenCodeExport } from './provider-output.mjs';
+import { parseWorkerOutput, confirmOpenCodeExport, interruptedSessionId } from './provider-output.mjs';
 
 const activeChildren=new Set(),activeFakeTokens=new Set();
 export function registerChild(c){activeChildren.add(c);}
@@ -82,7 +82,9 @@ function runProcess(platform,exe,args,{owner,cwd,timeoutMs,input,model,effort,pa
     try{child=spawn(cmd.bin,[...cmd.prefix,...args],{cwd,env:{...process.env,AGORA_WORKER_CONTEXT:'1'},shell:false,detached:process.platform!=='win32',windowsHide:true,stdio:[input===undefined?'ignore':'pipe','pipe','pipe']});}
     catch(e){finish(failure('Worker could not start: '+e.message));return;}
     const stop=(reason,timedOut=false,cancelled=false)=>{
-      if(abort||done)return;abort=failure(reason,{timedOut,cancelled,outcomeUnknown:launched||!!child.pid});
+      if(abort||done)return;const sessionId=parser?null:interruptedSessionId(platform,Buffer.concat(stdout).toString('utf8'));
+      abort=failure(reason,{timedOut,cancelled,outcomeUnknown:launched||!!child.pid,sessionId,
+        ...(sessionId?{completionEvidence:'interrupted-session-start-only'}:{})});
       killTree(child);
       // Wait for stdio close before reporting/crossing into the next retry. A remote
       // provider service can outlive its client; a lost close is not proof of cleanup.
@@ -152,7 +154,8 @@ function makeAdapter(id){
     const exe=getExe();
     return {id,available:!!exe,executable:exe,version:exe && id!=='external'?probeVersion(exe):null,
       authStatus:id==='external'?'User-managed executable; identity not independently attested':'Not tested; executable discovery is not authentication or model access',
-      capabilities:['fresh-session','bounded-output','local-process-cancellation',...(info[id].nativeCost?['reported-cost-when-present']:[])],reviewBoundary:info[id].reviewBoundary};
+      capabilities:['fresh-session','bounded-output','local-process-cancellation',...(info[id].nativeCost?['reported-cost-when-present']:[]),
+        ...(id==='codex'?['session-id-not-served-identity']:[])],reviewBoundary:info[id].reviewBoundary};
   },async run(t){
     const exe=getExe();if(!exe)return Promise.resolve(failure(id+' executable not available; no fallback',{terminal:true}));
     try{const {args,input}=workerInvocation(id,t),timeoutMs=t.timeoutMs??600000, started=Date.now();

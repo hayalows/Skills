@@ -13,19 +13,20 @@ function spec(dir,custom={}){
  const s={objective:'Reconcile the account',platform:'external',allowedPlatforms:['external'],limits:{maxCycles:5,maxSessions:8},criteria:[criterion],verification:{mode:'independent',protectedFiles:[]},...custom};
  fs.writeFileSync(path.join(dir,'agora.json'),JSON.stringify(s));return s;
 }
+const bind=ctx=>JSON.parse(ctx.prompt.split('\n').find(l=>l.startsWith('Review binding: ')).slice(16));
 function mock(t,fn){
  let calls=0;
  t.mock.method(adapters.external,'run',async ctx=>{
   calls++;let response=await fn(ctx,calls);
   return {ok:true,sessionId:'session-'+calls,costUsd:0.001,
-  text:ctx.role==='verifier'?'{"verdict":"pass","reason":"Reviewed 42."}':'Implemented.',...response};
+  text:ctx.role==='verifier'?JSON.stringify({...bind(ctx),verdict:'pass',reason:'Reviewed 42.'}):'Implemented.',...response};
  });
 }
 test('repairs a rejected candidate on a new attempt and accepts only later independent evidence',async t=>{
  const d=pdir(t);spec(d);const roles=[];
  mock(t,(ctx,n)=>{roles.push(ctx.role);
   if(ctx.role!=='verifier'){fs.writeFileSync(path.join(ctx.cwd,'answer.txt'),n===1?'24':'42');return;}
-  return {text:JSON.stringify({verdict:fs.readFileSync(path.join(ctx.cwd,'answer.txt'),'utf8')==='42'?'pass':'fail',reason:'Checked arithmetic.'})};});
+  return {text:JSON.stringify({...bind(ctx),artifact:'answer.txt',verdict:fs.readFileSync(path.join(ctx.cwd,'answer.txt'),'utf8')==='42'?'pass':'fail',reason:'Checked arithmetic.'})};});
  const r=await runController(d);
  assert.equal(r.status,'complete');assert.deepEqual(roles,['worker','verifier','repair','verifier']);
  assert.equal(r.nodes.answer.receipt.workerSession,'session-3');assert.equal(r.nodes.answer.receipt.reviewerSession,'session-4');

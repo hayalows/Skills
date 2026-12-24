@@ -39,7 +39,9 @@ test('Standalone tarball through offline npm install, with no source checkout or
   const invoke=(args,extra={})=>process.platform==='win32'?run(process.execPath,[path.join(install,'scripts','agora.mjs'),...args],{cwd:project,env:{...env,...extra}}):run(binary,args,{cwd:project,env:{...env,...extra}});
   const version=JSON.parse(fs.readFileSync(path.join(install,'package.json'),'utf8')).version;
   assert.equal(ok(invoke(['--version'])),version);
-  const info=JSON.parse(ok(invoke(['info','--json'])));assert.equal(info.quickGoalMode,'independent');
+  const info=JSON.parse(ok(invoke(['info','--json'])));assert.equal(info.quickGoalMode,'independent');assert.equal(info.reviewProtocolDefault,'scoped-v2');
+  const installed=JSON.parse(ok(invoke(['verify-install'])));assert.equal(installed.ok,true);assert.ok(installed.verifiedFiles>=18);assert.equal(JSON.parse(ok(invoke(['verify-install',installed.manifestDigest]))).ok,true);assert.notEqual(invoke(['verify-install','0'.repeat(64)]).status,0);
+  const entry=path.join(install,'README.md'),old=fs.readFileSync(entry);fs.appendFileSync(entry,'tampered');assert.notEqual(invoke(['verify-install']).status,0);fs.writeFileSync(entry,old);
   let v=JSON.parse(ok(invoke(['doctor','external','--json'])));assert.equal(v.activeProbe,false);assert.equal(v.providers.length,1);assert.equal(v.providers[0].available,false);
   assert.notEqual(invoke(['doctor','bogus','--json']).status,0);assert.equal(JSON.parse(ok(invoke(['models','--platform','external','--json']))).providers[0].id,'external');
   assert.notEqual(invoke(['init','Bad','--platform','fake','--artifact','x','--check','node','--version']).status,0);
@@ -51,7 +53,7 @@ test('Standalone tarball through offline npm install, with no source checkout or
   fs.writeFileSync(path.join(project,'check output.mjs'),'process.exit(1)\n');
   const args=['init','Repair parsing','--platform','external','--artifact','result.json','--model','fixture-model','--effort','ultra','--interrupt-policy','retry-repeatable','--protect','check output.mjs','--max-sessions','4','--check','node','check output.mjs','--literal'];
   const planned=JSON.parse(ok(invoke(args)));assert.equal(planned.status,'planned');assert.equal(JSON.parse(ok(invoke(['status','--json']))).sessionCount,0);assert.equal(JSON.parse(ok(invoke(['report']))).verification.verified,false);
-  const plan=JSON.parse(fs.readFileSync(path.join(project,'agora.json'),'utf8'));assert.deepEqual(plan.allowedPlatforms,['external']);assert.deepEqual(plan.criteria[0].check,['node','check output.mjs','--literal']);assert.deepEqual(plan.verification.protectedFiles,['check output.mjs']);assert.equal(plan.limits.maxSessions,4);assert.equal(plan.effort,'ultra');assert.equal(plan.verification.interruptPolicy,'retry-repeatable');assert.equal(plan.models.external,'fixture-model');assert.equal(plan.limits.budgetUsd,1);
+  const plan=JSON.parse(fs.readFileSync(path.join(project,'agora.json'),'utf8'));assert.deepEqual(plan.allowedPlatforms,['external']);assert.deepEqual(plan.criteria[0].check,['node','check output.mjs','--literal']);assert.deepEqual(plan.verification.protectedFiles,['check output.mjs']);assert.equal(plan.limits.maxSessions,4);assert.equal(plan.effort,'ultra');assert.equal(plan.verification.interruptPolicy,'retry-repeatable');assert.equal(plan.verification.reviewProtocol,'scoped-v2');assert.equal(plan.models.external,'fixture-model');assert.equal(plan.limits.budgetUsd,1);
   assert.notEqual(invoke(args).status,0,'does not overwrite existing goals');
   assert.equal(fs.existsSync(path.join(project,'.agora')),false,'init did not launch');
   if(process.platform!=='win32') {
@@ -63,7 +65,7 @@ test('Standalone tarball through offline npm install, with no source checkout or
       "if(task.model!=='fixture-model'||task.effort!=='ultra'||process.env.AGORA_WORKER_CONTEXT!=='1') process.exit(2);",
       "if(task.role!=='verifier') fs.writeFileSync('result.json',JSON.stringify({total:42}));",
       "const pass=JSON.parse(fs.readFileSync('result.json','utf8')).total===42;",
-      "console.log(JSON.stringify({ok:true,sessionId:'fixture-'+randomUUID(),costUsd:0,text:task.role==='verifier'?JSON.stringify({verdict:pass?'pass':'fail',reason:'Compared parsed total with expected 42.'}):'Produced test result.'}));"
+      "console.log(JSON.stringify({ok:true,sessionId:'fixture-'+randomUUID(),costUsd:0,text:task.role==='verifier'?JSON.stringify({verdict:pass?'pass':'fail',...JSON.parse(task.prompt.split('\\n').find(l=>l.startsWith('Review binding: ')).slice('Review binding: '.length)),...(pass?{}:{artifact:'result.json'}),reason:'Compared parsed total with expected 42.'}):'Produced test result.'}));"
     ].join('\n'),{mode:0o755});
     fs.writeFileSync(path.join(project,'check output.mjs'),"import fs from 'node:fs';process.exit(JSON.parse(fs.readFileSync('result.json','utf8')).total===42?0:1);");
     const summary=JSON.parse(ok(invoke(['start'],{AGORA_WORKER:worker})));

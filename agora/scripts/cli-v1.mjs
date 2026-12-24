@@ -15,14 +15,15 @@ Use run instead of init + start for immediate execution. init is always offline.
   agora models [platform]           executable discovery, not a live model catalogue
   agora legacy run|init ...         old single-check behavior; not independent verification
   agora --version
+  agora verify-install [manifest-sha256]  verify installed package and optional trusted digest
 
 Before --check: --platform HOST (required), --model ID, --effort LEVEL, --artifact FILE (repeat), --protect FILE (repeat),
---protect-external ABS_FILE (repeat), --interrupt-policy stop-on-unknown|retry-repeatable,\n--max-sessions N, --profile standard|deep|persistent|ultra|research, --budget USD (default $1 estimated reservation; not a billing cap).
+--protect-external ABS_FILE (repeat), --interrupt-policy stop-on-unknown|retry-repeatable,\n--review-protocol scoped-v2|rc1-compat (default scoped-v2), --inline-review-text true|false,\n--max-sessions N, --profile standard|deep|persistent|ultra|research, --budget USD (default $1 estimated reservation; not a billing cap).
 Everything after --check is the exact executable and its arguments. Choose trusted, deterministic checks.
 Use a disposable worktree or real sandbox. A file integrity check is not an OS permission boundary.`;
 const info = {schemaVersion:1,name:pkg.name,version:pkg.version,node:pkg.engines.node,
-  hosts,requiresOtherHosts:false,quickGoalMode:'independent',freshVerifier:true,
-  commands:['init','run','start','status','inspect','report','pause','resume','stop','archive','doctor','providers','models','info','legacy'],
+  hosts,requiresOtherHosts:false,quickGoalMode:'independent',freshVerifier:true,reviewProtocolDefault:'scoped-v2',
+  commands:['init','run','start','status','inspect','report','pause','resume','stop','archive','doctor','providers','models','info','legacy','verify-install'],
   extractions:{success:'status === "complete" and verification.mode === "independent" for strict goals',financial:'budgetUsd is a reservation estimate, not an enforceable provider spending cap'},
   protocol:{external:'AGORA_WORKER: absolute trusted executable, stdin JSON request, stdout JSON result; diagnostics go to stderr'}};
 function relPath(v){
@@ -42,7 +43,7 @@ function quick(goal,tail) {
       protectedExternalFiles.push(value);continue;
     }
     if(flag==='--artifact'||flag==='--protect'){const a=flag==='--artifact'?artifacts:protectedFiles;const p=relPath(value);if(a.includes(p)) throw Error('Duplicate file: '+p);a.push(p);continue;}
-    if(!['--platform','--profile','--budget','--model','--effort','--interrupt-policy','--max-sessions'].includes(flag)||Object.hasOwn(opts,flag)) throw Error('Unknown or repeated option: '+flag);
+    if(!['--platform','--profile','--budget','--model','--effort','--interrupt-policy','--review-protocol','--inline-review-text','--max-sessions'].includes(flag)||Object.hasOwn(opts,flag)) throw Error('Unknown or repeated option: '+flag);
     opts[flag]=value;
   }
   if(!hosts.includes(opts['--platform'])) throw Error('Choose one --platform: '+hosts.join(', '));
@@ -54,18 +55,28 @@ function quick(goal,tail) {
   if(!Number.isSafeInteger(maxSessions)||maxSessions<2) throw Error('Independent verification needs --max-sessions of at least 2.');
   const limits={profile,maxSessions,maxCycles:maxSessions,maxAttemptsPerNode:maxSessions,budgetUsd:1};
   if(opts['--budget']!==undefined){const b=Number(opts['--budget']);if(!Number.isFinite(b)||b<=0) throw Error('Enter a positive finite USD estimate.');limits.budgetUsd=b;}
-  const platform=opts['--platform'],effort=opts['--effort'],interruptPolicy=opts['--interrupt-policy'];
+  const platform=opts['--platform'],effort=opts['--effort'],interruptPolicy=opts['--interrupt-policy'],reviewProtocol=opts['--review-protocol']??'scoped-v2';
+  const inlineText=opts['--inline-review-text'];if(inlineText!==undefined&&!['true','false'].includes(inlineText))throw Error('Choose --inline-review-text true or false.');
+  if(!['scoped-v2','rc1-compat'].includes(reviewProtocol)) throw Error('Choose --review-protocol scoped-v2 or rc1-compat.');
   if(interruptPolicy&&!['stop-on-unknown','retry-repeatable'].includes(interruptPolicy)) throw Error('Choose --interrupt-policy stop-on-unknown or retry-repeatable.');
   if(effort&&(!/^[a-z][a-z0-9_-]{0,30}$/i.test(effort)||!opts['--model'])) throw Error('Use --effort LEVEL with an explicitly pinned --model ID.');
   if(effort&&platform==='gemini') throw Error('Gemini effort override has not been verified by this adapter.');
   return {objective:goal,platform,...(effort?{effort}:{}),allowedPlatforms:[platform],models:opts['--model']?{[platform]:opts['--model']}:{},
-    limits,verification:{mode:'independent',protectedFiles,...(protectedExternalFiles.length?{protectedExternalFiles}:{}),...(interruptPolicy?{interruptPolicy}:{})},criteria:[{id:'goal',description:goal,artifacts,check:tail.slice(i+1)}]};
+    limits,verification:{mode:'independent',reviewProtocol,...(inlineText!==undefined?{inlineReviewText:inlineText==='true'}:{}),protectedFiles,...(protectedExternalFiles.length?{protectedExternalFiles}:{}),...(interruptPolicy?{interruptPolicy}:{})},criteria:[{id:'goal',description:goal,artifacts,check:tail.slice(i+1)}]};
 }
 function validHost(host) { if (!hosts.includes(host)) throw Error('Unknown platform: '+host);return host; }
 export async function main(args,base) {
   const [cmd,...rest]=args;
   if(process.env.AGORA_WORKER_CONTEXT==='1' && ['init','run','start','resume','stop','pause','archive','legacy'].includes(cmd)) throw Error('Nested AGORA orchestration is disabled inside worker sessions.');
   if(!cmd||['help','-h','--help'].includes(cmd)) {console.log(help);return;}
+  if(cmd==='verify-install') {
+    if(rest.length>1 || (rest[0] && !/^[a-f0-9]{64}$/i.test(rest[0])))throw Error('Usage: agora verify-install [trusted manifest SHA-256]');
+    const {verifyInstalled}=await import('./verify-install.mjs');
+    const result=verifyInstalled();
+    if(rest[0]&&result.manifestDigest!==rest[0].toLowerCase()){result.ok=false;result.issues=[...(result.issues??[]),'Trusted package manifest digest does not match'];}
+    console.log(JSON.stringify(result,null,2));if(!result.ok)process.exitCode=1;
+    return;
+  }
   if(cmd==='--version'||cmd==='version'){if(rest.length) throw Error('version takes no arguments');console.log(pkg.version);return;}
   if(cmd==='info') {if(rest.some(x=>x!=='--json')) throw Error('Usage: agora info --json');console.log(JSON.stringify(info,null,2));return;}
   // Keep the old doctor <project-directory> form, without routing a typo as a working provider.
@@ -95,7 +106,7 @@ export async function main(args,base) {
     const spec=quick(rest[0],rest.slice(1));
     if(fs.existsSync('.agora')) throw Error('Existing AGORA state. Use status/resume, not a second job.');
     fs.writeFileSync('agora.json',JSON.stringify(spec,null,2)+'\n',{flag:'wx',mode:0o600});
-    if(cmd==='init'){console.log(JSON.stringify({schemaVersion:1,status:'planned',plan:'agora.json',platform:spec.platform,verification:'independent',maxSessions:spec.limits.maxSessions}));return;}
+    if(cmd==='init'){console.log(JSON.stringify({schemaVersion:1,status:'planned',plan:'agora.json',platform:spec.platform,verification:'independent',reviewProtocol:spec.verification.reviewProtocol,maxSessions:spec.limits.maxSessions}));return;}
     // Delegate signal handling/status and error codes to the exact installed engine.
     process.argv=[process.argv[0],process.argv[1],'start','.'];
   } else if(cmd==='legacy') {

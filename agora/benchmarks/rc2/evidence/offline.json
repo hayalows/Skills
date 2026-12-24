@@ -1,0 +1,96 @@
+{
+  "kind": "deterministic Linux lifecycle replay, no model calls or billing",
+  "syntheticSeed": 392072,
+  "candidateContract": "Reject maintenance-blind first version, accept repaired proposal, stop active reviewer via real process, preserve exact repair and retry review only, verify dependent plan, resume completed work without launching.",
+  "heldOutCINote": "18 public cross-check fixtures; these are oracle agreement, not model generalization.",
+  "rc1": [
+    {
+      "matched": false,
+      "lifecycleMs": 2139.193193,
+      "observedRoles": [
+        "solver:worker",
+        "solver:repair",
+        "solver:verifier",
+        "solver:independent-attempt",
+        "solver:verifier",
+        "dispatch:worker",
+        "dispatch:verifier"
+      ]
+    },
+    {
+      "matched": false,
+      "lifecycleMs": 2571.206937,
+      "observedRoles": [
+        "solver:worker",
+        "solver:repair",
+        "solver:verifier",
+        "solver:independent-attempt",
+        "solver:verifier",
+        "dispatch:worker",
+        "dispatch:verifier"
+      ]
+    },
+    {
+      "matched": false,
+      "lifecycleMs": 2612.800432,
+      "observedRoles": [
+        "solver:worker",
+        "solver:repair",
+        "solver:verifier",
+        "solver:independent-attempt",
+        "solver:verifier",
+        "dispatch:worker",
+        "dispatch:verifier"
+      ]
+    }
+  ],
+  "rc2": [
+    {
+      "matched": true,
+      "lifecycleMs": 2632.889399,
+      "observedRoles": [
+        "solver:worker",
+        "solver:repair",
+        "solver:verifier",
+        "solver:verifier",
+        "dispatch:worker",
+        "dispatch:verifier"
+      ]
+    },
+    {
+      "matched": true,
+      "lifecycleMs": 2400.546475,
+      "observedRoles": [
+        "solver:worker",
+        "solver:repair",
+        "solver:verifier",
+        "solver:verifier",
+        "dispatch:worker",
+        "dispatch:verifier"
+      ]
+    },
+    {
+      "matched": true,
+      "lifecycleMs": 2375.981752,
+      "observedRoles": [
+        "solver:worker",
+        "solver:repair",
+        "solver:verifier",
+        "solver:verifier",
+        "dispatch:worker",
+        "dispatch:verifier"
+      ]
+    }
+  ],
+  "rc2OracleCrossCheck": {
+    "algorithm1": "exhaustive topological orders",
+    "algorithm2": "integer-minute simulation + subset/last/clock dynamic programming",
+    "fixedSeeds": "18000..18017 inclusive",
+    "checkedFeasibleOrders": 1632960,
+    "runsMs": [
+      2205.094179,
+      2289.417655,
+      2133.101955
+    ]
+  }
+}

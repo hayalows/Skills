@@ -227,6 +227,7 @@ async function execute(projectDir, spec, opts, controllerId) {
   };
 
   try {
+    if(state.uncertainCost)return finish('incomplete');
     if (!hasFlag(projectDir,'STOP') && recheck()) return finish('complete');
     while (state.cycles < maxCycles) {
       if (hasFlag(projectDir, 'STOP')) return finish('cancelled');
@@ -329,19 +330,23 @@ async function execute(projectDir, spec, opts, controllerId) {
           if (s.status === 'rejected') throw s.reason;
           const { criterion, node, role, platform, model, decision, result, signals } = s.value;
           state.reservedUsd = Math.max(0, +(state.reservedUsd - estCost).toFixed(6));
-          const costKnown = result.costKnown !== false && Number.isFinite(result.costUsd) && result.costUsd >= 0;
-          const charged = costKnown ? result.costUsd : estCost; // unknown cost charged at reservation (conservative)
+          const observedLowerBound=Number.isFinite(result.observedCostLowerBoundUsd)&&result.observedCostLowerBoundUsd>=0?result.observedCostLowerBoundUsd:null;
+          const discrepancy=result.costDiscrepancy||(result.costKnown!==false&&Number.isFinite(result.costUsd)&&observedLowerBound!==null&&observedLowerBound>result.costUsd?'reported total below observed cost minimum':null);
+          const costKnown = !discrepancy && result.costKnown !== false && Number.isFinite(result.costUsd) && result.costUsd >= 0;
+          const charged = costKnown ? result.costUsd : Math.max(estCost,observedLowerBound??0,discrepancy&&Number.isFinite(result.costUsd)?result.costUsd:0); // unknown total may still have an observed minimum
+
           state.spentUsd = +(state.spentUsd + charged).toFixed(6);
           const ds = deliverableState(projectDir, criterion);
           const check = result.ok && ds.valid ? runCheck(projectDir, criterion) : {pass:false,output:ds.detail};
-          const pass = result.ok && ds.valid && check.pass !== false;
+          const pass = !discrepancy && result.ok && ds.valid && check.pass !== false;
+          if(discrepancy)state.uncertainCost='provider cost evidence discrepancy; reconcile before a fresh job';
           const entry = {
             cycle: state.cycles + 1, node: criterion.id, role, platform, model, attempt: node.attempts,
-            sessionId: result.sessionId, costUsd: charged, costKnown,
+            sessionId: result.sessionId, costUsd: charged, costKnown, observedCostLowerBoundUsd:observedLowerBound,costEvidence:result.costEvidence??null,costDiscrepancy:discrepancy??null,
             outcome: pass ? 'pass' : 'fail',
             signals: { failedTests: signals.failedTests, expectedGain: +decision.expectedGain.toFixed(4) },
             decisionRoles: decision.roles,
-            error: result.error || (pass ? null : (check.output || 'check failed').slice(0, 300)),
+            error: (discrepancy?'provider cost discrepancy: '+discrepancy:null) || result.error || (pass ? null : (check.output || 'check failed').slice(0, 300)),
           };
           state.ledger.push(entry);
           if (pass) {
@@ -363,7 +368,8 @@ async function execute(projectDir, spec, opts, controllerId) {
           save();
         }
         if (stopSeen || hasFlag(projectDir, 'STOP')) return finish('cancelled');
-        if (settled.some(s => s.value.result.terminal)) return finish('incomplete');
+        if (state.uncertainCost||settled.some(s => s.value.result.terminal)) return finish('incomplete');
+        if (state.spentUsd > budget) return finish('budget-stop');
         if (spec.criteria.every(c=>state.nodes[c.id].state==='done') && recheck()) return finish('complete');
         if (state.spentUsd + state.reservedUsd >= budget && state.spentUsd > 0) {
           // only stop if nothing else can be afforded
