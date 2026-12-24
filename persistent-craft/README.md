@@ -6,9 +6,9 @@ Invoke: "Use Persistent Craft to investigate this claim until you recover the or
 
 Works alongside Master Craft (routing), Personal Craft (quality), Deep Intelligence (research) and Agent Team Architect (delegation). Use one lead and avoid redundant workflows. No account IDs or secrets belong in checkpoints. Store task state privately outside this public repository.
 
-Files: SKILL.md, references/reverse-tracing.md, references/continuity.md, templates/checkpoint.json, evaluations/scenarios.md, scripts/validate.mjs.
+Files: SKILL.md, references/reverse-tracing.md, references/continuity.md, templates/checkpoint.json, evaluations/scenarios.md, scripts/validate.mjs, scripts/save.mjs.
 
-Run `node persistent-craft/scripts/validate.mjs path/to/checkpoint.json`. This checks structural completion gates only, not truth or model performance.
+Run `node persistent-craft/scripts/validate.mjs path/to/checkpoint.json`. This checks structural completion gates only, not truth or model performance. Save checkpoints atomically with `node persistent-craft/scripts/save.mjs dest.json src.json`; it keeps a `.bak` backup. Schema version 2 templates require provenance fields (owner, revision, updatedAt), a finite budget, an authorization scope, and typed attempt and effect ledgers. Version 1 checkpoints still validate with the original rules.
 
 ## Sources and design rationale
 - OpenAI Codex [persistent instructions](https://github.com/openai/codex/blob/main/codex-rs/prompts/templates/persistent_mode.md): scoped follow-up, meaningful updates and continuation.

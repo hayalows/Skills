@@ -9,7 +9,7 @@ description: >-
 
 - **JOB:** Score every draft against the "Done Well" checklist and route exact fixes if it fails.
 - **INPUT:** `team-scribe`'s draft + `team-scout`'s Fact Brief + Lead's acceptance criteria.
-- **OUTPUT:** Structured Scorecard (`pass: true/false`, `score: 0-10`, `target_agent: Scout|Scribe|None`, `fixes: [...]`).
+- **OUTPUT:** Structured Scorecard (`pass: true/false`, `score: 0-10`, `round: 1|2`, `target_agent: Scout|Scribe|None`, `fixes: [...]`). Always include `round`. The graph router treats a missing round as the final round and escalates instead of looping.
 - **DONE WELL:**
   1. Verifies every claim and link against the Fact Brief.
   2. Confirms `<1 page` length and zero fluff.

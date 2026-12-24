@@ -26,9 +26,12 @@ const result = await runEvidenceWorkflow({
     }
   },
   threshold: 85,
-  maxRepairs: 2
+  maxRepairs: 2,
+  timeoutMs: 30000
 });
 ```
+
+Optional `timeoutMs` (positive number, at most 2147483647) bounds asynchronous waits for each worker call, verifier check, critic call, and approval authorize call. A worker timeout fails the run with a worker failure reason. A verifier timeout leaves that criterion unverified with reason `verifier timeout`, so required criteria block acceptance instead of hanging. The deadline cannot interrupt synchronous code: a busy-looping worker or checker runs to completion because JavaScript timers cannot preempt running code in-process. Keep adapters fast and synchronous work small, or run untrusted work in a separate process. A timed-out promise is not cancelled; its side effects may still complete later. Omit `timeoutMs` for unbounded waits only when the host enforces deadlines itself. The runtime does not retry timed out calls automatically. Reassignment and retry are lead or host decisions under the concurrency rules.
 
 Inputs and candidates are JSON-like data, copied and deeply frozen; criterion definitions and adapter configuration are copied at start. Criterion IDs must be unique, weights positive integers summing to 100, methods deterministic/human/model, and floors numeric. The trusted adapter returns a score and nonempty evidence references with details; deterministic scores are binary. Optional fix text names the needed repair. The runner computes the weighted total and bounds, never trusts the worker or an arbitrary critic total. If a declared criterion cannot be assessed, the total is null, the coverage shows evaluated weight, and the outcome is unverified. A required model criterion cannot rely on an adapter declared same-model. Do not misdeclare independence.
 
@@ -40,7 +43,7 @@ If no action is requested, omit permission. For an action, the host provides per
 
 ## Trust and assurance limits
 
-Host adapter code is trusted. The engine checks schema and policy, not the truth of an arbitrary evidence string. A compromised adapter can lie and pass: this was reproduced in the domain benchmark. Keep adapters in reviewed host code, not dynamically supplied by workers. Bind genuine tool receipts, validate sources and candidate versions, and independently recheck consequential observations. Do not expose privileged callbacks to arbitrary model-supplied code. In-process functions are not a security sandbox. The optional critic is advisory and its return is not used for scoring; make a trusted adjudication a mandatory rubric criterion for a real veto. The reference does not execute or authenticate LLM calls, prove independence, enforce provider timeouts, persist state, implement parallelism, verify source URLs or execute side effects. Implement these in the production host and test them before claiming live reliability.
+Host adapter code is trusted. The engine checks schema and policy, not the truth of an arbitrary evidence string. A compromised adapter can lie and pass: this was reproduced in the domain benchmark. Keep adapters in reviewed host code, not dynamically supplied by workers. Bind genuine tool receipts, validate sources and candidate versions, and independently recheck consequential observations. Do not expose privileged callbacks to arbitrary model-supplied code. In-process functions are not a security sandbox. The optional critic is advisory and its return is not used for scoring; make a trusted adjudication a mandatory rubric criterion for a real veto. The reference does not execute or authenticate LLM calls, prove independence, persist state, implement parallelism, verify source URLs or execute side effects. It can enforce per-call deadlines with `timeoutMs` when the host passes the option; without it, calls are unbounded. Implement the remaining items in the production host and test them before claiming live reliability.
 
 ## Reproduce
 

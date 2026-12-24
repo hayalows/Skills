@@ -18,6 +18,8 @@ After two evidence-driven attempts leave the same important uncertainty unresolv
 
 Give each worker objective, owned files/responsibility, context, constraints, acceptance criteria, and required evidence. State that the workspace is shared and others' changes must be preserved. Avoid overlapping file ownership. Independently inspect consequential claims against actual diffs and evidence. Never invent reviewer results. Follow tool-specific context/fork constraints.
 
+Delegation contract. Default depth is 1: a worker does not spawn further workers unless its packet sets `mayDelegate: true` with a total tree cap and a shared budget owner. Every worker returns status (completed, failed, blocked, unverified), evidence references, changed files, pending effects (external writes whose outcome is uncertain), and next action. The parent verifies consequential claims against actual diffs and artifacts before accepting them. When two skills define the same bound differently (worker caps, repair rounds, question budgets), the stricter bound wins unless the user states otherwise.
+
 Update preferred models only after verifying exact IDs, reasoning support, availability, and costs and comparing representative tasks. Do not infer future names.
 
 ## Engineering judgment

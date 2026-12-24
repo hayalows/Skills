@@ -15,6 +15,13 @@ function snapshot(value){
   return freeze(s);
 }
 
+function withTimeout(promise,timeoutMs){
+  if(timeoutMs===null||timeoutMs===undefined)return promise;
+  let timer;
+  const timeout=new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error("timeout")),timeoutMs);});
+  return Promise.race([Promise.resolve(promise),timeout]).finally(()=>clearTimeout(timer));
+}
+
 function lockRubric(rubric,threshold){
   if(!Number.isFinite(threshold)||threshold<0||threshold>100||!Array.isArray(rubric)||!rubric.length)throw Error("invalid rubric");
   const seen=new Set();
@@ -26,7 +33,7 @@ function lockRubric(rubric,threshold){
   return snapshot(rubric);
 }
 
-async function assess({rubric,threshold,verifiers,candidate,input,runId,round}){
+async function assess({rubric,threshold,verifiers,candidate,input,runId,round,timeoutMs=null}){
   const criteria=[],blockers=[],fixes=[];
   let known=0,coverage=0;
   for(const c of rubric){
@@ -36,10 +43,10 @@ async function assess({rubric,threshold,verifiers,candidate,input,runId,round}){
     else if(c.required&&c.method==="model"&&!v.independent)reason="same-model judgement cannot satisfy mandatory criterion";
     else{
       try{
-        observation=await v.check({criterion:c,candidate,input,runId,round});
+        observation=await withTimeout(v.check({criterion:c,candidate,input,runId,round}),timeoutMs);
         if(!observation||!Number.isFinite(observation.score)||observation.score<0||observation.score>100||!Array.isArray(observation.evidence)||!observation.evidence.length||!observation.evidence.every(e=>e&&typeof e.ref==="string"&&e.ref.trim()&&typeof e.detail==="string"&&e.detail.trim()))reason="missing or invalid evidence or score";
         else if(c.method==="deterministic"&&![0,100].includes(observation.score))reason="deterministic criterion must be binary; split graded checks";
-      }catch{reason="verifier unavailable or failed";}
+      }catch(e){reason=e&&e.message==="timeout"?"verifier timeout":"verifier unavailable or failed";}
     }
     if(reason){criteria.push({id:c.id,method:c.method,source:c.source,weight:c.weight,required:c.required,score:null,evidence:[],reason});if(c.required)blockers.push(c.id+": "+reason);continue;}
     const score=observation.score;known+=score*c.weight/100;coverage+=c.weight;
@@ -63,11 +70,11 @@ function better(candidate,best){
   return a.range[0]>b.range[0];
 }
 
-async function runEvidenceWorkflow({runId,input,worker,rubric,verifiers={},threshold=85,maxRepairs=2,permission=null,critic=null}){
+async function runEvidenceWorkflow({runId,input,worker,rubric,verifiers={},threshold=85,maxRepairs=2,permission=null,critic=null,timeoutMs=null}){
   let best=null,accepted=null,approval=null,trace=[],repairs=0,locked,scope,adapters,task;
   const finish=(status,reason)=>({status,reason,repairs,best,accepted,approval,trace,executedExternalAction:false});
   try{
-    if(typeof runId!=="string"||!runId.trim()||typeof worker!=="function"||!Number.isInteger(maxRepairs)||maxRepairs<0||maxRepairs>2)throw Error("invalid run configuration");
+    if(typeof runId!=="string"||!runId.trim()||typeof worker!=="function"||!Number.isInteger(maxRepairs)||maxRepairs<0||maxRepairs>2||(timeoutMs!==null&&!(Number.isFinite(timeoutMs)&&timeoutMs>0&&timeoutMs<=2147483647)))throw Error("invalid run configuration");
     locked=lockRubric(rubric,threshold);task=snapshot(input);
     adapters=Object.freeze(Object.fromEntries(Object.entries(verifiers).map(([id,v])=>[id,Object.freeze({method:v.method,independent:v.independent===true,check:v.check})])));
     if(permission!==null){if(typeof permission.action!=="string"||!permission.action.trim()||!Object.hasOwn(permission,"payload"))throw Error("invalid approval scope");scope={action:permission.action,payload:snapshot(permission.payload),authorize:permission.authorize};}
@@ -76,21 +83,21 @@ async function runEvidenceWorkflow({runId,input,worker,rubric,verifiers={},thres
   for(let round=0;round<=maxRepairs;round++){
     let candidate,review;
     try{
-      const output=await worker(task,fixes,{runId,round});
+      const output=await withTimeout(worker(task,fixes,{runId,round}),timeoutMs);
       if(!output||typeof output!=="object"||Array.isArray(output))throw Error("invalid candidate");
       candidate=snapshot(output);
     }catch(e){return finish("failed","worker failure: "+String(e.message||e));}
-    try{review=await assess({rubric:locked,threshold,verifiers:adapters,candidate,input:task,runId,round});}
+    try{review=await assess({rubric:locked,threshold,verifiers:adapters,candidate,input:task,runId,round,timeoutMs});}
     catch(e){return finish("unverified","assessment failed");}
     const record=snapshot({candidate,review,round});
     if(better(record,best))best=record;
     trace.push({phase:"review",round,score:review.score,coverage:review.coverage,blockers:review.blockers.length,verdict:review.verdict,bestRound:best.round});
     // Critic is advisory. It cannot award a pass or forge a verifier observation.
-    if(critic){try{await critic({candidate,review,runId,round});trace.push({phase:"advisory",round,status:"returned_not_authoritative"});}catch{trace.push({phase:"advisory",round,status:"unavailable"});}}
+    if(critic){try{await withTimeout(critic({candidate,review,runId,round}),timeoutMs);trace.push({phase:"advisory",round,status:"returned_not_authoritative"});}catch{trace.push({phase:"advisory",round,status:"unavailable"});}}
     if(review.verdict==="passed"){
       if(scope){
         const request=snapshot({runId,round,action:scope.action,payload:scope.payload,candidate});
-        let decision;try{decision=typeof scope.authorize==="function"?await scope.authorize({request}):null;}catch{decision=null;}
+        let decision;try{decision=typeof scope.authorize==="function"?await withTimeout(scope.authorize({request}),timeoutMs):null;}catch{decision=null;}
         if(decision?.status==="denied"){approval={status:"denied"};return finish("cancelled","approval denied");}
         let bound=false;try{bound=decision?.status==="approved"&&canonical(decision.request)===canonical(request);}catch{}
         if(!bound){approval={status:"pending"};return finish("awaiting_approval","exact run, candidate and action approval required");}

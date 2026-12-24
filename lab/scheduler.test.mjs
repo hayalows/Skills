@@ -75,6 +75,20 @@ test('preserve disputed evidence and hold integration until reconciled', () => {
   assert.deepEqual(ids(schedule(graph, workers, ledger)), ['join'])
 })
 
+test('conflicts block only dependents, independent work continues', () => {
+  const tasks = [job('left'), job('right'), job('join', { needs: ['left'] }), job('solo')]
+  const ledger = [
+    pass('left', { claims: { 'sample/count': '0' } }),
+    pass('right', { claims: { 'sample/count': '1' } }),
+  ]
+  const result = schedule(tasks, workers, ledger)
+  assert.deepEqual(ids(result), ['solo'])
+  const joinBlock = result.blocked.find(row => row.id === 'join')
+  assert.ok(joinBlock.reasons.includes('resolve conflicting evidence'))
+  assert.equal(result.complete, false)
+  assert.equal(result.conflicts.length, 1)
+})
+
 test('repair once with a changed method, never silently replay side effects', () => {
   const tasks = [job('lookup', { retry: 'Consult the pinned archive' })]
   const fail = pass('lookup', { status: 'fail' })

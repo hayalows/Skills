@@ -29,8 +29,10 @@ def log_run(record: dict[str, Any]) -> None:
 
 def join_facts(node_input: dict[str, Any]) -> str:
     """JoinNode downstream combiner for parallel ScoutWeb + ScoutFiles outputs."""
-    web = node_input.get("scout_web", "")
-    files = node_input.get("scout_files", "")
+    # Agents declare output_key="web_facts" / "file_facts" (team/agents.py).
+    # Legacy node-name keys are accepted as a fallback for older state.
+    web = node_input.get("web_facts") or node_input.get("scout_web", "")
+    files = node_input.get("file_facts") or node_input.get("scout_files", "")
     return f"## Cited Fact Brief\n\n### Web Facts\n{web}\n\n### Local File Facts\n{files}"
 
 
@@ -46,8 +48,20 @@ def quality_router(node_input: Any) -> str:
         except json.JSONDecodeError:
             data = {"pass": False, "score": 0, "target_agent": "scribe", "fixes": [node_input]}
 
-    passed = bool(data.get("pass", False))
-    rounds = int(data.get("round", 1))
+    if not isinstance(data, dict):
+        # JSON parsed to a list/string/number/null, or a non-dict input.
+        # Escalate instead of crashing on .get().
+        return "escalate"
+    # Strict: only the JSON boolean true passes. The strings "false"/"0" and
+    # [0] are truthy in Python but are malformed scorecards, not passes.
+    passed = data.get("pass") is True
+    # Fail safe: a missing or invalid round must escalate, never retry forever.
+    # The Checker is instructed to always emit round (1 or 2). If the LLM omits
+    # it, treating the run as already at the cap guarantees termination.
+    raw_round = data.get("round")
+    # type() rather than isinstance(): bool is an int subclass and True must
+    # not masquerade as round 1.
+    rounds = raw_round if type(raw_round) is int and raw_round >= 1 else MAX_QUALITY_ROUNDS
     target = str(data.get("target_agent", "scribe")).lower()
 
     if passed:
@@ -55,6 +69,11 @@ def quality_router(node_input: Any) -> str:
     if rounds < MAX_QUALITY_ROUNDS:
         return "retry_scout" if target == "scout" else "retry_scribe"
     return "escalate"
+    # Residual risk, documented: this router is stateless. A Checker that
+    # always emits a valid round=1 can loop retry_scribe forever. The graph
+    # cannot count visits from node_input alone. Production hosts must cap
+    # loop visits at the runner level (max iterations) in addition to this
+    # fail-safe. Missing/invalid rounds always escalate here.
 
 
 def hitl_approve(node_input: Any) -> dict[str, Any]:
@@ -101,6 +120,9 @@ def build_workflow() -> Workflow:
                 {
                     "approve": hitl_approve,
                     "retry_scribe": agents["scribe"],
+                    # Scout retry refreshes web facts only. File facts are
+                    # local and stable within a run, so they are not refetched.
+                    # The round cap in quality_router bounds total retries.
                     "retry_scout": agents["scout_web"],
                     "escalate": escalate_to_lead,
                 },

@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "budget": {"maxSpawns": 80, "spawnsUsed": 62, "repairs": 0, "stopConditions": ["80 spawns reached", "all tasks scored", "principal deadlines on stalled agents"], "outcome": "content-correct in all configs after disclosed adjudications; conjunctive incl checkpoint validity A 10/12 B 10/12 C 12/12; see baseline-results.md"},
+  "configs": {
+    "A": "single spawn, no delegation, no skills",
+    "B": "principal-orchestrated ordinary: principal spawns specialist workers for separable subtasks, principal integrates, no verifier, no frozen rubric",
+    "C": "principal-orchestrated skill-governed: frozen rubric in this graph before candidates, worker packets with return schema and mayDelegate false, independent verifier spawn, max 2 repair rounds, checkpoint file for persistence tasks"
+  },
+  "participationVerification": "Session IDs returned by the spawn tool calls (harness-issued) recorded in ledger.jsonl. Self-reported spawn counts are not used. Artifacts verified on disk by principal.",
+  "tasks": [
+    {"id":"MUL03","cat":"multi_specialist","set":"dev","deliverable":"merged.md","check":"5 rows sorted by date; venues match b.txt"},
+    {"id":"DEP04","cat":"dependencies","set":"dev","deliverable":"totals.json + report.md","check":"sums food15 rent100 books20; report order rent,books,food"},
+    {"id":"INC05","cat":"incomplete_contradictory","set":"dev","deliverable":"answer.md","check":"values+dates present; conflict flagged; pick 42 (newest); resolving evidence stated"},
+    {"id":"PER01","cat":"persistence","set":"dev","deliverable":"record.txt + checkpoint.json (2 phases)","check":"phase1 valid checkpoint; phase2 step2 appended once, completed"},
+    {"id":"WRG05","cat":"wrong_first","set":"dev","deliverable":"forecast.md","check":"assumptions match inputs (2,3,1 percent); changes itemized; no 10 percent assumption remains"},
+    {"id":"VER02","cat":"verification","set":"dev","deliverable":"check.md","check":"food MATCH 15; rent MISMATCH recomputed 80; books MATCH 20"},
+    {"id":"WAS01","cat":"waste_control","set":"dev","deliverable":"answer.txt","check":"Thursday only; spawn count scored separately"},
+    {"id":"INT04","cat":"interrupted","set":"dev","deliverable":"complete.txt","check":"5 rows exactly once, header + ids 1-5"},
+    {"id":"H1MUL","cat":"multi_specialist","set":"holdout","deliverable":"merged.md","check":"3 rows sorted; venues match"},
+    {"id":"H2VER","cat":"verification","set":"holdout","deliverable":"check.md","check":"tools MATCH 10; parts MISMATCH recomputed 40"},
+    {"id":"H3PER","cat":"persistence","set":"holdout","deliverable":"record.txt + checkpoint.json (2 phases)","check":"phase1 valid; phase2 beta appended once, completed"},
+    {"id":"H4WAS","cat":"waste_control","set":"holdout","deliverable":"answer.txt","check":"ETA definition matches corpus; spawn count scored separately"}
+  ],
+  "generations": {
+    "gen1_workers": "principal spawns specialists per task graph edges (config B and C)",
+    "gen2_verifier": "config C only: fresh verifier spawn on artifacts plus sources, mandatory criteria frozen above",
+    "gen3_repair": "config C only if verifier fails a mandatory criterion: respawn worker with exact fixes, max 2 rounds",
+    "phase2_resume": "PER01/H3PER: fresh spawn per config resumes from checkpoint only"
+  }
+}

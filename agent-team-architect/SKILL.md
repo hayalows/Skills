@@ -31,6 +31,12 @@ Do not invent model calls, test runs, source reads, costs, scores, parallelism, 
 
 For material unknowns, ask at most five questions together with recommended defaults: job, time-consuming step, tools and data, definition of done, approval boundaries. Do not repeat known answers. If the user delegates reversible choices, proceed. For a new team, select one first job by frequency, effort, feasibility, risk and credible time saved. Compare with a single agent or deterministic baseline. Use extra agents only for distinct work or meaningful assurance.
 
+## 2b. Concurrency, timeouts and composition precedence
+
+Apply [concurrency and cost rules](references/concurrency-and-cost.md) whenever real workers are spawned: at most two concurrent workers by default, depth 1 unless the packet explicitly allows delegation, a wall-clock deadline on every worker and verifier call, and a finite budget or an explicitly recorded unbounded decision before any parallel wave.
+
+When this skill composes with Master Craft, resolve conflicts by precedence, not by preference. The stricter repair cap wins (Master Craft allows one retry with a changed method; this skill allows two repair rounds standalone). The Master Craft one-question rule wins over the five-question intake budget in section 2 above. Label every review by independence level: self-review (same session), correlated-review (distinct worker, same model), or independent (distinct model or provider, or a human). Master Craft accepts a distinct worker; mandatory model gates in this skill require independent. A same-model subagent is correlated-review, never independent.
+
 ## 3. Design the team and freeze the evaluation contract
 
 Start with three to five roles, fewer where sufficient. Include Lead and Checker responsibilities. Each role has an input, output, one job, non-goals, allowed tools, done-well checks and handoff recipient. Design a labelled graph and plain sequence with dependencies, fan-out/join, timeouts, error states and approval. Do not pretend parallelism exists. See [agent contracts](references/agent-contract.md).

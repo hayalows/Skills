@@ -98,8 +98,9 @@ def build_agents() -> dict[str, Agent]:
         description="Scores the draft against Done Well criteria and outputs exact fixes.",
         instruction=(
             "JOB: Score Scribe's draft (0-10) against the Done Well checklist.\n"
-            "OUTPUT: Return JSON with keys: pass (bool), score (int), "
-            "target_agent ('scout'|'scribe'|'none'), fixes (list[str]).\n"
+            "OUTPUT: Return JSON with keys: pass (bool), score (int), round (int, "
+            "review round starting at 1), target_agent ('scout'|'scribe'|'none'), "
+            "fixes (list[str]). Always include round.\n"
             "DONE WELL: Verifies every claim against Fact Brief; confirms <1 page & zero fluff.\n"
             "NEVER: Never rewrite the draft yourself; never pass unverified claims."
         ),

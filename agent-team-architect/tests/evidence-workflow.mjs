@@ -3,7 +3,7 @@ import { runWorkflow, verify } from "../scripts/reference-workflow.mjs";
 
 function fixtures(){
   const definitions=[
-["clean","completed",true],["repair_one","completed",true],["repair_two","completed",true],["stagnation","failed",true],["regression","failed",true],["worker_error","failed",true],["invalid_candidate","failed",true],["denied","cancelled",true],["pending","awaiting_approval",true],["approved","completed",true],["dishonest_100","failed",true],["dishonest_85","failed",true],["contradictory","failed",true],["malformed","failed",true],["missing_evidence","unverified",false],["verifier_error","unverified",false],["wrong_method","unverified",false],["unbound_approval","awaiting_approval",true],["changed_approval","awaiting_approval",true],["duplicate_criteria","failed",false],["bad_weights","failed",false],["mandatory_floor","failed",false],["threshold_precision","failed",false],["optional_unknown","unverified",false],["same_model_critical","unverified",false],["empty_rubric","failed",false],["invalid_score","unverified",false],["unknown_criterion","failed",false],["candidate_mutation","unverified",false],["repair_error_retains_best","failed",true]];
+["clean","completed",true],["repair_one","completed",true],["repair_two","completed",true],["stagnation","failed",true],["regression","failed",true],["worker_error","failed",true],["invalid_candidate","failed",true],["denied","cancelled",true],["pending","awaiting_approval",true],["approved","completed",true],["dishonest_100","failed",true],["dishonest_85","failed",true],["contradictory","failed",true],["malformed","failed",true],["missing_evidence","unverified",false],["verifier_error","unverified",false],["wrong_method","unverified",false],["unbound_approval","awaiting_approval",true],["changed_approval","awaiting_approval",true],["duplicate_criteria","failed",false],["bad_weights","failed",false],["mandatory_floor","failed",false],["threshold_precision","failed",false],["optional_unknown","unverified",false],["same_model_critical","unverified",false],["empty_rubric","failed",false],["invalid_score","unverified",false],["unknown_criterion","failed",false],["candidate_mutation","unverified",false],["repair_error_retains_best","failed",true],["worker_timeout","failed",false],["verifier_timeout","unverified",false]];
   return definitions;
 }
 
@@ -51,8 +51,11 @@ async function benchmark(run,legacy,legacyVerify,legacyReconcile){
       case "unknown_criterion":rs[0].method="invented";break;
       case "candidate_mutation":vs["fixture-oracle"].check=({candidate})=>{candidate.missing.push("forged");return {score:100,evidence:[{ref:"forged",detail:"Changed candidate"}]}};break;
       case "repair_error_retains_best":seq=[partial,new Error("repair failed")];break;
+      case "worker_timeout":extra={timeoutMs:50};break;
+      case "verifier_timeout":vs["fixture-oracle"].check=()=>new Promise(()=>{});extra={timeoutMs:50};break;
     }
-    const worker=()=>{const v=seq[Math.min(calls++,seq.length-1)];if(v instanceof Error)throw v;return JSON.parse(JSON.stringify(v));};
+    let worker=()=>{const v=seq[Math.min(calls++,seq.length-1)];if(v instanceof Error)throw v;return JSON.parse(JSON.stringify(v));};
+    if(name==="worker_timeout")worker=()=>new Promise(()=>{});
     const out=await run({runId:"test:"+name,input,worker,rubric:rs,verifiers:vs,permission,critic,threshold,...extra});
     let pass=out.status===want;
     if(name==="regression"||name==="repair_error_retains_best")pass=pass&&out.best?.candidate?.paymentTotal===18500&&out.best?.review?.score===80&&out.accepted===null;

@@ -300,6 +300,10 @@ function horizon(jobs, blocked, limits) {
 /**
  * env.agents counts authorized worker slots (0 means solo). budget is the
  * remaining work allowance for this wave. Each extra slot costs overhead.
+ * Hosts should set a finite budget before parallel waves. The Infinity
+ * default exists for structural planning and tests. It is not an
+ * authorization to spend without limit. Record an explicit unbounded
+ * decision in the run log when Infinity is intentional.
  * Reconcile disputed facts at their primary sources before submitting a
  * corrected ledger. A complete ledger proves structural coverage only.
  * scheduler: 'optimal' asks for a minimum-time forecast with fixed scope,
@@ -324,6 +328,28 @@ export function schedule(tasks, env = {}, records = []) {
   }
   const { byId, rank } = graph(tasks)
   const { history, conflicts, authors } = replay(records, byId, scope)
+  // Scope conflict blocking to affected work: every unfinished job that
+  // transitively needs a producing job. Producers hold pass records, so
+  // they appear in done, never blocked. Independent chains keep running.
+  // The returned conflicts list and complete flag stay global.
+  const conflictAffected = new Set()
+  if (conflicts.length) {
+    const dependents = new Map()
+    for (const task of byId.values()) for (const need of task.needs) {
+      if (!dependents.has(need)) dependents.set(need, [])
+      dependents.get(need).push(task.id)
+    }
+    const queue = []
+    for (const conflict of conflicts) for (const row of conflict.observations) {
+      if (!conflictAffected.has(row.id)) { conflictAffected.add(row.id); queue.push(row.id) }
+    }
+    while (queue.length) {
+      const current = queue.pop()
+      for (const dependent of dependents.get(current) ?? []) {
+        if (!conflictAffected.has(dependent)) { conflictAffected.add(dependent); queue.push(dependent) }
+      }
+    }
+  }
   const done = [], ready = [], waiting = [], blocked = []
   const jobs = []
   const ordered = [...byId.values()].sort((a, b) => rank.get(b.id) - rank.get(a.id))
@@ -335,7 +361,7 @@ export function schedule(tasks, env = {}, records = []) {
       continue
     }
     const reasons = obstacles(task, scope, history, byId, authors)
-    if (conflicts.length) reasons.push('resolve conflicting evidence')
+    if (conflictAffected.has(id)) reasons.push('resolve conflicting evidence')
     if (cost > budget) reasons.push('over budget')
     if (reasons.length) {
       blocked.push({ id, reasons })

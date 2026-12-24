@@ -1,8 +1,17 @@
 {
-  "version": 1,
+  "version": 2,
   "objective": "Describe the intended outcome",
   "scope": "Read-only public research",
   "status": "active",
+  "owner": "Name or ID of the single agent responsible for this checkpoint",
+  "revision": "rev-0001",
+  "updatedAt": "2026-01-01T00:00:00Z",
+  "workspace": "Path, branch, or commit this checkpoint is bound to, or null",
+  "budget": {
+    "maxAttempts": 3,
+    "note": "Set finite limits before execution. Replace this example with real limits."
+  },
+  "authScope": "Describe which actions are authorized. No credentials belong here.",
   "criteria": [
     {
       "id": "C1",
@@ -11,8 +20,25 @@
       "evidence": []
     }
   ],
-  "attempts": [],
-  "pendingEffects": [],
+  "attempts": [
+    {
+      "ts": "2026-01-01T00:00:00Z",
+      "action": "Example entry. Delete or replace with real attempts.",
+      "failureClass": "transient",
+      "backoffMs": 1000
+    }
+  ],
+  "pendingEffects": [
+    {
+      "opKey": "example-op-1",
+      "intent": "Example entry. Delete or replace with real pending effects.",
+      "target": "Named target of the external write",
+      "auth": "Authorization record for this write",
+      "expectedPrior": "Expected state of target before the write",
+      "status": "prepared",
+      "evidence": []
+    }
+  ],
   "nextAction": "Inspect primary source",
   "stopConditions": [
     "Verified criteria",
@@ -21,5 +47,8 @@
     "Authorization blocker"
   ],
   "runtime": "none",
-  "nextCheck": null
+  "cadence": null,
+  "nextCheck": null,
+  "expiry": null,
+  "lastFingerprint": null
 }

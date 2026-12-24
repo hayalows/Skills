@@ -26,6 +26,10 @@ Turns messy inputs (notes, links, local files) into a verified, `<1-page` delive
 - [Scribe](agents/scribe.md) — Synthesizes the Fact Brief into a `<1-page` Markdown deliverable.
 - [Checker](agents/checker.md) — Scores every draft (`0-10`) and sends exact fixes back (max 2 rounds).
 
+## When not to use the full team
+
+Skip the graph for trivial one-step answers. Use a single Scout when the task needs only web facts or only local files. The Checker runs on the same model as the other agents by default, so its review is a correlated self-check, not independent verification. Say so in the run log unless a distinct model is configured for the Checker. Every Checker scorecard must include `round` (1 or 2). The graph router fails safe on malformed scorecards: only the JSON boolean `true` passes, and a missing or invalid round, or non-object JSON, escalates to the Lead. One residual risk remains: the router is stateless, so a Checker stuck emitting a valid round of 1 can loop. Production hosts must also cap loop visits at the runner level.
+
 ## Run Inside Antigravity
 1. Read `team_memory.md` first.
 2. Execute the graph: `Lead` -> parallel `Scout` (`ScoutWeb` + `ScoutFiles`) -> `Scribe` -> `Checker` (max 2 rounds) -> pause for user `"yes"`.

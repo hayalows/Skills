@@ -26,6 +26,8 @@ async def run_live(task: str) -> None:
     content = types.Content(role="user", parts=[types.Part(text=task)])
 
     node_outputs: list[dict[str, str]] = []
+    round_1_score: int | None = None
+    final_score: int | None = None
     async for event in runner.run_async(
         user_id="local_user", session_id=session.id, new_message=content
     ):
@@ -36,8 +38,24 @@ async def run_live(task: str) -> None:
         if text:
             print(f"\n[{author}]\n{text}")
             node_outputs.append({"node": author, "output": text})
+            if author == "checker":
+                try:
+                    score = json.loads(text).get("score")
+                except (json.JSONDecodeError, AttributeError):
+                    score = None
+                if isinstance(score, int):
+                    if round_1_score is None:
+                        round_1_score = score
+                    final_score = score
 
-    log_run({"mode": "live", "model": MODEL_ID, "task": task, "outputs": node_outputs})
+    record: dict[str, object] = {"mode": "live", "model": MODEL_ID, "task": task, "outputs": node_outputs}
+    # Only log scores actually observed. Weekly review counts round_1_score
+    # when present; a fabricated 0 would corrupt the first-pass rate.
+    if round_1_score is not None:
+        record["round_1_score"] = round_1_score
+    if final_score is not None:
+        record["final_score"] = final_score
+    log_run(record)
 
 
 def run_dry(task: str) -> None:
