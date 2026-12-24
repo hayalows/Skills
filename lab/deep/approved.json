@@ -202,7 +202,7 @@
   "model-assurance/SKILL.md": "4cc5a06dafd46894ed64e11f47f9752d5549e476",
   "persistent-craft/references/continuity.md": "beaa0ec9fd1cf0d54db22fc773793267a414ba7d",
   "persistent-craft/references/reverse-tracing.md": "ce3730f43fc3cf905742ac7f43fcb52068fc972e",
-  "persistent-craft/scripts/validate.mjs": "3563baefb616f84ea7146a8648da97340553cba5",
+  "persistent-craft/scripts/validate.mjs": "eabe24ca4d4affd9e7a564c0a199daabce0418f2",
   "persistent-craft/SKILL.md": "f66a9cd590d66d9eee587c33148d8ac8457432b3",
   "persistent-craft/templates/checkpoint.json": "63022dddde5c93e46f9384e0452f3c0687e5578c",
   "premium-editorial-report-pdf/references/design-system.md": "f075165baea992f0b42538201ebe54dd6fc9e9ae",
@@ -296,4 +296,4 @@
   "website-ux-audit/references/report-template.md": "f3124053144dedbcb15bea1ee084a491acd1fcbc",
   "website-ux-audit/SKILL.md": "bf2b51724292fd153a0aee2a26c30d80dfd28c70",
   "agent-team-architect/references/concurrency-and-cost.md": "eaf5723fd68672bf1c4911a5741c98ff22873e11",
-  "persistent-craft/scripts/save.mjs": "0495e541389c605d218943a51218be4fc1f3b52a"}
+  "persistent-craft/scripts/save.mjs": "2fa44e9d30d1ebff933b2826054069139ef858ef"}

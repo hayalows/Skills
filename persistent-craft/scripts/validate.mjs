@@ -10,7 +10,8 @@ try {
  const failClasses=['transient','access','missing-data','invalid-assumption','budget-exhausted'];
  const effectStates=['prepared','sent','uncertain','confirmed','failed'];
  if(s.version===2){
-  if(!nonempty(s.owner)||!nonempty(s.revision)||!isDate(s.updatedAt)) errors.push('missing provenance (owner/revision/updatedAt)');
+  const revOk = (typeof s.revision==='number'&&Number.isInteger(s.revision)&&s.revision>=0)||(typeof s.revision==='string'&&/^rev-\d+$/i.test(s.revision.trim()));
+  if(!nonempty(s.owner)||!revOk||!isDate(s.updatedAt)) errors.push('missing/invalid provenance (owner/revision/updatedAt)');
   if(!s.budget||typeof s.budget!=='object'||!(Number.isInteger(s.budget.maxAttempts)&&s.budget.maxAttempts>0)) errors.push('missing finite integer budget.maxAttempts');
   if(!nonempty(s.authScope)) errors.push('missing authScope');
   if(!('workspace' in s)) errors.push('missing workspace field (null is allowed)');
