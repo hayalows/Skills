@@ -1,0 +1,29 @@
+{
+  "case": "rollout",
+  "solverSha256": "fa4c2d1171817312b1c1fafe725ee1b14e21a20abaefc443db634e16e887658b",
+  "runs": [
+    {
+      "seed": 152683091,
+      "matched": true,
+      "elapsedMs": 68
+    },
+    {
+      "seed": 81900751,
+      "matched": true,
+      "elapsedMs": 64
+    },
+    {
+      "seed": 371087707,
+      "matched": true,
+      "elapsedMs": 82
+    },
+    {
+      "seed": 1200988807,
+      "matched": true,
+      "elapsedMs": 82
+    }
+  ],
+  "score": "4/4",
+  "timing": "sandbox startup + solver; not model or human time",
+  "isolation": "minimal mount namespace; workload has only fixture, solver and output; seccomp denies socket creation/network syscalls; Node filesystem permission allowlist"
+}

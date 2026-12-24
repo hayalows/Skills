@@ -7,7 +7,7 @@ export const TIERS = { deterministic: 4, replicated: 3, single: 2, hypothesis: 1
 export class AgoraMemory {
   constructor() { this.entries = []; this.byKey = new Map(); }
   add({ subject, value, tier, provenance = {}, sharedContextGroup = null }) {
-    if (!(tier in TIERS)) throw new Error(`bad tier ${tier}`);
+    if (!Object.hasOwn(TIERS,tier)) throw new Error(`bad tier ${tier}`);
     const e = { subject, value: String(value), tier, provenance, sharedContextGroup, seq: this.entries.length, invalidated: false };
     this.entries.push(e);
     const key = `${subject}`;
@@ -23,7 +23,7 @@ export class AgoraMemory {
   resolveContradictions(subject) {
     const list = (this.byKey.get(subject) || []).filter(e => !e.invalidated);
     const values = new Set(list.map(e => e.value));
-    if (values.size <= 1) return;
+    if (values.size <= 1) { for(const e of list) e.contradictory=false;return; }
     const topTier = Math.max(...list.map(e => TIERS[e.tier]));
     const winners = list.filter(e => TIERS[e.tier] === topTier);
     const winValues = new Set(winners.map(e => e.value));
@@ -35,7 +35,11 @@ export class AgoraMemory {
   }
   promote(subject, value, provenance) {
     const list = (this.byKey.get(subject) || []).filter(e => !e.invalidated && e.value === String(value));
-    const groups = new Set(list.map(e => e.sharedContextGroup || `solo:${e.seq}`));
+    // Missing provenance cannot manufacture independence. A repeated
+    // claim from one agent or from unattributed sources counts once.
+    const groups = new Set(list.map(e => e.sharedContextGroup ||
+      (typeof e.provenance?.session === 'string' && e.provenance.session.trim() ? 'session:'+e.provenance.session : 'unknown')));
+    groups.delete('unknown');
     if (groups.size >= 2 && list.every(e => TIERS[e.tier] >= TIERS.single)) {
       return this.add({ subject, value, tier: 'replicated', provenance });
     }

@@ -1,3 +1,4 @@
+import { strictRun, strictSummary } from './strict-v1.mjs';
 // AGORA Persistent controller v6: observe -> decide -> execute -> verify ->
 // checkpoint loop over real agent sessions (universal adapters).
 // Scheduler decisions determine role, specialist instructions, platform,
@@ -85,7 +86,11 @@ function acquireOwnership(dir) {
   const file = ownerPath(dir);
   const controllerId = crypto.randomUUID();
   const temp = file + '.' + controllerId;
-  fs.mkdirSync(path.dirname(file), {recursive:true});
+  const ownerDir=path.dirname(file);
+  try { fs.mkdirSync(ownerDir,{mode:0o700}); }
+  catch(e){if(e.code!=='EEXIST')throw e;}
+  const ownerStat=fs.lstatSync(ownerDir);
+  if(!ownerStat.isDirectory()||ownerStat.isSymbolicLink())throw Error('Expected genuine checkpoint directory before claiming ownership');
   fs.writeFileSync(temp, JSON.stringify({pid:process.pid,controllerId,heartbeatAt:new Date().toISOString()}), {flag:'wx'});
   try {
     function claim() {
@@ -117,9 +122,17 @@ function acquireOwnership(dir) {
 }
 
 export async function runController(projectDir, opts = {}) {
+  if(process.env.AGORA_WORKER_CONTEXT==='1') throw Error('Nested AGORA mutation is not authorized');
   const spec = loadSpec(projectDir);
   const controllerId = acquireOwnership(projectDir);
-  try { return await execute(projectDir, spec, opts, controllerId); }
+  try {
+    if (spec.verification != null) {
+      if (spec.verification.mode !== 'independent') throw Error('Unknown verification mode');
+      validate(spec,{...spec.limits,...opts.limits});
+      return await strictRun(path.resolve(projectDir), spec, opts, controllerId, PROFILES);
+    }
+    return await execute(projectDir, spec, opts, controllerId);
+  }
   finally { if (readOwner(projectDir)?.controllerId === controllerId) clearOwner(projectDir,process.pid); }
 }
 
@@ -380,6 +393,7 @@ async function execute(projectDir, spec, opts, controllerId) {
 }
 
 export function summary(projectDir, spec, state) {
+  if (state.schema === 3) return strictSummary(state);
   return {
     status: state.status, cycles: state.cycles, spentUsd: state.spentUsd, reservedUsd: state.reservedUsd || 0,
     heartbeatAt: state.heartbeatAt || null,

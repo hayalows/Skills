@@ -1,7 +1,28 @@
 {
   "name": "hayalows-agora-local",
-  "version": "0.7.0",
+  "version": "1.0.0-rc.1",
   "private": true,
-  "bin": { "agora": "./scripts/agora.mjs" },
-  "engines": { "node": ">=20" }
+  "description": "A standalone, checkpointed local goal runner with independent verification.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "agora": "./scripts/agora.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "scripts/agora.mjs",
+    "scripts/cli-v1.mjs",
+    "runtime/",
+    "README.md",
+    "LICENSE",
+    "SKILL.md",
+    "examples/host-bridge.mjs"
+  ],
+  "scripts": {
+    "prepack": "node scripts/package-runtime.mjs prepare",
+    "postpack": "node scripts/package-runtime.mjs clean",
+    "test:package": "node --test tests/package.test.mjs"
+  }
 }

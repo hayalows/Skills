@@ -5,9 +5,11 @@ description: Adaptive Graph Orchestration and Recursive Agents. Use when a subst
 
 # AGORA
 
-For persistent work, read the [runtime guide](../lab/agent-intelligence/agora-persistent/README.md). Use the installed agora command or run node with the absolute path to this skill's scripts/agora.mjs in a trusted target workspace. Keep the repository together. A copied SKILL.md alone cannot run jobs.
+Read the [standalone runtime guide](README.md). Use the installed `agora` command in a trusted workspace or `node` with the absolute path to this skill's `scripts/agora.mjs` in a full source checkout. For offline installation, pack the self-contained tarball as documented. A copied SKILL.md alone cannot execute a job.
 
-When the user authorises execution, select an authorised CLI and an objective check tied to the goal. Use run "goal" --platform codex --check node --test only when that test suite covers the goal. Substitute the actual platform and check. Use init for plan-only work. For existing projects, inspect status and resume the saved plan. Never run inside another AGORA worker. If the host lacks shell access, report that limitation. Do not claim completion from a worker summary.
+Select the one host the user authorized: Codex, OpenCode, Claude Code, Gemini or a trusted external executable. Other coding hosts and MasterCraft are not required. Run `agora doctor <host> --json` to discover that host; it is not a live-model test. Translate the user's goal into reviewed artifacts, protected checks, and an explicit session limit. Prefer `init` for proposals, `run` only after authorization; do not invent permissions or use a different provider on failure. If strict-mode evidence is incomplete, state the unresolved gate. Legacy check-only mode is not independent verification.
+
+`agora init "goal" --platform codex --artifact output.json --protect check.mjs --max-sessions 6 --check node check.mjs` is an example, not a universal test. Choose appropriate artifacts, checks, and your account's authorized model. Stop between jobs if no actionable success criterion exists. On interrupted work, keep the default `stop-on-unknown` unless a retry is actually repeatable/idempotent. Never automatically repeat purchases, messages or other nonrepeatable effects. Do not recursively invoke the controller inside a worker. If this host cannot execute commands, report that limitation. Use `status` and `resume` for an existing goal.
 
 ## Core loop
 

@@ -1,3 +1,5 @@
+> **V1 standalone:** Start with [the Agora quickstart](../../../agora/README.md) and [release evidence](../../../agora/RELEASE-V1.md). The historical guidance below describes the legacy controller and its earlier tests, not the strict V1 defaults.
+
 # AGORA Persistent
 
 Run an agent against a test you can repeat. The controller saves the outcome of each attempt, checks the output and hands failures to a repair worker. After two failures it asks for a different approach. A job ends when its checks pass together, a stop is requested or its limits are reached.

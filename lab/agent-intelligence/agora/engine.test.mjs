@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { AgoraGraph, decideAllocation, marginalBenefit, POLICIES } from './engine.mjs';
+import { AgoraGraph, decideAllocation, marginalBenefit, POLICIES, rankReadyCriteria } from './engine.mjs';
 import { AgoraMemory } from './memory.mjs';
 import { classifyFailure, recoveryFor, recoveryPlan, FAILURE_CATEGORIES } from './failure.mjs';
 import { appendLedger, ledgerStats } from './ledger.mjs';
@@ -94,4 +94,28 @@ test('ledger round-trips and aggregates', () => {
   const stats = ledgerStats(p);
   assert.equal(stats.F.sessions, 2);
   assert.equal(stats.F.costUsd, 0.003);
+});
+
+test('critical path handles prototype-like IDs and refuses cycles',()=>{
+ const g=new AgoraGraph().addNode('constructor','objective').addNode('x','subproblem').addEdge('constructor','x');
+ assert.equal(g.criticalPath(),2);
+ g.addEdge('x','constructor');
+ assert.throws(()=>g.criticalPath(),/cyclic/);
+});
+test('critical frontier prefers work unlocking the most dependency depth',()=>{
+ const c=[{id:'a'},{id:'b'},{id:'c',dependsOn:['b']},{id:'d',dependsOn:['c']},{id:'e',dependsOn:['b']}];
+ assert.deepEqual(rankReadyCriteria(c,{}).map(v=>v.id),['b','a']);
+ assert.deepEqual(rankReadyCriteria(c,{b:{state:'done'}}).map(v=>v.id),['c','a','e']);
+ assert.throws(()=>rankReadyCriteria([{id:'x',dependsOn:['x']}],{}),/Cyclic/);
+});
+
+test('memory does not invent independence from duplicate unattributed claims',()=>{
+ const m=new AgoraMemory();
+ m.add({subject:'x',value:'5',tier:'single'});
+ m.add({subject:'x',value:'5',tier:'single'});
+ assert.equal(m.promote('x','5',{}),null);
+ m.add({subject:'x',value:'5',tier:'single',provenance:{session:'s'}});
+ assert.equal(m.promote('x','5',{}),null);
+ m.add({subject:'x',value:'5',tier:'single',provenance:{session:'s2'}});
+ assert.equal(m.promote('x','5',{}).tier,'replicated');
 });

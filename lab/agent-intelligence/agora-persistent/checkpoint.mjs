@@ -13,24 +13,63 @@ const dirOf = p => path.join(p, '.agora');
 export const statePath = p => path.join(dirOf(p), 'state.json');
 const hash = s => crypto.createHash('sha256').update(s).digest('hex');
 
+// Every generation is fully written and fsynced before it is published.
+// The backup remains a complete preceding generation if the primary pair tears.
+// On Windows/different filesystems directory fsync may not be supported; that
+// does not turn the documented best-effort persistence into a power-loss guarantee.
+function syncDir(dir) {
+  let fd;
+  try { fd = fs.openSync(dir,'r'); fs.fsyncSync(fd); }
+  catch(e) { if (!['EINVAL','ENOTSUP','EISDIR','EPERM','EBADF','EACCES'].includes(e.code)) throw e; }
+  finally { if (fd !== undefined) fs.closeSync(fd); }
+}
+function atomicWrite(file, body) {
+  const temp = file + '.tmp-' + crypto.randomUUID();
+  let fd;
+  try {
+    fd = fs.openSync(temp,'wx',0o600);
+    fs.writeFileSync(fd,body);
+    fs.fsyncSync(fd);
+    fs.closeSync(fd); fd=undefined;
+    fs.renameSync(temp,file);
+    syncDir(path.dirname(file));
+  } finally {
+    if (fd !== undefined) fs.closeSync(fd);
+    try { fs.unlinkSync(temp); } catch(e) { if (e.code !== 'ENOENT') throw e; }
+  }
+}
+function regular(file) {
+  const st=fs.lstatSync(file);
+  if (!st.isFile() || st.isSymbolicLink()) throw Error('Expected regular checkpoint file: '+file);
+  return st;
+}
+function safeDir(dir) {
+  fs.mkdirSync(dir,{recursive:true,mode:0o700});
+  const st=fs.lstatSync(dir);
+  if (!st.isDirectory() || st.isSymbolicLink()) throw Error('Invalid checkpoint directory: '+dir);
+}
 export function saveCheckpoint(projectDir, state) {
   state.heartbeatAt = new Date().toISOString();
   const dir = dirOf(projectDir);
-  fs.mkdirSync(dir, { recursive: true });
+  safeDir(dir);
   const sp = statePath(projectDir);
   const body = JSON.stringify(state, null, 1);
   if (fs.existsSync(sp)) {
-    try { readVerified(sp); fs.copyFileSync(sp, sp + '.bak'); fs.copyFileSync(sp + '.sha256', sp + '.bak.sha256'); } catch { /* keep older bak */ }
+    let old;
+    try { readVerified(sp); old=fs.readFileSync(sp,'utf8'); }
+    catch { /* protect the older valid backup if primary is torn */ }
+    if (old !== undefined) {
+      atomicWrite(sp + '.bak',old);
+      atomicWrite(sp + '.bak.sha256',hash(old));
+    }
   }
-  const tmp = sp + '.tmp';
-  fs.writeFileSync(tmp, body);
-  fs.writeFileSync(tmp + '.sha256', hash(body));
-  fs.renameSync(tmp + '.sha256', sp + '.sha256');
-  fs.renameSync(tmp, sp);
+  atomicWrite(sp + '.sha256',hash(body));
+  atomicWrite(sp,body);
   return state;
 }
 
 function readVerified(sp) {
+  regular(sp); regular(sp + '.sha256');
   const body = fs.readFileSync(sp, 'utf8');
   const expected = fs.readFileSync(sp + '.sha256', 'utf8').trim();
   if (hash(body) !== expected) throw new Error(`checkpoint hash mismatch for ${sp}`);
@@ -39,6 +78,8 @@ function readVerified(sp) {
 
 export function loadCheckpoint(projectDir) {
   const sp = statePath(projectDir);
+  const dir = dirOf(projectDir);
+  if (fs.existsSync(dir) && (fs.lstatSync(dir).isSymbolicLink() || !fs.lstatSync(dir).isDirectory())) throw new StateCorruptError('Invalid checkpoint directory');
   const primaryExists = fs.existsSync(sp);
   const bakExists = fs.existsSync(sp + '.bak');
   if (!primaryExists && !bakExists) {
@@ -55,11 +96,11 @@ export function loadCheckpoint(projectDir) {
 // Ownership: one live controller per project. owner.json {pid, startedAt, heartbeatAt}
 export const ownerPath = p => path.join(dirOf(p), 'owner.json');
 export function writeOwner(projectDir, owner) {
-  fs.mkdirSync(dirOf(projectDir), { recursive: true });
-  fs.writeFileSync(ownerPath(projectDir), JSON.stringify({ ...owner, heartbeatAt: new Date().toISOString() }));
+  safeDir(dirOf(projectDir));
+  atomicWrite(ownerPath(projectDir), JSON.stringify({ ...owner, heartbeatAt: new Date().toISOString() }));
 }
 export function readOwner(projectDir) {
-  try { return JSON.parse(fs.readFileSync(ownerPath(projectDir), 'utf8')); } catch { return null; }
+  try { regular(ownerPath(projectDir)); return JSON.parse(fs.readFileSync(ownerPath(projectDir), 'utf8')); } catch { return null; }
 }
 export function clearOwner(projectDir, pid) {
   const o = readOwner(projectDir);
@@ -71,6 +112,6 @@ export function pidAlive(pid) {
 }
 
 export function flagPath(projectDir, name) { return path.join(dirOf(projectDir), name); }
-export function touchFlag(projectDir, name) { fs.mkdirSync(dirOf(projectDir), { recursive: true }); fs.writeFileSync(flagPath(projectDir, name), new Date().toISOString()); }
+export function touchFlag(projectDir, name) { safeDir(dirOf(projectDir)); atomicWrite(flagPath(projectDir, name), new Date().toISOString()); }
 export function hasFlag(projectDir, name) { return fs.existsSync(flagPath(projectDir, name)); }
 export function clearFlag(projectDir, name) { try { fs.unlinkSync(flagPath(projectDir, name)); } catch { /* absent */ } }

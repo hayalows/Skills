@@ -21,12 +21,14 @@ export class AgoraGraph {
       && this.depsOf(n.id).every(d => this.nodes.get(d)?.state === 'done'));
   }
   criticalPath() {
-    const memo = {};
+    const memo = new Map(), active = new Set();
     const len = id => {
-      if (memo[id] !== undefined) return memo[id];
+      if (memo.has(id)) return memo.get(id);
+      if (!this.nodes.has(id) || active.has(id)) throw Error('Unknown or cyclic dependency: '+id);
+      active.add(id);
       const ds = this.depsOf(id);
-      memo[id] = 1 + (ds.length ? Math.max(...ds.map(len)) : 0);
-      return memo[id];
+      const n = 1 + (ds.length ? Math.max(...ds.map(len)) : 0);
+      active.delete(id); memo.set(id,n); return n;
     };
     return this.nodes.size ? Math.max(...[...this.nodes.keys()].map(len)) : 0;
   }
@@ -108,3 +110,37 @@ export const POLICIES = {
   },
   voiGated(s) { return decideAllocation(s); },
 };
+
+// Deterministic critical-frontier ordering. Preference for ready criteria
+// that unlock a longer remaining chain, then more distinct unresolved
+// descendants. No invented probability or claimed empirical speed gain.
+export function rankReadyCriteria(criteria, nodes = {}) {
+  const byId=new Map(criteria.map(c=>[c.id,c]));
+  if(byId.size!==criteria.length) throw Error('Duplicate criterion IDs');
+  const next=new Map(criteria.map(c=>[c.id,[]]));
+  for(const c of criteria) for(const d of c.dependsOn||[]) {
+    if(!next.has(d)) throw Error('Unknown dependency: '+d);
+    next.get(d).push(c.id);
+  }
+  const memo=new Map(), active=new Set();
+  function visit(id) {
+    if(memo.has(id)) return memo.get(id);
+    if(active.has(id)) throw Error('Cyclic dependency: '+id);
+    active.add(id);
+    const descendants=new Set(); let depth=0;
+    for(const child of next.get(id)) {
+      if(nodes[child]?.state==='done') continue;
+      const x=visit(child); descendants.add(child);
+      for(const d of x.descendants) descendants.add(d);
+      depth=Math.max(depth,1+x.depth);
+    }
+    active.delete(id);
+    const result={depth,descendants};memo.set(id,result);return result;
+  }
+  for(const c of criteria) visit(c.id);
+  return criteria.filter(c=>nodes[c.id]?.state!=='done' &&
+    (c.dependsOn||[]).every(d=>nodes[d]?.state==='done'))
+    .map(c=>({criterion:c,depth:memo.get(c.id).depth,unlocks:memo.get(c.id).descendants.size}))
+    .sort((a,b)=>b.depth-a.depth||b.unlocks-a.unlocks||String(a.criterion.id).localeCompare(String(b.criterion.id)))
+    .map(x=>x.criterion);
+}

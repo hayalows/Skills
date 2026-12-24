@@ -1,5 +1,7 @@
 # Hayalows Skills
 
+**Standalone Agora 1.0 release candidate** · [Agora quickstart](agora/README.md) · [Verification evidence and limitations](agora/RELEASE-V1.md). Agora operates independently; MasterCraft integration is not part of this branch.
+
 Tell your assistant what you need. [Master Craft](master-craft/SKILL.md) chooses a method, checks what it can do and asks for evidence before calling the work finished.
 
 **Master Craft 3.4.3** · [How it works and what passed](lab/local/README.md) · [Host integration](lab/guard4/README.md) · [Migration](master-craft/README.md)

@@ -78,7 +78,7 @@ console.log(JSON.stringify({ok:true,sessionId:task.role,costUsd:0.001}));`,{mode
     assert.equal(r.status,0,r.stderr+r.stdout);return r.stdout;
   }
   const check="process.exit(require('fs').readFileSync('answer','utf8')==='42'?0:1)";
-  const r=JSON.parse(call('run','Write answer','--platform','external','--check','node','-e',check));
+  const r=JSON.parse(call('legacy','run','Write answer','--platform','external','--check','node','-e',check));
   assert.deepEqual(r.sessions,['worker','repair']);
   assert.equal(JSON.parse(call('resume')).spentUsd,0.002);
   call('archive');assert.ok(fs.existsSync(path.join(cwd,'.agora-history')));
@@ -90,8 +90,11 @@ const fs=require('fs');
 const prompt=fs.readFileSync(0,'utf8');
 if(!prompt.includes('Goal with spaces') || process.argv.at(-1)!=='-' || !process.argv.includes('--json'))process.exit(2);
 fs.writeFileSync('out.txt','ok');
-console.log(JSON.stringify({type:'thread.started',thread_id:'example-thread'}));`,{mode:0o755});
-  const r=spawnSync(process.execPath,[cli,'run','Goal with spaces','--platform','codex','--check','node','-e',
+console.log(JSON.stringify({type:'thread.started',thread_id:'example-thread'}));
+console.log(JSON.stringify({type:'turn.started'}));
+console.log(JSON.stringify({type:'item.completed', item:{type:'agent_message',text:'Wrote out.txt'}}));
+console.log(JSON.stringify({type:'turn.completed'}));`,{mode:0o755});
+  const r=spawnSync(process.execPath,[cli,'legacy','run','Goal with spaces','--platform','codex','--check','node','-e',
     "process.exit(require('fs').existsSync('out.txt')?0:1)"],{cwd,env:{...process.env,AGORA_CODEX_EXE:path.join(cwd,'codex'),CODEX_APP_RUNTIME_CLI_PATH:'',PATH:cwd+path.delimiter+process.env.PATH},encoding:'utf8'});
   assert.equal(r.status,0,r.stderr+r.stdout);
   const result=JSON.parse(r.stdout);

@@ -1,0 +1,83 @@
+# Agora · standalone goal runner
+
+Ask one coding host to do a job, check the artifacts, then have a fresh session review them. You do **not** need Codex and OpenCode open together. Choose just the host you're already using. No MasterCraft, API gateway, database, or npm runtime dependency is required.
+
+## Use it from a checkout
+
+Use a trusted clone of the branch containing this file, Node.js **20+** and your chosen, already authorized coding CLI. From the repository root, run:
+
+```sh
+node agora/scripts/agora.mjs --version
+node agora/scripts/agora.mjs doctor opencode --json
+```
+
+Use `codex`, `opencode`, `claude` (Claude Code), `gemini`, or `external`. Discovery only checks for local software. It does not prove you have a working session, the model you want, or spending permission. You can use the **absolute path** to that script from your actual project, or install the package once.
+
+## Install once, including offline
+
+From the trusted clone:
+
+```sh
+cd agora
+npm pack
+```
+
+This creates a self-contained `.tgz`. Copy that file to the target machine if needed. Install **that tarball**, not an unrelated npm-registry package named “agora”:
+
+```sh
+npm install --global --offline --ignore-scripts --no-audit --no-fund ./hayalows-agora-local-1.0.0-rc.1.tgz
+agora --version
+```
+
+No network or installation scripts are needed **to install the built tarball**. Packing the source needs its build scripts enabled. The source checkout and the published tarball contain identical runtime modules, not an npm link back to the author’s machine. On Windows PowerShell use `npm.cmd` and `agora.cmd` if local script policy blocks the PowerShell shims. If global installation isn't permitted, use `npm install --prefix <your-tools-directory> --offline --ignore-scripts <tarball>`, then call that directory's `node_modules/.bin/agora`.
+
+## One host, one real goal
+
+Start inside a disposable worktree. First choose a **trusted check that fails before the fix and checks the actual outcome**. Say a file importer loses leading zeroes, and you already have a regression test that reproduces the loss:
+
+```sh
+agora init "Fix leading-zero loss in the importer; keep existing formats working" --platform opencode --artifact src/importer.js --protect test/importer.test.js --max-sessions 6 --check node --test test/importer.test.js
+```
+
+`init` writes a plan; it does **not** run a model. `agora status --json` now shows `planned`, zero sessions, and no verified result. Review `agora.json`, then run `agora start`. Use `run` instead of `init` only when immediate execution is authorized. Replace the sample paths with your real outputs and checks. Repeat `--artifact` for each file to attest and `--protect` for each existing trusted test or fixture. If your trusted acceptance script lives outside the project, pin its canonical absolute path with `--protect-external /absolute/path/to/check.mjs`; repeat for its trusted external fixtures. External files are hashed, not copied into the reviewer workspace. Everything after `--check` is literal argv, not a shell script.
+
+For **Codex**, use the same command with `--platform codex` and a model you know your account can run (`--model <id>` before `--check`). If your adapter and account support a reasoning level, pin it too, e.g. `--model gpt-6.2-astra --effort ultra` for a compatible Codex account. The requested level is not evidence of the actual model or level served. Unsupported model choices fail instead of silently switching providers. For **Claude Code**, choose `--platform claude`. Each starts fresh sessions of **that host alone**. Another coding environment can invoke the binary through its terminal; for a new provider, supply an approved external adapter. Provider authentication is separate. A plain chat surface without command execution cannot run Agora.
+
+**A prompt you can use inside your coding host:**
+
+> Use standalone Agora with this host only. Define my goal as verifiable output files and a trusted acceptance check. Show me the plan without running a model. Once I approve it and a session limit, run it, resume after recoverable failures, and return the artifacts, the check results, and what a fresh reviewer found. Don't change providers or publish anything.
+
+## Working with a run
+
+| I want to… | Run |
+| --- | --- |
+| See what's complete, blocked or still running | `agora status` |
+| See attempts and recovery signals | `agora inspect` |
+| Pause new work, then continue | `agora pause`, `agora resume` |
+| Stop or restart after interruption | `agora stop`, then `agora resume` when authorized |
+| Read the saved outcome | `agora report` |
+| Archive a completed inactive goal | `agora archive` |
+
+The normal model caller stays in the foreground. There is no automatic machine-reboot service. If a worker was interrupted and the effect of a previous action is uncertain, don't blindly replay it. Check the resulting system state. The default is `--interrupt-policy stop-on-unknown`. Opt in to `--interrupt-policy retry-repeatable` only when another attempt **cannot** create duplicate side effects. An interrupted reviewer can resume without rerunning the producer. Remote provider work might outlive cancellation of a local process. Use the same working directory to resume. Don't edit a pinned plan mid-run.
+
+**Automation:** `info --json` describes the commands; `doctor <host> --json` returns versioned executable observations. `init`, `status`, `inspect`, `report` and a finished `start` produce JSON. An incomplete run is not success, even when it produced useful files. In strict mode, look for both `status: "complete"` and `verification.mode: "independent"`. Exit code 0 from discovery or init means only that discovery or planning succeeded. A tool being installed is not a verified live-model run.
+
+## Verification and limits
+
+V1 quick goals request independent mode: a worker produces declared artifacts; trusted checks judge them; a separate reviewer session must pass for completion. Fresh sessions can use the **same model** and can share the same blind spots. Independent review is not proof that a weak test establishes correctness. Review the frozen inputs, artifact coverage, verification report, and the provider's evidence.
+
+Set `--max-sessions` explicitly for work with resource constraints; quick goals default to six sessions. `--profile` selects an elapsed-time ceiling, not a promise of unattended uptime. `--budget` overrides the default **USD 1 estimated reservation ceiling**. It is not a billing authorization and **cannot cap the provider's bill**. Use a hard provider spending limit if money is involved. Reserve enough sessions for review and repair. Longer multistep jobs may need a trusted, hand-authored `agora.json` with per-criterion artifacts, checks and dependencies.
+
+Your check and CLI run as your operating-system user. Use only trusted checks and executables and isolate the worktree, accounts and permissions accordingly. File hashes can detect changes; they cannot sandbox malicious code. Protect and avoid sharing `agora.json`, `.agora/` and any `.agora-history/`: they can contain work details and output. Never put credentials in goals or output artifacts.
+
+## Older plans and custom workers
+
+Previously generated plans can still be run with `agora start` or `agora resume`. To deliberately create a legacy check-only plan, use `agora legacy init ...` (or `legacy run`). Legacy completion does not establish fresh independent verification. No compatibility mode silently receives a strict-mode stamp.
+
+For a non-bundled local model harness, set `AGORA_WORKER` to an absolute, trusted executable and select `--platform external`. It receives a single JSON request on stdin, including prompt, role, model and title. Return a single JSON result on stdout with `ok`, a real provider `sessionId`, `text`, and known `costUsd` if available. Send diagnostics to stderr. The adapter owns its authentication. For independent review the reviewer must use an actual distinct session; never invent session IDs or use a local test stand-in as evidence of live-model execution.
+
+The package includes `examples/host-bridge.mjs`, an optional, explicitly host-relayed reference adapter. With an owner-controlled absolute `AGORA_BRIDGE_DIR`, it writes a request and waits for its matching response. It does **not** dispatch a model, transmit to another provider, guarantee cancellation, or independently authenticate a receipt. A trusted host must perform the work in the authorized single host and return actual session evidence. Never treat this example or a constructed receipt as proof of native model execution.
+
+## Package verification
+
+From the package directory run `npm run test:package`. This builds from a temporary source copy, installs the resulting tarball into a fresh offline prefix (with no sibling Skills checkout), launches the installed binary, and validates discovery and planning contracts. On Unix it also runs an installed strict worker/reviewer cycle against a deterministic local adapter and reopens its saved report. This is **packaging and CLI evidence**, not a provider benchmark. See the branch's separate benchmark and release evidence for actual model runs and limitations.
