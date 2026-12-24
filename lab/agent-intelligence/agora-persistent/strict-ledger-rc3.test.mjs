@@ -173,3 +173,9 @@ test('Benign Codex startup warnings remain bounded count evidence, never a serve
  t.mock.method(adapters.codex,'detect',()=>({available:true}));t.mock.method(adapters.codex,'run',async ctx=>({...good(ctx,'codex-'+ctx.role),startupWarnings:2}));
  const r=await runController(dir);assert.equal(r.status,'complete');assert.deepEqual(r.dispatches.map(x=>x.startupWarnings),[2,2]);assert.ok(r.dispatches.every(x=>x.identityEvidence.model.reported===null));assert.deepEqual(loadSummary(dir).dispatches,r.dispatches);
 });
+test('An ambiguous started Codex turn followed by a quoted admission token cannot launch repairs',async t=>{
+ const {parseWorkerOutput}=await import('./provider-output.mjs');const dir=project(t),spec=JSON.parse(fs.readFileSync(path.join(dir,'agora.json')));spec.platform='codex';spec.allowedPlatforms=['codex'];fs.writeFileSync(path.join(dir,'agora.json'),JSON.stringify(spec));let calls=0;
+ const examples=[{type:'thread.started',thread_id:'native-thread'},{type:'turn.started'},{type:'error',message:'Connection reset'},{type:'turn.failed',error:{message:'Parser rejected sample insufficient_quota'}}];
+ t.mock.method(adapters.codex,'detect',()=>({available:true}));t.mock.method(adapters.codex,'run',async()=>{calls++;return parseWorkerOutput('codex',examples.map(x=>JSON.stringify(x)).join('\n'),' ',1);});
+ const r=await runController(dir);assert.equal(r.status,'incomplete');assert.equal(r.dispatches[0].adapterOutcome,'outcome-unknown');assert.equal(r.sessionCount,1);assert.equal((await runController(dir)).sessionCount,1);assert.equal(calls,1);
+});

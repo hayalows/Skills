@@ -153,3 +153,15 @@ test('only the verified benign pre-turn Windows Codex config notice is accepted,
  for(const records of [[notice,start,turn,answer,done],[start,turn,notice,answer,done],[start,notice],[start,notice,turn,done],[start,notice,turn,answer]])assert.equal(read(records).ok,false);
  assert.equal(read([start,notice,turn,answer,done],1).ok,false);
 });
+test('startup notice cannot conceal contradictory fatal item fields or leak ignored private config path on nonzero exit',()=>{
+ const start={type:'thread.started',thread_id:'native-thread'},turn={type:'turn.started'},answer={type:'item.completed',item:{id:'answer',type:'agent_message',phase:'final_answer',text:'PING'}},done={type:'turn.completed'};
+ const message='Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.\n  user (C:\\Users\\PRIVATE_PROFILE\\.codex\\config.toml): `computer_use.windows.always_allowed_app_ids` is ignored.';
+ const notice={type:'item.completed',item:{id:'warning',type:'error',message,severity:'warning'}};
+ const failed=parseWorkerOutput('codex',lines([start,notice]),message,1);assert.equal(failed.ok,false);assert.doesNotMatch(JSON.stringify(failed),/PRIVATE_PROFILE/);
+ const contradicted=parseWorkerOutput('codex',lines([start,{...notice,item:{...notice.item,fatal:true,error:{code:'sandbox_denied'}}},turn,answer,done]),'',0);assert.equal(contradicted.ok,false);
+});
+test('a later quoted refusal cannot retroactively prove an already-started Codex producer did not execute',()=>{
+ const r=parseWorkerOutput('codex',lines([{type:'thread.started',thread_id:'native-thread'},{type:'turn.started'},{type:'error',message:'Connection reset'},{type:'turn.failed',error:{message:'Parser rejected sample insufficient_quota'}}]),'',1);
+ assert.equal(r.ok,false);assert.equal(r.outcomeUnknown,true);assert.notEqual(r.providerFailureCategory,'usage-limit');
+ const coercion=parseWorkerOutput('codex',lines([{type:'turn.failed',code:['insufficient_quota'],error:{message:'plain failure'}}]),'',1);assert.notEqual(coercion.providerFailureCategory,'usage-limit');
+});

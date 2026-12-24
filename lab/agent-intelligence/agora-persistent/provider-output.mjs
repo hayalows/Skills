@@ -89,7 +89,7 @@ function codexUsageLimited(stdout,stderr,exit){
   // otherwise obscure the diagnostic. No raw diagnostic leaves this classifier.
   for(const line of stdout.split(/\r?\n/))try{
     const e=JSON.parse(line);
-    if(obj(e)&&['error','turn.failed'].includes(e.type)&&(quotaDetail(e.error)||quotaDetail(e.message)||quotaCode.test(e.code??'')))return true;
+    if(obj(e)&&['error','turn.failed'].includes(e.type)&&(quotaDetail(e.error)||quotaDetail(e.message)||(typeof e.code==='string'&&quotaCode.test(e.code))))return true;
   }catch{/* malformed data is not quota evidence */}
   return false;
 }
@@ -98,8 +98,17 @@ function codexUsageLimited(stdout,stderr,exit){
 // other settings (especially authorization/sandbox), other warning text, or
 // errors encountered during a task; the warning includes a private local path.
 const knownCodexStartupWarning=/^Codex is ignoring 1 unrecognized configuration setting\. Check for typos or deprecated settings\.\r?\n {2}user \([^\r\n\x00-\x1f()]{1,1024}[\\/]\.codex[\\/]config\.toml\): `computer_use\.windows\.always_allowed_app_ids` is ignored\.$/;
-const codexStartupWarning=e=>e.type==='item.completed'&&e.item?.type==='error'&&sid(e.item.id)&&
+const codexStartupWarning=e=>e.type==='item.completed'&&e.item?.type==='error'&&sid(e.item.id)&&Object.keys(e.item).every(k=>['id','type','message','severity'].includes(k))&&
   typeof e.item.message==='string'&&knownCodexStartupWarning.test(e.item.message)&&(e.item.severity==null||['warning','warn','error','info'].includes(String(e.item.severity).toLowerCase()));
+// Only a typed structured admission refusal before any turn started proves a
+// Codex attempt was not executed; a later quoted error string never does.
+const codexAdmissionCode=/^(?:model_not_found|model_not_in_accessible_catalog|invalid_api_key|authentication_required|not_logged_in)$/i;
+function codexAdmissionRefusal(v,depth=0){
+  if(depth>6)return false;
+  if(typeof v==='string'){try{return codexAdmissionRefusal(JSON.parse(v),depth+1);}catch{return false;}}
+  if(!obj(v))return false;
+  return (typeof v.code==='string'&&codexAdmissionCode.test(v.code))||codexAdmissionRefusal(v.error,depth+1)||codexAdmissionRefusal(v.message,depth+1);
+}
 export function parseWorkerOutput(platform, stdout, stderr, exit) {
   // Failure does not establish absence of side effects. Only an explicit,
   // initial admission rejection may establish a known non-execution.
@@ -117,11 +126,11 @@ export function parseWorkerOutput(platform, stdout, stderr, exit) {
       let start=false, active=false,hadTurn=false;
       for(const e of lines()){
         if(e.type==='thread.started'){if(start||!sid(e.thread_id))warn('Invalid or repeated Codex thread start');takeId(e.thread_id);start=true;}
-        if(e.type==='turn.started'){if(!start||active)warn('Unexpected Codex turn start');hadTurn=true;active=true;complete=false;text='';}
-        if(e.type==='turn.failed'){const s=detail(e.error)||'Codex turn failed'; rejection(s);warn(s);}
+        if(e.type==='turn.started'){if(!start||active)warn('Unexpected Codex turn start');hadTurn=true;executed=true;active=true;complete=false;text='';}
+        if(e.type==='turn.failed'){const s=detail(e.error)||'Codex turn failed';if(!hadTurn&&!executed&&codexAdmissionRefusal(e.error))admissionRejected=true;warn(s);}
         if(e.type==='error') {
           const s=detail(e.error)||detail(e.message);
-          if(knownTerminal.test(s)) {rejection(s);warn(s);terminal=true;}
+          if(knownTerminal.test(s)) {if(!hadTurn&&!executed&&(codexAdmissionRefusal(e.error)||codexAdmissionRefusal(e.message)||codexAdmissionRefusal(e)))admissionRejected=true;warn(s);terminal=true;}
           // Some native builds report a reconnect notice on this channel before
           // recovering. A later complete turn can resolve that specific notice,
           // never an arbitrary fatal stream error.
@@ -241,7 +250,7 @@ export function parseWorkerOutput(platform, stdout, stderr, exit) {
       reportedModel=str(e.observedModel); reportedEffort=str(e.observedEffort);
     } else throw Error('Unknown adapter');
   }catch{malformed=true;warn('Invalid or truncated '+platform+' output');}
-  if(exit!==0){warn((stderr||'').trim().slice(-350)||platform+' exited '+String(exit));}
+  if(exit!==0){warn(platform==='codex'&&startupWarnings>0?'Codex exited '+String(exit)+' after a recognized startup notice; completion unconfirmed':(stderr||'').trim().slice(-350)||platform+' exited '+String(exit));}
   if(!id || !complete) warn(platform+' response lacks a completed, identified turn');
   terminal=terminal || (!!error && knownTerminal.test(error));
   const providerFailureCategory=platform==='codex'&&error&&codexUsageLimited(stdout,stderr,exit)?'usage-limit':null;
