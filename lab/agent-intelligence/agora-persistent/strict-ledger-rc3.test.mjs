@@ -99,6 +99,10 @@ test('Adapter returned ID/model/cost survive a crash during local verification w
  const saved=JSON.parse(fs.readFileSync(path.join(dir,'captured/state.json')));assert.equal(saved.inFlight.role,'worker');assert.equal(saved.ledger[0].returnEvidence.sessionId,'worker');
  const restored=project(t);for(const f of ['agora.json','answer.txt'])fs.copyFileSync(path.join(dir,f),path.join(restored,f));
  fs.cpSync(path.join(dir,'captured'),path.join(restored,'.agora'),{recursive:true});
+ // Reconstruct the older return-envelope-only checkpoint to retain its
+ // original fail-closed guarantee. New snapshots have independent hard-kill
+ // and tamper recovery tests; legacy envelopes never mint a proposal.
+ const legacy=loadCheckpoint(restored);delete legacy.ledger[0].returnEvidence.preCheckSnapshot;saveCheckpoint(restored,legacy);
  const pending=loadSummary(restored);assert.equal(pending.dispatches[0].sessionId,'worker');assert.equal(pending.dispatches[0].reportedCostUsd,.001);
  const r=await runController(restored);assert.equal(r.status,'incomplete');assert.equal(r.sessionCount,1);assert.equal(r.reportedUsd,.001);assert.equal(r.estimatedUsd,0);assert.equal(r.nodes.answer.receipt,null);
  assert.equal(r.dispatches[0].identityEvidence.model.reported,'fixture-model');
