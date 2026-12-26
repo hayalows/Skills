@@ -1,4 +1,5 @@
 import { strictRun, strictSummary } from './strict-v1.mjs';
+import {compareReceipts} from './receipt-freshness.mjs';
 // AGORA Persistent controller v6: observe -> decide -> execute -> verify ->
 // checkpoint loop over real agent sessions (universal adapters).
 // Scheduler decisions determine role, specialist instructions, platform,
@@ -123,17 +124,24 @@ function acquireOwnership(dir) {
 
 export async function runController(projectDir, opts = {}) {
   if(process.env.AGORA_WORKER_CONTEXT==='1') throw Error('Nested AGORA mutation is not authorized');
-  const spec = loadSpec(projectDir);
-  const controllerId = acquireOwnership(projectDir);
-  try {
+  // Do not create a control directory for a missing plan. Read the actual
+  // spec only after acquiring ownership: archive may have won in between.
+  fs.accessSync(path.join(projectDir,'agora.json'));
+  return withControllerOwnership(projectDir,async controllerId=>{
+    const spec=loadSpec(projectDir);
     if (spec.verification != null) {
       if (spec.verification.mode !== 'independent') throw Error('Unknown verification mode');
       validate(spec,{...spec.limits,...opts.limits});
       return await strictRun(path.resolve(projectDir), spec, opts, controllerId, PROFILES);
     }
     return await execute(projectDir, spec, opts, controllerId);
-  }
-  finally { if (readOwner(projectDir)?.controllerId === controllerId) clearOwner(projectDir,process.pid); }
+  });
+}
+
+export async function withControllerOwnership(projectDir,operation) {
+  const controllerId=acquireOwnership(projectDir);
+  try{return await operation(controllerId);}
+  finally{if(readOwner(projectDir)?.controllerId===controllerId)clearOwner(projectDir,process.pid);}
 }
 
 async function execute(projectDir, spec, opts, controllerId) {
@@ -420,10 +428,31 @@ export function diagnosticSummary(projectDir, spec, diagnostic) {
     s.status='incomplete';s.stopReason=diagnostic.reason;
     s.verification={...s.verification,verified:false,historicalSnapshot:true};
     s.nodes=Object.fromEntries(Object.entries(s.nodes).map(([id,n])=>[id,{...n,receipt:null,historicalReceipt:n.receipt??null}]));
+    return s;
+  }
+  const current=compareReceipts(projectDir,spec,diagnostic.state);
+  s.evidence={mode:'read-only-fingerprints',planMatches:current.planMatches,
+    status:current.reason?'stale':Object.values(s.nodes).some(n=>n.receipt)?'matches':'not-reviewed',
+    checksRerun:false,reason:current.reason};
+  if(current.reason){
+    if(s.status==='complete'){s.status='incomplete';s.stopReason=current.reason;}
+    s.verification={...s.verification,verified:false,historicalSnapshot:true};
+    for(const [id,reason] of current.stale){
+      const n=s.nodes[id];
+      s.nodes[id]={...n,state:'stale',historicalState:n.state,historicalReceipt:n.receipt,receipt:null};
+      s.incompleteReasons.push(id+': '+reason);
+    }
+    if(!current.stale.size)s.incompleteReasons.push(current.reason);
   }
   return s;
 }
 export function loadSummary(projectDir) {
-  const spec = loadSpec(projectDir);
-  return diagnosticSummary(projectDir, spec, loadCheckpointDiagnostic(projectDir));
+  const diagnostic=loadCheckpointDiagnostic(projectDir);
+  return diagnosticSummary(projectDir,loadDiagnosticSpec(projectDir,diagnostic.state),diagnostic);
+}
+
+// Preserve checkpoint diagnostics when the old plan is unavailable. Legacy
+// jobs have no independent receipt contract and retain their existing API.
+export function loadDiagnosticSpec(projectDir,state){
+  try{return loadSpec(projectDir);}catch(e){if(state.schema!==3)throw e;return null;}
 }

@@ -9,6 +9,7 @@ import { loadCheckpointForRun,saveCheckpoint,hasFlag,readOwner } from './checkpo
 import { boundedCheck,externalDigest,fingerprint,hash,outputs,reviewCopy,safeRelative } from './evidence-v1.mjs';
 import { buildReviewPacket, classifyReview } from './review-packet-v1.mjs';
 import { providerIdentityEvidence } from './provider-output.mjs';
+import {sumUsd,exceedsUsd} from './usd-precision.mjs';
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const MAX_TEXT=450;
 const usageLimitReason='Provider reports an account usage limit; wait for the limit to reset. No verified completion; reconcile an unknown producer before retrying.';
@@ -89,7 +90,7 @@ const projectPlatform=(s,c,l)=>c.platform || s.platforms?.[c.id] || l.platform |
 const freshId=v=>typeof v==='string'&&v.trim().length>0&&v.length<=512&&v.trim()===v;
 const meta=s=>typeof s==='string'&&s.length>0&&s.length<=512&&!/[\u0000-\u001f\u007f]/.test(s)?s:null;
 const finiteCost=n=>typeof n==='number'&&Number.isFinite(n)&&n>=0;
-const money=n=>Math.round(n*1e6)/1e6;
+
 // Rows represent authorized dispatch attempts, NOT necessarily a started or paid
 // model session. The historical sessions[] remains a list of observed IDs only.
 export function strictSummary(st) {
@@ -111,12 +112,12 @@ export function strictSummary(st) {
   });
   const sessions=rows.map(l=>l.sessionId).filter(Boolean);
   const producerAttempts=rows.filter(l=>l.role!=='verifier').length;
-  const partial=rows.reduce((sum,l)=>sum+(l.reportedCostUsd===null&&finiteCost(l.observedCostLowerBoundUsd)?l.observedCostLowerBoundUsd:0),0);
+  const partial=sumUsd(rows.filter(l=>l.reportedCostUsd===null&&finiteCost(l.observedCostLowerBoundUsd)).map(l=>l.observedCostLowerBoundUsd));
   return {status:st.status,stopReason:st.stopReason,verification:{mode:'independent',reviewProtocol:st.reviewProtocol??'rc1-compat',scope:'declared-artifacts-and-operator-checks',humanOrModelReview:'fresh adapter session',costPolicy:'reported plus explicitly estimated unknown charges; not a provider spending cap'},
     cycles:producerAttempts,cycleDefinition:'lifetime producer dispatch attempts; excludes reviewers',spentUsd:st.spentUsd,reservedUsd:st.reservedUsd,reportedUsd:st.reportedUsd,estimatedUsd:st.estimatedUsd,
     estimatedCharges:st.ledger.filter(l=>l.costKnown===false).length,sessionCount:st.sessionCount,maxSessions:st.maxSessions,
     sessions,dispatches:rows,counts:{dispatches:rows.length,producerAttempts,reviewerAttempts:rows.length-producerAttempts,withSessionId:sessions.length,withoutSessionId:rows.length-sessions.length,uniqueSessionIds:new Set(sessions).size},
-    costs:{reportedTotalUsd:st.reportedUsd,partialLowerBoundUsd:money(partial),estimatedChargeUsd:st.estimatedUsd,accountedUsd:st.spentUsd,reservedUsd:st.reservedUsd},
+    costs:{reportedTotalUsd:st.reportedUsd,partialLowerBoundUsd:partial,estimatedChargeUsd:st.estimatedUsd,accountedUsd:st.spentUsd,reservedUsd:st.reservedUsd},
     failures:st.ledger.filter(l=>l.outcome==='fail').length,
     nodes:Object.fromEntries(Object.entries(st.nodes).map(([id,n])=>[id,{state:n.state,attempts:n.attempts,receipt:n.receipt??null}])),
     heartbeatAt:st.heartbeatAt,incompleteReasons:Object.entries(st.nodes).filter(([,n])=>n.state!=='done').map(([id,n])=>id+': '+(n.lastError||n.state))};
@@ -147,6 +148,14 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
   // Migrate a conservatively low historical UI counter from its complete
   // validated ledger. validateForRun never permits lowering authorization use.
   state.cycles=state.ledger.filter(l=>l.role!=='verifier').length;
+  // Older strict checkpoints rounded the running total at six decimals.
+  // Recover any missing positive charge from the settled ledger, but NEVER
+  // lower a previously durable floor (including old rounding in the other
+  // direction). Do not count an in-flight reservation a second time.
+  const settled=state.ledger.filter(row=>row.outcome!=='in-flight'&&finiteCost(row.costUsd));
+  state.reportedUsd=Math.max(state.reportedUsd,sumUsd(settled.filter(row=>row.costKnown===true).map(row=>row.costUsd)));
+  state.estimatedUsd=Math.max(state.estimatedUsd,sumUsd(settled.filter(row=>row.costKnown!==true).map(row=>row.costUsd)));
+  state.spentUsd=Math.max(state.spentUsd,sumUsd([state.reportedUsd,state.estimatedUsd]));
   if(!state.reviewProtocol&&reviewProtocol==='rc1-compat'){
     for(const n of Object.values(state.nodes))if(n.receipt&&!n.receipt.reviewProtocol)n.receipt.reviewProtocol='rc1-unscoped';
   }
@@ -161,8 +170,8 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
     const known=!r.costDiscrepancy&&r.costKnown!==false&&finiteCost(r.costUsd);
     const cost=known?r.costUsd:Math.max(entry.reservation,lower??0,r.costDiscrepancy&&finiteCost(r.costUsd)?r.costUsd:0);
     const basis=known?'reported-total':cost>entry.reservation?'partial-minimum':'estimated-reservation';
-    if(known)state.reportedUsd=money(state.reportedUsd+cost);else state.estimatedUsd=money(state.estimatedUsd+cost);
-    state.spentUsd=money(state.reportedUsd+state.estimatedUsd);state.reservedUsd=0;
+    if(known)state.reportedUsd=sumUsd([state.reportedUsd,cost]);else state.estimatedUsd=sumUsd([state.estimatedUsd,cost]);
+    state.spentUsd=Math.max(state.spentUsd,sumUsd([state.reportedUsd,state.estimatedUsd]));state.reservedUsd=0;
     Object.assign(entry,{sessionId:freshId(r.sessionId)?r.sessionId:null,costUsd:cost,costKnown:known,
       observedCostLowerBoundUsd:lower,chargeBasis:basis,costEvidence:typeof r.costEvidence==='string'?r.costEvidence:null,
       costDiscrepancy:typeof r.costDiscrepancy==='string'?r.costDiscrepancy:null,
@@ -223,8 +232,8 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
     if(state.uncertainEffect)return ['incomplete',state.uncertainEffect];
     if(hasFlag(dir,'STOP'))return ['cancelled','operator stop'];
     if(remaining()<=0)return ['incomplete','wall-clock limit'];
-    if(state.spentUsd>budget)return ['budget-stop','reported or estimated cost exceeded budget; not a provider spending cap'];
-    if(preflight&&money(state.spentUsd+estimate)>budget)return ['budget-stop','insufficient estimated reservation'];
+    if(exceedsUsd([state.spentUsd],budget)||exceedsUsd([state.reportedUsd,state.estimatedUsd],budget))return ['budget-stop','reported or estimated cost exceeded budget; not a provider spending cap'];
+    if(preflight&&(exceedsUsd([state.spentUsd,estimate],budget)||exceedsUsd([state.reportedUsd,state.estimatedUsd,estimate],budget)))return ['budget-stop','insufficient estimated reservation'];
     if(preflight&&state.sessionCount>=maxSessions)return ['incomplete','session limit'];
     return null;
   }
@@ -245,7 +254,14 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
     return {ok:true,...before};
   }
   function invalidate(id,reason,dependents=true){
-    const n=state.nodes[id];n.state='failed';n.receipt=null;n.proposal=null;n.lastError=String(reason).slice(0,MAX_TEXT);n.lastCheckPass=false;
+    const n=state.nodes[id];
+    if(n.proposal?.recheckInterruptedProducer&&spec.verification.interruptPolicy!=='retry-repeatable'){
+      // A later predecessor failure must not erase the record of a successful
+      // non-repeatable producer whose local check was interrupted.
+      state.uncertainEffect='Returned producer requires reconciliation: '+id+'; '+String(reason).slice(0,MAX_TEXT);
+      n.lastError=state.uncertainEffect;return;
+    }
+    n.state='failed';n.receipt=null;n.proposal=null;n.lastError=String(reason).slice(0,MAX_TEXT);n.lastCheckPass=false;
     if(dependents)for(const child of spec.criteria.filter(c=>(c.dependsOn||[]).includes(id)&&['review','done'].includes(state.nodes[c.id].state)))invalidate(child.id,'upstream evidence changed');
   }
   async function checkDone(full=false) {
@@ -292,9 +308,30 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
       const reviewInputs=[...new Set([...artifacts,...depPaths,...pinnedPaths])];
       let tmp=null,reviewHash=null,packet=null;
       if(review){
-        const a=await assess(c);
+        const interrupted=node.proposal?.recheckInterruptedProducer;
+        const sameReturnedInputs=()=>{
+          if(!interrupted)return true;
+          try{return fingerprint(dir,reviewInputs).digest===node.proposal.returnedInputDigest;}catch{return false;}
+        };
+        // Do not run a check on changed evidence or blindly redo a returned
+        // producer. A matching proposal is rechecked before a fresh reviewer.
+        const a=sameReturnedInputs()?await assess(c):{ok:false,reason:'returned producer evidence changed'};
         gate=stopGate();if(gate)return finish(...gate);
-        if(!a.ok||a.digest!==node.proposal?.digest){invalidate(c.id,a.reason||'pending review evidence changed');save();continue;}
+        if(!a.ok||a.digest!==node.proposal?.digest||!sameReturnedInputs()){
+          const failure=a.reason||'pending review evidence changed';
+          if(interrupted&&spec.verification.interruptPolicy!=='retry-repeatable'){
+            node.lastError='Returned producer requires reconciliation: '+failure;
+            return finish('incomplete',node.lastError);
+          }
+          invalidate(c.id,failure);save();continue;
+        }
+        if(interrupted){
+          // This exact returned proposal has now passed its local acceptance;
+          // subsequent reviewer failures follow the established review policy.
+          delete node.proposal.recheckInterruptedProducer;
+          delete node.proposal.returnedInputDigest;
+          node.lastCheckPass=true;
+        }
         try {
           reviewHash=fingerprint(dir,reviewInputs).digest;
           tmp=reviewCopy(dir,reviewInputs);
@@ -391,6 +428,18 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
         }
         const provenance={identityEvidence:row.identityEvidence,metadataReadbackStatus:row.metadataReadbackStatus,requestedModel:model,requestedEffort:effort,reportedModel:row.reportedModel,reportedEffort:row.reportedEffort,source:platform==='external'?'external-host':'adapter',completionEvidence:row.completionEvidence};
         const identityMismatch=(model && row.reportedModel && model!==row.reportedModel) || (effort && row.reportedEffort && effort!==row.reportedEffort);
+        // Preserve the verified identity and the bytes from BEFORE running
+        // an interruptible local check. Never take a new fingerprint after a
+        // cancelled check that may have had side effects of its own.
+        let returnedProposal=null;
+        if(!review&&r.ok===true&&!identityMismatch&&freshId(r.sessionId)&&!prior.has(r.sessionId)&&trust()){
+          try{
+            const snapshot=fingerprint(dir,reviewInputs);
+            const digest=hash(JSON.stringify(Object.fromEntries(artifacts.map(f=>[f,snapshot.files[f]]))));
+            const returnedInputDigest=snapshot.digest;
+            returnedProposal={workerSession:r.sessionId,digest,identity:provenance,recheckInterruptedProducer:true,returnedInputDigest};
+          }catch{/* unavailable evidence cannot authorize a retry */}
+        }
         let reason, a, explicitRejection=false;
         if(r.ok!==true)reason=String(r.error||'adapter failed');
         else if(identityMismatch)reason='provider-reported model or effort did not match the authorized request';
@@ -417,7 +466,13 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
           // Keep the billed launch; resume rechecks the proposal and may only
           // launch a fresh reviewer within the remaining resource limits.
           if(review&&node.proposal){node.state='review';node.lastError=row.error;}
-          else invalidate(c.id,row.error);
+          else if(returnedProposal){
+            node.state='review';node.lastError=row.error;node.proposal=returnedProposal;node.lastCheckPass=null;node.reviewAttempts=0;
+          }else {
+            if(!review&&r.ok===true&&spec.verification.interruptPolicy!=='retry-repeatable'&&!state.uncertainEffect)
+              state.uncertainEffect='Returned producer outcome requires reconciliation: '+c.id+'; no stable, attributable acceptance evidence';
+            invalidate(c.id,row.error);
+          }
           return finish(...gate);
         }
         if(reason){

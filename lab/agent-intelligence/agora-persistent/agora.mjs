@@ -2,7 +2,7 @@
 // AGORA Persistent CLI: start/status/pause/resume/stop/inspect/report/providers/models/doctor
 import fs from 'node:fs';
 import path from 'node:path';
-import { runController, loadSummary, loadSpec, diagnosticSummary, PROFILES } from './controller.mjs';
+import { runController, loadSummary, loadDiagnosticSpec, diagnosticSummary, withControllerOwnership, PROFILES } from './controller.mjs';
 import { loadCheckpoint, loadCheckpointForRun, loadCheckpointDiagnostic, touchFlag, clearFlag, readOwner, pidAlive } from './checkpoint.mjs';
 import { liveSignals } from './signals.mjs';
 import { listAdapters, getAdapter } from './adapters.mjs';
@@ -34,13 +34,44 @@ Only run in a trusted project. Checks must be safe to rerun.`);
   }
   if (cmd === 'archive') {
     const folder = supplied || '.';
-    const state = loadCheckpointForRun(folder);
-    if (state.status !== 'complete' || pidAlive(readOwner(folder)?.pid)) throw Error('Only completed, inactive goals can be archived');
-    const target = path.join(folder,'.agora-history',String(Date.now()));
-    fs.mkdirSync(target,{recursive:true});
-    fs.renameSync(path.join(folder,'.agora'),path.join(target,'state'));
-    fs.renameSync(path.join(folder,'agora.json'),path.join(target,'agora.json'));
-    console.log('Archived completed goal in '+target);
+    if(!fs.existsSync(path.join(folder,'.agora')))throw Error('No checkpoint to archive');
+    await withControllerOwnership(folder,controllerId=>{
+      const state=loadCheckpointForRun(folder);
+      if(state.status!=='complete')throw Error('Only completed, inactive goals can be archived');
+      if(state.schema===3){
+        const current=diagnosticSummary(folder,loadDiagnosticSpec(folder,state),{state,source:'primary',executionSafe:true,reason:null});
+        if(current.status!=='complete')throw Error('Cannot archive: '+current.stopReason);
+      }
+      const history=path.join(folder,'.agora-history');
+      fs.mkdirSync(history,{recursive:true});
+      if(!fs.lstatSync(history).isDirectory())throw Error('Expected genuine archive directory');
+      const target=fs.mkdtempSync(path.join(history,String(Date.now())+'-'));
+      const plan=path.join(folder,'agora.json'),saved=path.join(target,'agora.json');
+      // Move the plan FIRST. A crash between the two renames leaves the
+      // original checkpoint in place but no runnable orphan job.
+      let movedPlan=false;
+      try{
+        fs.renameSync(plan,saved);movedPlan=true;
+        fs.renameSync(path.join(folder,'.agora'),path.join(target,'state'));
+      }catch(err){
+        if(movedPlan){
+          try{
+            // Exclusive restore: never clobber an independently replaced plan.
+            try{fs.linkSync(saved,plan);}
+            catch(e){
+              if(!['EPERM','ENOTSUP','ENOSYS','EOPNOTSUPP','EXDEV'].includes(e.code))throw e;
+              fs.copyFileSync(saved,plan,fs.constants.COPYFILE_EXCL);
+            }
+            fs.unlinkSync(saved);
+          }catch{throw Error('Archive interrupted. Original checkpoint preserved; recover plan from '+saved+'. Cause: '+err.message);}
+        }
+        try{fs.rmdirSync(target);}catch{/* retain unexpected evidence */}
+        throw err;
+      }
+      const archivedOwner=path.join(target,'state','owner.json');
+      try{if(JSON.parse(fs.readFileSync(archivedOwner,'utf8')).controllerId===controllerId)fs.unlinkSync(archivedOwner);}catch{/* archival metadata only */}
+      console.log('Archived completed goal in '+target);
+    });
     return;
   }
   if (cmd === 'run' || cmd === 'init') {
@@ -102,8 +133,13 @@ Only run in a trusted project. Checks must be safe to rerun.`);
   }
   else if (cmd === 'stop') { touchFlag(dir, 'STOP'); console.log('stop requested (active sessions cancelled via adapter)'); }
   else if (cmd === 'inspect') {
-    const spec = loadSpec(dir); const diagnostic = loadCheckpointDiagnostic(dir); const state = diagnostic.state; const limits = spec.limits || {};
+    const diagnostic = loadCheckpointDiagnostic(dir); const state = diagnostic.state; const spec = loadDiagnosticSpec(dir,state); const limits = spec?.limits || {};
     const canonical = state.schema === 3 ? diagnosticSummary(dir, spec, diagnostic) : {status: state.status, spentUsd: state.spentUsd, reservedUsd: state.reservedUsd || 0, heartbeatAt: state.heartbeatAt, cycles: state.cycles};
+    // Never inspect paths or node IDs from an unbound plan. An inconsistent
+    // fallback checkpoint is likewise diagnostic-only.
+    if(state.schema===3&&(!diagnostic.executionSafe||!canonical.evidence?.planMatches)){
+      console.log(JSON.stringify(canonical,null,1));return;
+    }
     const out = {};
     for (const c of spec.criteria) {
       const s = liveSignals(state, c, dir, limits);
