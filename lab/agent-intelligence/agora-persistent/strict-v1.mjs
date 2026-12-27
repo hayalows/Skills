@@ -9,6 +9,7 @@ import { loadCheckpointForRun,saveCheckpoint,hasFlag,readOwner } from './checkpo
 import { boundedCheck,externalDigest,fingerprint,hash,outputs,reviewCopy,safeRelative } from './evidence-v1.mjs';
 import { buildReviewPacket, classifyReview } from './review-packet-v1.mjs';
 import { providerIdentityEvidence } from './provider-output.mjs';
+import {issueTicket,publishTicket,durableReturn,validateAdmission,sealAdmission} from './host-handoff-v1.mjs';
 import {sumUsd,exceedsUsd} from './usd-precision.mjs';
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const MAX_TEXT=450;
@@ -19,6 +20,7 @@ function validateStrict(dir,spec) {
   const protocol=spec.verification?.reviewProtocol;
   if(protocol!==undefined&&!['scoped-v2','rc1-compat'].includes(protocol))throw Error('Unknown independent reviewProtocol');
   if(spec.verification?.inlineReviewText!==undefined&&typeof spec.verification.inlineReviewText!=='boolean')throw Error('inlineReviewText must be a boolean');
+  if(spec.verification?.hostJournal!==undefined&&(spec.platform!=='external'||spec.criteria.length!==1||outputs(spec.criteria[0]).length!==1||(spec.verification.interruptPolicy??'stop-on-unknown')!=='stop-on-unknown'||(spec.verification.reviewProtocol??'scoped-v2')!=='scoped-v2'))throw Error('Host journal requires single-criterion, scoped, external stop-on-unknown');
   const p=spec.verification?.protectedFiles??[];
   if(!Array.isArray(p)||p.length>256)throw Error('Invalid protectedFiles');
   const ext=spec.verification.protectedExternalFiles??[];
@@ -101,6 +103,7 @@ export function strictSummary(st) {
     const reported=l.costKnown===true&&finiteCost(l.costUsd)?l.costUsd:inFlight&&returned?.costKnown===true?returned.costUsd:null;
     const partial=l.observedCostLowerBoundUsd??obs?.lowerBoundUsd??null;
     return {index:l.index,node:l.node,role:l.role,platform:l.platform,attempt:l.attempt,sessionId,
+      ...(l.hostTicket?{hostTicket:l.hostTicket.id,hostRecordDigest:l.returnEvidence?.hostRecordDigest??null}:{}),
       sessionIdStatus:ambiguous?'ambiguous':sessionId?'observed':'unobserved',outcome:l.outcome,
       adapterOutcome:l.adapterOutcome??(returned?(returned.ok?'returned-success':'returned-failure'):inFlight?(obs?.sessionId?'session-observed':'reserved'):'historical-unspecified'),
       reservationUsd:l.reservation??null,accountedUsd:inFlight?null:l.costUsd??null,reportedCostUsd:reported,
@@ -220,7 +223,15 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
     // An observed ID / billing floor proves neither completion nor admission.
     // A returned envelope can survive a kill during the local evidence checks,
     // but cannot substitute for the lost independent verdict or trusted checks.
+    // A trusted, explicitly opted-in out-of-process witness can have durably
+    // finished before adapter stdout exists. Never replace an existing envelope.
+    if(row.hostTicket&&!row.returnEvidence&&!row.observation&&!state.uncertainCost&&!state.uncertainEffect){
+      let witness;try{witness=durableReturn(dir,spec.verification.hostJournal,row.hostTicket,{row,c:spec.criteria[0],spec,signature,pinned:state.pinned,pinnedPaths,allowSnapshot:trust()});}
+      catch{ /* No valid exact host return. The original unknown-outcome fence applies. */ }
+      if(witness){row.returnEvidence=witness;state.observationRevision=(state.observationRevision??0)+1;save();}
+    }
     const obs=row.observation, known=row.returnEvidence,snapshot=known?.preCheckSnapshot;
+    if(row.hostTicket&&known?.costDiscrepancy)state.uncertainCost='contradictory bound host cost records; reconcile before continuing';
     const conflict=obs?.status==='ambiguous'||!!(obs?.sessionId&&known?.sessionId&&obs.sessionId!==known.sessionId);
     const usedBefore=new Set(state.ledger.filter(x=>x.index<row.index).flatMap(x=>[x.sessionId,x.observation?.sessionId,x.returnEvidence?.sessionId]).filter(Boolean));
     // Only a watermarked pre-check snapshot created after a final, attributable
@@ -284,7 +295,18 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
     }
   }
   state.status='running';state.stopReason=null;save();
+  const journalRow=()=>spec.verification.hostJournal?state.ledger.find(r=>r.hostTicket):null;
+  const witnessContext=()=>({c:spec.criteria[0],spec,signature,pinned:state.pinned,pinnedPaths});
+  function journalCurrent(){
+    const p=journalRow();
+    if(!p||!p.returnEvidence?.preCheckSnapshot)return true;
+    try{validateAdmission(dir,spec.verification.hostJournal,p,witnessContext());return true;}
+    catch{return false;}
+  }
   function stopGate(preflight=false){
+    if(!journalCurrent()){
+      state.uncertainEffect='Admitted host witness changed or conflicts; reconcile before continuing';
+    }
     if(state.uncertainCost)return ['incomplete',state.uncertainCost];
     if(state.uncertainEffect)return ['incomplete',state.uncertainEffect];
     if(hasFlag(dir,'STOP'))return ['cancelled','operator stop'];
@@ -299,6 +321,7 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
     catch{return false;}
   }
   async function assess(c){
+    if(!journalCurrent())return {ok:false,reason:'Admitted host witness is not current'};
     if(!trust())return {ok:false,reason:'trusted verification inputs changed'};
     let before;
     try{before=fingerprint(dir,outputs(c));}catch(e){return {ok:false,reason:String(e.message).slice(0,MAX_TEXT)};}
@@ -306,12 +329,16 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
     if(!ds.valid)return {ok:false,reason:ds.detail};
     const r=await boundedCheck(dir,c,remaining(),()=>hasFlag(dir,'STOP'));
     if(!r.ok)return r;
-    try{if(!trust()||fingerprint(dir,outputs(c)).digest!==before.digest)return {ok:false,reason:'check modified declared artifacts or trusted inputs'};}
+    try{if(!journalCurrent()||!trust()||fingerprint(dir,outputs(c)).digest!==before.digest)return {ok:false,reason:'check modified declared artifacts or trusted inputs'};}
     catch{return {ok:false,reason:'declared artifacts changed during check'};}
     return {ok:true,...before};
   }
   function invalidate(id,reason,dependents=true){
     const n=state.nodes[id];
+    if(journalRow()){
+      state.uncertainEffect='Admitted host producer cannot be repeated: '+id+'; '+String(reason).slice(0,MAX_TEXT);
+      n.state='failed';n.receipt=null;n.lastError=state.uncertainEffect;return;
+    }
     if((n.proposal?.recheckInterruptedProducer||n.proposal?.recheckAfterInterruptedReviewer||n.recoveredReviewGuard)&&spec.verification.interruptPolicy!=='retry-repeatable'){
       // A later predecessor failure must not erase the record of a successful
       // non-repeatable producer whose local check was interrupted.
@@ -346,6 +373,11 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
       if(finalSweep&&!stopGate())await checkDone(false);gate=stopGate();if(gate)return finish(...gate);
       if(!trust())return finish('incomplete','trusted verification inputs changed');
       if(spec.criteria.every(c=>state.nodes[c.id].state==='done')){
+        if(journalRow()){
+          try{sealAdmission(dir,spec.verification.hostJournal,journalRow(),witnessContext());}
+          catch{return finish('incomplete','Host journal could not seal consistent evidence; reconcile before continuing');}
+        }
+        gate=stopGate();if(gate)return finish(...gate);
         for(const n of Object.values(state.nodes))delete n.recoveredReviewGuard;
         return finish('complete','all declared artifacts reviewed and checks passed');
       }
@@ -354,6 +386,7 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
       if(c && state.nodes[c.id].state!=='review' && state.cycles>=maxCycles)return finish('incomplete','cycle limit');
       if(!c)return finish('incomplete','no authorized attempts remain on eligible criteria');
       const node=state.nodes[c.id],review=node.state==='review', role=review?'verifier':node.attempts===0?'worker':node.attempts===1?'repair':'independent-attempt';
+      if(!review&&journalRow())return finish('incomplete','Admitted host producer cannot be repeated; reconcile before continuing');
       const pendingReturnedReview=review&&node.pendingReviewReturn;
       // Rechecking a durable reviewer result spends no session, so the
       // dispatch ceiling and reservation gate do not prohibit that check.
@@ -452,11 +485,13 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
         const reservation=estimate;
         const row={index,node:c.id,role,platform,model,effort,requestedModel:model,requestedEffort:effort,attempt:node.attempts,reservation,outcome:'in-flight'};
         if(review){row.reviewInputDigest=reviewHash;row.reviewArtifactDigest=node.proposal.digest;row.reviewWorkerSession=node.proposal.workerSession;}
+        if(spec.verification.hostJournal&&!review&&index===1)row.hostTicket=issueTicket(dir,spec.verification.hostJournal,{signature,pinned:state.pinned,row,c,spec,pinnedPaths,expiresAt:Math.floor(Date.now()+Math.min(remaining(),(limits.sessionTimeoutsSec?.[node.attempts-1]??limits.sessionTimeoutSec??600)*1000))});
         state.inFlight={index,node:c.id,role};state.reservedUsd=reservation;state.ledger.push(row);save();
+        if(row.hostTicket)publishTicket(dir,spec.verification.hostJournal,row.hostTicket);
         const prior=new Set(state.ledger.slice(0,-1).flatMap(l=>[l.sessionId,l.observation?.sessionId]).filter(Boolean));
         const step=review?c.id+'#review'+node.attempts:node.attempts>1?c.id+'#'+node.attempts:c.id;
         const sessionSec=limits.sessionTimeoutsSec?.[node.attempts-1]??limits.sessionTimeoutSec??600;
-        const args={owner:controllerId,cwd:tmp||dir,role,prompt,model,effort,title:'Agora '+c.id+' '+role+' '+index,
+        const args={...(row.hostTicket?{hostTicket:row.hostTicket.id}:{}),owner:controllerId,cwd:tmp||dir,role,prompt,model,effort,title:'Agora '+c.id+' '+role+' '+index,
           timeoutMs:Math.max(1,Math.min(remaining(),sessionSec*1000)),step,script:spec.fakeScript||{}};
         let r,observationOpen=true,observationWriteError=null;
         // Only retain bounded native metadata, never free-form provider output.
@@ -488,6 +523,18 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
         observationOpen=false;
         if(observationWriteError)throw observationWriteError;
         const obs=row.observation;
+        let handoffWitness=null;
+        if(row.hostTicket&&r.ok){
+          let w;try{w=durableReturn(dir,spec.verification.hostJournal,row.hostTicket,{row,c,spec,signature,pinned:state.pinned,pinnedPaths});}catch{}
+          if(!w?.preCheckSnapshot||w.sessionId!==r.sessionId||w.providerReportedModel!==(r.providerReportedModel??null)||w.providerReportedEffort!==(r.providerReportedEffort??null)||w.costUsd!==(r.costKnown===true?r.costUsd:null))
+            r={...r,ok:false,terminal:true,outcomeUnknown:true,...(finiteCost(w?.costUsd)&&w.costUsd!==(r.costKnown===true?r.costUsd:null)?{observedCostLowerBoundUsd:Math.max(w.costUsd,r.observedCostLowerBoundUsd??0),costDiscrepancy:'conflicting local adapter and bound host cost evidence'}:{}),error:'host handoff missing or inconsistent; reconcile before continuing'};
+          else handoffWitness=w;
+          if(w?.costDiscrepancy){r.costDiscrepancy=w.costDiscrepancy;r.costKnown=false;}
+          if(w&&!handoffWitness&&finiteCost(w.costUsd)){
+            r.observedCostLowerBoundUsd=Math.max(w.costUsd,r.observedCostLowerBoundUsd??0);
+            if(r.costKnown!==true||r.costUsd!==w.costUsd){r.costDiscrepancy=r.costDiscrepancy??'conflicting local adapter and bound host cost evidence';r.costKnown=false;}
+          }
+        }
         const idConflict=obs?.status==='ambiguous'||(obs?.sessionId&&r.sessionId&&obs.sessionId!==r.sessionId);
         if(idConflict){
           row.observation={status:'ambiguous',sessionId:null,lowerBoundUsd:obs.lowerBoundUsd};
@@ -507,7 +554,7 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
         }
         // Save final bounded adapter metadata before executing potentially long
         // user checks; no raw review text, prompts, task details, or stream.
-        row.returnEvidence={ok:r.ok,sessionId:freshId(r.sessionId)?r.sessionId:null,
+        row.returnEvidence={...(handoffWitness?{hostRecordDigest:handoffWitness.hostRecordDigest}:{}),ok:r.ok,sessionId:freshId(r.sessionId)?r.sessionId:null,
           providerReportedModel:meta(r.providerReportedModel),providerReportedEffort:meta(r.providerReportedEffort),
           identityEvidenceSource:meta(r.identityEvidenceSource),completionEvidence:meta(r.completionEvidence),metadataReadbackStatus:meta(r.metadataReadbackStatus),
           costKnown:r.costKnown!==false&&finiteCost(r.costUsd)&&!r.costDiscrepancy,
@@ -525,7 +572,7 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
           try{
             const snapshot=fingerprint(dir,reviewInputs);
             const digest=hash(JSON.stringify(Object.fromEntries(artifacts.map(f=>[f,snapshot.files[f]]))));
-            row.returnEvidence.preCheckSnapshot={version:1,workerSession:r.sessionId,digest,returnedInputDigest:snapshot.digest,specDigest:signature,protectedDigest:state.pinned};
+            row.returnEvidence.preCheckSnapshot=handoffWitness?.preCheckSnapshot??{version:1,workerSession:r.sessionId,digest,returnedInputDigest:snapshot.digest,specDigest:signature,protectedDigest:state.pinned};
           }catch{/* unavailable evidence cannot authorize a retry */}
         }
         // A durable scoped PASS is a real returned independent reviewer
@@ -605,7 +652,7 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
           delete node.proposal;node.state='done';node.lastCheckPass=true;node.lastError=null;
         }else{
           row.outcome='pass';row.digest=a.digest;node.state='review';node.lastCheckPass=true;node.lastError=null;
-          node.proposal={workerSession:r.sessionId,digest:a.digest,identity:provenance};node.reviewAttempts=0;
+          node.proposal=handoffWitness?returnedProposal:{workerSession:r.sessionId,digest:a.digest,identity:provenance};node.reviewAttempts=0;
         }
         save();
         if(identityMismatch)return finish('incomplete','provider-reported model or effort did not match the authorized request');

@@ -17,10 +17,11 @@ async function main(){
   const job=JSON.parse(raw);
   if(!job||typeof job.prompt!=='string'||!job.prompt.trim()||typeof job.role!=='string')throw Error('Invalid host request');
   const ttl=Math.min(3_600_000,Math.max(1,Number(job.timeoutMs)||600_000));
-  const id=crypto.randomUUID(), deadline=Date.now()+ttl;
+  if(job.hostTicket!==undefined&&!/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(job.hostTicket))throw Error('Invalid host ticket');
+  const id=job.hostTicket??crypto.randomUUID(), deadline=Date.now()+ttl;
   const request=path.join(root,id+'.request.json'), response=path.join(root,id+'.response.json');
   const tmp=request+'.tmp';
-  fs.writeFileSync(tmp,JSON.stringify({prompt:job.prompt,role:job.role,title:job.title,model:job.model,effort:job.effort,readOnly:job.readOnly===true,timeoutMs:ttl,version:1,id,deadline,cwd:process.cwd()},null,2),{flag:'wx',mode:0o600});
+  fs.writeFileSync(tmp,JSON.stringify({prompt:job.prompt,role:job.role,title:job.title,model:job.model,effort:job.effort,readOnly:job.readOnly===true,timeoutMs:ttl,version:1,id,...(job.hostTicket?{hostTicket:job.hostTicket}:{}),deadline,cwd:process.cwd()},null,2),{flag:'wx',mode:0o600});
   fs.renameSync(tmp,request);
   for(;Date.now()<deadline;await pause(100)){
     if(!fs.existsSync(response))continue;

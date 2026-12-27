@@ -1,5 +1,6 @@
 // A read-only comparison with existing receipts. Never run a check, recreate a
 // proof, advance a checkpoint, or spend a session just to answer "is it current?"
+import {validateAdmission} from './host-handoff-v1.mjs';
 import {externalDigest,fingerprint,hash,outputs} from './evidence-v1.mjs';
 
 export function compareReceipts(dir,spec,state) {
@@ -17,6 +18,12 @@ export function compareReceipts(dir,spec,state) {
       return all('Protected verification inputs changed.',true);
   }catch{return all('Protected verification inputs are unavailable.',true);}
 
+  if(spec.verification?.hostJournal){
+    try{
+      const row=state.ledger.find(r=>r.hostTicket);
+      validateAdmission(dir,spec.verification.hostJournal,row,{c:spec.criteria[0],spec,signature:state.signature,pinned:state.pinned,pinnedPaths:pins,readOnly:true,requireSeal:true});
+    }catch{return all('Local host-return witness is unavailable, disputed, or not sealed.',true);}
+  }
   const byId=new Map(spec.criteria.map(c=>[c.id,c])), currentFiles=new Map(Object.entries(pinned.files));
   if(state.status==='complete'&&(done.length!==spec.criteria.length||spec.criteria.some(c=>state.nodes[c.id]?.state!=='done')))
     return all('Completed checkpoint lacks a reviewed criterion.',true);

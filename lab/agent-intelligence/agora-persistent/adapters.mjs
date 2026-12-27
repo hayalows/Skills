@@ -158,7 +158,7 @@ export function workerInvocation(platform,t) {
     args=['-p','Follow the task instructions supplied on stdin.','--output-format','stream-json'];
     if(ro)args.push('--approval-mode','plan');if(model)args.push('-m',model);
   } else if(platform==='external'){
-    args=[];input=JSON.stringify({prompt:t.prompt,role:t.role,title:t.title,model,effort,readOnly:ro,timeoutMs:t.timeoutMs,cwd:t.cwd})+'\n';
+    args=[];input=JSON.stringify({prompt:t.prompt,role:t.role,title:t.title,model,effort,readOnly:ro,timeoutMs:t.timeoutMs,cwd:t.cwd,...(t.hostTicket?{hostTicket:t.hostTicket}:{})})+'\n';
   } else throw Error('Unsupported provider');
   return {args,input};
 }
