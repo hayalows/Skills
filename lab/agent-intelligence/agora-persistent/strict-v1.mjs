@@ -5,7 +5,8 @@ import path from 'node:path';
 import {rankReadyCriteria} from '../agora/engine.mjs';
 import {deliverableState} from './signals.mjs';
 import { getAdapter,cancelAllActive } from './adapters.mjs';
-import { loadCheckpointForRun,saveCheckpoint,hasFlag,readOwner } from './checkpoint.mjs';
+import { loadCheckpointForRun,loadCheckpointDiagnostic,saveCheckpoint,hasFlag,readOwner } from './checkpoint.mjs';
+import {expiredFinalizedWindow,expiredFinalizedProof,expiredFinalizedSummary} from './receipt-freshness.mjs';
 import { boundedCheck,externalDigest,fingerprint,hash,outputs,reviewCopy,safeRelative } from './evidence-v1.mjs';
 import { buildReviewPacket, classifyReview } from './review-packet-v1.mjs';
 import { providerIdentityEvidence } from './provider-output.mjs';
@@ -212,6 +213,18 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
   if(!Number.isSafeInteger(maxSessions)||maxSessions<1)throw Error('Invalid maxSessions');
   const {maxAttemptsPerNode:maxAttempts=3,maxCycles=12,estCostPerAgent:estimate=0.005,budgetUsd:budget=Infinity}=limits;
   const window=limits.windowSec??profiles[limits.profile||'standard']??900;
+  // The original lifetime bounds execution, not display of an already
+  // finalized proof. In an ordinary expired resume, do this BEFORE any
+  // checkpoint mutation, recovery or check. Use the saved original window
+  // even if a runtime override was supplied: a finalized expired goal cannot
+  // be silently reopened into active execution by changing its limits.
+  if(state&&expiredFinalizedWindow(spec,state,profiles)){
+    const diagnostic=loadCheckpointDiagnostic(dir);
+    if(JSON.stringify(diagnostic.state)!==JSON.stringify(state))diagnostic.executionSafe=false;
+    const summary=strictSummary(state);
+    summary.checkpoint={source:diagnostic.source,accountingConsistent:diagnostic.executionSafe,reason:diagnostic.reason};
+    return expiredFinalizedSummary(summary,expiredFinalizedProof(dir,spec,diagnostic));
+  }
   const nodeList=Object.fromEntries(spec.criteria.map(c=>[c.id,{state:'pending',attempts:0,lastError:null,failedStrategies:[],receipt:null}]));
   const externalPaths=spec.verification.protectedExternalFiles??[];
   const pin=()=>hash(fingerprint(dir,pinnedPaths).digest+':'+externalDigest(externalPaths));

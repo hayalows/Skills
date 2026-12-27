@@ -1,5 +1,5 @@
 import { strictRun, strictSummary } from './strict-v1.mjs';
-import {compareReceipts} from './receipt-freshness.mjs';
+import {compareReceipts,expiredFinalizedWindow,expiredFinalizedProof,expiredFinalizedSummary} from './receipt-freshness.mjs';
 // AGORA Persistent controller v6: observe -> decide -> execute -> verify ->
 // checkpoint loop over real agent sessions (universal adapters).
 // Scheduler decisions determine role, specialist instructions, platform,
@@ -430,6 +430,8 @@ export function diagnosticSummary(projectDir, spec, diagnostic) {
     s.nodes=Object.fromEntries(Object.entries(s.nodes).map(([id,n])=>[id,{...n,receipt:null,historicalReceipt:n.receipt??null}]));
     return s;
   }
+  if(expiredFinalizedWindow(spec,diagnostic.state,PROFILES))
+    return expiredFinalizedSummary(s,expiredFinalizedProof(projectDir,spec,diagnostic));
   const current=compareReceipts(projectDir,spec,diagnostic.state);
   s.evidence={mode:'read-only-fingerprints',planMatches:current.planMatches,
     status:current.reason?'stale':Object.values(s.nodes).some(n=>n.receipt)?'matches':'not-reviewed',
