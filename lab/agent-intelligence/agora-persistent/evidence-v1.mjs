@@ -56,11 +56,12 @@ export function reviewCopy(root,names) {
     return dest;
   } catch(e) { fs.rmSync(dest,{recursive:true,force:true});throw e; }
 }
-export async function boundedCheck(dir,criterion,remainingMs,stopped=()=>false) {
+export async function boundedCheck(dir,criterion,remainingMs,stopped=()=>false,{ancestorWitness=false}={}) {
   if(remainingMs<=0||stopped())return {ok:false,reason:'verification deadline or stop'};
   const [exe,...args]=criterion.check,unix=process.platform!=='win32';
   return new Promise(resolve=>{
     let child,output='',size=0,stopping=false,reason=null,done=false,watch,timer,grace;
+    let stdoutSize=0,stdout=[];
     const finish=r=>{if(done)return;done=true;clearTimeout(timer);clearTimeout(grace);clearInterval(watch);resolve(r);};
     try{child=spawn(exe,args,{cwd:dir,stdio:['ignore','pipe','pipe'],shell:false,detached:unix,windowsHide:true});}
     catch(e){finish({ok:false,reason:String(e.message).slice(-400)});return;}
@@ -73,9 +74,24 @@ export async function boundedCheck(dir,criterion,remainingMs,stopped=()=>false) 
       grace=setTimeout(()=>{child.stdout?.destroy();child.stderr?.destroy();child.unref();finish({ok:false,reason:why+' (termination unconfirmed)'});},750);
     };
     const collect=b=>{size+=b.length;if(size>256*1024){stop('verification output limit');return;}output=(output+b.toString()).slice(-800);};
-    child.stdout.on('data',collect);child.stderr.on('data',collect);
+    child.stdout.on('data',b=>{
+      if(ancestorWitness){stdoutSize+=b.length;if(stdoutSize<=4096)stdout.push(b);else stdout=[];}
+      collect(b);
+    });child.stderr.on('data',collect);
     child.once('error',e=>finish({ok:false,reason:String(e.message).slice(-400)}));
-    child.once('close',(code,signal)=>finish(!stopping&&code===0?{ok:true}:{ok:false,reason:reason||output.trim().slice(-400)||'check ended: '+String(signal||code)}));
+    child.once('close',(code,signal)=>{
+      if(!stopping&&code===0&&!signal)return finish({ok:true});
+      const result={ok:false,reason:reason||output.trim().slice(-400)||'check ended: '+String(signal||code)};
+      // Never parse adapter output, stderr, timeout, cancellation, an ordinary
+      // failed check, or an oversized/unparseable diagnostic as authority.
+      if(ancestorWitness&&!stopping&&!signal&&code===42&&stdoutSize>0&&stdoutSize<=4096){
+        try{
+          const line=new TextDecoder('utf-8',{fatal:true}).decode(Buffer.concat(stdout)).trim();
+          if(line&&!/[\r\n]/.test(line))result.ancestorWitness=JSON.parse(line);
+        }catch{/* not a machine witness */}
+      }
+      finish(result);
+    });
     watch=setInterval(()=>{if(stopped())stop('operator stop');},50);
     timer=setTimeout(()=>stop('check timeout'),Math.max(1,Math.min(120000,Math.floor(remainingMs))));
   });
