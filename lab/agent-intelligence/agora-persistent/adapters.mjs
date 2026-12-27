@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { StringDecoder } from 'node:string_decoder';
 import { parseWorkerOutput, confirmOpenCodeExport, nativeObservationTracker } from './provider-output.mjs';
+import { buildCodexDiagnostics,codexDiagnosticError } from './native-diagnostics.mjs';
 
 const activeChildren=new Set(),activeFakeTokens=new Set();
 export function registerChild(c){activeChildren.add(c);}
@@ -17,6 +18,11 @@ export function cancelAllActive(reason='cancelled',owner){
   return count;
 }
 const failure=(error,extra={})=>({ok:false,sessionId:null,costUsd:null,costKnown:false,text:'',error,timedOut:false,cancelled:false,outcomeUnknown:false,...extra});
+function preflightFailure(platform,error,extra={}){
+  const r=failure(error,extra);if(platform!=='codex')return r;
+  const d=buildCodexDiagnostics({result:r,processOutcome:'preflight-refused',closure:'not-started'});
+  return {...r,error:codexDiagnosticError(d),nativeDiagnostics:d};
+}
 function killTree(c){
   try {
     if(process.platform==='win32' && c.pid){
@@ -73,10 +79,10 @@ function probeVersion(exe){
 }
 export const MAX_PROVIDER_BYTES=4*1024*1024;
 function runProcess(platform,exe,args,{owner,cwd,timeoutMs,input,model,effort,parser,onObservation}){
-  const cmd=resolveWorkerCommand(exe);if(!cmd)return Promise.resolve(failure('Unsupported executable or Windows shim',{terminal:true}));
-  if(!Number.isFinite(timeoutMs)||timeoutMs<=0||timeoutMs>2147483647)return Promise.resolve(failure('Invalid worker timeout',{terminal:true}));
+  const cmd=resolveWorkerCommand(exe);if(!cmd)return Promise.resolve(preflightFailure(platform,'Unsupported executable or Windows shim',{terminal:true}));
+  if(!Number.isFinite(timeoutMs)||timeoutMs<=0||timeoutMs>2147483647)return Promise.resolve(preflightFailure(platform,'Invalid worker timeout',{terminal:true}));
   return new Promise(resolve=>{
-    let child,launched=false,done=false,abort,killWait,timer,bytes=0;
+    let child,launched=false,done=false,abort,killWait,timer,bytes=0,stopCause=null,captureLimited=false;
     const stdout=[],stderr=[];
     const tracker=!parser&&['opencode','codex','gemini'].includes(platform)?nativeObservationTracker(platform):null;
     const decoder=new StringDecoder('utf8');let pending='',last=null;
@@ -94,12 +100,18 @@ function runProcess(platform,exe,args,{owner,cwd,timeoutMs,input,model,effort,pa
       onObservation(observation);
       last=observation;
     };
-    const finish=r=>{if(done)return;done=true;clearTimeout(timer);clearTimeout(killWait);if(child)unregisterChild(child);
+    const finish=(r,transport={})=>{if(done)return;done=true;clearTimeout(timer);clearTimeout(killWait);if(child)unregisterChild(child);
+      if(platform==='codex'){
+        let d=null;
+        try{d=buildCodexDiagnostics({result:r,launchObserved:launched,stdout:Buffer.concat(stdout),stderr:Buffer.concat(stderr),
+          observation:tracker?.snapshot(),stopCause,captureLimited,...transport});}catch{/* optional diagnostic cannot change execution evidence */}
+        r={...r,...(!r.ok?{error:codexDiagnosticError(d),text:''}:{}),...(d?{nativeDiagnostics:d}:{})};
+      }
       resolve({...r,requestedModel:model||null,requestedEffort:effort||null});};
     try{child=spawn(cmd.bin,[...cmd.prefix,...args],{cwd,env:{...process.env,AGORA_WORKER_CONTEXT:'1'},shell:false,detached:process.platform!=='win32',windowsHide:true,stdio:[input===undefined?'ignore':'pipe','pipe','pipe']});}
-    catch(e){finish(failure('Worker could not start: '+e.message));return;}
-    const stop=(reason,timedOut=false,cancelled=false)=>{
-      if(abort||done)return;const obs=tracker?.snapshot()??{},sessionId=obs.sessionId??null;
+    catch(e){finish(failure('Worker could not start: '+e.message),{processOutcome:'spawn-error',closure:'not-started',osError:e.code});return;}
+    const stop=(reason,timedOut=false,cancelled=false,cause=null)=>{
+      if(abort||done)return;stopCause=cause;const obs=tracker?.snapshot()??{},sessionId=obs.sessionId??null;
       abort=failure(reason,{timedOut,cancelled,outcomeUnknown:launched||!!child.pid,sessionId,
         ...(sessionId?{completionEvidence:'interrupted-session-start-only',observedCostLowerBoundUsd:obs.observedCostLowerBoundUsd,
           costEvidence:obs.observedCostLowerBoundUsd!=null?'opencode-interrupted-step-floor':null}:{}),
@@ -107,24 +119,25 @@ function runProcess(platform,exe,args,{owner,cwd,timeoutMs,input,model,effort,pa
       killTree(child);
       // Wait for stdio close before reporting/crossing into the next retry. A remote
       // provider service can outlive its client; a lost close is not proof of cleanup.
-      killWait=setTimeout(()=>{child.stdout.destroy();child.stderr.destroy();child.unref();finish({...abort,terminal:true,error:reason+'; process closure not confirmed'});},3000);
+      killWait=setTimeout(()=>{child.stdout.destroy();child.stderr.destroy();child.unref();finish({...abort,terminal:true,error:reason+'; process closure not confirmed'},{processOutcome:'closure-unconfirmed',closure:'unconfirmed',captureLimited:true});},3000);
     };
     child.once('spawn',()=>{launched=true;});
-    child.agoraOwner=owner;child.agoraCancel=reason=>stop('cancelled: '+reason,false,true);registerChild(child);
-    const add=(b,target)=>{if(abort||done)return;bytes+=b.length;if(bytes>MAX_PROVIDER_BYTES){stop('Worker output exceeded 4 MiB limit');return;}target.push(b);};
+    child.agoraOwner=owner;child.agoraCancel=reason=>stop('cancelled: '+reason,false,true,'cancelled');registerChild(child);
+    const add=(b,target)=>{if(abort||done)return;bytes+=b.length;if(bytes>MAX_PROVIDER_BYTES){captureLimited=true;stop('Worker output exceeded 4 MiB limit',false,false,'output-limit');return;}target.push(b);};
     child.stdout.on('data',b=>{add(b,stdout);if(!abort&&!done)try{track(b);}catch{
-      stop('Could not checkpoint native session observation');if(abort)abort.terminal=true;
+      stop('Could not checkpoint native session observation',false,false,'observation-failed');if(abort)abort.terminal=true;
     }});child.stderr.on('data',b=>add(b,stderr));
-    child.on('error',e=>finish(failure('Worker could not start: '+e.message,{terminal:true,outcomeUnknown:launched||!!child.pid})));
-    child.on('close',code=>{
-      if(abort)return finish(abort);
+    child.on('error',e=>finish(failure('Worker could not start: '+e.message,{terminal:true,outcomeUnknown:launched||!!child.pid}),{processOutcome:'spawn-error',closure:launched||child.pid?'unconfirmed':'not-started',osError:e.code}));
+    child.on('close',(code,signal)=>{
+      const transport={processOutcome:signal?'signalled':Number.isInteger(code)?'exited':'unknown',closure:'closed',exitCode:code,signal};
+      if(abort)return finish(abort,transport);
       const out=Buffer.concat(stdout).toString('utf8');
       try{
         const r=parser?parser(out,code):parseWorkerOutput(platform,out,Buffer.concat(stderr).toString('utf8'),code);
-        finish({...r,timedOut:false,cancelled:false});
-      }catch{finish(failure('Failed to validate worker receipt',{terminal:true,outcomeUnknown:launched||!!child.pid}));}
+        finish({...r,timedOut:false,cancelled:false},transport);
+      }catch{stopCause='receipt-validation-failed';finish(failure('Failed to validate worker receipt',{terminal:true,outcomeUnknown:launched||!!child.pid}),transport);}
     });
-    timer=setTimeout(()=>stop('timeout',true),timeoutMs);
+    timer=setTimeout(()=>stop('timeout',true,false,'timeout'),timeoutMs);
     if(child.stdin){child.stdin.on('error',()=>{});child.stdin.end(input);}
   });
 }
@@ -178,7 +191,7 @@ function makeAdapter(id){
       capabilities:['fresh-session','bounded-output','local-process-cancellation',...(info[id].nativeCost?['reported-cost-when-present']:[]),
         ...(id==='codex'?['session-id-not-served-identity']:[])],reviewBoundary:info[id].reviewBoundary};
   },async run(t){
-    const exe=getExe();if(!exe)return Promise.resolve(failure(id+' executable not available; no fallback',{terminal:true}));
+    const exe=getExe();if(!exe)return Promise.resolve(preflightFailure(id,id+' executable not available; no fallback',{terminal:true}));
     try{const {args,input}=workerInvocation(id,t),timeoutMs=t.timeoutMs??600000, started=Date.now();
       const r=await runProcess(id,exe,args,{...t,input,timeoutMs});
       const optional=r.ok===true&&!!r.openCodeFinalMessageId;
@@ -193,7 +206,7 @@ function makeAdapter(id){
         costEvidence:readback.costEvidence??r.costEvidence??null,
         observedCostLowerBoundUsd:readback.observedCostLowerBoundUsd??r.observedCostLowerBoundUsd??null,
         outcomeUnknown:true};}
-    catch(e){return Promise.resolve(failure(e.message,{terminal:true}));}
+    catch(e){return Promise.resolve(preflightFailure(id,e.message,{terminal:true}));}
   }};
 }
 export const adapters={

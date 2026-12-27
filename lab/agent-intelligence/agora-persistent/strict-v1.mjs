@@ -9,6 +9,7 @@ import { loadCheckpointForRun,saveCheckpoint,hasFlag,readOwner } from './checkpo
 import { boundedCheck,externalDigest,fingerprint,hash,outputs,reviewCopy,safeRelative } from './evidence-v1.mjs';
 import { buildReviewPacket, classifyReview } from './review-packet-v1.mjs';
 import { providerIdentityEvidence } from './provider-output.mjs';
+import { sanitizeNativeDiagnostics,codexDiagnosticError } from './native-diagnostics.mjs';
 import {issueTicket,publishTicket,durableReturn,validateAdmission,sealAdmission} from './host-handoff-v1.mjs';
 import {sumUsd,exceedsUsd} from './usd-precision.mjs';
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -159,11 +160,13 @@ export function strictSummary(st) {
   const rows=st.ledger.map(l=>{
     const obs=l.observation, ambiguous=obs?.status==='ambiguous';
     const inFlight=l.outcome==='in-flight', returned=l.returnEvidence;
+    const native=l.platform==='codex'?sanitizeNativeDiagnostics(l.nativeDiagnostics??returned?.nativeDiagnostics):null;
     const sessionId=ambiguous?null:l.sessionId??returned?.sessionId??obs?.sessionId??null;
     const reported=l.costKnown===true&&finiteCost(l.costUsd)?l.costUsd:inFlight&&returned?.costKnown===true?returned.costUsd:null;
     const partial=l.observedCostLowerBoundUsd??obs?.lowerBoundUsd??null;
     return {index:l.index,node:l.node,role:l.role,platform:l.platform,attempt:l.attempt,sessionId,
       ...(l.hostTicket?{hostTicket:l.hostTicket.id,hostRecordDigest:l.returnEvidence?.hostRecordDigest??null}:{}),
+      ...(native?{nativeDiagnostics:native}:{}),
       sessionIdStatus:ambiguous?'ambiguous':sessionId?'observed':'unobserved',outcome:l.outcome,
       adapterOutcome:l.adapterOutcome??(returned?(returned.ok?'returned-success':'returned-failure'):inFlight?(obs?.sessionId?'session-observed':'reserved'):'historical-unspecified'),
       reservationUsd:l.reservation??null,accountedUsd:inFlight?null:l.costUsd??null,reportedCostUsd:reported,
@@ -245,6 +248,8 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
       outcome:r.ok?'returned':'fail',reportedModel:r.providerReportedModel||null,reportedEffort:r.providerReportedEffort||null,completionEvidence:r.completionEvidence||null});
     entry.metadataReadbackStatus=meta(r.metadataReadbackStatus);
     entry.providerFailureCategory=safeFailureCategory(r.providerFailureCategory);
+    const native=entry.platform==='codex'?sanitizeNativeDiagnostics(r.nativeDiagnostics):null;
+    if(native)entry.nativeDiagnostics=native;
     entry.startupWarnings=entry.platform==='codex'?safeStartupWarnings(r.startupWarnings):null;
     entry.identityEvidence=providerIdentityEvidence(entry.platform,entry.requestedModel??entry.model??null,entry.requestedEffort??entry.effort??null,r);
     entry.adapterOutcome=r.adapterOutcome??(r.timedOut?'timed-out':r.cancelled?'cancelled':r.outcomeUnknown?'outcome-unknown':r.ok?'returned-success':'returned-failure');
@@ -786,6 +791,11 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
         }
         observationOpen=false;
         if(observationWriteError)throw observationWriteError;
+        // The native adapter may return arbitrary text in errors. Persist only
+        // the allowlisted local transport diagnostic; no external bridge can
+        // self-assert native process evidence via its response.
+        const native=platform==='codex'?sanitizeNativeDiagnostics(r.nativeDiagnostics):null;
+        if(platform==='codex'&&!r.ok)r={...r,error:native?codexDiagnosticError(native):r.providerFailureCategory==='usage-limit'?usageLimitReason:codexDiagnosticError(null),text:''};
         const obs=row.observation;
         let handoffWitness=null;
         if(row.hostTicket&&r.ok){
@@ -818,7 +828,7 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
         }
         // Save final bounded adapter metadata before executing potentially long
         // user checks; no raw review text, prompts, task details, or stream.
-        row.returnEvidence={...(handoffWitness?{hostRecordDigest:handoffWitness.hostRecordDigest}:{}),ok:r.ok,sessionId:freshId(r.sessionId)?r.sessionId:null,
+        row.returnEvidence={...(handoffWitness?{hostRecordDigest:handoffWitness.hostRecordDigest}:{}),...(native?{nativeDiagnostics:native}:{}),ok:r.ok,sessionId:freshId(r.sessionId)?r.sessionId:null,
           providerReportedModel:meta(r.providerReportedModel),providerReportedEffort:meta(r.providerReportedEffort),
           identityEvidenceSource:meta(r.identityEvidenceSource),completionEvidence:meta(r.completionEvidence),metadataReadbackStatus:meta(r.metadataReadbackStatus),
           costKnown:r.costKnown!==false&&finiteCost(r.costUsd)&&!r.costDiscrepancy,
