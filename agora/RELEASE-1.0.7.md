@@ -1,0 +1,7 @@
+# Agora 1.0.7 — honest restart guidance
+
+An actual operator STOP before an attributable producer return and before any local acceptance result is not a finding that a product is defective. In a newly recorded strict scoped-v2 job that already explicitly permits repeatable production, mark that interrupted dispatch and give the next permitted producer truthful restart guidance as a fresh worker, without erasing genuine historical feedback.
+
+The interrupted dispatch still consumes its original session, attempt, producer cycle and reported or conservatively estimated charge. The existing authorization ceilings and acceptance checks remain unchanged; a fresh independent reviewer is still required. Stable returned proposals and interrupted reviewers follow the existing recovery paths. No additional retry permission is introduced for nonrepeatable or host-journal work. Arbitrary adapter prose cannot establish the controller-authored operator STOP marker. Old checkpoint records without that marker are not retroactively classified. The external relay protocol and native provider adapters are unchanged.
+
+This update corrects the classification and guidance of a real interruption, not model capability or measured model task-success rates. The local tests use only synthetic processes, with no real provider dispatch or external operation. See the separately retained exact candidate and independent evidence for verification results.
