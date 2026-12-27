@@ -18,6 +18,8 @@ Do not recursively call the controller from a worker. When the user asks for mor
 
 For substantial plans, prioritize the dependency chain that determines finish time. Recruit another specialist only for a distinct gap, a failing check, or unresolved independent disagreement. Preserve claim-level evidence and attempt history; a deterministic check is stronger than agreement within one shared context. Classify failures before changing tactics and distinguish first-attempt success from success after repair.
 
+On explicitly repeatable local plans, let an unrelated ready branch advance if a reviewer is temporarily blocked. A blocked review is not a producer defect, and it does not unblock dependent work. For a real defect, use the named output and earlier repair feedback as leads, check the actual files, and obtain a fresh review. Never lower the target to keep the loop moving.
+
 The [runtime guide](README.md) covers installation, host selection, model and effort options, legacy plans and checkpoint recovery. The [operator rules](AGENTS.md) apply here too. From an installed CLI, `agora skill --path` locates this file and its sibling guides.
 
 For the narrowly supported external single-file raw-final handoff, an explicitly authorized, isolated trusted local operator can choose the journal protocol described in the runtime guide before starting a new goal. Never fabricate launch or final receipts or infer an external effect from current files. A journal-scoped first producer cannot be retried automatically. Reconcile any conflicting, partial or unknown effect before authorizing another goal. Journal declarations and provider-reported metadata are not upstream provider attestations.
