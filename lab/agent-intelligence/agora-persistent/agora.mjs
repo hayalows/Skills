@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { runController, loadSummary, loadDiagnosticSpec, diagnosticSummary, withControllerOwnership, PROFILES } from './controller.mjs';
-import { loadCheckpoint, loadCheckpointForRun, loadCheckpointDiagnostic, touchFlag, clearFlag, readOwner, pidAlive } from './checkpoint.mjs';
+import { loadCheckpoint, loadCheckpointForRun, loadCheckpointDiagnostic, touchFlag, clearFlag, readOwner, pidAlive, observeController } from './checkpoint.mjs';
 import { liveSignals } from './signals.mjs';
 import { listAdapters, getAdapter } from './adapters.mjs';
 
@@ -134,7 +134,7 @@ Only run in a trusted project. Checks must be safe to rerun.`);
   else if (cmd === 'stop') { touchFlag(dir, 'STOP'); console.log('stop requested (active sessions cancelled via adapter)'); }
   else if (cmd === 'inspect') {
     const diagnostic = loadCheckpointDiagnostic(dir); const state = diagnostic.state; const spec = loadDiagnosticSpec(dir,state); const limits = spec?.limits || {};
-    const canonical = state.schema === 3 ? diagnosticSummary(dir, spec, diagnostic) : {status: state.status, spentUsd: state.spentUsd, reservedUsd: state.reservedUsd || 0, heartbeatAt: state.heartbeatAt, cycles: state.cycles};
+    const canonical = state.schema === 3 ? diagnosticSummary(dir, spec, diagnostic) : {status: state.status, spentUsd: state.spentUsd, reservedUsd: state.reservedUsd || 0, heartbeatAt: state.heartbeatAt, cycles: state.cycles, controllerObservation:observeController(dir,state)};
     // Never inspect paths or node IDs from an unbound plan. An inconsistent
     // fallback checkpoint is likewise diagnostic-only.
     if(state.schema===3&&(!diagnostic.executionSafe||!canonical.evidence?.planMatches)){

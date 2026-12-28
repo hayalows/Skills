@@ -150,6 +150,21 @@ function ancestorAuthorities(dir,spec,reviewProtocol){
   }
   return authorities;
 }
+function validatedMaxSessions(limits){
+  const maxSessions=limits.maxSessions??16;
+  if(!Number.isSafeInteger(maxSessions)||maxSessions<1)throw Error('Invalid maxSessions');
+  return maxSessions;
+}
+// No ownership, checkpoint, checker, or adapter call. The same validators
+// are rerun under controller ownership; this cold preflight grants nothing.
+export function validateStrictCold(dir,spec,limits){
+  const pinnedPaths=validateStrict(dir,spec);
+  const protocol=spec.verification.reviewProtocol??'scoped-v2';
+  if(protocol==='scoped-v2')validateScopedSpec(spec);
+  ancestorAuthorities(dir,spec,protocol);
+  validatedMaxSessions(limits);
+  fingerprint(dir,pinnedPaths);
+}
 const projectPlatform=(s,c,l)=>c.platform || s.platforms?.[c.id] || l.platform || s.platform || s.adapter || 'opencode';
 const freshId=v=>typeof v==='string'&&v.trim().length>0&&v.length<=512&&v.trim()===v;
 const meta=s=>typeof s==='string'&&s.length>0&&s.length<=512&&!/[\u0000-\u001f\u007f]/.test(s)?s:null;
@@ -209,8 +224,7 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
   if(reviewProtocol==='scoped-v2')validateScopedSpec(spec);
   const reopenRules=ancestorAuthorities(dir,spec,reviewProtocol);
   const limits={...spec.limits,...state?.limits,...opts.limits};
-  const maxSessions=limits.maxSessions??16;
-  if(!Number.isSafeInteger(maxSessions)||maxSessions<1)throw Error('Invalid maxSessions');
+  const maxSessions=validatedMaxSessions(limits);
   const {maxAttemptsPerNode:maxAttempts=3,maxCycles=12,estCostPerAgent:estimate=0.005,budgetUsd:budget=Infinity}=limits;
   let window=limits.windowSec??profiles[limits.profile||'standard']??900;
   // The original lifetime bounds execution, not display of an already

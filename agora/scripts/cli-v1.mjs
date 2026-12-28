@@ -143,8 +143,12 @@ export async function main(args,base) {
     const parts=rest.filter(x=>x!=='--json');
     if(parts.length>1||parts[0]?.startsWith('-')) throw Error('Usage: agora '+cmd+' [directory] [--json]');
     const dir=parts[0]||'.',config=path.join(dir,'agora.json');
-    if(!fs.existsSync(path.join(dir,'.agora'))&&fs.existsSync(config)){
-      const spec=JSON.parse(fs.readFileSync(config,'utf8'));
+    const {controlDirectoryAbsent}=await import(new URL('checkpoint.mjs',base));
+    let spec=null;
+    if(controlDirectoryAbsent(dir)&&fs.existsSync(config))spec=JSON.parse(fs.readFileSync(config,'utf8'));
+    // Recheck the observed absence after reading the plan. A newly acquired
+    // owner or checkpoint is diagnosed by the normal state reader instead.
+    if(spec!==null&&controlDirectoryAbsent(dir)){
       const requestedMode=spec.verification?.mode??'legacy';
       const nodes=Object.fromEntries((spec.criteria??[]).map(c=>[c.id,{state:'pending',attempts:0}]));
       if(requestedMode==='independent'){

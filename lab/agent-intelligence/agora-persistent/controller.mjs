@@ -1,4 +1,4 @@
-import { strictRun, strictSummary } from './strict-v1.mjs';
+import { strictRun, strictSummary, validateStrictCold } from './strict-v1.mjs';
 import {compareReceipts,expiredFinalizedWindow,expiredFinalizedProof,expiredFinalizedSummary} from './receipt-freshness.mjs';
 // AGORA Persistent controller v6: observe -> decide -> execute -> verify ->
 // checkpoint loop over real agent sessions (universal adapters).
@@ -9,7 +9,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { decideAllocation } from '../agora/engine.mjs';
 import { classifyFailure, recoveryFor } from '../agora/failure.mjs';
-import { saveCheckpoint, loadCheckpoint, loadCheckpointDiagnostic, hasFlag, clearFlag, ownerPath, writeOwner, readOwner, clearOwner, pidAlive } from './checkpoint.mjs';
+import { saveCheckpoint, loadCheckpoint, loadCheckpointDiagnostic, hasFlag, clearFlag, ownerPath, writeOwner, readOwner, clearOwner, pidAlive, controlDirectoryAbsent, observeController } from './checkpoint.mjs';
 import { deliverableState, runCheck, liveSignals } from './signals.mjs';
 import { getAdapter, cancelAllActive, activeCount } from './adapters.mjs';
 
@@ -124,9 +124,16 @@ function acquireOwnership(dir) {
 
 export async function runController(projectDir, opts = {}) {
   if(process.env.AGORA_WORKER_CONTEXT==='1') throw Error('Nested AGORA mutation is not authorized');
-  // Do not create a control directory for a missing plan. Read the actual
-  // spec only after acquiring ownership: archive may have won in between.
+  // Validate a genuinely cold plan without creating control metadata. The
+  // actual spec is still reloaded and revalidated under ownership: another
+  // controller, an edit or archive may have won after this observation.
   fs.accessSync(path.join(projectDir,'agora.json'));
+  if(controlDirectoryAbsent(projectDir)){
+    const draft=loadSpec(projectDir),limits={...draft.limits,...opts.limits};
+    if(draft.verification!=null&&draft.verification.mode!=='independent')throw Error('Unknown verification mode');
+    validate(draft,limits);
+    if(draft.verification!=null)validateStrictCold(path.resolve(projectDir),draft,limits);
+  }
   return withControllerOwnership(projectDir,async controllerId=>{
     const spec=loadSpec(projectDir);
     if (spec.verification != null) {
@@ -422,6 +429,7 @@ export function summary(projectDir, spec, state) {
 
 export function diagnosticSummary(projectDir, spec, diagnostic) {
   const s=summary(projectDir,spec,diagnostic.state);
+  s.controllerObservation=observeController(projectDir,diagnostic.state);
   if(diagnostic.state.schema!==3)return s;
   s.checkpoint={source:diagnostic.source,accountingConsistent:diagnostic.executionSafe,reason:diagnostic.reason};
   if(!diagnostic.executionSafe){

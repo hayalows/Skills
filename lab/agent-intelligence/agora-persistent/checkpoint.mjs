@@ -10,6 +10,13 @@ export class StateCorruptError extends Error {
 }
 
 const dirOf = p => path.join(p, '.agora');
+// For a cold plan only. A dangling link, empty existing directory, or an
+// unreadable control path is not permission to infer missing history.
+export function controlDirectoryAbsent(projectDir) {
+  try { fs.lstatSync(dirOf(projectDir)); return false; }
+  catch(e) { if(e.code==='ENOENT')return true; throw e; }
+}
+
 export const statePath = p => path.join(dirOf(p), 'state.json');
 const dispatchPath = p => path.join(dirOf(p),'dispatch-watermark.json');
 const hash = s => crypto.createHash('sha256').update(s).digest('hex');
@@ -212,6 +219,62 @@ export function clearOwner(projectDir, pid) {
 export function pidAlive(pid) {
   if (!pid) return false;
   try { process.kill(pid, 0); return true; } catch (e) { return e.code === 'EPERM'; }
+}
+
+// A read-only observation of local PID visibility, not a lease, owner
+// identity proof, remote session witness, or a recovery/settlement decision.
+function observationOwnerBytes(projectDir) {
+  const parent=fs.lstatSync(dirOf(projectDir));
+  if(!parent.isDirectory()||parent.isSymbolicLink())throw Error('Invalid controller directory');
+  const file=ownerPath(projectDir),before=regular(file);
+  if(before.size>8192)throw Error('Oversized owner record');
+  const fd=fs.openSync(file,fs.constants.O_RDONLY|(fs.constants.O_NOFOLLOW??0)|(fs.constants.O_NONBLOCK??0));
+  try {
+    const inside=fs.fstatSync(fd);
+    if(!inside.isFile()||inside.size>8192||inside.dev!==before.dev||inside.ino!==before.ino)throw Error('Owner record changed');
+    const data=Buffer.alloc(8193);let n=0;
+    while(n<data.length){const k=fs.readSync(fd,data,n,data.length-n,n);if(!k)break;n+=k;}
+    if(n>8192)throw Error('Oversized owner record');
+    const after=regular(file);
+    if(after.dev!==inside.dev||after.ino!==inside.ino||after.size!==n)throw Error('Owner record changed');
+    return data.subarray(0,n);
+  } finally { fs.closeSync(fd); }
+}
+export function observeController(projectDir,state) {
+  const now=Date.now(),recorded=typeof state.heartbeatAt==='string'?Date.parse(state.heartbeatAt):NaN;
+  const observation={checkpointStatus:state.status,checkpointAgeMs:Number.isFinite(recorded)&&recorded<=now?now-recorded:null,
+    ownerRecord:'unavailable',localPidProbe:'unknown',ownerIdentityVerified:false,remoteOutcomeVerified:false};
+  let bytes;
+  try {
+    bytes=observationOwnerBytes(projectDir);
+  } catch(e) {
+    // An absent file is itself only a local observation. Do not use the
+    // diagnostic reader to authorize a new owner or override the checkpoint.
+    if(e.code==='ENOENT'){
+      try {fs.lstatSync(ownerPath(projectDir));}
+      catch(missing){if(missing.code==='ENOENT'){observation.ownerRecord='absent';observation.localPidProbe='not-recorded';}}
+    }
+  }
+  if(bytes)try {
+    const owner=JSON.parse(bytes.toString('utf8'));
+    if(!owner||typeof owner!=='object'||Array.isArray(owner)||!Number.isSafeInteger(owner.pid)||owner.pid<=0||owner.pid>2147483647)throw Error('Invalid owner PID');
+    let probe='unknown';
+    try {process.kill(owner.pid,0);probe='found-on-this-host';}
+    catch(e){if(e.code==='ESRCH')probe='not-found-on-this-host';}
+    // The owner may change while a concurrent controller exits or starts.
+    // Never report a PID probe against a different owner record.
+    if(!bytes.equals(observationOwnerBytes(projectDir)))throw Error('Owner record changed');
+    observation.ownerRecord='recorded';observation.localPidProbe=probe;
+  } catch { /* inconclusive, not authorization to recover */ }
+  if(state.status==='running'||state.status==='paused'){
+    const probe=observation.localPidProbe;
+    observation.warning=probe==='found-on-this-host'
+      ? 'Recorded '+state.status+'; a local PID is visible, but controller identity and remote outcome are unverified.'
+      : probe==='not-found-on-this-host'||observation.ownerRecord==='absent'
+        ? 'Recorded '+state.status+'; local controller not observed. Remote outcome remains unknown.'
+        : 'Recorded '+state.status+'; local controller observation is inconclusive. Remote outcome remains unknown.';
+  }
+  return observation;
 }
 
 export function flagPath(projectDir, name) { return path.join(dirOf(projectDir), name); }
