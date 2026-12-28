@@ -1,0 +1,43 @@
+{
+  "scope": "isolated read-only unit of exact C1 show() function over four synthetic state decorations; no crash, network, host, mutation, or attack performed",
+  "passed": 3,
+  "total": 4,
+  "cells": [
+    {
+      "hasPrepared": false,
+      "hasCommittedDispute": false,
+      "status": "complete",
+      "currentSealPresent": true,
+      "historicalSealPresent": false,
+      "requiredPublicContract": "currentOnly",
+      "pass": true
+    },
+    {
+      "hasPrepared": false,
+      "hasCommittedDispute": true,
+      "status": "disputed",
+      "currentSealPresent": false,
+      "historicalSealPresent": true,
+      "requiredPublicContract": "notCurrent",
+      "pass": true
+    },
+    {
+      "hasPrepared": true,
+      "hasCommittedDispute": false,
+      "status": "recovery-required",
+      "currentSealPresent": true,
+      "historicalSealPresent": false,
+      "requiredPublicContract": "notCurrent",
+      "pass": false
+    },
+    {
+      "hasPrepared": true,
+      "hasCommittedDispute": true,
+      "status": "recovery-required",
+      "currentSealPresent": false,
+      "historicalSealPresent": true,
+      "requiredPublicContract": "notCurrent",
+      "pass": true
+    }
+  ]
+}

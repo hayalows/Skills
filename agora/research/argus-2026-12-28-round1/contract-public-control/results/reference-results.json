@@ -1,0 +1,51 @@
+{
+  "scope": "idealized projection over 2 tickets/2 abstract steps each; capacity flag pauses allocation, dispute recording reserved by ideal design; oracle truth independent of projection; model never reads candidate artifacts",
+  "policies": {
+    "strict": {
+      "reachable_states": 56,
+      "labelled_transitions_including_noops": 189,
+      "unsafe_projected_current_states": 0,
+      "shortest_witness": null
+    },
+    "count-only": {
+      "reachable_states": 56,
+      "labelled_transitions_including_noops": 189,
+      "unsafe_projected_current_states": 26,
+      "shortest_witness": [
+        "check producer a",
+        "check producer b"
+      ]
+    },
+    "committed-only": {
+      "reachable_states": 56,
+      "labelled_transitions_including_noops": 189,
+      "unsafe_projected_current_states": 2,
+      "shortest_witness": [
+        "check producer a",
+        "check independent review a",
+        "check producer b",
+        "check independent review b",
+        "seal",
+        "later contrary observation"
+      ]
+    },
+    "ignore-later-evidence": {
+      "reachable_states": 56,
+      "labelled_transitions_including_noops": 189,
+      "unsafe_projected_current_states": 4,
+      "shortest_witness": [
+        "check producer a",
+        "check independent review a",
+        "check producer b",
+        "check independent review b",
+        "seal",
+        "later contrary observation"
+      ]
+    }
+  },
+  "positive": {
+    "valid_topological_schedules": 6,
+    "reach_seal_when_fair_resources_and_honest_observations": 6,
+    "basis": "exactly four independent completed logical steps; no waiting, no crash, no faults; not elapsed-time or general eventual success"
+  }
+}

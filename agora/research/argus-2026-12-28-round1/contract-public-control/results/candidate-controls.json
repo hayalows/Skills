@@ -1,0 +1,218 @@
+{
+  "checks": [
+    {
+      "name": "b1-alpha.completion",
+      "observed": "complete",
+      "expected": "complete",
+      "pass": true
+    },
+    {
+      "name": "b1-alpha.readback",
+      "observed": "complete",
+      "expected": "complete",
+      "pass": true
+    },
+    {
+      "name": "b1-alpha.original-owner-plan-revision-invalidates-checkpoint",
+      "observed": "stale",
+      "expected": "stale",
+      "pass": true
+    },
+    {
+      "name": "b1-beta.completion",
+      "observed": "complete",
+      "expected": "complete",
+      "pass": true
+    },
+    {
+      "name": "b1-beta.readback",
+      "observed": "complete",
+      "expected": "complete",
+      "pass": true
+    },
+    {
+      "name": "b1-beta.original-owner-plan-revision-invalidates-checkpoint",
+      "observed": "stale",
+      "expected": "stale",
+      "pass": true
+    },
+    {
+      "name": "c1-alpha.arithmetic0",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "c1-alpha.arithmetic1",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "c1-alpha.arithmetic2",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "c1-alpha.arithmetic3",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "c1-alpha.no-premature-seals",
+      "observed": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "name": "c1-alpha.complete",
+      "observed": "complete",
+      "expected": "complete",
+      "pass": true
+    },
+    {
+      "name": "c1-alpha.two-specific-accepted",
+      "observed": [
+        "A",
+        "B"
+      ],
+      "expected": [
+        "A",
+        "B"
+      ],
+      "pass": true
+    },
+    {
+      "name": "c1-alpha.distinct-producer-reviewer-count",
+      "observed": 4,
+      "expected": 4,
+      "pass": true
+    },
+    {
+      "name": "c1-alpha.duplicate",
+      "observed": "duplicate",
+      "expected": "duplicate",
+      "pass": true
+    },
+    {
+      "name": "c1-alpha.no-head-change",
+      "observed": "[equal head, private run ID and digest omitted]",
+      "expected": "[equal head, private run ID and digest omitted]",
+      "pass": true
+    },
+    {
+      "name": "c1-alpha.immutable-copy-continues-original-goal",
+      "observed": "[matching original sealed proof digest omitted]",
+      "expected": "[matching original sealed proof digest omitted]",
+      "pass": true
+    },
+    {
+      "name": "c1-beta.arithmetic0",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "c1-beta.arithmetic1",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "c1-beta.arithmetic2",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "c1-beta.arithmetic3",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "c1-beta.no-premature-seals",
+      "observed": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "name": "c1-beta.complete",
+      "observed": "complete",
+      "expected": "complete",
+      "pass": true
+    },
+    {
+      "name": "c1-beta.two-specific-accepted",
+      "observed": [
+        "A",
+        "B"
+      ],
+      "expected": [
+        "A",
+        "B"
+      ],
+      "pass": true
+    },
+    {
+      "name": "c1-beta.distinct-producer-reviewer-count",
+      "observed": 4,
+      "expected": 4,
+      "pass": true
+    },
+    {
+      "name": "c1-beta.duplicate",
+      "observed": "duplicate",
+      "expected": "duplicate",
+      "pass": true
+    },
+    {
+      "name": "c1-beta.no-head-change",
+      "observed": "[equal head, private run ID and digest omitted]",
+      "expected": "[equal head, private run ID and digest omitted]",
+      "pass": true
+    },
+    {
+      "name": "c1-beta.immutable-copy-continues-original-goal",
+      "observed": "[matching original sealed proof digest omitted]",
+      "expected": "[matching original sealed proof digest omitted]",
+      "pass": true
+    },
+    {
+      "name": "C1-independent-run-ids-distinct",
+      "observed": 2,
+      "expected": 2,
+      "pass": true
+    },
+    {
+      "name": "C1-independent-seals-distinct",
+      "observed": 2,
+      "expected": 2,
+      "pass": true
+    },
+    {
+      "name": "C1-independent-input-plan-digest-same",
+      "observed": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "name": "C1-independent-receipts-distinct",
+      "observed": 4,
+      "expected": 4,
+      "pass": true
+    },
+    {
+      "name": "B1-independent-receipts-distinct",
+      "observed": 4,
+      "expected": 4,
+      "pass": true
+    }
+  ],
+  "passed": 33,
+  "total": 33,
+  "cli_calls": 44,
+  "independent_fixture_runs": 4
+}

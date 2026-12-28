@@ -1,0 +1,9 @@
+9f7a17ec65b718552cd6328622e0d0779b07fd2b src/agora/scripts/cli-v1.mjs
+3774677ab3301ec61a2a81205b85391fc1162228 src/agora/scripts/agora.mjs
+fe3fcba22873985805a8bba9e3ba36c28ed59080 src/agora/scripts/data-relay-lab/relay.mjs
+30a5e919a4f01c8a26b4a1ce891cde89542221ae src/agora/scripts/data-relay-lab/protocol.mjs
+371ede3e72db0cf4ed123ce4a73c4a5bf8345ffc src/agora/scripts/data-relay-lab/journal.mjs
+4689048656298ed9ecacd41f836635fb9b307156 src/agora/research/c1-lab-20261228/public-tests/relay.test.mjs
+d552dc382b2867af7ebc4571f4620149a9cd043b src/agora/scripts/capsule-lab/common.mjs
+10d4819cec0008c9d03aa8e1b55f3e52180f99a5 src/agora/scripts/capsule-lab/witness.mjs
+e9c299211b676dca3a5832f67290246646392fde src/agora/package.json
