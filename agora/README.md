@@ -164,3 +164,70 @@ If the operator separately authorizes a host smoke test, use a brand-new empty l
 ## Experimental B1 capsule lab — synthetic only, not a production release
 
 This separate local pure-data experiment supports optional integer-reconciliation plan field `maxConcurrentRoles` set to 2 or 4 (omit for 2). `capsule-lab run DIRECTORY PLAN [--serial] [--barrier]` uses fixed cooperating Linux broker/fixture processes, not model providers or arbitrary tools. `--serial` keeps a one-role comparison; `--barrier` only starts a rendezvous when the full selected width of independent roots and both producer+review credits are available. Width counts every unsettled producer/reviewer/unknown role; one reviewer globally. Resume cannot change width; plan/runtime/epoch/raw receipts remain checked and the new lab checkpoint schema 4 is incompatible with earlier experimental checkpoints. `capsule-lab status|resume|stop DIRECTORY` operate only this experimental checkpoint. Ordinary Agora remains the unchanged 1.0.10 serial implementation. No real provider billing, model identity or untrusted host sandbox qualification is claimed. Width 8 and unlimited concurrency are not supported. 
+
+## Experimental C1 host-neutral data relay (lab only)
+
+The separately opt-in `agora data-relay-lab` is a **Linux/POSIX public-fictional-data laboratory**, not a production replacement for Agora's ordinary serial platforms and not a native provider adapter. It never calls a provider, worker executable, network, or host API. An authorized independent operator runs the external fresh data-only tasks. Cooperative no-tool prompts, host witness records and exact arithmetic do not prove remote OS isolation, backend identity, cancellation, provider billing or parallel inference. The B1 `capsule-lab` remains synthetic and unchanged. Do not send secrets, customer data or other private context to this lab. No cross-host or paid fallback.
+
+Use a new owner-only directory (mode 0700), on one local POSIX filesystem, and a strict JSON plan:
+
+```json
+{
+  "protocol":"agora-c1-integer-roots-v1",
+  "width":2,
+  "maxSessions":4,
+  "maxUnits":4,
+  "maxAttempts":1,
+  "deadlineMs":900000,
+  "route":{
+    "host":"authorized-host",
+    "requestedModel":"pinned-model-id",
+    "requestedEffort":"medium",
+    "requestedTier":"standard",
+    "license":"owner-licensed-plan"
+  },
+  "criteria":[{"id":"A","values":[1,-2,3]},{"id":"B","values":[5,0,-1]}],
+  "stopOnUnknown":true
+}
+```
+
+Only two independent synthetic scalar roots, width 1 or 2, exactly four lifetime role grants, one producer/reviewer attempt per root, one unsettled reviewer globally and a fixed deadline up to 900000ms are supported. No arbitrary checks, executables, URLs, paths, data artifacts, dependencies, or width/limit overrides. The plan is copied byte-for-byte to `.agora-c1-relay/plan.json`; the run's copy is authoritative, not the caller's mutable input file. Identity uniqueness and evidence binding are local, host-witnessed observations; the requested route is not proof of the actual served model or its bill.
+
+```sh
+agora data-relay-lab run PRIVATE_DIR PLAN.json
+agora data-relay-lab status PRIVATE_DIR
+agora data-relay-lab host-intent PRIVATE_DIR TICKET
+# ONLY if this fresh response says launchPermitted:true may the trusted operator make
+# exactly one authorized external create call. A bare offer never authorizes execution.
+agora data-relay-lab host-admission PRIVATE_DIR TICKET < admission-envelope.json
+agora data-relay-lab host-final PRIVATE_DIR TICKET < final-envelope.json
+agora data-relay-lab advance PRIVATE_DIR
+agora data-relay-lab stop PRIVATE_DIR
+agora data-relay-lab resume PRIVATE_DIR
+```
+
+The offer contains `packet`, exact canonical `packetB64` and `packetDigest` (SHA-256). Only forward the selected packet's exact **prompt** to that role, never controller paths, other offers, journal, credentials or prior worker chatter. The prompt SHA-256 is bound in the packet. An intent commits under the same exclusive writer lock as STOP; duplicate intent never returns fresh permission. Record exact admission before requesting a second intent. While a callback is pending, new authority is fenced. Fresh role ID and execution ID must be globally distinct; the external driver independently observes the original execution. It must not infer missing task from searches or notifications. A lost/unconfirmed launch effect is retained, never replayed. An explicit authoritative later observation may reconcile the original IDs, but no automatic new grant follows uncertainty or STOP. STOP fences local new grants/launch permission; it does **not** stop an already authorized remote task.
+
+Admission envelope (strict keys; values are placeholders):
+
+```json
+{"ticket":"TICKET","intentId":"INTENT","packetDigest":"SHA256","routeDigest":"SHA256","observationB64":"BASE64_EXACT_OBSERVED_HOST_RECEIPT","observationDigest":"SHA256_OF_RECEIPT_BYTES","outcome":"admitted","hostRoleId":"HOST_FRESH_ROLE_ID","hostExecutionId":"HOST_ORIGINAL_EXECUTION_ID"}
+```
+
+For an unconfirmed admission use `outcome:"unknown"` and any exact known partial IDs only. `not-admitted` is supported solely with a trusted exact machine-readable affirmative negative host receipt containing top-level `"task_created":false` and no host IDs. Empty list/search/timeout is not evidence of absence. Unknown remains charged and unsettled; confirmed nonadmission settles the already charged ticket without replacement. A later conflicting ID/record is a durable dispute.
+
+Final envelope (strict keys; use the same already admitted IDs):
+
+```json
+{"ticket":"TICKET","intentId":"INTENT","packetDigest":"SHA256","routeDigest":"SHA256","observationB64":"BASE64_EXACT_OBSERVED_TERMINAL_HOST_RECORD","observationDigest":"SHA256_OF_OBSERVATION_BYTES","outcome":"completed","hostRoleId":"HOST_FRESH_ROLE_ID","hostExecutionId":"HOST_ORIGINAL_EXECUTION_ID","finalEventId":"EXACT_TERMINAL_EVENT_ID","exactExecution":true,"untruncated":true,"singleTurn":true,"noTools":true,"rawFinalB64":"BASE64_EXACT_FINAL_ASSISTANT_UTF8_BYTES","rawFinalDigest":"SHA256_OF_FINAL_BYTES"}
+```
+
+Optional host-observed integer `startedAtMs`, `completedAtMs` (both or neither) and `durationMs` are distinct observational facts, not authenticated provider clock or compute proof. A known failed/cancelled outcome needs matching original execution and exact terminal event ID with `exactExecution:true`, but need not have assistant final text. Use `unknown` for an unconfirmed terminal observation. Never fabricate flags, hashes or an event ID; read the original execution independently. Capture exact complete, untruncated UTF-8 final bytes, no edits, fence stripping, summary or repair. The operator envelope is not the model output. Valid completed but incorrect/malformed producer/reviewer text is a known role defect, not accepted. The one-attempt pilot does not replace it. A malformed review retains the exact staged checked producer but never seals. A conflicting callback after a seal makes that seal historical and invalidates current completion.
+
+The runtime uses B1's exact integer oracle, input digest over compact sorted JSON `{"stage":"A","values":[...]}`, strict JSON parsing (duplicate keys, booleans as numbers, unsafe numbers, floats and extra fields rejected). The producer raw response must be `{"ticket":"...","inputDigest":"...","sum":2}`. The reviewer receives exact staged result `{"value":2,"deps":{}}`, input, criterion, fresh ticket and a controller-generated evidenceDigest. It independently recomputes the sum then returns `{"ticket":"...","criterion":"A","evidenceDigest":"...","verdict":"pass","reason":"Concrete observation"}`. Evidence binds plan/source/route, producer packet, original host identity, admission, raw final, artifact and check. The stage receipt additionally binds the fresh review packet, identity, admission and raw verdict. Final seal binds the immutable event-chain head, exact current receipts, width, deadline, epoch and all charged grants. The raw observation and final UTF-8 bytes are embedded in immutable event records as base64; no worker writes to arbitrary files.
+
+A normal witness is recorded without granting additional work; call `advance` to issue new offers or seal a finished run. Reserve future mandatory review before each producer. An offer, intent, admitted role or unresolved unknown all count against unsettled concurrency. STOP and unknown do not refund lifetime grant credits. Same exact envelope bytes are read-only idempotent; a conflicting late observation poisons the current seal. The local journal is fsynced and hash-linked under one lock; a prepared event after interrupted head publication requires explicit resume, without regenerating a launch permission. Changed or missing committed leaves, plan/source pins, or invalid local clock epoch hold/stale the run. Filesystem authority is trusted: a principal able to rewrite *every* event and anchor is not prevented by local hashes alone.
+
+Transient lock contention returns exit 75 / `busy` with no authority; if STOP was busy it did not yet linearize. Retry the short controller action, **not** an external create call. The coordinator has no provider-side idempotency key or cancellation API. A live test driver needs separate authorization and independent source-level validation of all real observed execution IDs, full final text and timestamp fields. No real host support or speedup is established merely by passing the synthetic tests.
+
+Deadline enforcement uses both pinned wall-clock and local monotonic deadline (the earlier expiry wins); the same boot epoch is needed for new authority. Absent or over-98304-byte witness input tied to a live intent marks uncertainty with only the bounded prefix digest/length, never a complete receipt. A valid matching later exact observation can reconcile that intent; no automatic retry. A malformed or incomplete unassociated command cannot create a task.

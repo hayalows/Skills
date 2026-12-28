@@ -19,6 +19,7 @@ function manifestContent() {
   const names=['package.json','README.md','LICENSE','SKILL.md','AGENTS.md','scripts/agora.mjs','scripts/cli-v1.mjs','scripts/verify-install.mjs','examples/host-bridge.mjs'];
   function walk(d, rel) {for(const ent of fs.readdirSync(d,{withFileTypes:true})){const f=rel+'/'+ent.name;if(ent.isDirectory())walk(path.join(d,ent.name),f);else if(ent.isFile())names.push(f);else throw Error('Linked package item: '+f);}}
   walk(path.join(pkg,'scripts/capsule-lab'),'scripts/capsule-lab');
+  walk(path.join(pkg,'scripts/data-relay-lab'),'scripts/data-relay-lab');
   walk(target,'runtime');
   const files=Object.fromEntries(names.sort().map(n=>[n,createHash('sha256').update(fs.readFileSync(path.join(pkg,n))).digest('hex')]));
   return JSON.stringify({schema:1,files},null,2)+'\n';

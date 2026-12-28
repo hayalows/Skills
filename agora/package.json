@@ -1,6 +1,6 @@
 {
   "name": "hayalows-agora-local",
-  "version": "1.1.0-lab.b1",
+  "version": "1.1.0-lab.c1",
   "private": true,
   "description": "A standalone, checkpointed local goal runner with independent verification.",
   "license": "MIT",
@@ -22,7 +22,8 @@
     "examples/host-bridge.mjs",
     "scripts/verify-install.mjs",
     "PACKAGE-MANIFEST.json",
-    "scripts/capsule-lab/"
+    "scripts/capsule-lab/",
+    "scripts/data-relay-lab/"
   ],
   "scripts": {
     "prepack": "node scripts/package-runtime.mjs prepare",
