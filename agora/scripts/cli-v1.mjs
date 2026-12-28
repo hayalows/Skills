@@ -9,7 +9,8 @@ const help=`AGORA ${pkg.version} · standalone local goal runner
 Start in a trusted project. The selected platform runs its own sessions; no other CLI is required.
   agora doctor codex --json
   agora init "Fix the importer" --platform codex --artifact src/importer.js --protect test/importer.test.js --max-sessions 6 --check node --test test/importer.test.js
-  agora start
+  agora start [directory] [--json] [--budget USD] [--max-cycles N] [--profile NAME] [--platform HOST]
+  agora resume [directory] [--json] (saved limits only; put . before options for this directory)
 Use run instead of init + start for immediate execution. init is always offline.
   agora status | inspect | report | pause | resume | stop | archive [directory]
   agora skill [--path]              read this installation's agent guidance or print its path
@@ -69,6 +70,33 @@ function quick(goal,tail) {
   if(effort&&platform==='gemini') throw Error('Gemini effort override has not been verified by this adapter.');
   return {objective:goal,platform,...(effort?{effort}:{}),allowedPlatforms:[platform],models:opts['--model']?{[platform]:opts['--model']}:{},
     limits,verification:{mode:'independent',reviewProtocol,...(hostJournal?{hostJournal}:{}),...(inlineText!==undefined?{inlineReviewText:inlineText==='true'}:{}),protectedFiles,...(protectedExternalFiles.length?{protectedExternalFiles}:{}),...(interruptPolicy?{interruptPolicy}:{})},criteria:[{id:'goal',description:goal,artifacts,check:tail.slice(i+1)}]};
+}
+// Lifecycle options must not silently imply a limit that the engine will ignore.
+// Preserve the existing directory-first contract and supported start overrides;
+// resume always uses its durable limits. Do this before importing the engine,
+// which may acquire ownership, clear STOP/PAUSE, or dispatch.
+function validateLifecycleOptions(cmd,rest) {
+  if(!rest.length)return; // bare start/resume retain their current-directory meaning
+  const usage=cmd==='start'
+    ? 'Use agora start [directory] [--json] [--budget USD] [--max-cycles N] [--profile NAME] [--platform HOST]. Specify . before options for the current directory.'
+    : 'Use agora resume [directory] [--json]. Resume uses the saved limits; specify . before options for the current directory.';
+  const fail=message=>{throw Error(message+' '+usage);};
+  if(!rest[0].trim()||rest[0].startsWith('-'))fail('Project directory must precede options.');
+  const allowed=cmd==='start'?new Set(['--budget','--max-cycles','--profile','--platform']):new Set();
+  const seen=new Set();
+  for(let i=1;i<rest.length;i++){
+    const option=rest[i];
+    if(option==='--json')continue;
+    if(!allowed.has(option))fail('Unsupported '+cmd+' option or extra argument: '+option.split('=')[0]+'.');
+    if(seen.has(option))fail('Repeated '+cmd+' option: '+option+'.');
+    seen.add(option);
+    const value=rest[++i];
+    if(value===undefined||!value.trim()||value.startsWith('--'))fail('Missing value for '+option+'.');
+    if(option==='--budget'&&(!Number.isFinite(Number(value))||Number(value)<0))fail('Invalid --budget.');
+    if(option==='--max-cycles'&&(!Number.isSafeInteger(Number(value))||Number(value)<1))fail('Invalid --max-cycles.');
+    if(option==='--profile'&&!['standard','deep','persistent','ultra','research','custom'].includes(value))fail('Invalid --profile.');
+    if(option==='--platform'&&!hosts.includes(value))fail('Invalid --platform.');
+  }
 }
 function validHost(host) { if (!hosts.includes(host)) throw Error('Unknown platform: '+host);return host; }
 export async function main(args,base) {
@@ -130,6 +158,7 @@ export async function main(args,base) {
     }
     process.argv=[process.argv[0],process.argv[1],cmd,dir];
   }
+  if(cmd==='start'||cmd==='resume')validateLifecycleOptions(cmd,rest);
   if(cmd==='run'||cmd==='init'){
     const spec=quick(rest[0],rest.slice(1));
     if(fs.existsSync('.agora')) throw Error('Existing AGORA state. Use status/resume, not a second job.');
