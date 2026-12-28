@@ -1,4 +1,6 @@
 # Agora Verifiable Goal Kernel — independent research checkpoint
+
+**Research authorship: Iconka Dot**, with independent GPT-6.2 Astra Ultra AI research and review; project direction by Iconka Graphix (Papa Kojo). This is an AI-assisted research checkpoint, not the other architecture team’s work.
 Date: 2026-12-28. Baseline actual release: Agora 1.0.10 at b6c9dff0b271379035eca55f490841add512faf8. Repository main advanced during the research to 1.0.11 candidate (db8f5c920b5b99a16cec1db3bf913411037b233e); no claims about independently tested new version in this packet unless separately documented.
  
 This research-only branch does not modify Agora runtime or release packaging. It preserves design, source for local synthetic prototypes, strong baseline controllers, formal model, frozen protocols, compact receipts, failure cases, independent review and follow-up fixes. Full raw logs and larger evidence data (including all adaptive traces) are maintained in the owner's private reproducibility archive; the packaged code here regenerates data. Original source and test manifests are preserved; narrative paths are adapted for public checkout; use the private exact archive for original file-by-file checksums when a report's text was adapted. No external credentials, user mailbox data, live provider calls, or product data included.
