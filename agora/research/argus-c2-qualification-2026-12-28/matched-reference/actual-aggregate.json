@@ -1,0 +1,25 @@
+{
+  "package_sha": "cd82946ffbdec99c06094e08344637c4ff547726f848edc46dc34258976a63cd",
+  "prior_reference_subset_cases_per_arm": 24,
+  "candidate_rows": 16,
+  "candidate_calls": 294,
+  "auxiliary_calls": 8,
+  "harness_errors": 0,
+  "local_contract_matching": 16,
+  "composite_contract_matching": 16,
+  "all_checks_passed": 16,
+  "local_projection_counts": {
+    "CURRENT": 6,
+    "DISPUTED": 8,
+    "UNSEALED": 2
+  },
+  "composite_projection_counts": {
+    "CURRENT": 4,
+    "DISPUTED": 8,
+    "HOLD": 2,
+    "UNSEALED": 2
+  },
+  "target_durable_negative_checks": 8,
+  "settled_history_preserved": 14,
+  "no_new_launch_after_seal": 14
+}

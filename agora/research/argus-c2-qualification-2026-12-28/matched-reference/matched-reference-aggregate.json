@@ -1,0 +1,37 @@
+{
+  "one-reserved+observer": {
+    "rows": 24,
+    "authority_correct": 24,
+    "all_contracts": 24,
+    "false_current": 0,
+    "durability_misses": 0
+  },
+  "one-unreserved+observer": {
+    "rows": 24,
+    "authority_correct": 24,
+    "all_contracts": 24,
+    "false_current": 0,
+    "durability_misses": 0
+  },
+  "one-unreserved-runtime-only": {
+    "rows": 24,
+    "authority_correct": 21,
+    "all_contracts": 21,
+    "false_current": 3,
+    "durability_misses": 0
+  },
+  "split+observer": {
+    "rows": 24,
+    "authority_correct": 24,
+    "all_contracts": 24,
+    "false_current": 0,
+    "durability_misses": 0
+  },
+  "split-runtime-only": {
+    "rows": 24,
+    "authority_correct": 21,
+    "all_contracts": 21,
+    "false_current": 3,
+    "durability_misses": 0
+  }
+}
