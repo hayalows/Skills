@@ -18,6 +18,7 @@ Use run instead of init + start for immediate execution. init is always offline.
   agora models [platform]           executable discovery, not a live model catalogue
   agora legacy run|init ...         old single-check behavior; not independent verification
   agora host-launch|host-return TICKET     trusted operator journal (opt-in; witness JSON on stdin)
+  agora capsule-lab run DIRECTORY PLAN [--serial] [--barrier]  experimental fixed local data fixture only
   agora --version
   agora verify-install [manifest-sha256]  verify installed package and optional trusted digest
 
@@ -28,7 +29,7 @@ Use a disposable worktree or real sandbox. A file integrity check is not an OS p
 const info = {schemaVersion:1,name:pkg.name,version:pkg.version,node:pkg.engines.node,
   hosts,requiresOtherHosts:false,quickGoalMode:'independent',freshVerifier:true,reviewProtocolDefault:'scoped-v2',
   skillCommand:'agora skill',
-  commands:['skill','init','run','start','status','inspect','report','pause','resume','stop','archive','doctor','providers','models','info','legacy','verify-install','host-launch','host-return'],
+  commands:['skill','init','run','start','status','inspect','report','pause','resume','stop','archive','doctor','providers','models','info','legacy','verify-install','host-launch','host-return','capsule-lab'],
   extractions:{success:'status === "complete" and verification.mode === "independent" for strict goals',financial:'budgetUsd is a reservation estimate, not an enforceable provider spending cap'},
   protocol:{external:'AGORA_WORKER: absolute trusted executable, stdin JSON request, stdout JSON result; diagnostics go to stderr'}};
 function relPath(v){
@@ -101,7 +102,8 @@ function validateLifecycleOptions(cmd,rest) {
 function validHost(host) { if (!hosts.includes(host)) throw Error('Unknown platform: '+host);return host; }
 export async function main(args,base) {
   const [cmd,...rest]=args;
-  if(process.env.AGORA_WORKER_CONTEXT==='1' && ['init','run','start','resume','stop','pause','archive','legacy','host-launch','host-return'].includes(cmd)) throw Error('Nested AGORA orchestration is disabled inside worker sessions.');
+  if(process.env.AGORA_WORKER_CONTEXT==='1' && ['init','run','start','resume','stop','pause','archive','legacy','host-launch','host-return','capsule-lab'].includes(cmd)) throw Error('Nested AGORA orchestration is disabled inside worker sessions.');
+  if(cmd==='capsule-lab'){const lab=await import('./capsule-lab/capsules.mjs');await lab.main(rest);return;}
   if(!cmd||['help','-h','--help'].includes(cmd)) {console.log(help);return;}
   if(cmd==='host-launch'||cmd==='host-return'){
     if(rest.length!==1)throw Error('Supply the ticket UUID and a host-attested JSON record on stdin');
