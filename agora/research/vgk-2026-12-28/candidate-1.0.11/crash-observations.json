@@ -1,0 +1,175 @@
+[
+  {
+    "case": "partial-default",
+    "partial": "3",
+    "before": [
+      "worker"
+    ],
+    "mid": {
+      "status": "running",
+      "reason": null,
+      "sessions": 1,
+      "receipt": false,
+      "exitCode": 0
+    },
+    "resume": {
+      "status": "incomplete",
+      "reason": "producer outcome unknown after interruption: sum; inspect external state before authorizing a fresh job",
+      "sessions": 1,
+      "receipt": false,
+      "exitCode": 1
+    },
+    "roles": [
+      "worker"
+    ],
+    "again": {
+      "status": "incomplete",
+      "reason": "producer outcome unknown after interruption: sum; inspect external state before authorizing a fresh job",
+      "sessions": 1,
+      "receipt": false,
+      "exitCode": 1
+    },
+    "additionalDispatchOnSecondResume": false,
+    "oraclePassed": true
+  },
+  {
+    "case": "partial-repeatable",
+    "partial": "3",
+    "before": [
+      "worker"
+    ],
+    "mid": {
+      "status": "running",
+      "reason": null,
+      "sessions": 1,
+      "receipt": false,
+      "exitCode": 0
+    },
+    "resume": {
+      "status": "complete",
+      "reason": "all declared artifacts reviewed and checks passed",
+      "sessions": 3,
+      "receipt": true,
+      "exitCode": 0
+    },
+    "roles": [
+      "worker",
+      "repair",
+      "verifier"
+    ],
+    "again": {
+      "status": "complete",
+      "reason": "all declared artifacts reviewed and checks passed",
+      "sessions": 3,
+      "receipt": true,
+      "exitCode": 0
+    },
+    "additionalDispatchOnSecondResume": false,
+    "oraclePassed": true
+  },
+  {
+    "case": "accept-returned",
+    "partial": "36\n",
+    "before": [
+      "worker"
+    ],
+    "mid": {
+      "status": "running",
+      "reason": null,
+      "sessions": 1,
+      "receipt": false,
+      "exitCode": 0
+    },
+    "resume": {
+      "status": "complete",
+      "reason": "all declared artifacts reviewed and checks passed",
+      "sessions": 2,
+      "receipt": true,
+      "exitCode": 0
+    },
+    "roles": [
+      "worker",
+      "verifier"
+    ],
+    "again": {
+      "status": "complete",
+      "reason": "all declared artifacts reviewed and checks passed",
+      "sessions": 2,
+      "receipt": true,
+      "exitCode": 0
+    },
+    "additionalDispatchOnSecondResume": false,
+    "oraclePassed": true
+  },
+  {
+    "case": "review-interrupted",
+    "partial": "36\n",
+    "before": [
+      "worker",
+      "verifier"
+    ],
+    "mid": {
+      "status": "running",
+      "reason": null,
+      "sessions": 2,
+      "receipt": false,
+      "exitCode": 0
+    },
+    "resume": {
+      "status": "complete",
+      "reason": "all declared artifacts reviewed and checks passed",
+      "sessions": 3,
+      "receipt": true,
+      "exitCode": 0
+    },
+    "roles": [
+      "worker",
+      "verifier",
+      "verifier"
+    ],
+    "again": {
+      "status": "complete",
+      "reason": "all declared artifacts reviewed and checks passed",
+      "sessions": 3,
+      "receipt": true,
+      "exitCode": 0
+    },
+    "additionalDispatchOnSecondResume": false,
+    "oraclePassed": true
+  },
+  {
+    "case": "review-postcheck",
+    "partial": "36\n",
+    "before": [
+      "worker",
+      "verifier"
+    ],
+    "mid": {
+      "status": "running",
+      "reason": null,
+      "sessions": 2,
+      "receipt": false,
+      "exitCode": 0
+    },
+    "resume": {
+      "status": "complete",
+      "reason": "all declared artifacts reviewed and checks passed",
+      "sessions": 2,
+      "receipt": true,
+      "exitCode": 0
+    },
+    "roles": [
+      "worker",
+      "verifier"
+    ],
+    "again": {
+      "status": "complete",
+      "reason": "all declared artifacts reviewed and checks passed",
+      "sessions": 2,
+      "receipt": true,
+      "exitCode": 0
+    },
+    "additionalDispatchOnSecondResume": false,
+    "oraclePassed": true
+  }
+]

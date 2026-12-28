@@ -1,0 +1,78 @@
+{
+  "strict": {
+    "result": "NO_VIOLATION_WITHIN_BOUNDS",
+    "reachable_states": 33,
+    "enumerated_edges_including_stutter": 35,
+    "coverage": {
+      "success": 6,
+      "different_endpoint_same_authority_success": 2,
+      "blocked_late_delivery": 6
+    }
+  },
+  "ignore-scope": {
+    "result": "COUNTEREXAMPLE",
+    "property": "same logical operation physically executed twice",
+    "minimal_steps": 3,
+    "schedule": [
+      "first response lost; separate authority; hidden did_commit=True",
+      "resend original key to B with server-valid epoch 0",
+      "receiver applies once in its current key namespace"
+    ],
+    "last_state": {
+      "phase": "done",
+      "clock": 0,
+      "seen": [
+        "A",
+        "B"
+      ],
+      "effects": 2,
+      "destination": "B",
+      "expiry_epoch": 0,
+      "scope": "separate"
+    }
+  },
+  "check-time-at-send-only": {
+    "result": "COUNTEREXAMPLE",
+    "property": "same logical operation physically executed twice",
+    "minimal_steps": 4,
+    "schedule": [
+      "first response lost; separate authority; hidden did_commit=True",
+      "resend original key to A with server-valid epoch 0",
+      "key retention expires; recipient forgets prior dedup row",
+      "receiver applies once in its current key namespace"
+    ],
+    "last_state": {
+      "phase": "done",
+      "clock": 1,
+      "seen": [
+        "A"
+      ],
+      "effects": 2,
+      "destination": "A",
+      "expiry_epoch": 0,
+      "scope": "separate"
+    }
+  },
+  "renew-expired-key": {
+    "result": "COUNTEREXAMPLE",
+    "property": "same logical operation physically executed twice",
+    "minimal_steps": 4,
+    "schedule": [
+      "first response lost; separate authority; hidden did_commit=True",
+      "key retention expires; recipient forgets prior dedup row",
+      "resend original key to A with server-valid epoch 1",
+      "receiver applies once in its current key namespace"
+    ],
+    "last_state": {
+      "phase": "done",
+      "clock": 1,
+      "seen": [
+        "A"
+      ],
+      "effects": 2,
+      "destination": "A",
+      "expiry_epoch": 1,
+      "scope": "separate"
+    }
+  }
+}

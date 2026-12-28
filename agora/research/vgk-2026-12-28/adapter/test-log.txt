@@ -1,0 +1,23 @@
+test_bind_authority_and_confine_fallback (__main__.Fixture.test_bind_authority_and_confine_fallback) ... ok
+test_cancel_acks_do_not_establish_undo_or_no_bill (__main__.Fixture.test_cancel_acks_do_not_establish_undo_or_no_bill) ... ok
+test_different_terminal_reports_quarantined (__main__.Fixture.test_different_terminal_reports_quarantined) ... ok
+test_fallback_closed_after_cap (__main__.Fixture.test_fallback_closed_after_cap) ... ok
+test_foreign_attempt_and_source_quarantined (__main__.Fixture.test_foreign_attempt_and_source_quarantined) ... ok
+test_handle_queries_are_bounded_through_restarts (__main__.Fixture.test_handle_queries_are_bounded_through_restarts) ... ok
+test_lost_ack_or_crash_after_reservation_unknown_no_fallback (__main__.Fixture.test_lost_ack_or_crash_after_reservation_unknown_no_fallback) ... ok
+test_missing_artifact_wrong_shape_cannot_complete (__main__.Fixture.test_missing_artifact_wrong_shape_cannot_complete) ... ok
+test_missing_or_wrong_final_never_passes_on_schema (__main__.Fixture.test_missing_or_wrong_final_never_passes_on_schema) ... ok
+test_network_rejection_is_not_an_observation_of_non_dispatch (__main__.Fixture.test_network_rejection_is_not_an_observation_of_non_dispatch) ... ok
+test_no_dispatch_contradicted_by_late_bound_result (__main__.Fixture.test_no_dispatch_contradicted_by_late_bound_result) ... ok
+test_no_native_events_does_not_infer_backend (__main__.Fixture.test_no_native_events_does_not_infer_backend) ... ok
+test_nonidentical_duplicate_retained_reopens_closed (__main__.Fixture.test_nonidentical_duplicate_retained_reopens_closed) ... ok
+test_partial_duplicate_delayed_final_cold (__main__.Fixture.test_partial_duplicate_delayed_final_cold) ... ok
+test_provider_overage_remains_unresolved (__main__.Fixture.test_provider_overage_remains_unresolved) ... ok
+test_source_evidence_is_not_independent_attestation (__main__.Fixture.test_source_evidence_is_not_independent_attestation) ... ok
+test_unknown_handle_was_not_made_up (__main__.Fixture.test_unknown_handle_was_not_made_up) ... ok
+test_unsupported_and_expensive_and_scope (__main__.Fixture.test_unsupported_and_expensive_and_scope) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.022s
+
+OK

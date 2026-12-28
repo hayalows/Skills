@@ -1,0 +1,6 @@
+{
+  "node": "v24.24.0",
+  "pin": "b6c9dff0b271379035eca55f490841add512faf8",
+  "predeclared_sha256": "d911d2aa2f175683921ac68b4beb990bec55e4b73f998a0354e74217e04e4c70",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]"
+}

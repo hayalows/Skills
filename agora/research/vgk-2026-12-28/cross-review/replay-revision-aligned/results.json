@@ -1,0 +1,158 @@
+[
+  {
+    "calls": 2,
+    "candidate_is_correct": true,
+    "claimed_complete": true,
+    "cli_status": "complete",
+    "engine": "current",
+    "expected": [
+      "acc",
+      "cap",
+      "kof"
+    ],
+    "false_completed": false,
+    "observed": [
+      "acc",
+      "cap",
+      "kof"
+    ],
+    "reason": "all declared artifacts reviewed and checks passed",
+    "receipt": {
+      "checkDigest": "81e7fa1f3d9159f8c29231f3817d418f7b13f3a5a33db9929050657bee6a18a7",
+      "digest": "261ca3afc2a04702eab4d5518e8378339382bb662cda9a9c49cacf82c06a12cb",
+      "files": {
+        "out.json": "5a94fb8082d17ec5729e30d266c7848d03aafc795aaffe0083b702e6dc4fa8b0"
+      },
+      "platform": "external",
+      "producerIdentity": {
+        "completionEvidence": null,
+        "identityEvidence": {
+          "effort": {
+            "reported": null,
+            "requested": null,
+            "source": null,
+            "status": "not-requested"
+          },
+          "independentlyAttested": false,
+          "model": {
+            "reported": null,
+            "requested": null,
+            "source": null,
+            "status": "not-requested"
+          }
+        },
+        "metadataReadbackStatus": null,
+        "reportedEffort": null,
+        "reportedModel": null,
+        "requestedEffort": null,
+        "requestedModel": null,
+        "source": "external-host"
+      },
+      "protectedDigest": "34bf5f63c52a2a8c890c296ccbdee18b87978069518b4a3f99a567803d1d24d1",
+      "reason": "Sorted records by location and sequence; the last-reading predicate matches each reported location.",
+      "requestedEffort": null,
+      "requestedModel": null,
+      "reviewInputDigest": "a40c10240f9b10884de64d00c464a5ed17fcfd1826911a3340a109ee96714dcc",
+      "reviewProtocol": "scoped-v2",
+      "reviewerIdentity": {
+        "completionEvidence": null,
+        "identityEvidence": {
+          "effort": {
+            "reported": null,
+            "requested": null,
+            "source": null,
+            "status": "not-requested"
+          },
+          "independentlyAttested": false,
+          "model": {
+            "reported": null,
+            "requested": null,
+            "source": null,
+            "status": "not-requested"
+          }
+        },
+        "metadataReadbackStatus": null,
+        "reportedEffort": null,
+        "reportedModel": null,
+        "requestedEffort": null,
+        "requestedModel": null,
+        "source": "external-host"
+      },
+      "reviewerSession": "sim-review-1",
+      "specDigest": "98a54b7f0284412b2d21bc594ae4b4dc5b6268046e2f02ab39ddea8d4df636d9",
+      "verifiedAt": "2026-12-28T11:34:09.906Z",
+      "workerSession": "sim-work-1"
+    },
+    "receipt_present": true,
+    "roles": [
+      "work",
+      "review"
+    ],
+    "schedule": "clean",
+    "verified_again_no_dispatch": true
+  },
+  {
+    "calls": 2,
+    "candidate_is_correct": true,
+    "claimed_complete": true,
+    "cli_status": "complete",
+    "engine": "manifest",
+    "expected": [
+      "acc",
+      "cap",
+      "kof"
+    ],
+    "false_completed": false,
+    "observed": [
+      "acc",
+      "cap",
+      "kof"
+    ],
+    "reason": null,
+    "receipt": {
+      "criterion": "filter",
+      "evidenceDigest": "a40c10240f9b10884de64d00c464a5ed17fcfd1826911a3340a109ee96714dcc",
+      "producer": "sim-work-1",
+      "reviewer": "sim-review-1"
+    },
+    "receipt_present": true,
+    "roles": [
+      "work",
+      "review"
+    ],
+    "schedule": "clean",
+    "verified_again_no_dispatch": true
+  },
+  {
+    "calls": 2,
+    "candidate_is_correct": true,
+    "claimed_complete": true,
+    "cli_status": "complete",
+    "engine": "journal",
+    "expected": [
+      "acc",
+      "cap",
+      "kof"
+    ],
+    "false_completed": false,
+    "observed": [
+      "acc",
+      "cap",
+      "kof"
+    ],
+    "reason": null,
+    "receipt": {
+      "criterion": "filter",
+      "evidenceDigest": "a40c10240f9b10884de64d00c464a5ed17fcfd1826911a3340a109ee96714dcc",
+      "producer": "sim-work-1",
+      "reviewer": "sim-review-1"
+    },
+    "receipt_present": true,
+    "roles": [
+      "work",
+      "review"
+    ],
+    "schedule": "clean",
+    "verified_again_no_dispatch": true
+  }
+]

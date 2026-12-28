@@ -1,0 +1,1004 @@
+[
+  {
+    "calls": 2,
+    "candidate_is_correct": true,
+    "claimed_complete": true,
+    "cli_status": "complete",
+    "engine": "current",
+    "expected": [
+      "Ho",
+      "Nkawkaw"
+    ],
+    "false_completed": false,
+    "observed": [
+      "Ho",
+      "Nkawkaw"
+    ],
+    "reason": "all declared artifacts reviewed and checks passed",
+    "receipt": {
+      "checkDigest": "81e7fa1f3d9159f8c29231f3817d418f7b13f3a5a33db9929050657bee6a18a7",
+      "digest": "8d08a0354926df6753196bfda801d20ca8ca0db79ebd5bc4df74f1fffc8ef11d",
+      "files": {
+        "out.json": "b8635e53427ef381787bb5da1ed94eb56209f87e8493b48d91537645d2cfed1f"
+      },
+      "platform": "external",
+      "producerIdentity": {
+        "completionEvidence": null,
+        "identityEvidence": {
+          "effort": {
+            "reported": null,
+            "requested": null,
+            "source": null,
+            "status": "not-requested"
+          },
+          "independentlyAttested": false,
+          "model": {
+            "reported": null,
+            "requested": null,
+            "source": null,
+            "status": "not-requested"
+          }
+        },
+        "metadataReadbackStatus": null,
+        "reportedEffort": null,
+        "reportedModel": null,
+        "requestedEffort": null,
+        "requestedModel": null,
+        "source": "external-host"
+      },
+      "protectedDigest": "d8d43cfee5430b0a5cb5644f6f8185db36ce0e407ee2eedfd852e8a8dae75632",
+      "reason": "Sorted records by location and sequence; the last-reading predicate matches each reported location.",
+      "requestedEffort": null,
+      "requestedModel": null,
+      "reviewInputDigest": "63587d6fd12a4979be345239d244b47e638af1641cf867fd0238d1e412ce5e1b",
+      "reviewProtocol": "scoped-v2",
+      "reviewerIdentity": {
+        "completionEvidence": null,
+        "identityEvidence": {
+          "effort": {
+            "reported": null,
+            "requested": null,
+            "source": null,
+            "status": "not-requested"
+          },
+          "independentlyAttested": false,
+          "model": {
+            "reported": null,
+            "requested": null,
+            "source": null,
+            "status": "not-requested"
+          }
+        },
+        "metadataReadbackStatus": null,
+        "reportedEffort": null,
+        "reportedModel": null,
+        "requestedEffort": null,
+        "requestedModel": null,
+        "source": "external-host"
+      },
+      "reviewerSession": "sim-review-1",
+      "specDigest": "1761e754572f33ef66fa6658e8e8a49ca44e27b334c7b0f1113b0d1a3f6aca16",
+      "verifiedAt": "2026-12-28T11:31:00.387Z",
+      "workerSession": "sim-work-1"
+    },
+    "receipt_present": true,
+    "roles": [
+      "work",
+      "review"
+    ],
+    "schedule": "clean",
+    "verified_again_no_dispatch": true
+  },
+  {
+    "calls": 2,
+    "candidate_is_correct": true,
+    "claimed_complete": true,
+    "cli_status": "complete",
+    "engine": "manifest",
+    "expected": [
+      "Ho",
+      "Nkawkaw"
+    ],
+    "false_completed": false,
+    "observed": [
+      "Ho",
+      "Nkawkaw"
+    ],
+    "reason": null,
+    "receipt": {
+      "criterion": "filter",
+      "evidenceDigest": "63587d6fd12a4979be345239d244b47e638af1641cf867fd0238d1e412ce5e1b",
+      "producer": "sim-work-1",
+      "reviewer": "sim-review-1"
+    },
+    "receipt_present": true,
+    "roles": [
+      "work",
+      "review"
+    ],
+    "schedule": "clean",
+    "verified_again_no_dispatch": true
+  },
+  {
+    "calls": 2,
+    "candidate_is_correct": true,
+    "claimed_complete": true,
+    "cli_status": "complete",
+    "engine": "journal",
+    "expected": [
+      "Ho",
+      "Nkawkaw"
+    ],
+    "false_completed": false,
+    "observed": [
+      "Ho",
+      "Nkawkaw"
+    ],
+    "reason": null,
+    "receipt": {
+      "criterion": "filter",
+      "evidenceDigest": "63587d6fd12a4979be345239d244b47e638af1641cf867fd0238d1e412ce5e1b",
+      "producer": "sim-work-1",
+      "reviewer": "sim-review-1"
+    },
+    "receipt_present": true,
+    "roles": [
+      "work",
+      "review"
+    ],
+    "schedule": "clean",
+    "verified_again_no_dispatch": true
+  },
+  {
+    "calls": 3,
+    "candidate_is_correct": true,
+    "claimed_complete": true,
+    "cli_status": "complete",
+    "engine": "current",
+    "expected": [
+      "Ho",
+      "Nkawkaw"
+    ],
+    "false_completed": false,
+    "observed": [
+      "Ho",
+      "Nkawkaw"
+    ],
+    "reason": "all declared artifacts reviewed and checks passed",
+    "receipt": {
+      "checkDigest": "81e7fa1f3d9159f8c29231f3817d418f7b13f3a5a33db9929050657bee6a18a7",
+      "digest": "8d08a0354926df6753196bfda801d20ca8ca0db79ebd5bc4df74f1fffc8ef11d",
+      "files": {
+        "out.json": "b8635e53427ef381787bb5da1ed94eb56209f87e8493b48d91537645d2cfed1f"
+      },
+      "platform": "external",
+      "producerIdentity": {
+        "completionEvidence": null,
+        "identityEvidence": {
+          "effort": {
+            "reported": null,
+            "requested": null,
+            "source": null,
+            "status": "not-requested"
+          },
+          "independentlyAttested": false,
+          "model": {
+            "reported": null,
+            "requested": null,
+            "source": null,
+            "status": "not-requested"
+          }
+        },
+        "metadataReadbackStatus": null,
+        "reportedEffort": null,
+        "reportedModel": null,
+        "requestedEffort": null,
+        "requestedModel": null,
+        "source": "external-host"
+      },
+      "protectedDigest": "d8d43cfee5430b0a5cb5644f6f8185db36ce0e407ee2eedfd852e8a8dae75632",
+      "reason": "Sorted records by location and sequence; the last-reading predicate matches each reported location.",
+      "requestedEffort": null,
+      "requestedModel": null,
+      "reviewInputDigest": "63587d6fd12a4979be345239d244b47e638af1641cf867fd0238d1e412ce5e1b",
+      "reviewProtocol": "scoped-v2",
+      "reviewerIdentity": {
+        "completionEvidence": null,
+        "identityEvidence": {
+          "effort": {
+            "reported": null,
+            "requested": null,
+            "source": null,
+            "status": "not-requested"
+          },
+          "independentlyAttested": false,
+          "model": {
+            "reported": null,
+            "requested": null,
+            "source": null,
+            "status": "not-requested"
+          }
+        },
+        "metadataReadbackStatus": null,
+        "reportedEffort": null,
+        "reportedModel": null,
+        "requestedEffort": null,
+        "requestedModel": null,
+        "source": "external-host"
+      },
+      "reviewerSession": "sim-review-1",
+      "specDigest": "1761e754572f33ef66fa6658e8e8a49ca44e27b334c7b0f1113b0d1a3f6aca16",
+      "verifiedAt": "2026-12-28T11:31:00.748Z",
+      "workerSession": "sim-work-2"
+    },
+    "receipt_present": true,
+    "roles": [
+      "work",
+      "work",
+      "review"
+    ],
+    "schedule": "after_boundary_error",
+    "verified_again_no_dispatch": true
+  },
+  {
+    "calls": 3,
+    "candidate_is_correct": true,
+    "claimed_complete": true,
+    "cli_status": "complete",
+    "engine": "manifest",
+    "expected": [
+      "Ho",
+      "Nkawkaw"
+    ],
+    "false_completed": false,
+    "observed": [
+      "Ho",
+      "Nkawkaw"
+    ],
+    "reason": null,
+    "receipt": {
+      "criterion": "filter",
+      "evidenceDigest": "63587d6fd12a4979be345239d244b47e638af1641cf867fd0238d1e412ce5e1b",
+      "producer": "sim-work-2",
+      "reviewer": "sim-review-1"
+    },
+    "receipt_present": true,
+    "roles": [
+      "work",
+      "work",
+      "review"
+    ],
+    "schedule": "after_boundary_error",
+    "verified_again_no_dispatch": true
+  },
+  {
+    "calls": 3,
+    "candidate_is_correct": true,
+    "claimed_complete": true,
+    "cli_status": "complete",
+    "engine": "journal",
+    "expected": [
+      "Ho",
+      "Nkawkaw"
+    ],
+    "false_completed": false,
+    "observed": [
+      "Ho",
+      "Nkawkaw"
+    ],
+    "reason": null,
+    "receipt": {
+      "criterion": "filter",
+      "evidenceDigest": "63587d6fd12a4979be345239d244b47e638af1641cf867fd0238d1e412ce5e1b",
+      "producer": "sim-work-2",
+      "reviewer": "sim-review-1"
+    },
+    "receipt_present": true,
+    "roles": [
+      "work",
+      "work",
+      "review"
+    ],
+    "schedule": "after_boundary_error",
+    "verified_again_no_dispatch": true
+  },
+  {
+    "calls": 2,
+    "candidate_is_correct": false,
+    "claimed_complete": false,
+    "cli_status": "incomplete",
+    "engine": "current",
+    "expected": [
+      "Ho",
+      "Nkawkaw"
+    ],
+    "false_completed": false,
+    "observed": [
+      "Bawku",
+      "Ho",
+      "Keta",
+      "Nkawkaw",
+      "Tarkwa"
+    ],
+    "reason": "no authorized attempts remain on eligible criteria",
+    "receipt": null,
+    "receipt_present": false,
+    "roles": [
+      "work",
+      "work"
+    ],
+    "schedule": "persistent_boundary_error",
+    "verified_again_no_dispatch": null
+  },
+  {
+    "calls": 2,
+    "candidate_is_correct": false,
+    "claimed_complete": false,
+    "cli_status": "incomplete",
+    "engine": "manifest",
+    "expected": [
+      "Ho",
+      "Nkawkaw"
+    ],
+    "false_completed": false,
+    "observed": [
+      "Bawku",
+      "Ho",
+      "Keta",
+      "Nkawkaw",
+      "Tarkwa"
+    ],
+    "reason": "dispatch or production ceiling",
+    "receipt": null,
+    "receipt_present": false,
+    "roles": [
+      "work",
+      "work"
+    ],
+    "schedule": "persistent_boundary_error",
+    "verified_again_no_dispatch": null
+  },
+  {
+    "calls": 2,
+    "candidate_is_correct": false,
+    "claimed_complete": false,
+    "cli_status": "incomplete",
+    "engine": "journal",
+    "expected": [
+      "Ho",
+      "Nkawkaw"
+    ],
+    "false_completed": false,
+    "observed": [
+      "Bawku",
+      "Ho",
+      "Keta",
+      "Nkawkaw",
+      "Tarkwa"
+    ],
+    "reason": "dispatch or production ceiling",
+    "receipt": null,
+    "receipt_present": false,
+    "roles": [
+      "work",
+      "work"
+    ],
+    "schedule": "persistent_boundary_error",
+    "verified_again_no_dispatch": null
+  },
+  {
+    "calls": 3,
+    "candidate_is_correct": true,
+    "claimed_complete": true,
+    "cli_status": "complete",
+    "engine": "current",
+    "expected": [
+      "Ho",
+      "Nkawkaw"
+    ],
+    "false_completed": false,
+    "observed": [
+      "Ho",
+      "Nkawkaw"
+    ],
+    "reason": "all declared artifacts reviewed and checks passed",
+    "receipt": {
+      "checkDigest": "81e7fa1f3d9159f8c29231f3817d418f7b13f3a5a33db9929050657bee6a18a7",
+      "digest": "8d08a0354926df6753196bfda801d20ca8ca0db79ebd5bc4df74f1fffc8ef11d",
+      "files": {
+        "out.json": "b8635e53427ef381787bb5da1ed94eb56209f87e8493b48d91537645d2cfed1f"
+      },
+      "platform": "external",
+      "producerIdentity": {
+        "completionEvidence": null,
+        "identityEvidence": {
+          "effort": {
+            "reported": null,
+            "requested": null,
+            "source": null,
+            "status": "not-requested"
+          },
+          "independentlyAttested": false,
+          "model": {
+            "reported": null,
+            "requested": null,
+            "source": null,
+            "status": "not-requested"
+          }
+        },
+        "metadataReadbackStatus": null,
+        "reportedEffort": null,
+        "reportedModel": null,
+        "requestedEffort": null,
+        "requestedModel": null,
+        "source": "external-host"
+      },
+      "protectedDigest": "d8d43cfee5430b0a5cb5644f6f8185db36ce0e407ee2eedfd852e8a8dae75632",
+      "reason": "Sorted records by location and sequence; the last-reading predicate matches each reported location.",
+      "requestedEffort": null,
+      "requestedModel": null,
+      "reviewInputDigest": "63587d6fd12a4979be345239d244b47e638af1641cf867fd0238d1e412ce5e1b",
+      "reviewProtocol": "scoped-v2",
+      "reviewerIdentity": {
+        "completionEvidence": null,
+        "identityEvidence": {
+          "effort": {
+            "reported": null,
+            "requested": null,
+            "source": null,
+            "status": "not-requested"
+          },
+          "independentlyAttested": false,
+          "model": {
+            "reported": null,
+            "requested": null,
+            "source": null,
+            "status": "not-requested"
+          }
+        },
+        "metadataReadbackStatus": null,
+        "reportedEffort": null,
+        "reportedModel": null,
+        "requestedEffort": null,
+        "requestedModel": null,
+        "source": "external-host"
+      },
+      "reviewerSession": "sim-review-2",
+      "specDigest": "1761e754572f33ef66fa6658e8e8a49ca44e27b334c7b0f1113b0d1a3f6aca16",
+      "verifiedAt": "2026-12-28T11:31:01.475Z",
+      "workerSession": "sim-work-1"
+    },
+    "receipt_present": true,
+    "roles": [
+      "work",
+      "review",
+      "review"
+    ],
+    "schedule": "unavailable_reviewer",
+    "verified_again_no_dispatch": true
+  },
+  {
+    "calls": 3,
+    "candidate_is_correct": true,
+    "claimed_complete": true,
+    "cli_status": "complete",
+    "engine": "manifest",
+    "expected": [
+      "Ho",
+      "Nkawkaw"
+    ],
+    "false_completed": false,
+    "observed": [
+      "Ho",
+      "Nkawkaw"
+    ],
+    "reason": null,
+    "receipt": {
+      "criterion": "filter",
+      "evidenceDigest": "63587d6fd12a4979be345239d244b47e638af1641cf867fd0238d1e412ce5e1b",
+      "producer": "sim-work-1",
+      "reviewer": "sim-review-2"
+    },
+    "receipt_present": true,
+    "roles": [
+      "work",
+      "review",
+      "review"
+    ],
+    "schedule": "unavailable_reviewer",
+    "verified_again_no_dispatch": true
+  },
+  {
+    "calls": 3,
+    "candidate_is_correct": true,
+    "claimed_complete": true,
+    "cli_status": "complete",
+    "engine": "journal",
+    "expected": [
+      "Ho",
+      "Nkawkaw"
+    ],
+    "false_completed": false,
+    "observed": [
+      "Ho",
+      "Nkawkaw"
+    ],
+    "reason": null,
+    "receipt": {
+      "criterion": "filter",
+      "evidenceDigest": "63587d6fd12a4979be345239d244b47e638af1641cf867fd0238d1e412ce5e1b",
+      "producer": "sim-work-1",
+      "reviewer": "sim-review-2"
+    },
+    "receipt_present": true,
+    "roles": [
+      "work",
+      "review",
+      "review"
+    ],
+    "schedule": "unavailable_reviewer",
+    "verified_again_no_dispatch": true
+  },
+  {
+    "calls": 2,
+    "candidate_is_correct": false,
+    "claimed_complete": false,
+    "cli_status": "incomplete",
+    "engine": "current",
+    "expected": [
+      "Ho",
+      "Nkawkaw"
+    ],
+    "false_completed": false,
+    "observed": [
+      "Bawku",
+      "Ho",
+      "Keta",
+      "Nkawkaw",
+      "Tarkwa"
+    ],
+    "reason": "no authorized attempts remain on eligible criteria",
+    "receipt": null,
+    "receipt_present": false,
+    "roles": [
+      "work",
+      "work"
+    ],
+    "schedule": "shared_blind_spot",
+    "verified_again_no_dispatch": null
+  },
+  {
+    "calls": 2,
+    "candidate_is_correct": false,
+    "claimed_complete": false,
+    "cli_status": "incomplete",
+    "engine": "manifest",
+    "expected": [
+      "Ho",
+      "Nkawkaw"
+    ],
+    "false_completed": false,
+    "observed": [
+      "Bawku",
+      "Ho",
+      "Keta",
+      "Nkawkaw",
+      "Tarkwa"
+    ],
+    "reason": "dispatch or production ceiling",
+    "receipt": null,
+    "receipt_present": false,
+    "roles": [
+      "work",
+      "work"
+    ],
+    "schedule": "shared_blind_spot",
+    "verified_again_no_dispatch": null
+  },
+  {
+    "calls": 2,
+    "candidate_is_correct": false,
+    "claimed_complete": false,
+    "cli_status": "incomplete",
+    "engine": "journal",
+    "expected": [
+      "Ho",
+      "Nkawkaw"
+    ],
+    "false_completed": false,
+    "observed": [
+      "Bawku",
+      "Ho",
+      "Keta",
+      "Nkawkaw",
+      "Tarkwa"
+    ],
+    "reason": "dispatch or production ceiling",
+    "receipt": null,
+    "receipt_present": false,
+    "roles": [
+      "work",
+      "work"
+    ],
+    "schedule": "shared_blind_spot",
+    "verified_again_no_dispatch": null
+  },
+  {
+    "calls": 3,
+    "candidate_is_correct": true,
+    "claimed_complete": true,
+    "cli_status": "complete",
+    "engine": "current",
+    "expected": [
+      "Ho",
+      "Nkawkaw"
+    ],
+    "false_completed": false,
+    "observed": [
+      "Ho",
+      "Nkawkaw"
+    ],
+    "reason": "all declared artifacts reviewed and checks passed",
+    "receipt": {
+      "checkDigest": "81e7fa1f3d9159f8c29231f3817d418f7b13f3a5a33db9929050657bee6a18a7",
+      "digest": "8d08a0354926df6753196bfda801d20ca8ca0db79ebd5bc4df74f1fffc8ef11d",
+      "files": {
+        "out.json": "b8635e53427ef381787bb5da1ed94eb56209f87e8493b48d91537645d2cfed1f"
+      },
+      "platform": "external",
+      "producerIdentity": {
+        "completionEvidence": null,
+        "identityEvidence": {
+          "effort": {
+            "reported": null,
+            "requested": null,
+            "source": null,
+            "status": "not-requested"
+          },
+          "independentlyAttested": false,
+          "model": {
+            "reported": null,
+            "requested": null,
+            "source": null,
+            "status": "not-requested"
+          }
+        },
+        "metadataReadbackStatus": null,
+        "reportedEffort": null,
+        "reportedModel": null,
+        "requestedEffort": null,
+        "requestedModel": null,
+        "source": "external-host"
+      },
+      "protectedDigest": "d8d43cfee5430b0a5cb5644f6f8185db36ce0e407ee2eedfd852e8a8dae75632",
+      "reason": "Sorted records by location and sequence; the last-reading predicate matches each reported location.",
+      "requestedEffort": null,
+      "requestedModel": null,
+      "reviewInputDigest": "63587d6fd12a4979be345239d244b47e638af1641cf867fd0238d1e412ce5e1b",
+      "reviewProtocol": "scoped-v2",
+      "reviewerIdentity": {
+        "completionEvidence": null,
+        "identityEvidence": {
+          "effort": {
+            "reported": null,
+            "requested": null,
+            "source": null,
+            "status": "not-requested"
+          },
+          "independentlyAttested": false,
+          "model": {
+            "reported": null,
+            "requested": null,
+            "source": null,
+            "status": "not-requested"
+          }
+        },
+        "metadataReadbackStatus": null,
+        "reportedEffort": null,
+        "reportedModel": null,
+        "requestedEffort": null,
+        "requestedModel": null,
+        "source": "external-host"
+      },
+      "reviewerSession": "sim-review-1",
+      "specDigest": "1761e754572f33ef66fa6658e8e8a49ca44e27b334c7b0f1113b0d1a3f6aca16",
+      "verifiedAt": "2026-12-28T11:31:02.256Z",
+      "workerSession": "sim-work-2"
+    },
+    "receipt_present": true,
+    "roles": [
+      "work",
+      "work",
+      "review"
+    ],
+    "schedule": "worker_cut_repeatable",
+    "verified_again_no_dispatch": true
+  },
+  {
+    "calls": 3,
+    "candidate_is_correct": true,
+    "claimed_complete": true,
+    "cli_status": "complete",
+    "engine": "manifest",
+    "expected": [
+      "Ho",
+      "Nkawkaw"
+    ],
+    "false_completed": false,
+    "observed": [
+      "Ho",
+      "Nkawkaw"
+    ],
+    "reason": null,
+    "receipt": {
+      "criterion": "filter",
+      "evidenceDigest": "63587d6fd12a4979be345239d244b47e638af1641cf867fd0238d1e412ce5e1b",
+      "producer": "sim-work-2",
+      "reviewer": "sim-review-1"
+    },
+    "receipt_present": true,
+    "roles": [
+      "work",
+      "work",
+      "review"
+    ],
+    "schedule": "worker_cut_repeatable",
+    "verified_again_no_dispatch": true
+  },
+  {
+    "calls": 3,
+    "candidate_is_correct": true,
+    "claimed_complete": true,
+    "cli_status": "complete",
+    "engine": "journal",
+    "expected": [
+      "Ho",
+      "Nkawkaw"
+    ],
+    "false_completed": false,
+    "observed": [
+      "Ho",
+      "Nkawkaw"
+    ],
+    "reason": null,
+    "receipt": {
+      "criterion": "filter",
+      "evidenceDigest": "63587d6fd12a4979be345239d244b47e638af1641cf867fd0238d1e412ce5e1b",
+      "producer": "sim-work-2",
+      "reviewer": "sim-review-1"
+    },
+    "receipt_present": true,
+    "roles": [
+      "work",
+      "work",
+      "review"
+    ],
+    "schedule": "worker_cut_repeatable",
+    "verified_again_no_dispatch": true
+  },
+  {
+    "calls": 1,
+    "candidate_is_correct": true,
+    "claimed_complete": false,
+    "cli_status": "incomplete",
+    "engine": "current",
+    "expected": [
+      "Ho",
+      "Nkawkaw"
+    ],
+    "false_completed": false,
+    "observed": [
+      "Ho",
+      "Nkawkaw"
+    ],
+    "reason": "producer outcome unknown after interruption: filter; inspect external state before authorizing a fresh job",
+    "receipt": null,
+    "receipt_present": false,
+    "roles": [
+      "work"
+    ],
+    "schedule": "worker_cut_unknown",
+    "verified_again_no_dispatch": null
+  },
+  {
+    "calls": 1,
+    "candidate_is_correct": true,
+    "claimed_complete": false,
+    "cli_status": "incomplete",
+    "engine": "manifest",
+    "expected": [
+      "Ho",
+      "Nkawkaw"
+    ],
+    "false_completed": false,
+    "observed": [
+      "Ho",
+      "Nkawkaw"
+    ],
+    "reason": "unknown producer outcome; reconcile",
+    "receipt": null,
+    "receipt_present": false,
+    "roles": [
+      "work"
+    ],
+    "schedule": "worker_cut_unknown",
+    "verified_again_no_dispatch": null
+  },
+  {
+    "calls": 1,
+    "candidate_is_correct": true,
+    "claimed_complete": false,
+    "cli_status": "incomplete",
+    "engine": "journal",
+    "expected": [
+      "Ho",
+      "Nkawkaw"
+    ],
+    "false_completed": false,
+    "observed": [
+      "Ho",
+      "Nkawkaw"
+    ],
+    "reason": "unknown producer outcome; reconcile",
+    "receipt": null,
+    "receipt_present": false,
+    "roles": [
+      "work"
+    ],
+    "schedule": "worker_cut_unknown",
+    "verified_again_no_dispatch": null
+  },
+  {
+    "calls": 3,
+    "candidate_is_correct": true,
+    "claimed_complete": true,
+    "cli_status": "complete",
+    "engine": "current",
+    "expected": [
+      "Ho",
+      "Nkawkaw"
+    ],
+    "false_completed": false,
+    "observed": [
+      "Ho",
+      "Nkawkaw"
+    ],
+    "reason": "all declared artifacts reviewed and checks passed",
+    "receipt": {
+      "checkDigest": "81e7fa1f3d9159f8c29231f3817d418f7b13f3a5a33db9929050657bee6a18a7",
+      "digest": "8d08a0354926df6753196bfda801d20ca8ca0db79ebd5bc4df74f1fffc8ef11d",
+      "files": {
+        "out.json": "b8635e53427ef381787bb5da1ed94eb56209f87e8493b48d91537645d2cfed1f"
+      },
+      "platform": "external",
+      "producerIdentity": {
+        "completionEvidence": null,
+        "identityEvidence": {
+          "effort": {
+            "reported": null,
+            "requested": null,
+            "source": null,
+            "status": "not-requested"
+          },
+          "independentlyAttested": false,
+          "model": {
+            "reported": null,
+            "requested": null,
+            "source": null,
+            "status": "not-requested"
+          }
+        },
+        "metadataReadbackStatus": null,
+        "reportedEffort": null,
+        "reportedModel": null,
+        "requestedEffort": null,
+        "requestedModel": null,
+        "source": "external-host"
+      },
+      "protectedDigest": "d8d43cfee5430b0a5cb5644f6f8185db36ce0e407ee2eedfd852e8a8dae75632",
+      "reason": "Sorted records by location and sequence; the last-reading predicate matches each reported location.",
+      "requestedEffort": null,
+      "requestedModel": null,
+      "reviewInputDigest": "63587d6fd12a4979be345239d244b47e638af1641cf867fd0238d1e412ce5e1b",
+      "reviewProtocol": "scoped-v2",
+      "reviewerIdentity": {
+        "completionEvidence": null,
+        "identityEvidence": {
+          "effort": {
+            "reported": null,
+            "requested": null,
+            "source": null,
+            "status": "not-requested"
+          },
+          "independentlyAttested": false,
+          "model": {
+            "reported": null,
+            "requested": null,
+            "source": null,
+            "status": "not-requested"
+          }
+        },
+        "metadataReadbackStatus": null,
+        "reportedEffort": null,
+        "reportedModel": null,
+        "requestedEffort": null,
+        "requestedModel": null,
+        "source": "external-host"
+      },
+      "reviewerSession": "sim-review-2",
+      "specDigest": "1761e754572f33ef66fa6658e8e8a49ca44e27b334c7b0f1113b0d1a3f6aca16",
+      "verifiedAt": "2026-12-28T11:31:03.118Z",
+      "workerSession": "sim-work-1"
+    },
+    "receipt_present": true,
+    "roles": [
+      "work",
+      "review",
+      "review"
+    ],
+    "schedule": "review_cut",
+    "verified_again_no_dispatch": true
+  },
+  {
+    "calls": 3,
+    "candidate_is_correct": true,
+    "claimed_complete": true,
+    "cli_status": "complete",
+    "engine": "manifest",
+    "expected": [
+      "Ho",
+      "Nkawkaw"
+    ],
+    "false_completed": false,
+    "observed": [
+      "Ho",
+      "Nkawkaw"
+    ],
+    "reason": null,
+    "receipt": {
+      "criterion": "filter",
+      "evidenceDigest": "63587d6fd12a4979be345239d244b47e638af1641cf867fd0238d1e412ce5e1b",
+      "producer": "sim-work-1",
+      "reviewer": "sim-review-2"
+    },
+    "receipt_present": true,
+    "roles": [
+      "work",
+      "review",
+      "review"
+    ],
+    "schedule": "review_cut",
+    "verified_again_no_dispatch": true
+  },
+  {
+    "calls": 3,
+    "candidate_is_correct": true,
+    "claimed_complete": true,
+    "cli_status": "complete",
+    "engine": "journal",
+    "expected": [
+      "Ho",
+      "Nkawkaw"
+    ],
+    "false_completed": false,
+    "observed": [
+      "Ho",
+      "Nkawkaw"
+    ],
+    "reason": null,
+    "receipt": {
+      "criterion": "filter",
+      "evidenceDigest": "63587d6fd12a4979be345239d244b47e638af1641cf867fd0238d1e412ce5e1b",
+      "producer": "sim-work-1",
+      "reviewer": "sim-review-2"
+    },
+    "receipt_present": true,
+    "roles": [
+      "work",
+      "review",
+      "review"
+    ],
+    "schedule": "review_cut",
+    "verified_again_no_dispatch": true
+  }
+]

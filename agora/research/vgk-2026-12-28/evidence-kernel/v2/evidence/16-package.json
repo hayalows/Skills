@@ -1,0 +1,116 @@
+{
+  "artifacts": {
+    "audit": {
+      "over": true,
+      "total": 10
+    },
+    "classify": true,
+    "normalize": 10
+  },
+  "contract": {
+    "effect": "synthetic-ledger",
+    "inclusive": true,
+    "integration": "audit",
+    "nodes": {
+      "classify": [
+        "normalize"
+      ],
+      "normalize": []
+    },
+    "order": [
+      "normalize",
+      "classify"
+    ],
+    "participants": {
+      "checker": [
+        "qa",
+        "builder"
+      ],
+      "integrator": [
+        "desk"
+      ],
+      "producer": [
+        "builder"
+      ],
+      "reviewer": [
+        "observer",
+        "builder"
+      ]
+    },
+    "required_context": "scale-v1",
+    "text": "Flag totals strictly greater than ten.",
+    "threshold": 10,
+    "version": 1
+  },
+  "format": 1,
+  "prior": {
+    "as_of": 21,
+    "context": "scale-v1",
+    "effect": "settled",
+    "readings": [
+      5,
+      5
+    ],
+    "revision": 1,
+    "verifier_versions": {
+      "audit": "v1",
+      "classify": "v1",
+      "normalize": "v1"
+    }
+  },
+  "receipts": {
+    "audit": {
+      "artifact": "c03c5e9ffb7193e6fdb9bbb1600adbf50b9736a7d3391293180c67d4de0a092e",
+      "attempt": 3,
+      "checked": true,
+      "checker": "qa",
+      "context": "19dacf0c456faaf8c18eb2d563b007b1c4da8c9b0e55626c56e3f11c7a42fcc4",
+      "deps": {
+        "classify": "9c5f932ca2a0225f0af6a0251aa11c695a0379f55611c7ef6f4fb49d5a05a48b",
+        "normalize": "ae0697fcf1da67a33bc686d5c472bb7dbd1df7a31fceb3b53afe7951ffa7ce19"
+      },
+      "expires": 60,
+      "goal": "dfd0da0b6359c7b165f16bbbc27f5b6a4768951898acc23f8bd0d0b2a1385d5b",
+      "issued": 12,
+      "node": "audit",
+      "producer": "builder",
+      "reviewed": true,
+      "reviewer": "desk",
+      "revision": 1
+    },
+    "classify": {
+      "artifact": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "attempt": 2,
+      "checked": true,
+      "checker": "qa",
+      "context": "2e4247c974e733d7c8c876a3aa1223bf09e5dd84d197199b55f5bed7a8727f12",
+      "deps": {
+        "normalize": "ae0697fcf1da67a33bc686d5c472bb7dbd1df7a31fceb3b53afe7951ffa7ce19"
+      },
+      "expires": 60,
+      "goal": "dfd0da0b6359c7b165f16bbbc27f5b6a4768951898acc23f8bd0d0b2a1385d5b",
+      "issued": 11,
+      "node": "classify",
+      "producer": "builder",
+      "reviewed": true,
+      "reviewer": "observer",
+      "revision": 1
+    },
+    "normalize": {
+      "artifact": "4a44dc15364204a80fe80e9039455cc1608281820fe2b24f1e5233ade6af1dd5",
+      "attempt": 1,
+      "checked": true,
+      "checker": "qa",
+      "context": "a72961e5f870aa892054ad3068502c35014cbeee7168fcfc30d32a195f21f6eb",
+      "deps": {},
+      "expires": 60,
+      "goal": "dfd0da0b6359c7b165f16bbbc27f5b6a4768951898acc23f8bd0d0b2a1385d5b",
+      "issued": 10,
+      "node": "normalize",
+      "producer": "builder",
+      "reviewed": true,
+      "reviewer": "observer",
+      "revision": 1
+    }
+  }
+}

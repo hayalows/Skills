@@ -1,0 +1,77 @@
+{
+  "product": {
+    "result": "NO_VIOLATION_WITHIN_BOUNDS",
+    "reachable_states": 19968,
+    "enumerated_edges_including_stutter": 99584,
+    "coverage": {
+      "partial_evidence_only": 2208,
+      "unknown_effect_with_receipt": 1056,
+      "complete": 288
+    }
+  },
+  "disjunctive-goal-mutant": {
+    "result": "COUNTEREXAMPLE",
+    "property": "goal completed without committed effect evidence",
+    "minimal_steps": 3,
+    "schedule": [
+      "review: obtain verified current A certificate",
+      "review: receive PASS for Review(goal=0, parent=0, artifact=0, who='independent')",
+      "review: accept this delivery; repeat allowed"
+    ],
+    "last_state": {
+      "e": {
+        "goal": 0,
+        "parent": 0,
+        "artifact": 0,
+        "a_cert": true,
+        "inbox": [
+          0,
+          0,
+          0,
+          "independent"
+        ],
+        "receipt": [
+          0,
+          0,
+          0,
+          "independent"
+        ],
+        "online": true
+      },
+      "h": [
+        "ready",
+        0,
+        0,
+        0,
+        0,
+        true
+      ]
+    }
+  },
+  "stable_suffix_all_progressing_paths_evidence": {
+    "eligible_reachable_start_states": 224,
+    "ineligible_not_promised": 160,
+    "maximum_nonstutter_steps": 4,
+    "longest_path_histogram": {
+      "0": 48,
+      "1": 8,
+      "2": 62,
+      "3": 80,
+      "4": 26
+    }
+  },
+  "stable_suffix_all_progressing_paths_effect": {
+    "eligible_reachable_start_states": 38,
+    "ineligible_not_promised": 14,
+    "maximum_nonstutter_steps": 6,
+    "longest_path_histogram": {
+      "0": 6,
+      "1": 6,
+      "2": 9,
+      "3": 6,
+      "4": 3,
+      "5": 6,
+      "6": 2
+    }
+  }
+}

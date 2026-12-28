@@ -1,0 +1,177 @@
+[
+  {
+    "case": "future receipt relative to authoritative current time",
+    "actual": {
+      "status": "BLOCKED",
+      "history": "BLOCKED",
+      "reason": "future receipt",
+      "history_reason": "future receipt"
+    },
+    "conventional_eligible": false,
+    "expected": "BLOCKED",
+    "guard_case": true
+  },
+  {
+    "case": "missing current effect datum",
+    "actual": {
+      "status": "REJECTED",
+      "history": "UNTRUSTED",
+      "reason": "facts shape",
+      "history_reason": ""
+    },
+    "conventional_eligible": false,
+    "expected": "REJECTED",
+    "guard_case": true
+  },
+  {
+    "case": "authoritative effect failed",
+    "actual": {
+      "status": "BLOCKED",
+      "history": "VERIFIED",
+      "reason": "required effect failed",
+      "history_reason": ""
+    },
+    "conventional_eligible": false,
+    "expected": "BLOCKED",
+    "guard_case": true
+  },
+  {
+    "case": "clock regresses before saved prior view",
+    "actual": {
+      "status": "REJECTED",
+      "history": "UNTRUSTED",
+      "reason": "current snapshot behind history",
+      "history_reason": ""
+    },
+    "conventional_eligible": true,
+    "expected": "REJECTED",
+    "guard_case": true
+  },
+  {
+    "case": "invalid revision current view",
+    "actual": {
+      "status": "REJECTED",
+      "history": "UNTRUSTED",
+      "reason": "fact types",
+      "history_reason": ""
+    },
+    "conventional_eligible": false,
+    "expected": "REJECTED",
+    "guard_case": true
+  },
+  {
+    "case": "integration checker version changed",
+    "actual": {
+      "status": "STALE",
+      "history": "VERIFIED",
+      "reason": "context/revision changed: audit",
+      "history_reason": ""
+    },
+    "conventional_eligible": false,
+    "expected": "STALE",
+    "guard_case": true
+  },
+  {
+    "case": "both independent obligation and effect missing",
+    "actual": {
+      "status": "BLOCKED",
+      "history": "BLOCKED",
+      "reason": "obligation or seal missing",
+      "history_reason": "obligation or seal missing"
+    },
+    "conventional_eligible": false,
+    "expected": "BLOCKED",
+    "guard_case": true
+  },
+  {
+    "case": "synthetic child issue clock predates dependency by 9",
+    "actual": {
+      "status": "REJECTED",
+      "history": "REJECTED",
+      "reason": "dependency receipt not yet available or expired at downstream issue: classify",
+      "history_reason": "dependency receipt not yet available or expired at downstream issue: classify"
+    },
+    "conventional_eligible": false,
+    "expected": "REJECTED",
+    "guard_case": true
+  },
+  {
+    "case": "boolean receipt revision compared equal to integer",
+    "actual": {
+      "status": "REJECTED",
+      "history": "REJECTED",
+      "reason": "INCOMPLETE: non-integer revision",
+      "history_reason": "INCOMPLETE: non-integer revision"
+    },
+    "conventional_eligible": false,
+    "expected": "REJECTED",
+    "guard_case": true
+  },
+  {
+    "case": "previous settled effect now unknown",
+    "actual": {
+      "status": "BLOCKED",
+      "history": "VERIFIED",
+      "reason": "required effect unknown",
+      "history_reason": ""
+    },
+    "conventional_eligible": false,
+    "expected": "BLOCKED",
+    "guard_case": true
+  },
+  {
+    "case": "same producer became integrator",
+    "actual": {
+      "status": "REJECTED",
+      "history": "REJECTED",
+      "reason": "not independent",
+      "history_reason": "not independent"
+    },
+    "conventional_eligible": false,
+    "expected": "REJECTED",
+    "guard_case": true
+  },
+  {
+    "case": "altered inputs same total",
+    "actual": {
+      "status": "STALE",
+      "history": "VERIFIED",
+      "reason": "context/revision changed: normalize",
+      "history_reason": ""
+    },
+    "conventional_eligible": false,
+    "expected": "STALE",
+    "guard_case": true
+  },
+  {
+    "case": "typed output boolean instead of sum, pinned by fixture root",
+    "actual": {
+      "status": "REJECTED",
+      "history": "REJECTED",
+      "reason": "predicate rejected: normalize",
+      "history_reason": "predicate rejected: normalize"
+    },
+    "conventional_eligible": false,
+    "expected": "REJECTED",
+    "guard_case": true
+  },
+  {
+    "case": "offline old intact trust view, actual latest time absent",
+    "actual": {
+      "status": "VERIFIED",
+      "history": "VERIFIED",
+      "reason": "",
+      "history_reason": ""
+    },
+    "conventional_eligible": true,
+    "expected": "VERIFIED",
+    "guard_case": false
+  },
+  {
+    "case": "truncated JSON CLI",
+    "returncode": 1,
+    "stdout": "{\"history\": \"UNTRUSTED\", \"history_reason\": \"\", \"reason\": \"unreadable or malformed input\", \"status\": \"REJECTED\"}\n",
+    "error": "",
+    "mechanical": "refused with structured JSON"
+  }
+]

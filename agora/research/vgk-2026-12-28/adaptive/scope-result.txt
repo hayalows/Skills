@@ -1,0 +1,4 @@
+intended verified_subset_only -> certified_for_manifest
+silently_default_missing verified_subset_only -> rejected
+wrong_hot verified_subset_only -> rejected
+Incomplete owner manifest: certified ONLY for ('cold', 'warm', 'hot') (not the intended larger domain).

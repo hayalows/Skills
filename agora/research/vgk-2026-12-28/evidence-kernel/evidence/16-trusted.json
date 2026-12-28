@@ -1,0 +1,19 @@
+{
+  "contract": "dfd0da0b6359c7b165f16bbbc27f5b6a4768951898acc23f8bd0d0b2a1385d5b",
+  "current": {
+    "as_of": 21,
+    "context": "scale-v1",
+    "effect": "settled",
+    "readings": [
+      5,
+      5
+    ],
+    "revision": 1,
+    "verifier_versions": {
+      "audit": "v1",
+      "classify": "v1",
+      "normalize": "v1"
+    }
+  },
+  "package": "08d5aa405ea86d70271d451400ad214015b0ca40baaff87267b61bb419ac08e3"
+}

@@ -1,0 +1,226 @@
+[
+  {
+    "case": "clean",
+    "conventional_accepted": true,
+    "expected_mechanical_status": "VERIFIED",
+    "id": 1,
+    "independently_replayed": true,
+    "kernel": {
+      "history": "VERIFIED",
+      "history_reason": "",
+      "reason": "",
+      "status": "VERIFIED"
+    },
+    "product_semantics": "as expected"
+  },
+  {
+    "case": "changed input, identical output",
+    "conventional_accepted": false,
+    "expected_mechanical_status": "STALE",
+    "id": 2,
+    "independently_replayed": true,
+    "kernel": {
+      "history": "VERIFIED",
+      "history_reason": "",
+      "reason": "context/revision changed: normalize",
+      "status": "STALE"
+    },
+    "product_semantics": "as expected"
+  },
+  {
+    "case": "upstream reissued, old downstream",
+    "conventional_accepted": false,
+    "expected_mechanical_status": "STALE",
+    "id": 3,
+    "independently_replayed": true,
+    "kernel": {
+      "history": "STALE",
+      "history_reason": "dependency receipt changed: classify",
+      "reason": "dependency receipt changed: classify",
+      "status": "STALE"
+    },
+    "product_semantics": "as expected"
+  },
+  {
+    "case": "old revision",
+    "conventional_accepted": false,
+    "expected_mechanical_status": "STALE",
+    "id": 4,
+    "independently_replayed": true,
+    "kernel": {
+      "history": "VERIFIED",
+      "history_reason": "",
+      "reason": "context/revision changed: normalize",
+      "status": "STALE"
+    },
+    "product_semantics": "as expected"
+  },
+  {
+    "case": "self-review",
+    "conventional_accepted": false,
+    "expected_mechanical_status": "REJECTED",
+    "id": 5,
+    "independently_replayed": true,
+    "kernel": {
+      "history": "REJECTED",
+      "history_reason": "not independent",
+      "reason": "not independent",
+      "status": "REJECTED"
+    },
+    "product_semantics": "as expected"
+  },
+  {
+    "case": "missing obligation",
+    "conventional_accepted": false,
+    "expected_mechanical_status": "BLOCKED",
+    "id": 6,
+    "independently_replayed": true,
+    "kernel": {
+      "history": "BLOCKED",
+      "history_reason": "obligation or seal missing",
+      "reason": "obligation or seal missing",
+      "status": "BLOCKED"
+    },
+    "product_semantics": "as expected"
+  },
+  {
+    "case": "mutated spec",
+    "conventional_accepted": false,
+    "expected_mechanical_status": "REJECTED",
+    "id": 7,
+    "independently_replayed": true,
+    "kernel": {
+      "history": "UNTRUSTED",
+      "history_reason": "",
+      "reason": "trusted anchor mismatch",
+      "status": "REJECTED"
+    },
+    "product_semantics": "as expected"
+  },
+  {
+    "case": "unknown effect",
+    "conventional_accepted": false,
+    "expected_mechanical_status": "BLOCKED",
+    "id": 8,
+    "independently_replayed": true,
+    "kernel": {
+      "history": "VERIFIED",
+      "history_reason": "",
+      "reason": "required effect unknown",
+      "status": "BLOCKED"
+    },
+    "product_semantics": "as expected"
+  },
+  {
+    "case": "incomplete receipt",
+    "conventional_accepted": false,
+    "expected_mechanical_status": "REJECTED",
+    "id": 9,
+    "independently_replayed": true,
+    "kernel": {
+      "history": "REJECTED",
+      "history_reason": "INCOMPLETE: receipt fields",
+      "reason": "INCOMPLETE: receipt fields",
+      "status": "REJECTED"
+    },
+    "product_semantics": "as expected"
+  },
+  {
+    "case": "no independent integration seal",
+    "conventional_accepted": false,
+    "expected_mechanical_status": "BLOCKED",
+    "id": 10,
+    "independently_replayed": true,
+    "kernel": {
+      "history": "BLOCKED",
+      "history_reason": "obligation or seal missing",
+      "reason": "obligation or seal missing",
+      "status": "BLOCKED"
+    },
+    "product_semantics": "as expected"
+  },
+  {
+    "case": "expired receipt",
+    "conventional_accepted": false,
+    "expected_mechanical_status": "EXPIRED",
+    "id": 11,
+    "independently_replayed": true,
+    "kernel": {
+      "history": "VERIFIED",
+      "history_reason": "",
+      "reason": "evidence expired: normalize",
+      "status": "EXPIRED"
+    },
+    "product_semantics": "as expected"
+  },
+  {
+    "case": "artifact changed after pin",
+    "conventional_accepted": false,
+    "expected_mechanical_status": "REJECTED",
+    "id": 12,
+    "independently_replayed": true,
+    "kernel": {
+      "history": "UNTRUSTED",
+      "history_reason": "",
+      "reason": "trusted anchor mismatch",
+      "status": "REJECTED"
+    },
+    "product_semantics": "as expected"
+  },
+  {
+    "case": "checker context changed",
+    "conventional_accepted": false,
+    "expected_mechanical_status": "STALE",
+    "id": 13,
+    "independently_replayed": true,
+    "kernel": {
+      "history": "VERIFIED",
+      "history_reason": "",
+      "reason": "context/revision changed: classify",
+      "status": "STALE"
+    },
+    "product_semantics": "as expected"
+  },
+  {
+    "case": "properly re-issued revision",
+    "conventional_accepted": true,
+    "expected_mechanical_status": "VERIFIED",
+    "id": 14,
+    "independently_replayed": true,
+    "kernel": {
+      "history": "VERIFIED",
+      "history_reason": "",
+      "reason": "",
+      "status": "VERIFIED"
+    },
+    "product_semantics": "as expected"
+  },
+  {
+    "case": "fresh-directory replay",
+    "conventional_accepted": true,
+    "expected_mechanical_status": "VERIFIED",
+    "id": 15,
+    "independently_replayed": true,
+    "kernel": {
+      "history": "VERIFIED",
+      "history_reason": "",
+      "reason": "",
+      "status": "VERIFIED"
+    },
+    "product_semantics": "as expected"
+  },
+  {
+    "case": "common wrong oracle, unresolved",
+    "conventional_accepted": true,
+    "expected_mechanical_status": "VERIFIED",
+    "id": 16,
+    "independently_replayed": true,
+    "kernel": {
+      "history": "VERIFIED",
+      "history_reason": "",
+      "reason": "",
+      "status": "VERIFIED"
+    },
+    "product_semantics": "FALSE ACCEPT: policy mistranscribed"
+  }
+]

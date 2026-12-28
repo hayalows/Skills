@@ -1,0 +1,5 @@
+{
+  "comparisons": 13195,
+  "formula": "7 candidate outputs * (1 + 12 + 12^2 + 12^3) ordered histories",
+  "mismatches": []
+}

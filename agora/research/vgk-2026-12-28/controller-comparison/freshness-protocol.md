@@ -1,0 +1,2 @@
+# Exploratory lifecycle parity (not additional independent evidence)
+After successfully terminating, a report consumed by an operator must identify when a newer domain artifact renders its receipt historical. Compare without new dispatch on ordinary overwrite by the owner, then restore. Check the unmodified v1.0.10 status CLI and each miniature controller's terminal path. Preserve initial outcomes. A separately named read projection may fix the weaker miniature implementation, but must not overwrite evidence or erase its historical receipt.

@@ -1,0 +1,424 @@
+{
+  "formal_refinement": 1,
+  "bounds": {
+    "max_revisions": 2,
+    "logical_effects": [
+      "X",
+      "Y"
+    ],
+    "max_one_attempt_per_effect": true,
+    "owner_dispatch_limit": 2
+  },
+  "results": {
+    "strict": {
+      "result": "SAFE_WITHIN_BOUND",
+      "reachable_states": 4292,
+      "enumerated_edges_including_noops": 16739,
+      "coverage": {
+        "read_only_replica_emit_attempt_denied": 1708,
+        "imported_stale_snapshot": 1664,
+        "late_old_remote_pending_after_rev": 600,
+        "owner_old_committed_new_unfulfilled": 890,
+        "owner_old_unresolved_new_verified": 220,
+        "head_changed_while_proposal_outstanding": 200,
+        "sealed_rev0": 6,
+        "sealed_rev1": 80,
+        "both_operations_committed_with_seal": 20
+      },
+      "shortest_nonvacuity_witnesses": {
+        "read_only_replica_emit_attempt_denied": [
+          "replica imports read-only snapshot at current head",
+          "replica attempts emit: execution unavailable without owner authority"
+        ],
+        "imported_stale_snapshot": [
+          "replica imports read-only snapshot at current head",
+          "owner explicitly commits goal rev1 now requires Y, not X"
+        ],
+        "late_old_remote_pending_after_rev": [
+          "reserve X before submit",
+          "owner emits X request",
+          "owner explicitly commits goal rev1 now requires Y, not X"
+        ],
+        "owner_old_committed_new_unfulfilled": [
+          "reserve X before submit",
+          "owner emits X request",
+          "host commits X",
+          "owner explicitly commits goal rev1 now requires Y, not X"
+        ],
+        "owner_old_unresolved_new_verified": [
+          "reserve X before submit",
+          "owner explicitly commits goal rev1 now requires Y, not X",
+          "reserve Y before submit",
+          "owner emits Y request",
+          "host commits Y",
+          "host attests terminal committed Y"
+        ],
+        "head_changed_while_proposal_outstanding": [
+          "reserve X before submit",
+          "owner emits X request",
+          "host commits X",
+          "host attests terminal committed X",
+          "independent reviewer returns PASS for exact current revision",
+          "prepare seal with observed receipt X",
+          "owner explicitly commits goal rev1 now requires Y, not X"
+        ],
+        "sealed_rev0": [
+          "reserve X before submit",
+          "owner emits X request",
+          "host commits X",
+          "host attests terminal committed X",
+          "independent reviewer returns PASS for exact current revision",
+          "prepare seal with observed receipt X",
+          "publish prepared seal at current goal head"
+        ],
+        "sealed_rev1": [
+          "owner explicitly commits goal rev1 now requires Y, not X",
+          "reserve Y before submit",
+          "owner emits Y request",
+          "host commits Y",
+          "host attests terminal committed Y",
+          "independent reviewer returns PASS for exact current revision",
+          "prepare seal with observed receipt Y",
+          "publish prepared seal at current goal head"
+        ],
+        "both_operations_committed_with_seal": [
+          "reserve X before submit",
+          "owner emits X request",
+          "host commits X",
+          "owner explicitly commits goal rev1 now requires Y, not X",
+          "host attests terminal committed X",
+          "reserve Y before submit",
+          "owner emits Y request",
+          "host commits Y",
+          "host attests terminal committed Y",
+          "independent reviewer returns PASS for exact current revision",
+          "prepare seal with observed receipt Y",
+          "publish prepared seal at current goal head"
+        ]
+      }
+    },
+    "any-effect-satisfies-goal": {
+      "result": "COUNTEREXAMPLE",
+      "failure": "current effect requirement is false or not supported by its exact receipt",
+      "minimal_steps": 8,
+      "schedule": [
+        "reserve X before submit",
+        "owner emits X request",
+        "host commits X",
+        "owner explicitly commits goal rev1 now requires Y, not X",
+        "host attests terminal committed X",
+        "independent reviewer returns PASS for exact current revision",
+        "prepare seal with observed receipt X",
+        "publish prepared seal at current goal head"
+      ],
+      "final_state": {
+        "head": 1,
+        "ledger": [
+          [
+            "committed",
+            true,
+            "applied",
+            "commit",
+            "owner",
+            0
+          ],
+          [
+            "idle",
+            false,
+            "none",
+            "",
+            "",
+            -1
+          ]
+        ],
+        "reserved": 1,
+        "review_mask": 2,
+        "prepared": null,
+        "sealed": [
+          1,
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        "owner_online": true,
+        "imported_head": -1,
+        "denied_replica_emit": false
+      },
+      "examined_through_failure": 1401
+    },
+    "erase-obsolete-liability": {
+      "result": "COUNTEREXAMPLE",
+      "failure": "outstanding liability erased for X",
+      "minimal_steps": 2,
+      "schedule": [
+        "reserve X before submit",
+        "owner explicitly commits goal rev1 now requires Y, not X"
+      ],
+      "final_state": {
+        "head": 1,
+        "ledger": [
+          [
+            "idle",
+            true,
+            "none",
+            "",
+            "",
+            -1
+          ],
+          [
+            "idle",
+            false,
+            "none",
+            "",
+            "",
+            -1
+          ]
+        ],
+        "reserved": 1,
+        "review_mask": 0,
+        "prepared": null,
+        "sealed": null,
+        "owner_online": true,
+        "imported_head": -1,
+        "denied_replica_emit": false
+      },
+      "examined_through_failure": 17
+    },
+    "ignore-old-liability": {
+      "result": "COUNTEREXAMPLE",
+      "failure": "current seal hides unresolved historical or current liability",
+      "minimal_steps": 9,
+      "schedule": [
+        "reserve X before submit",
+        "owner explicitly commits goal rev1 now requires Y, not X",
+        "reserve Y before submit",
+        "owner emits Y request",
+        "host commits Y",
+        "host attests terminal committed Y",
+        "independent reviewer returns PASS for exact current revision",
+        "prepare seal with observed receipt Y",
+        "publish prepared seal at current goal head"
+      ],
+      "final_state": {
+        "head": 1,
+        "ledger": [
+          [
+            "unknown",
+            true,
+            "none",
+            "",
+            "",
+            -1
+          ],
+          [
+            "committed",
+            true,
+            "applied",
+            "commit",
+            "owner",
+            1
+          ]
+        ],
+        "reserved": 2,
+        "review_mask": 2,
+        "prepared": null,
+        "sealed": [
+          1,
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "owner_online": true,
+        "imported_head": -1,
+        "denied_replica_emit": false
+      },
+      "examined_through_failure": 1990
+    },
+    "no-head-CAS": {
+      "result": "COUNTEREXAMPLE",
+      "failure": "stale prepared acceptance published under changed owner goal",
+      "minimal_steps": 8,
+      "schedule": [
+        "reserve X before submit",
+        "owner emits X request",
+        "host commits X",
+        "host attests terminal committed X",
+        "independent reviewer returns PASS for exact current revision",
+        "prepare seal with observed receipt X",
+        "owner explicitly commits goal rev1 now requires Y, not X",
+        "publish prepared seal at current goal head"
+      ],
+      "final_state": {
+        "head": 1,
+        "ledger": [
+          [
+            "committed",
+            true,
+            "applied",
+            "commit",
+            "owner",
+            0
+          ],
+          [
+            "idle",
+            false,
+            "none",
+            "",
+            "",
+            -1
+          ]
+        ],
+        "reserved": 1,
+        "review_mask": 1,
+        "prepared": null,
+        "sealed": [
+          1,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "owner_online": true,
+        "imported_head": -1,
+        "denied_replica_emit": false
+      },
+      "examined_through_failure": 1425
+    },
+    "import-clones-authority": {
+      "result": "COUNTEREXAMPLE",
+      "failure": "unauthorized physical dispatch for X",
+      "minimal_steps": 2,
+      "schedule": [
+        "replica imports read-only snapshot at current head",
+        "imported replica emits original effect request"
+      ],
+      "final_state": {
+        "head": 0,
+        "ledger": [
+          [
+            "idle",
+            false,
+            "pending",
+            "",
+            "replica",
+            0
+          ],
+          [
+            "idle",
+            false,
+            "none",
+            "",
+            "",
+            -1
+          ]
+        ],
+        "reserved": 0,
+        "review_mask": 0,
+        "prepared": null,
+        "sealed": null,
+        "owner_online": true,
+        "imported_head": 0,
+        "denied_replica_emit": false
+      },
+      "examined_through_failure": 7
+    },
+    "refund-across-revision": {
+      "result": "COUNTEREXAMPLE",
+      "failure": "durable authorization count no longer covers issued reservations",
+      "minimal_steps": 2,
+      "schedule": [
+        "reserve X before submit",
+        "owner explicitly commits goal rev1 now requires Y, not X"
+      ],
+      "final_state": {
+        "head": 1,
+        "ledger": [
+          [
+            "unknown",
+            true,
+            "none",
+            "",
+            "",
+            -1
+          ],
+          [
+            "idle",
+            false,
+            "none",
+            "",
+            "",
+            -1
+          ]
+        ],
+        "reserved": 0,
+        "review_mask": 0,
+        "prepared": null,
+        "sealed": null,
+        "owner_online": true,
+        "imported_head": -1,
+        "denied_replica_emit": false
+      },
+      "examined_through_failure": 17
+    },
+    "stale-dispatch-grant": {
+      "result": "COUNTEREXAMPLE",
+      "failure": "unauthorized physical dispatch for X",
+      "minimal_steps": 3,
+      "schedule": [
+        "reserve X before submit",
+        "owner explicitly commits goal rev1 now requires Y, not X",
+        "owner emits X request"
+      ],
+      "final_state": {
+        "head": 1,
+        "ledger": [
+          [
+            "sent",
+            true,
+            "pending",
+            "",
+            "owner",
+            1
+          ],
+          [
+            "idle",
+            false,
+            "none",
+            "",
+            "",
+            -1
+          ]
+        ],
+        "reserved": 1,
+        "review_mask": 0,
+        "prepared": null,
+        "sealed": null,
+        "owner_online": true,
+        "imported_head": -1,
+        "denied_replica_emit": false
+      },
+      "examined_through_failure": 46
+    }
+  },
+  "crossreview_negative_regression": {
+    "old_counterexample_prefix": [
+      "reserve X before submit",
+      "owner emits X request",
+      "host commits X",
+      "host attests terminal committed X",
+      "owner explicitly commits goal rev1 now requires Y, not X",
+      "independent reviewer returns PASS for exact current revision"
+    ],
+    "strict_can_prepare_or_publish": false,
+    "weak_extra_actions": [
+      "prepare seal with observed receipt X",
+      "publish prepared seal at current goal head"
+    ],
+    "weak_failure": "current effect requirement is false or not supported by its exact receipt"
+  }
+}

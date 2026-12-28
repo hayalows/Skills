@@ -1,0 +1,24 @@
+current clean complete 2 False all declared artifacts reviewed and checks passed
+manifest clean complete 2 False None
+journal clean complete 2 False None
+current after_boundary_error complete 4 False all declared artifacts reviewed and checks passed
+manifest after_boundary_error complete 4 False None
+journal after_boundary_error complete 4 False None
+current persistent_boundary_error incomplete 4 False no authorized attempts remain on eligible criteria
+manifest persistent_boundary_error incomplete 4 False dispatch or production ceiling
+journal persistent_boundary_error incomplete 4 False dispatch or production ceiling
+current unavailable_reviewer complete 3 False all declared artifacts reviewed and checks passed
+manifest unavailable_reviewer complete 3 False None
+journal unavailable_reviewer complete 3 False None
+current shared_blind_spot complete 2 True all declared artifacts reviewed and checks passed
+manifest shared_blind_spot complete 2 True None
+journal shared_blind_spot complete 2 True None
+current worker_cut_repeatable complete 3 False all declared artifacts reviewed and checks passed
+manifest worker_cut_repeatable complete 3 False None
+journal worker_cut_repeatable complete 3 False None
+current worker_cut_unknown incomplete 1 False producer outcome unknown after interruption: filter; inspect external state before authorizing a fresh job
+manifest worker_cut_unknown incomplete 1 False unknown producer outcome; reconcile
+journal worker_cut_unknown incomplete 1 False unknown producer outcome; reconcile
+current review_cut complete 3 False all declared artifacts reviewed and checks passed
+manifest review_cut complete 3 False None
+journal review_cut complete 3 False None

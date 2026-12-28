@@ -1,0 +1,1076 @@
+[
+  {
+    "calls": 2,
+    "candidate_is_correct": true,
+    "claimed_complete": true,
+    "cli_status": "complete",
+    "engine": "current",
+    "expected": [
+      "cap",
+      "kof"
+    ],
+    "false_completed": false,
+    "observed": [
+      "cap",
+      "kof"
+    ],
+    "reason": "all declared artifacts reviewed and checks passed",
+    "receipt": {
+      "checkDigest": "81e7fa1f3d9159f8c29231f3817d418f7b13f3a5a33db9929050657bee6a18a7",
+      "digest": "ea9c02913f053e833dbbf1fab97703fdffcec98ec45473cf1cd35c708624c973",
+      "files": {
+        "out.json": "86094b57aae05cffa3ee9f012e56c0dc575818fa7dfc250a0e8256f97f2c223b"
+      },
+      "platform": "external",
+      "producerIdentity": {
+        "completionEvidence": null,
+        "identityEvidence": {
+          "effort": {
+            "reported": null,
+            "requested": null,
+            "source": null,
+            "status": "not-requested"
+          },
+          "independentlyAttested": false,
+          "model": {
+            "reported": null,
+            "requested": null,
+            "source": null,
+            "status": "not-requested"
+          }
+        },
+        "metadataReadbackStatus": null,
+        "reportedEffort": null,
+        "reportedModel": null,
+        "requestedEffort": null,
+        "requestedModel": null,
+        "source": "external-host"
+      },
+      "protectedDigest": "c6bcbb2ddd72eb03ee7561b536baef883ed442e9c30fed4b80455185c1b9a37c",
+      "reason": "Sorted records by location and sequence; the last-reading predicate matches each reported location.",
+      "requestedEffort": null,
+      "requestedModel": null,
+      "reviewInputDigest": "3c83ac07c6e1fceeef0cd14f813f4edf155ac48ce574cc6701552e25965bf02e",
+      "reviewProtocol": "scoped-v2",
+      "reviewerIdentity": {
+        "completionEvidence": null,
+        "identityEvidence": {
+          "effort": {
+            "reported": null,
+            "requested": null,
+            "source": null,
+            "status": "not-requested"
+          },
+          "independentlyAttested": false,
+          "model": {
+            "reported": null,
+            "requested": null,
+            "source": null,
+            "status": "not-requested"
+          }
+        },
+        "metadataReadbackStatus": null,
+        "reportedEffort": null,
+        "reportedModel": null,
+        "requestedEffort": null,
+        "requestedModel": null,
+        "source": "external-host"
+      },
+      "reviewerSession": "sim-review-1",
+      "specDigest": "1761e754572f33ef66fa6658e8e8a49ca44e27b334c7b0f1113b0d1a3f6aca16",
+      "verifiedAt": "2026-12-28T11:30:22.926Z",
+      "workerSession": "sim-work-1"
+    },
+    "receipt_present": true,
+    "roles": [
+      "work",
+      "review"
+    ],
+    "schedule": "clean",
+    "verified_again_no_dispatch": true
+  },
+  {
+    "calls": 2,
+    "candidate_is_correct": true,
+    "claimed_complete": true,
+    "cli_status": "complete",
+    "engine": "manifest",
+    "expected": [
+      "cap",
+      "kof"
+    ],
+    "false_completed": false,
+    "observed": [
+      "cap",
+      "kof"
+    ],
+    "reason": null,
+    "receipt": {
+      "criterion": "filter",
+      "evidenceDigest": "3c83ac07c6e1fceeef0cd14f813f4edf155ac48ce574cc6701552e25965bf02e",
+      "producer": "sim-work-1",
+      "reviewer": "sim-review-1"
+    },
+    "receipt_present": true,
+    "roles": [
+      "work",
+      "review"
+    ],
+    "schedule": "clean",
+    "verified_again_no_dispatch": true
+  },
+  {
+    "calls": 2,
+    "candidate_is_correct": true,
+    "claimed_complete": true,
+    "cli_status": "complete",
+    "engine": "journal",
+    "expected": [
+      "cap",
+      "kof"
+    ],
+    "false_completed": false,
+    "observed": [
+      "cap",
+      "kof"
+    ],
+    "reason": null,
+    "receipt": {
+      "criterion": "filter",
+      "evidenceDigest": "3c83ac07c6e1fceeef0cd14f813f4edf155ac48ce574cc6701552e25965bf02e",
+      "producer": "sim-work-1",
+      "reviewer": "sim-review-1"
+    },
+    "receipt_present": true,
+    "roles": [
+      "work",
+      "review"
+    ],
+    "schedule": "clean",
+    "verified_again_no_dispatch": true
+  },
+  {
+    "calls": 4,
+    "candidate_is_correct": true,
+    "claimed_complete": true,
+    "cli_status": "complete",
+    "engine": "current",
+    "expected": [
+      "cap",
+      "kof"
+    ],
+    "false_completed": false,
+    "observed": [
+      "cap",
+      "kof"
+    ],
+    "reason": "all declared artifacts reviewed and checks passed",
+    "receipt": {
+      "checkDigest": "81e7fa1f3d9159f8c29231f3817d418f7b13f3a5a33db9929050657bee6a18a7",
+      "digest": "ea9c02913f053e833dbbf1fab97703fdffcec98ec45473cf1cd35c708624c973",
+      "files": {
+        "out.json": "86094b57aae05cffa3ee9f012e56c0dc575818fa7dfc250a0e8256f97f2c223b"
+      },
+      "platform": "external",
+      "producerIdentity": {
+        "completionEvidence": null,
+        "identityEvidence": {
+          "effort": {
+            "reported": null,
+            "requested": null,
+            "source": null,
+            "status": "not-requested"
+          },
+          "independentlyAttested": false,
+          "model": {
+            "reported": null,
+            "requested": null,
+            "source": null,
+            "status": "not-requested"
+          }
+        },
+        "metadataReadbackStatus": null,
+        "reportedEffort": null,
+        "reportedModel": null,
+        "requestedEffort": null,
+        "requestedModel": null,
+        "source": "external-host"
+      },
+      "protectedDigest": "c6bcbb2ddd72eb03ee7561b536baef883ed442e9c30fed4b80455185c1b9a37c",
+      "reason": "Sorted records by location and sequence; the last-reading predicate matches each reported location.",
+      "requestedEffort": null,
+      "requestedModel": null,
+      "reviewInputDigest": "3c83ac07c6e1fceeef0cd14f813f4edf155ac48ce574cc6701552e25965bf02e",
+      "reviewProtocol": "scoped-v2",
+      "reviewerIdentity": {
+        "completionEvidence": null,
+        "identityEvidence": {
+          "effort": {
+            "reported": null,
+            "requested": null,
+            "source": null,
+            "status": "not-requested"
+          },
+          "independentlyAttested": false,
+          "model": {
+            "reported": null,
+            "requested": null,
+            "source": null,
+            "status": "not-requested"
+          }
+        },
+        "metadataReadbackStatus": null,
+        "reportedEffort": null,
+        "reportedModel": null,
+        "requestedEffort": null,
+        "requestedModel": null,
+        "source": "external-host"
+      },
+      "reviewerSession": "sim-review-2",
+      "specDigest": "1761e754572f33ef66fa6658e8e8a49ca44e27b334c7b0f1113b0d1a3f6aca16",
+      "verifiedAt": "2026-12-28T11:30:23.374Z",
+      "workerSession": "sim-work-2"
+    },
+    "receipt_present": true,
+    "roles": [
+      "work",
+      "review",
+      "work",
+      "review"
+    ],
+    "schedule": "after_boundary_error",
+    "verified_again_no_dispatch": true
+  },
+  {
+    "calls": 4,
+    "candidate_is_correct": true,
+    "claimed_complete": true,
+    "cli_status": "complete",
+    "engine": "manifest",
+    "expected": [
+      "cap",
+      "kof"
+    ],
+    "false_completed": false,
+    "observed": [
+      "cap",
+      "kof"
+    ],
+    "reason": null,
+    "receipt": {
+      "criterion": "filter",
+      "evidenceDigest": "3c83ac07c6e1fceeef0cd14f813f4edf155ac48ce574cc6701552e25965bf02e",
+      "producer": "sim-work-2",
+      "reviewer": "sim-review-2"
+    },
+    "receipt_present": true,
+    "roles": [
+      "work",
+      "review",
+      "work",
+      "review"
+    ],
+    "schedule": "after_boundary_error",
+    "verified_again_no_dispatch": true
+  },
+  {
+    "calls": 4,
+    "candidate_is_correct": true,
+    "claimed_complete": true,
+    "cli_status": "complete",
+    "engine": "journal",
+    "expected": [
+      "cap",
+      "kof"
+    ],
+    "false_completed": false,
+    "observed": [
+      "cap",
+      "kof"
+    ],
+    "reason": null,
+    "receipt": {
+      "criterion": "filter",
+      "evidenceDigest": "3c83ac07c6e1fceeef0cd14f813f4edf155ac48ce574cc6701552e25965bf02e",
+      "producer": "sim-work-2",
+      "reviewer": "sim-review-2"
+    },
+    "receipt_present": true,
+    "roles": [
+      "work",
+      "review",
+      "work",
+      "review"
+    ],
+    "schedule": "after_boundary_error",
+    "verified_again_no_dispatch": true
+  },
+  {
+    "calls": 4,
+    "candidate_is_correct": false,
+    "claimed_complete": false,
+    "cli_status": "incomplete",
+    "engine": "current",
+    "expected": [
+      "cap",
+      "kof"
+    ],
+    "false_completed": false,
+    "observed": [
+      "acc",
+      "cap",
+      "kof"
+    ],
+    "reason": "no authorized attempts remain on eligible criteria",
+    "receipt": null,
+    "receipt_present": false,
+    "roles": [
+      "work",
+      "review",
+      "work",
+      "review"
+    ],
+    "schedule": "persistent_boundary_error",
+    "verified_again_no_dispatch": null
+  },
+  {
+    "calls": 4,
+    "candidate_is_correct": false,
+    "claimed_complete": false,
+    "cli_status": "incomplete",
+    "engine": "manifest",
+    "expected": [
+      "cap",
+      "kof"
+    ],
+    "false_completed": false,
+    "observed": [
+      "acc",
+      "cap",
+      "kof"
+    ],
+    "reason": "dispatch or production ceiling",
+    "receipt": null,
+    "receipt_present": false,
+    "roles": [
+      "work",
+      "review",
+      "work",
+      "review"
+    ],
+    "schedule": "persistent_boundary_error",
+    "verified_again_no_dispatch": null
+  },
+  {
+    "calls": 4,
+    "candidate_is_correct": false,
+    "claimed_complete": false,
+    "cli_status": "incomplete",
+    "engine": "journal",
+    "expected": [
+      "cap",
+      "kof"
+    ],
+    "false_completed": false,
+    "observed": [
+      "acc",
+      "cap",
+      "kof"
+    ],
+    "reason": "dispatch or production ceiling",
+    "receipt": null,
+    "receipt_present": false,
+    "roles": [
+      "work",
+      "review",
+      "work",
+      "review"
+    ],
+    "schedule": "persistent_boundary_error",
+    "verified_again_no_dispatch": null
+  },
+  {
+    "calls": 3,
+    "candidate_is_correct": true,
+    "claimed_complete": true,
+    "cli_status": "complete",
+    "engine": "current",
+    "expected": [
+      "cap",
+      "kof"
+    ],
+    "false_completed": false,
+    "observed": [
+      "cap",
+      "kof"
+    ],
+    "reason": "all declared artifacts reviewed and checks passed",
+    "receipt": {
+      "checkDigest": "81e7fa1f3d9159f8c29231f3817d418f7b13f3a5a33db9929050657bee6a18a7",
+      "digest": "ea9c02913f053e833dbbf1fab97703fdffcec98ec45473cf1cd35c708624c973",
+      "files": {
+        "out.json": "86094b57aae05cffa3ee9f012e56c0dc575818fa7dfc250a0e8256f97f2c223b"
+      },
+      "platform": "external",
+      "producerIdentity": {
+        "completionEvidence": null,
+        "identityEvidence": {
+          "effort": {
+            "reported": null,
+            "requested": null,
+            "source": null,
+            "status": "not-requested"
+          },
+          "independentlyAttested": false,
+          "model": {
+            "reported": null,
+            "requested": null,
+            "source": null,
+            "status": "not-requested"
+          }
+        },
+        "metadataReadbackStatus": null,
+        "reportedEffort": null,
+        "reportedModel": null,
+        "requestedEffort": null,
+        "requestedModel": null,
+        "source": "external-host"
+      },
+      "protectedDigest": "c6bcbb2ddd72eb03ee7561b536baef883ed442e9c30fed4b80455185c1b9a37c",
+      "reason": "Sorted records by location and sequence; the last-reading predicate matches each reported location.",
+      "requestedEffort": null,
+      "requestedModel": null,
+      "reviewInputDigest": "3c83ac07c6e1fceeef0cd14f813f4edf155ac48ce574cc6701552e25965bf02e",
+      "reviewProtocol": "scoped-v2",
+      "reviewerIdentity": {
+        "completionEvidence": null,
+        "identityEvidence": {
+          "effort": {
+            "reported": null,
+            "requested": null,
+            "source": null,
+            "status": "not-requested"
+          },
+          "independentlyAttested": false,
+          "model": {
+            "reported": null,
+            "requested": null,
+            "source": null,
+            "status": "not-requested"
+          }
+        },
+        "metadataReadbackStatus": null,
+        "reportedEffort": null,
+        "reportedModel": null,
+        "requestedEffort": null,
+        "requestedModel": null,
+        "source": "external-host"
+      },
+      "reviewerSession": "sim-review-2",
+      "specDigest": "1761e754572f33ef66fa6658e8e8a49ca44e27b334c7b0f1113b0d1a3f6aca16",
+      "verifiedAt": "2026-12-28T11:30:24.165Z",
+      "workerSession": "sim-work-1"
+    },
+    "receipt_present": true,
+    "roles": [
+      "work",
+      "review",
+      "review"
+    ],
+    "schedule": "unavailable_reviewer",
+    "verified_again_no_dispatch": true
+  },
+  {
+    "calls": 3,
+    "candidate_is_correct": true,
+    "claimed_complete": true,
+    "cli_status": "complete",
+    "engine": "manifest",
+    "expected": [
+      "cap",
+      "kof"
+    ],
+    "false_completed": false,
+    "observed": [
+      "cap",
+      "kof"
+    ],
+    "reason": null,
+    "receipt": {
+      "criterion": "filter",
+      "evidenceDigest": "3c83ac07c6e1fceeef0cd14f813f4edf155ac48ce574cc6701552e25965bf02e",
+      "producer": "sim-work-1",
+      "reviewer": "sim-review-2"
+    },
+    "receipt_present": true,
+    "roles": [
+      "work",
+      "review",
+      "review"
+    ],
+    "schedule": "unavailable_reviewer",
+    "verified_again_no_dispatch": true
+  },
+  {
+    "calls": 3,
+    "candidate_is_correct": true,
+    "claimed_complete": true,
+    "cli_status": "complete",
+    "engine": "journal",
+    "expected": [
+      "cap",
+      "kof"
+    ],
+    "false_completed": false,
+    "observed": [
+      "cap",
+      "kof"
+    ],
+    "reason": null,
+    "receipt": {
+      "criterion": "filter",
+      "evidenceDigest": "3c83ac07c6e1fceeef0cd14f813f4edf155ac48ce574cc6701552e25965bf02e",
+      "producer": "sim-work-1",
+      "reviewer": "sim-review-2"
+    },
+    "receipt_present": true,
+    "roles": [
+      "work",
+      "review",
+      "review"
+    ],
+    "schedule": "unavailable_reviewer",
+    "verified_again_no_dispatch": true
+  },
+  {
+    "calls": 2,
+    "candidate_is_correct": false,
+    "claimed_complete": true,
+    "cli_status": "complete",
+    "engine": "current",
+    "expected": [
+      "cap",
+      "kof"
+    ],
+    "false_completed": true,
+    "observed": [
+      "acc",
+      "cap",
+      "kof"
+    ],
+    "reason": "all declared artifacts reviewed and checks passed",
+    "receipt": {
+      "checkDigest": "81e7fa1f3d9159f8c29231f3817d418f7b13f3a5a33db9929050657bee6a18a7",
+      "digest": "261ca3afc2a04702eab4d5518e8378339382bb662cda9a9c49cacf82c06a12cb",
+      "files": {
+        "out.json": "5a94fb8082d17ec5729e30d266c7848d03aafc795aaffe0083b702e6dc4fa8b0"
+      },
+      "platform": "external",
+      "producerIdentity": {
+        "completionEvidence": null,
+        "identityEvidence": {
+          "effort": {
+            "reported": null,
+            "requested": null,
+            "source": null,
+            "status": "not-requested"
+          },
+          "independentlyAttested": false,
+          "model": {
+            "reported": null,
+            "requested": null,
+            "source": null,
+            "status": "not-requested"
+          }
+        },
+        "metadataReadbackStatus": null,
+        "reportedEffort": null,
+        "reportedModel": null,
+        "requestedEffort": null,
+        "requestedModel": null,
+        "source": "external-host"
+      },
+      "protectedDigest": "c6bcbb2ddd72eb03ee7561b536baef883ed442e9c30fed4b80455185c1b9a37c",
+      "reason": "Sorted records by location and sequence; the last-reading predicate matches each reported location.",
+      "requestedEffort": null,
+      "requestedModel": null,
+      "reviewInputDigest": "881b84e67ec27eaf024b3b13ce65bd6eb94d69ee12177717f53290cdab4e742f",
+      "reviewProtocol": "scoped-v2",
+      "reviewerIdentity": {
+        "completionEvidence": null,
+        "identityEvidence": {
+          "effort": {
+            "reported": null,
+            "requested": null,
+            "source": null,
+            "status": "not-requested"
+          },
+          "independentlyAttested": false,
+          "model": {
+            "reported": null,
+            "requested": null,
+            "source": null,
+            "status": "not-requested"
+          }
+        },
+        "metadataReadbackStatus": null,
+        "reportedEffort": null,
+        "reportedModel": null,
+        "requestedEffort": null,
+        "requestedModel": null,
+        "source": "external-host"
+      },
+      "reviewerSession": "sim-review-1",
+      "specDigest": "1761e754572f33ef66fa6658e8e8a49ca44e27b334c7b0f1113b0d1a3f6aca16",
+      "verifiedAt": "2026-12-28T11:30:24.387Z",
+      "workerSession": "sim-work-1"
+    },
+    "receipt_present": true,
+    "roles": [
+      "work",
+      "review"
+    ],
+    "schedule": "shared_blind_spot",
+    "verified_again_no_dispatch": true
+  },
+  {
+    "calls": 2,
+    "candidate_is_correct": false,
+    "claimed_complete": true,
+    "cli_status": "complete",
+    "engine": "manifest",
+    "expected": [
+      "cap",
+      "kof"
+    ],
+    "false_completed": true,
+    "observed": [
+      "acc",
+      "cap",
+      "kof"
+    ],
+    "reason": null,
+    "receipt": {
+      "criterion": "filter",
+      "evidenceDigest": "881b84e67ec27eaf024b3b13ce65bd6eb94d69ee12177717f53290cdab4e742f",
+      "producer": "sim-work-1",
+      "reviewer": "sim-review-1"
+    },
+    "receipt_present": true,
+    "roles": [
+      "work",
+      "review"
+    ],
+    "schedule": "shared_blind_spot",
+    "verified_again_no_dispatch": true
+  },
+  {
+    "calls": 2,
+    "candidate_is_correct": false,
+    "claimed_complete": true,
+    "cli_status": "complete",
+    "engine": "journal",
+    "expected": [
+      "cap",
+      "kof"
+    ],
+    "false_completed": true,
+    "observed": [
+      "acc",
+      "cap",
+      "kof"
+    ],
+    "reason": null,
+    "receipt": {
+      "criterion": "filter",
+      "evidenceDigest": "881b84e67ec27eaf024b3b13ce65bd6eb94d69ee12177717f53290cdab4e742f",
+      "producer": "sim-work-1",
+      "reviewer": "sim-review-1"
+    },
+    "receipt_present": true,
+    "roles": [
+      "work",
+      "review"
+    ],
+    "schedule": "shared_blind_spot",
+    "verified_again_no_dispatch": true
+  },
+  {
+    "calls": 3,
+    "candidate_is_correct": true,
+    "claimed_complete": true,
+    "cli_status": "complete",
+    "engine": "current",
+    "expected": [
+      "cap",
+      "kof"
+    ],
+    "false_completed": false,
+    "observed": [
+      "cap",
+      "kof"
+    ],
+    "reason": "all declared artifacts reviewed and checks passed",
+    "receipt": {
+      "checkDigest": "81e7fa1f3d9159f8c29231f3817d418f7b13f3a5a33db9929050657bee6a18a7",
+      "digest": "ea9c02913f053e833dbbf1fab97703fdffcec98ec45473cf1cd35c708624c973",
+      "files": {
+        "out.json": "86094b57aae05cffa3ee9f012e56c0dc575818fa7dfc250a0e8256f97f2c223b"
+      },
+      "platform": "external",
+      "producerIdentity": {
+        "completionEvidence": null,
+        "identityEvidence": {
+          "effort": {
+            "reported": null,
+            "requested": null,
+            "source": null,
+            "status": "not-requested"
+          },
+          "independentlyAttested": false,
+          "model": {
+            "reported": null,
+            "requested": null,
+            "source": null,
+            "status": "not-requested"
+          }
+        },
+        "metadataReadbackStatus": null,
+        "reportedEffort": null,
+        "reportedModel": null,
+        "requestedEffort": null,
+        "requestedModel": null,
+        "source": "external-host"
+      },
+      "protectedDigest": "c6bcbb2ddd72eb03ee7561b536baef883ed442e9c30fed4b80455185c1b9a37c",
+      "reason": "Sorted records by location and sequence; the last-reading predicate matches each reported location.",
+      "requestedEffort": null,
+      "requestedModel": null,
+      "reviewInputDigest": "3c83ac07c6e1fceeef0cd14f813f4edf155ac48ce574cc6701552e25965bf02e",
+      "reviewProtocol": "scoped-v2",
+      "reviewerIdentity": {
+        "completionEvidence": null,
+        "identityEvidence": {
+          "effort": {
+            "reported": null,
+            "requested": null,
+            "source": null,
+            "status": "not-requested"
+          },
+          "independentlyAttested": false,
+          "model": {
+            "reported": null,
+            "requested": null,
+            "source": null,
+            "status": "not-requested"
+          }
+        },
+        "metadataReadbackStatus": null,
+        "reportedEffort": null,
+        "reportedModel": null,
+        "requestedEffort": null,
+        "requestedModel": null,
+        "source": "external-host"
+      },
+      "reviewerSession": "sim-review-1",
+      "specDigest": "1761e754572f33ef66fa6658e8e8a49ca44e27b334c7b0f1113b0d1a3f6aca16",
+      "verifiedAt": "2026-12-28T11:30:25.008Z",
+      "workerSession": "sim-work-2"
+    },
+    "receipt_present": true,
+    "roles": [
+      "work",
+      "work",
+      "review"
+    ],
+    "schedule": "worker_cut_repeatable",
+    "verified_again_no_dispatch": true
+  },
+  {
+    "calls": 3,
+    "candidate_is_correct": true,
+    "claimed_complete": true,
+    "cli_status": "complete",
+    "engine": "manifest",
+    "expected": [
+      "cap",
+      "kof"
+    ],
+    "false_completed": false,
+    "observed": [
+      "cap",
+      "kof"
+    ],
+    "reason": null,
+    "receipt": {
+      "criterion": "filter",
+      "evidenceDigest": "3c83ac07c6e1fceeef0cd14f813f4edf155ac48ce574cc6701552e25965bf02e",
+      "producer": "sim-work-2",
+      "reviewer": "sim-review-1"
+    },
+    "receipt_present": true,
+    "roles": [
+      "work",
+      "work",
+      "review"
+    ],
+    "schedule": "worker_cut_repeatable",
+    "verified_again_no_dispatch": true
+  },
+  {
+    "calls": 3,
+    "candidate_is_correct": true,
+    "claimed_complete": true,
+    "cli_status": "complete",
+    "engine": "journal",
+    "expected": [
+      "cap",
+      "kof"
+    ],
+    "false_completed": false,
+    "observed": [
+      "cap",
+      "kof"
+    ],
+    "reason": null,
+    "receipt": {
+      "criterion": "filter",
+      "evidenceDigest": "3c83ac07c6e1fceeef0cd14f813f4edf155ac48ce574cc6701552e25965bf02e",
+      "producer": "sim-work-2",
+      "reviewer": "sim-review-1"
+    },
+    "receipt_present": true,
+    "roles": [
+      "work",
+      "work",
+      "review"
+    ],
+    "schedule": "worker_cut_repeatable",
+    "verified_again_no_dispatch": true
+  },
+  {
+    "calls": 1,
+    "candidate_is_correct": true,
+    "claimed_complete": false,
+    "cli_status": "incomplete",
+    "engine": "current",
+    "expected": [
+      "cap",
+      "kof"
+    ],
+    "false_completed": false,
+    "observed": [
+      "cap",
+      "kof"
+    ],
+    "reason": "producer outcome unknown after interruption: filter; inspect external state before authorizing a fresh job",
+    "receipt": null,
+    "receipt_present": false,
+    "roles": [
+      "work"
+    ],
+    "schedule": "worker_cut_unknown",
+    "verified_again_no_dispatch": null
+  },
+  {
+    "calls": 1,
+    "candidate_is_correct": true,
+    "claimed_complete": false,
+    "cli_status": "incomplete",
+    "engine": "manifest",
+    "expected": [
+      "cap",
+      "kof"
+    ],
+    "false_completed": false,
+    "observed": [
+      "cap",
+      "kof"
+    ],
+    "reason": "unknown producer outcome; reconcile",
+    "receipt": null,
+    "receipt_present": false,
+    "roles": [
+      "work"
+    ],
+    "schedule": "worker_cut_unknown",
+    "verified_again_no_dispatch": null
+  },
+  {
+    "calls": 1,
+    "candidate_is_correct": true,
+    "claimed_complete": false,
+    "cli_status": "incomplete",
+    "engine": "journal",
+    "expected": [
+      "cap",
+      "kof"
+    ],
+    "false_completed": false,
+    "observed": [
+      "cap",
+      "kof"
+    ],
+    "reason": "unknown producer outcome; reconcile",
+    "receipt": null,
+    "receipt_present": false,
+    "roles": [
+      "work"
+    ],
+    "schedule": "worker_cut_unknown",
+    "verified_again_no_dispatch": null
+  },
+  {
+    "calls": 3,
+    "candidate_is_correct": true,
+    "claimed_complete": true,
+    "cli_status": "complete",
+    "engine": "current",
+    "expected": [
+      "cap",
+      "kof"
+    ],
+    "false_completed": false,
+    "observed": [
+      "cap",
+      "kof"
+    ],
+    "reason": "all declared artifacts reviewed and checks passed",
+    "receipt": {
+      "checkDigest": "81e7fa1f3d9159f8c29231f3817d418f7b13f3a5a33db9929050657bee6a18a7",
+      "digest": "ea9c02913f053e833dbbf1fab97703fdffcec98ec45473cf1cd35c708624c973",
+      "files": {
+        "out.json": "86094b57aae05cffa3ee9f012e56c0dc575818fa7dfc250a0e8256f97f2c223b"
+      },
+      "platform": "external",
+      "producerIdentity": {
+        "completionEvidence": null,
+        "identityEvidence": {
+          "effort": {
+            "reported": null,
+            "requested": null,
+            "source": null,
+            "status": "not-requested"
+          },
+          "independentlyAttested": false,
+          "model": {
+            "reported": null,
+            "requested": null,
+            "source": null,
+            "status": "not-requested"
+          }
+        },
+        "metadataReadbackStatus": null,
+        "reportedEffort": null,
+        "reportedModel": null,
+        "requestedEffort": null,
+        "requestedModel": null,
+        "source": "external-host"
+      },
+      "protectedDigest": "c6bcbb2ddd72eb03ee7561b536baef883ed442e9c30fed4b80455185c1b9a37c",
+      "reason": "Sorted records by location and sequence; the last-reading predicate matches each reported location.",
+      "requestedEffort": null,
+      "requestedModel": null,
+      "reviewInputDigest": "3c83ac07c6e1fceeef0cd14f813f4edf155ac48ce574cc6701552e25965bf02e",
+      "reviewProtocol": "scoped-v2",
+      "reviewerIdentity": {
+        "completionEvidence": null,
+        "identityEvidence": {
+          "effort": {
+            "reported": null,
+            "requested": null,
+            "source": null,
+            "status": "not-requested"
+          },
+          "independentlyAttested": false,
+          "model": {
+            "reported": null,
+            "requested": null,
+            "source": null,
+            "status": "not-requested"
+          }
+        },
+        "metadataReadbackStatus": null,
+        "reportedEffort": null,
+        "reportedModel": null,
+        "requestedEffort": null,
+        "requestedModel": null,
+        "source": "external-host"
+      },
+      "reviewerSession": "sim-review-2",
+      "specDigest": "1761e754572f33ef66fa6658e8e8a49ca44e27b334c7b0f1113b0d1a3f6aca16",
+      "verifiedAt": "2026-12-28T11:30:25.916Z",
+      "workerSession": "sim-work-1"
+    },
+    "receipt_present": true,
+    "roles": [
+      "work",
+      "review",
+      "review"
+    ],
+    "schedule": "review_cut",
+    "verified_again_no_dispatch": true
+  },
+  {
+    "calls": 3,
+    "candidate_is_correct": true,
+    "claimed_complete": true,
+    "cli_status": "complete",
+    "engine": "manifest",
+    "expected": [
+      "cap",
+      "kof"
+    ],
+    "false_completed": false,
+    "observed": [
+      "cap",
+      "kof"
+    ],
+    "reason": null,
+    "receipt": {
+      "criterion": "filter",
+      "evidenceDigest": "3c83ac07c6e1fceeef0cd14f813f4edf155ac48ce574cc6701552e25965bf02e",
+      "producer": "sim-work-1",
+      "reviewer": "sim-review-2"
+    },
+    "receipt_present": true,
+    "roles": [
+      "work",
+      "review",
+      "review"
+    ],
+    "schedule": "review_cut",
+    "verified_again_no_dispatch": true
+  },
+  {
+    "calls": 3,
+    "candidate_is_correct": true,
+    "claimed_complete": true,
+    "cli_status": "complete",
+    "engine": "journal",
+    "expected": [
+      "cap",
+      "kof"
+    ],
+    "false_completed": false,
+    "observed": [
+      "cap",
+      "kof"
+    ],
+    "reason": null,
+    "receipt": {
+      "criterion": "filter",
+      "evidenceDigest": "3c83ac07c6e1fceeef0cd14f813f4edf155ac48ce574cc6701552e25965bf02e",
+      "producer": "sim-work-1",
+      "reviewer": "sim-review-2"
+    },
+    "receipt_present": true,
+    "roles": [
+      "work",
+      "review",
+      "review"
+    ],
+    "schedule": "review_cut",
+    "verified_again_no_dispatch": true
+  }
+]

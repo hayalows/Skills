@@ -1,0 +1,21 @@
+{
+  "active_package": "4f0a8e98d27d32dce1d6efe4182795a883eb5c65dec34871599007068b3c8a9e",
+  "contract": "2be64897cd09e6bcb97a51adf6e90d08ab0f59de72d802653ad36a13e66ca2d3",
+  "facts": {
+    "context": "scale-v1",
+    "effect": "settled",
+    "readings": [
+      4,
+      8
+    ],
+    "revision": 2,
+    "verifier_versions": {
+      "audit": "v1",
+      "classify": "v1",
+      "normalize": "v1"
+    }
+  },
+  "facts_digest": "8fec6f7ad02ff078c5c33b8018d626f97f51913b76adaf3539b3704fd3580c1c",
+  "observed_at": 20,
+  "valid_until": 101
+}

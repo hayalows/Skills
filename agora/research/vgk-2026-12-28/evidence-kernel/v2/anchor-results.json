@@ -1,0 +1,94 @@
+[
+  [
+    "clean",
+    "VERIFIED"
+  ],
+  [
+    "changed input, identical output",
+    "STALE"
+  ],
+  [
+    "upstream reissued, old downstream",
+    "STALE"
+  ],
+  [
+    "old revision",
+    "STALE"
+  ],
+  [
+    "self-review",
+    "REJECTED"
+  ],
+  [
+    "missing obligation",
+    "BLOCKED"
+  ],
+  [
+    "mutated spec",
+    "REJECTED"
+  ],
+  [
+    "unknown effect",
+    "BLOCKED"
+  ],
+  [
+    "incomplete receipt",
+    "REJECTED"
+  ],
+  [
+    "no independent integration seal",
+    "BLOCKED"
+  ],
+  [
+    "expired receipt",
+    "EXPIRED"
+  ],
+  [
+    "artifact changed after pin",
+    "REJECTED"
+  ],
+  [
+    "checker context changed",
+    "STALE"
+  ],
+  [
+    "properly re-issued revision",
+    "VERIFIED"
+  ],
+  [
+    "fresh-directory replay",
+    "VERIFIED"
+  ],
+  [
+    "common wrong oracle, unresolved",
+    "VERIFIED"
+  ],
+  [
+    "legitimate newer active head identical facts",
+    "STALE"
+  ],
+  [
+    "clock at evidence expiry",
+    "EXPIRED"
+  ],
+  [
+    "clock at head expiry",
+    "HISTORICAL_ONLY"
+  ],
+  [
+    "no current head",
+    "HISTORICAL_ONLY"
+  ],
+  [
+    "no clock",
+    "HISTORICAL_ONLY"
+  ],
+  [
+    "supplied facts disagree with authoritative head digest",
+    "REJECTED"
+  ],
+  [
+    "old trusted snapshot and clock do not establish real present",
+    "VERIFIED"
+  ]
+]

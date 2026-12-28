@@ -1,0 +1,594 @@
+[
+  {
+    "case": "old_pending_review",
+    "engine": "sqlite",
+    "passed": true,
+    "details": [
+      {
+        "expected": "stale snapshot",
+        "observed": "stale snapshot CAS",
+        "head_unchanged": true
+      },
+      {
+        "expected": "review revision",
+        "observed": "review revision or scope mismatch",
+        "head_unchanged": true
+      }
+    ],
+    "state": {
+      "head": "5a7d475f2ba4b18cdaa1aef436e9f322c1670bbb75439702cebc683878dc0e75",
+      "revision": 2,
+      "goal_accepted": true,
+      "slots": 1,
+      "limit": 5,
+      "effect_states": {
+        "X": "committed"
+      }
+    }
+  },
+  {
+    "case": "old_pending_review",
+    "engine": "manifest",
+    "passed": true,
+    "details": [
+      {
+        "expected": "stale snapshot",
+        "observed": "stale snapshot CAS",
+        "head_unchanged": true
+      },
+      {
+        "expected": "review revision",
+        "observed": "review revision or scope mismatch",
+        "head_unchanged": true
+      }
+    ],
+    "state": {
+      "head": "5a7d475f2ba4b18cdaa1aef436e9f322c1670bbb75439702cebc683878dc0e75",
+      "revision": 2,
+      "goal_accepted": true,
+      "slots": 1,
+      "limit": 5,
+      "effect_states": {
+        "X": "committed"
+      }
+    }
+  },
+  {
+    "case": "different_effect",
+    "engine": "sqlite",
+    "passed": true,
+    "details": [
+      {
+        "expected": "not all current effects",
+        "observed": "not all current effects verified",
+        "head_unchanged": true
+      },
+      {
+        "expected": "missing explicit acknowledged",
+        "observed": "missing explicit acknowledged prior overlapping effects",
+        "head_unchanged": true
+      },
+      {
+        "expected": "not all current effects",
+        "observed": "not all current effects verified",
+        "head_unchanged": true
+      },
+      {
+        "expected": "synthetic witness invalid",
+        "observed": "synthetic witness invalid",
+        "head_unchanged": true
+      }
+    ],
+    "state": {
+      "head": "a8aa13378a14337ef2f0f1dcf210339fb78c503a561a49011c36ab05b410ab0d",
+      "revision": 3,
+      "goal_accepted": true,
+      "slots": 2,
+      "limit": 5,
+      "effect_states": {
+        "X": "committed",
+        "Y": "committed"
+      }
+    }
+  },
+  {
+    "case": "different_effect",
+    "engine": "manifest",
+    "passed": true,
+    "details": [
+      {
+        "expected": "not all current effects",
+        "observed": "not all current effects verified",
+        "head_unchanged": true
+      },
+      {
+        "expected": "missing explicit acknowledged",
+        "observed": "missing explicit acknowledged prior overlapping effects",
+        "head_unchanged": true
+      },
+      {
+        "expected": "not all current effects",
+        "observed": "not all current effects verified",
+        "head_unchanged": true
+      },
+      {
+        "expected": "synthetic witness invalid",
+        "observed": "synthetic witness invalid",
+        "head_unchanged": true
+      }
+    ],
+    "state": {
+      "head": "a8aa13378a14337ef2f0f1dcf210339fb78c503a561a49011c36ab05b410ab0d",
+      "revision": 3,
+      "goal_accepted": true,
+      "slots": 2,
+      "limit": 5,
+      "effect_states": {
+        "X": "committed",
+        "Y": "committed"
+      }
+    }
+  },
+  {
+    "case": "unknown_overlap",
+    "engine": "sqlite",
+    "passed": true,
+    "details": [
+      {
+        "expected": "overlap with unresolved",
+        "observed": "overlap with unresolved effect",
+        "head_unchanged": true
+      },
+      {
+        "expected": "own effect unresolved",
+        "observed": "own effect unresolved, reconcile",
+        "head_unchanged": true
+      }
+    ],
+    "state": {
+      "head": "709412f70729810ecf680bb348e879b56bf4549b9ff03bab6c1d0d7af12007b4",
+      "revision": 3,
+      "goal_accepted": false,
+      "slots": 2,
+      "limit": 5,
+      "effect_states": {
+        "X": "unknown",
+        "Z": "committed"
+      }
+    }
+  },
+  {
+    "case": "unknown_overlap",
+    "engine": "manifest",
+    "passed": true,
+    "details": [
+      {
+        "expected": "overlap with unresolved",
+        "observed": "overlap with unresolved effect",
+        "head_unchanged": true
+      },
+      {
+        "expected": "own effect unresolved",
+        "observed": "own effect unresolved, reconcile",
+        "head_unchanged": true
+      }
+    ],
+    "state": {
+      "head": "709412f70729810ecf680bb348e879b56bf4549b9ff03bab6c1d0d7af12007b4",
+      "revision": 3,
+      "goal_accepted": false,
+      "slots": 2,
+      "limit": 5,
+      "effect_states": {
+        "X": "unknown",
+        "Z": "committed"
+      }
+    }
+  },
+  {
+    "case": "exact_reuse",
+    "engine": "sqlite",
+    "passed": true,
+    "details": [
+      {
+        "expected": "review revision",
+        "observed": "review revision or scope mismatch",
+        "head_unchanged": true
+      },
+      {
+        "expected": "immutable intent collision",
+        "observed": "immutable intent collision",
+        "head_unchanged": true
+      },
+      {
+        "reuse": {
+          "decision": "reuse",
+          "receipt": "5d1c3c001567dccd15371e8dcbacdf2c50fde26deec0fc51ffd1f3c09ec30fe2"
+        },
+        "slots": 1
+      }
+    ],
+    "state": {
+      "head": "a3df1900750522b2091c9e7aff2ef6635c9c0ae90b19fa6806d335053d49c774",
+      "revision": 2,
+      "goal_accepted": true,
+      "slots": 1,
+      "limit": 5,
+      "effect_states": {
+        "X": "committed"
+      }
+    }
+  },
+  {
+    "case": "exact_reuse",
+    "engine": "manifest",
+    "passed": true,
+    "details": [
+      {
+        "expected": "review revision",
+        "observed": "review revision or scope mismatch",
+        "head_unchanged": true
+      },
+      {
+        "expected": "immutable intent collision",
+        "observed": "immutable intent collision",
+        "head_unchanged": true
+      },
+      {
+        "reuse": {
+          "decision": "reuse",
+          "receipt": "5d1c3c001567dccd15371e8dcbacdf2c50fde26deec0fc51ffd1f3c09ec30fe2"
+        },
+        "slots": 1
+      }
+    ],
+    "state": {
+      "head": "a3df1900750522b2091c9e7aff2ef6635c9c0ae90b19fa6806d335053d49c774",
+      "revision": 2,
+      "goal_accepted": true,
+      "slots": 1,
+      "limit": 5,
+      "effect_states": {
+        "X": "committed"
+      }
+    }
+  },
+  {
+    "case": "conservation",
+    "engine": "sqlite",
+    "passed": true,
+    "details": [
+      {
+        "id": "X",
+        "result": "admitted",
+        "slot": 1
+      },
+      {
+        "expected": "lifetime budget exhausted",
+        "observed": "lifetime budget exhausted",
+        "head_unchanged": true
+      },
+      {
+        "expected": "lifetime budget exhausted",
+        "observed": "lifetime budget exhausted",
+        "head_unchanged": true
+      }
+    ],
+    "state": {
+      "head": "e0f141e79f645fe71025d7e9eb2ea1c84540d56289976088ae4e8cd953fef5e2",
+      "revision": 2,
+      "goal_accepted": false,
+      "slots": 2,
+      "limit": 2,
+      "effect_states": {
+        "X": "unknown",
+        "Z": "committed"
+      }
+    }
+  },
+  {
+    "case": "conservation",
+    "engine": "manifest",
+    "passed": true,
+    "details": [
+      {
+        "id": "X",
+        "result": "admitted",
+        "slot": 1
+      },
+      {
+        "expected": "lifetime budget exhausted",
+        "observed": "lifetime budget exhausted",
+        "head_unchanged": true
+      },
+      {
+        "expected": "lifetime budget exhausted",
+        "observed": "lifetime budget exhausted",
+        "head_unchanged": true
+      }
+    ],
+    "state": {
+      "head": "e0f141e79f645fe71025d7e9eb2ea1c84540d56289976088ae4e8cd953fef5e2",
+      "revision": 2,
+      "goal_accepted": false,
+      "slots": 2,
+      "limit": 2,
+      "effect_states": {
+        "X": "unknown",
+        "Z": "committed"
+      }
+    }
+  },
+  {
+    "case": "concurrent_last",
+    "engine": "sqlite",
+    "passed": true,
+    "details": [
+      {
+        "id": "Q",
+        "result": "admitted",
+        "slot": 1
+      },
+      {
+        "id": "P",
+        "result": "denied",
+        "reason": "stale snapshot CAS"
+      },
+      {
+        "expected": "lifetime budget exhausted",
+        "observed": "lifetime budget exhausted",
+        "head_unchanged": true
+      }
+    ],
+    "state": {
+      "head": "7506cae3a11a19a5a7c2e7f716f5f6d18b0c21ec7f8172edd738feb71820f8cd",
+      "revision": 1,
+      "goal_accepted": false,
+      "slots": 1,
+      "limit": 1,
+      "effect_states": {
+        "Q": "reserved"
+      }
+    }
+  },
+  {
+    "case": "concurrent_last",
+    "engine": "manifest",
+    "passed": true,
+    "details": [
+      {
+        "id": "Q",
+        "result": "admitted",
+        "slot": 1
+      },
+      {
+        "id": "P",
+        "result": "denied",
+        "reason": "stale snapshot CAS"
+      },
+      {
+        "expected": "lifetime budget exhausted",
+        "observed": "lifetime budget exhausted",
+        "head_unchanged": true
+      }
+    ],
+    "state": {
+      "head": "7506cae3a11a19a5a7c2e7f716f5f6d18b0c21ec7f8172edd738feb71820f8cd",
+      "revision": 1,
+      "goal_accepted": false,
+      "slots": 1,
+      "limit": 1,
+      "effect_states": {
+        "Q": "reserved"
+      }
+    }
+  },
+  {
+    "case": "stale_even_same_revision",
+    "engine": "sqlite",
+    "passed": true,
+    "details": [
+      {
+        "expected": "stale snapshot",
+        "observed": "stale snapshot CAS",
+        "head_unchanged": true
+      }
+    ],
+    "state": {
+      "head": "6a27507f738a0fd1442b62e7e02da9d9cf6e87f87e65a0ed97d8c60a891cf1c6",
+      "revision": 1,
+      "goal_accepted": false,
+      "slots": 2,
+      "limit": 5,
+      "effect_states": {
+        "P": "reserved",
+        "Q": "reserved"
+      }
+    }
+  },
+  {
+    "case": "stale_even_same_revision",
+    "engine": "manifest",
+    "passed": true,
+    "details": [
+      {
+        "expected": "stale snapshot",
+        "observed": "stale snapshot CAS",
+        "head_unchanged": true
+      }
+    ],
+    "state": {
+      "head": "6a27507f738a0fd1442b62e7e02da9d9cf6e87f87e65a0ed97d8c60a891cf1c6",
+      "revision": 1,
+      "goal_accepted": false,
+      "slots": 2,
+      "limit": 5,
+      "effect_states": {
+        "P": "reserved",
+        "Q": "reserved"
+      }
+    }
+  },
+  {
+    "case": "verify_is_readonly",
+    "engine": "sqlite",
+    "passed": true,
+    "details": [
+      {
+        "accepted_at_anchor": {
+          "effects": [
+            [
+              "X",
+              "2c67954e95c8e8ad986636c3722a7c90019acd780dc75818b31f3c01c25f977a",
+              "3bde5fde2973eaf8f9aabe7b094aa63eddc1921216fad60802f8541575fbd67b"
+            ]
+          ],
+          "goalDigest": "97c55785f66f74807956ae40a76e1ed6067856a80edc743bd8206f55d99827f1",
+          "revision": 1,
+          "run": "verify_is_readonly"
+        },
+        "current_authority": false,
+        "fully_reconciled_at_anchor": true,
+        "global_complete_at_anchor": true,
+        "goal_local_ready_at_anchor": true,
+        "historical_head": "5582053479a3462cd2cc64b663c76fba6b6ecab8d0e153f450511628b1f41056",
+        "revision": 1,
+        "spent_at_anchor": 1
+      },
+      {
+        "wrong_anchor_rejected": "wrong trusted head",
+        "edited_packet_rejected": "chain order mismatch",
+        "live_state_unchanged": true
+      },
+      {
+        "expected": "unsupported operation",
+        "observed": "unsupported operation",
+        "head_unchanged": true
+      },
+      {
+        "expected": "not in current owner contract",
+        "observed": "not in current owner contract",
+        "head_unchanged": true
+      }
+    ],
+    "state": {
+      "head": "63e8537bea4e94d4b337553015ba1b08047414a5a58ddb68a3f664170dbc4ebb",
+      "revision": 2,
+      "goal_accepted": false,
+      "slots": 1,
+      "limit": 5,
+      "effect_states": {
+        "X": "committed"
+      }
+    }
+  },
+  {
+    "case": "verify_is_readonly",
+    "engine": "manifest",
+    "passed": true,
+    "details": [
+      {
+        "accepted_at_anchor": {
+          "effects": [
+            [
+              "X",
+              "2c67954e95c8e8ad986636c3722a7c90019acd780dc75818b31f3c01c25f977a",
+              "3bde5fde2973eaf8f9aabe7b094aa63eddc1921216fad60802f8541575fbd67b"
+            ]
+          ],
+          "goalDigest": "97c55785f66f74807956ae40a76e1ed6067856a80edc743bd8206f55d99827f1",
+          "revision": 1,
+          "run": "verify_is_readonly"
+        },
+        "current_authority": false,
+        "fully_reconciled_at_anchor": true,
+        "global_complete_at_anchor": true,
+        "goal_local_ready_at_anchor": true,
+        "historical_head": "5582053479a3462cd2cc64b663c76fba6b6ecab8d0e153f450511628b1f41056",
+        "revision": 1,
+        "spent_at_anchor": 1
+      },
+      {
+        "wrong_anchor_rejected": "wrong trusted head",
+        "edited_packet_rejected": "chain order mismatch",
+        "live_state_unchanged": true
+      },
+      {
+        "expected": "unsupported operation",
+        "observed": "unsupported operation",
+        "head_unchanged": true
+      },
+      {
+        "expected": "not in current owner contract",
+        "observed": "not in current owner contract",
+        "head_unchanged": true
+      }
+    ],
+    "state": {
+      "head": "63e8537bea4e94d4b337553015ba1b08047414a5a58ddb68a3f664170dbc4ebb",
+      "revision": 2,
+      "goal_accepted": false,
+      "slots": 1,
+      "limit": 5,
+      "effect_states": {
+        "X": "committed"
+      }
+    }
+  },
+  {
+    "case": "stale_reuse",
+    "engine": "sqlite",
+    "passed": true,
+    "details": [
+      {
+        "expected": "prior receipt superseded",
+        "observed": "prior receipt superseded",
+        "head_unchanged": true
+      },
+      {
+        "expected": "not all current effects",
+        "observed": "not all current effects verified",
+        "head_unchanged": true
+      }
+    ],
+    "state": {
+      "head": "ddbf9906bec51af65f3c9845b8fad0bcf45c30a69572253937c7c9feaf5c2ce8",
+      "revision": 3,
+      "goal_accepted": false,
+      "slots": 2,
+      "limit": 5,
+      "effect_states": {
+        "X": "committed",
+        "Y": "committed"
+      }
+    }
+  },
+  {
+    "case": "stale_reuse",
+    "engine": "manifest",
+    "passed": true,
+    "details": [
+      {
+        "expected": "prior receipt superseded",
+        "observed": "prior receipt superseded",
+        "head_unchanged": true
+      },
+      {
+        "expected": "not all current effects",
+        "observed": "not all current effects verified",
+        "head_unchanged": true
+      }
+    ],
+    "state": {
+      "head": "ddbf9906bec51af65f3c9845b8fad0bcf45c30a69572253937c7c9feaf5c2ce8",
+      "revision": 3,
+      "goal_accepted": false,
+      "slots": 2,
+      "limit": 5,
+      "effect_states": {
+        "X": "committed",
+        "Y": "committed"
+      }
+    }
+  }
+]

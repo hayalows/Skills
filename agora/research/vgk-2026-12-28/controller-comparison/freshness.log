@@ -1,0 +1,152 @@
+[
+ {
+  "engine": "current",
+  "version": "original",
+  "state": "original",
+  "observed": "complete",
+  "receipt_present": true,
+  "historical": false,
+  "no_new_dispatch": true,
+  "matched_expectation": true
+ },
+ {
+  "engine": "current",
+  "version": "original",
+  "state": "edited",
+  "observed": "incomplete",
+  "receipt_present": false,
+  "historical": true,
+  "no_new_dispatch": true,
+  "matched_expectation": true
+ },
+ {
+  "engine": "current",
+  "version": "original",
+  "state": "restored",
+  "observed": "complete",
+  "receipt_present": true,
+  "historical": false,
+  "no_new_dispatch": true,
+  "matched_expectation": true
+ },
+ {
+  "engine": "manifest",
+  "version": "original",
+  "state": "original",
+  "observed": "complete",
+  "receipt_present": true,
+  "historical": false,
+  "no_new_dispatch": true,
+  "matched_expectation": true
+ },
+ {
+  "engine": "manifest",
+  "version": "original",
+  "state": "edited",
+  "observed": "complete",
+  "receipt_present": true,
+  "historical": false,
+  "no_new_dispatch": true,
+  "matched_expectation": false
+ },
+ {
+  "engine": "manifest",
+  "version": "original",
+  "state": "restored",
+  "observed": "complete",
+  "receipt_present": true,
+  "historical": false,
+  "no_new_dispatch": true,
+  "matched_expectation": true
+ },
+ {
+  "engine": "manifest",
+  "version": "fresh-read",
+  "state": "original",
+  "observed": "complete",
+  "receipt_present": true,
+  "historical": false,
+  "no_new_dispatch": true,
+  "matched_expectation": true
+ },
+ {
+  "engine": "manifest",
+  "version": "fresh-read",
+  "state": "edited",
+  "observed": "incomplete",
+  "receipt_present": false,
+  "historical": true,
+  "no_new_dispatch": true,
+  "matched_expectation": true
+ },
+ {
+  "engine": "manifest",
+  "version": "fresh-read",
+  "state": "restored",
+  "observed": "complete",
+  "receipt_present": true,
+  "historical": false,
+  "no_new_dispatch": true,
+  "matched_expectation": true
+ },
+ {
+  "engine": "journal",
+  "version": "original",
+  "state": "original",
+  "observed": "complete",
+  "receipt_present": true,
+  "historical": false,
+  "no_new_dispatch": true,
+  "matched_expectation": true
+ },
+ {
+  "engine": "journal",
+  "version": "original",
+  "state": "edited",
+  "observed": "complete",
+  "receipt_present": true,
+  "historical": false,
+  "no_new_dispatch": true,
+  "matched_expectation": false
+ },
+ {
+  "engine": "journal",
+  "version": "original",
+  "state": "restored",
+  "observed": "complete",
+  "receipt_present": true,
+  "historical": false,
+  "no_new_dispatch": true,
+  "matched_expectation": true
+ },
+ {
+  "engine": "journal",
+  "version": "fresh-read",
+  "state": "original",
+  "observed": "complete",
+  "receipt_present": true,
+  "historical": false,
+  "no_new_dispatch": true,
+  "matched_expectation": true
+ },
+ {
+  "engine": "journal",
+  "version": "fresh-read",
+  "state": "edited",
+  "observed": "incomplete",
+  "receipt_present": false,
+  "historical": true,
+  "no_new_dispatch": true,
+  "matched_expectation": true
+ },
+ {
+  "engine": "journal",
+  "version": "fresh-read",
+  "state": "restored",
+  "observed": "complete",
+  "receipt_present": true,
+  "historical": false,
+  "no_new_dispatch": true,
+  "matched_expectation": true
+ }
+]

@@ -1,0 +1,17 @@
+✔ rejected cold cycle leaves no runtime metadata and a corrected plan is inspectable (593.577623ms)
+✔ rejected cold missing dependency leaves no runtime metadata and a corrected plan is inspectable (639.762419ms)
+✔ rejected cold invalid strict scope leaves no runtime metadata and a corrected plan is inspectable (637.524971ms)
+✔ rejected cold invalid session count leaves no runtime metadata and a corrected plan is inspectable (473.565553ms)
+✔ rejected cold missing pinned input leaves no runtime metadata and a corrected plan is inspectable (546.638521ms)
+✔ rejected cold malformed JSON leaves no runtime metadata and a corrected plan is inspectable (527.028711ms)
+✔ read-only empty preexisting metadata is not evidence of an unstarted project; orphan floor is never reset (825.24646ms)
+✔ read-only commands separate checkpoint state, local PID sample and checkpoint age (1135.533154ms)
+✔ a real paused controller can exit without changing the saved status or spending a session (699.999819ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6207.151833

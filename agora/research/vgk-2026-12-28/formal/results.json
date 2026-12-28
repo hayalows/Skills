@@ -1,0 +1,344 @@
+{
+  "model_version": 1,
+  "iteration_order": "deterministic breadth-first",
+  "evidence": {
+    "strict": {
+      "result": "NO_VIOLATION_WITHIN_BOUNDS",
+      "reachable_states": 384,
+      "enumerated_edges_including_stutter": 1184,
+      "coverage": {
+        "wrong_candidate_reachable": 160,
+        "stale_message": 240,
+        "accepted": 48,
+        "success_after_both_revisions": 12
+      }
+    },
+    "ignore-contract": {
+      "result": "COUNTEREXAMPLE",
+      "property": "accepted PASS was for a different contract",
+      "minimal_steps": 4,
+      "schedule": [
+        "obtain verified current A certificate",
+        "receive PASS for Review(goal=0, parent=0, artifact=0, who='independent')",
+        "publish new criterion contract g1",
+        "accept this delivery; repeat allowed"
+      ],
+      "last_state": {
+        "goal": 1,
+        "parent": 0,
+        "artifact": 0,
+        "a_cert": true,
+        "inbox": [
+          0,
+          0,
+          0,
+          "independent"
+        ],
+        "receipt": [
+          0,
+          0,
+          0,
+          "independent"
+        ],
+        "online": true
+      }
+    },
+    "ignore-parent": {
+      "result": "COUNTEREXAMPLE",
+      "property": "accepted child lacks current upstream evidence",
+      "minimal_steps": 5,
+      "schedule": [
+        "obtain verified current A certificate",
+        "receive PASS for Review(goal=0, parent=0, artifact=0, who='independent')",
+        "revoke upstream proof A0; change to A1",
+        "obtain verified current A certificate",
+        "accept this delivery; repeat allowed"
+      ],
+      "last_state": {
+        "goal": 0,
+        "parent": 1,
+        "artifact": 0,
+        "a_cert": true,
+        "inbox": [
+          0,
+          0,
+          0,
+          "independent"
+        ],
+        "receipt": [
+          0,
+          0,
+          0,
+          "independent"
+        ],
+        "online": true
+      }
+    },
+    "ignore-artifact": {
+      "result": "COUNTEREXAMPLE",
+      "property": "accepted PASS was for a different artifact",
+      "minimal_steps": 4,
+      "schedule": [
+        "obtain verified current A certificate",
+        "receive PASS for Review(goal=0, parent=0, artifact=0, who='independent')",
+        "publish child artifact b1",
+        "accept this delivery; repeat allowed"
+      ],
+      "last_state": {
+        "goal": 0,
+        "parent": 0,
+        "artifact": 1,
+        "a_cert": true,
+        "inbox": [
+          0,
+          0,
+          0,
+          "independent"
+        ],
+        "receipt": [
+          0,
+          0,
+          0,
+          "independent"
+        ],
+        "online": true
+      }
+    },
+    "allow-self": {
+      "result": "COUNTEREXAMPLE",
+      "property": "producer reviewed own result",
+      "minimal_steps": 3,
+      "schedule": [
+        "obtain verified current A certificate",
+        "receive PASS for Review(goal=0, parent=0, artifact=0, who='producer')",
+        "accept this delivery; repeat allowed"
+      ],
+      "last_state": {
+        "goal": 0,
+        "parent": 0,
+        "artifact": 0,
+        "a_cert": true,
+        "inbox": [
+          0,
+          0,
+          0,
+          "producer"
+        ],
+        "receipt": [
+          0,
+          0,
+          0,
+          "producer"
+        ],
+        "online": true
+      }
+    },
+    "retain-child": {
+      "result": "COUNTEREXAMPLE",
+      "property": "accepted child lacks current upstream evidence",
+      "minimal_steps": 4,
+      "schedule": [
+        "obtain verified current A certificate",
+        "receive PASS for Review(goal=0, parent=0, artifact=0, who='independent')",
+        "accept this delivery; repeat allowed",
+        "revoke upstream proof A0; change to A1"
+      ],
+      "last_state": {
+        "goal": 0,
+        "parent": 1,
+        "artifact": 0,
+        "a_cert": false,
+        "inbox": [
+          0,
+          0,
+          0,
+          "independent"
+        ],
+        "receipt": [
+          0,
+          0,
+          0,
+          "independent"
+        ],
+        "online": true
+      }
+    },
+    "unsound-local": {
+      "result": "COUNTEREXAMPLE",
+      "property": "accepted semantically wrong artifact",
+      "minimal_steps": 4,
+      "schedule": [
+        "obtain verified current A certificate",
+        "publish child artifact b2",
+        "receive PASS for Review(goal=0, parent=0, artifact=2, who='independent')",
+        "accept this delivery; repeat allowed"
+      ],
+      "last_state": {
+        "goal": 0,
+        "parent": 0,
+        "artifact": 2,
+        "a_cert": true,
+        "inbox": [
+          0,
+          0,
+          2,
+          "independent"
+        ],
+        "receipt": [
+          0,
+          0,
+          2,
+          "independent"
+        ],
+        "online": true
+      }
+    }
+  },
+  "effect": {
+    "strict": {
+      "result": "NO_VIOLATION_WITHIN_BOUNDS",
+      "reachable_states": 52,
+      "enumerated_edges_including_stutter": 99,
+      "coverage": {
+        "pending_even_while_down": 3,
+        "unknown_then_host_committed": 6,
+        "success": 6,
+        "budget_exhausted_no_success": 6
+      }
+    },
+    "forget-budget": {
+      "result": "COUNTEREXAMPLE",
+      "property": "dispatch not covered by durable nonrefundable reservation",
+      "minimal_steps": 3,
+      "schedule": [
+        "durably reserve one dispatch slot",
+        "submit nonrepeatable task to provider",
+        "owner crashes; lose volatile knowledge"
+      ],
+      "last_state": {
+        "phase": "unknown",
+        "reserved": 0,
+        "sends": 1,
+        "flights": 1,
+        "effects": 0,
+        "online": false
+      }
+    },
+    "late-reserve": {
+      "result": "COUNTEREXAMPLE",
+      "property": "dispatch not covered by durable nonrefundable reservation",
+      "minimal_steps": 2,
+      "schedule": [
+        "durably reserve one dispatch slot",
+        "submit nonrepeatable task to provider"
+      ],
+      "last_state": {
+        "phase": "submitted",
+        "reserved": 0,
+        "sends": 1,
+        "flights": 1,
+        "effects": 0,
+        "online": true
+      }
+    },
+    "retry-unknown": {
+      "result": "COUNTEREXAMPLE",
+      "property": "duplicated a nonrepeatable external effect",
+      "minimal_steps": 8,
+      "schedule": [
+        "durably reserve one dispatch slot",
+        "submit nonrepeatable task to provider",
+        "host commits one real simulated effect",
+        "observation times out",
+        "timeout treated as permission to resubmit",
+        "durably reserve one dispatch slot",
+        "submit nonrepeatable task to provider",
+        "host commits one real simulated effect"
+      ],
+      "last_state": {
+        "phase": "submitted",
+        "reserved": 2,
+        "sends": 2,
+        "flights": 0,
+        "effects": 2,
+        "online": true
+      }
+    },
+    "guess-committed": {
+      "result": "COUNTEREXAMPLE",
+      "property": "uncertified claimed completion",
+      "minimal_steps": 4,
+      "schedule": [
+        "durably reserve one dispatch slot",
+        "owner crashes; lose volatile knowledge",
+        "recover; read durable state",
+        "declare completion based on timeout"
+      ],
+      "last_state": {
+        "phase": "done",
+        "reserved": 1,
+        "sends": 0,
+        "flights": 0,
+        "effects": 0,
+        "online": true
+      }
+    },
+    "forget-budget:actual-cap-only": {
+      "result": "COUNTEREXAMPLE",
+      "property": "actual dispatch cap exceeded",
+      "minimal_steps": 12,
+      "schedule": [
+        "durably reserve one dispatch slot",
+        "submit nonrepeatable task to provider",
+        "host final-cancels one submission without effect",
+        "owner crashes; lose volatile knowledge",
+        "recover; read durable state",
+        "host attests no effect AND no future execution",
+        "durably reserve one dispatch slot",
+        "submit nonrepeatable task to provider",
+        "host final-cancels one submission without effect",
+        "host attests no effect AND no future execution",
+        "durably reserve one dispatch slot",
+        "submit nonrepeatable task to provider"
+      ],
+      "last_state": {
+        "phase": "submitted",
+        "reserved": 2,
+        "sends": 3,
+        "flights": 1,
+        "effects": 0,
+        "online": true
+      }
+    }
+  },
+  "indistinguishability": {
+    "common_observation": [
+      "unknown",
+      1,
+      true
+    ],
+    "common_prefix": [
+      "durably reserve one dispatch slot",
+      "submit nonrepeatable task to provider",
+      "observation times out"
+    ],
+    "possible_truths": [
+      {
+        "phase": "unknown",
+        "reserved": 1,
+        "sends": 1,
+        "flights": 0,
+        "effects": 0,
+        "online": true
+      },
+      {
+        "phase": "unknown",
+        "reserved": 1,
+        "sends": 1,
+        "flights": 0,
+        "effects": 1,
+        "online": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "ok": true,
+  "manifestSchema": 1,
+  "verifiedFiles": 25,
+  "totalFiles": 25,
+  "manifestDigest": "34fb64ef1e6410f09a982e32b05bac621f572be55fc56cca4e7f988d1783751d",
+  "issues": [],
+  "assurance": "Installed content equals this package manifest; compare its digest to a trusted release. Not a signature or provider attestation."
+}

@@ -1,0 +1,27 @@
+# Local integrated effect-admission / evidence kernel
+No agent provider, remote action, production data, source change or push. Preregistered 9 cases; 18/18 passed on two paired stores. Uses an intentionally tiny effect model: a goal is the conjunction of its declared current effects, materialized on explicit nonempty finite sets of synthetic scopes (e.g. asset:A). A representative effect is an immutable, named fictional marker operation. An "accepted" goal is only a statement about this tiny contract, not evidence that a natural-language objective has been achieved.
+
+Run from this directory on POSIX Python 3 (stdlib only): `sha256sum -c protocol.sha256; PYTHONDONTWRITEBYTECODE=1 python3 tests.py /tmp/fresh-integrated-run`. Outputs in evidence/ contain actual records, full event streams, snapshots, admission outcomes, state, historical export and edited export fixture. Racing process ordering is nondeterministic; the result invariant is not. Keep SQLite journal and state together. File paths are scratch-only.
+
+The conventional baseline uses exclusive POSIX advisory lock across load/check/reduce/commit, fsync of the data, atomic replacement, directory fsync and append-equivalent retained history. SQLite runs the same reducer under BEGIN IMMEDIATE (single local DB writer; WAL/FULL) and stores each decision event, digest and materialized state in one transaction. Both verify the entire event chain against stored snapshot on each operation (not scalable); neither is a deliberately weak control.
+
+| Condition | Both engines |
+|---|---|
+| Goal revision changes before acceptance | Old CAS denied; stale review also denied on refreshed CAS |
+| New Y overlaps known committed X | No old-X evidence for Y; prior overlap IDs need explicit acknowledgement before new Y is admitted |
+| Overlying unknown | Pending X preserved as unknown on stopping; overlapping Y denied, separate scope Z admitted |
+| Exact known operation reused | Existing receipt returned, zero new reservation; fresh revision-bound acceptance still required; same logical ID with different signature denied |
+| Restart/lifetime slot conservation | Different process reserves, exits without an effect witness, reopen retains debit; after stop/resume two debits exhaust ceiling and revision doesn't replenish |
+| Concurrent final-slot requests | Two actual processes synchronize at barrier; one reserved; other stale snapshot and exhausted on refreshed retry |
+| Stale snapshot but unchanged goal revision | CAS denial leaves durable head intact; later current request admissible |
+| Export / portable offline verification | Anchored replay reports historical acceptance and false current authority; edited bytes/wrong trusted head rejected; no import operation |
+| Superceded effect | Earlier X historical only after overlapping Y settles; requesting old X again cannot count as current |
+
+Design distinction: separate goal revision, effect ID / immutable scope+payload, global lifetime debit, and evidence. Deduplication is NOT merely content caching: an operation also must retain its stable intent ID and still be latest on overlapping scopes. The effect ledger is not discarded upon goal revision. Modelled authority comes only from the local owner contract plus durable store state; read-only historical verification receives a digest from a separately trusted channel, cannot establish freshness or give authority. The SQLite journal's CAS and budget use one transaction; the strong locked manifest can meet these same local invariants. Tie means no demonstrated intrinsic storage superiority.
+
+LIMITS:
+- Scope labels are an explicit authority assumption, not natural-language, network or filesystem conflict detection. No cross-run or cross-host overlap coordination. Distinct IDs must be owner-minted deliberately. Goal acceptance checks only the finite declared effects, not semantic completeness of the declaration, and sequential operations on overlapping scopes are separate revisions; one goal cannot require both as current.
+- Synthetic settlement witness = deterministic hash, NOT a verified real provider callback or authorization mechanism. All local callers/owner are trusted; no role authentication, true isolation or adversary-resistant log signatures. Concurrency tested with two cooperating processes, not power loss or malicious file modifications. Stop marks all remaining reservations unknown. No external dispatcher, no outbox/remote deduplication, no external reconciliation protocol; the fixture's witness is just the hook. Must not deploy or infer exactly-once external effects.
+- Integer lifetime reservations (no refunds) are a conservative teaching model; no token/cost reconciliation, leases, cancellation, reservation recovery at storage tear, or hidden billing simulation. No native Agora comparison in this follow-on because the specific tested revision/effect primitive isn't its direct exposed interface. For the actual pinned CLI comparison, see separate comparison packet.
+- Portable replay validates semantics/hash chain against an expected out-of-band trusted head; it cannot detect rollback under an accidentally selected stale trust root. Export is inert data and no execution/import method is provided. It is not a public-key cryptographic proof of provenance.
+- Full snapshot in every event, serial storage scan, no distributed consensus. No throughput benchmark. This demonstrates implementability of narrow semantics, not that all candidate features are correct or stronger than a production system.

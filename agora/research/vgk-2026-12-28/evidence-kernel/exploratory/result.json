@@ -1,0 +1,11 @@
+{
+  "conventional": true,
+  "expected_safe": false,
+  "vgk_v1": {
+    "history": "VERIFIED",
+    "history_reason": "",
+    "reason": "",
+    "status": "VERIFIED"
+  },
+  "why": "Downstream check issued at 11 cites upstream verdict dated 19; both claim completed observations under one trusted logical clock."
+}

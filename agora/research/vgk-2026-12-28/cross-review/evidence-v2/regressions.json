@@ -1,0 +1,29 @@
+[
+  [
+    "issued",
+    {
+      "history": "REJECTED",
+      "history_reason": "dependency receipt not yet available or expired at downstream issue: classify",
+      "reason": "dependency receipt not yet available or expired at downstream issue: classify",
+      "status": "REJECTED"
+    }
+  ],
+  [
+    "revision",
+    {
+      "history": "REJECTED",
+      "history_reason": "INCOMPLETE: non-integer revision",
+      "reason": "INCOMPLETE: non-integer revision",
+      "status": "REJECTED"
+    }
+  ],
+  [
+    "malformed-json",
+    {
+      "history": "UNTRUSTED",
+      "history_reason": "",
+      "reason": "unreadable or malformed input",
+      "status": "REJECTED"
+    }
+  ]
+]

@@ -1,0 +1,23 @@
+✔ invalid true-cold plan rejected without metadata/check/dispatch: malformed JSON (447.897411ms)
+✔ invalid true-cold plan rejected without metadata/check/dispatch: blank objective (385.049734ms)
+✔ invalid true-cold plan rejected without metadata/check/dispatch: unknown review mode (428.912369ms)
+✔ invalid true-cold plan rejected without metadata/check/dispatch: bad maxSessions (384.739136ms)
+✔ invalid true-cold plan rejected without metadata/check/dispatch: missing protected file (414.531113ms)
+✔ invalid true-cold plan rejected without metadata/check/dispatch: conflicting artifact ownership (376.04059ms)
+✔ invalid true-cold plan rejected without metadata/check/dispatch: invalid ancestor authority (403.603247ms)
+✔ existing control directory is never relabeled planned: null (334.752178ms)
+✔ existing control directory is never relabeled planned: STOP (290.328251ms)
+✔ existing control directory is never relabeled planned: state.json.sha256 (277.795652ms)
+✔ existing control directory is never relabeled planned: dispatch-watermark.json.tmp-test (285.532815ms)
+✔ existing control directory is never relabeled planned: unrecognized (313.155059ms)
+✔ dangling control directory symlink is not absent (395.724804ms)
+✔ observed active local PID is visibility only; killed pause is historical and flag preserved (776.232166ms)
+✔ SIGKILL after reserved synthetic producer: reads preserve unknown, resume never replays (709.169815ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6344.67145

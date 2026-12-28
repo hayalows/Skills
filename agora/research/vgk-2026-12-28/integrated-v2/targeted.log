@@ -1,0 +1,284 @@
+[
+  {
+    "case": "disjoint_cannot_seal",
+    "engine": "sqlite",
+    "passed": true,
+    "details": [
+      {
+        "expected": "global exposure unresolved",
+        "observed": "global exposure unresolved; goal not sealed",
+        "head_unchanged": true
+      },
+      {
+        "expected": "global exposure unresolved",
+        "observed": "global exposure unresolved; goal not sealed",
+        "head_unchanged": true
+      },
+      {
+        "unsealed_export": {
+          "historical_head": "9ed5cc2e9c4c77ecb76f21686f9df260397fd6511fa43dd8653071b36f696487",
+          "revision": 2,
+          "accepted_at_anchor": null,
+          "spent_at_anchor": 2,
+          "current_authority": false,
+          "fully_reconciled_at_anchor": false,
+          "global_complete_at_anchor": false,
+          "goal_local_ready_at_anchor": true
+        },
+        "resolved_global_complete": true,
+        "spent": 2
+      }
+    ],
+    "state": {
+      "head": "4e9d5847d034a735240b91d447a8657a06ce2ed28c05c44cdd4bd9be7e73f263",
+      "revision": 2,
+      "goal_accepted": true,
+      "slots": 2,
+      "limit": 2,
+      "effect_states": {
+        "X": "committed",
+        "Z": "committed"
+      }
+    }
+  },
+  {
+    "case": "disjoint_cannot_seal",
+    "engine": "manifest",
+    "passed": true,
+    "details": [
+      {
+        "expected": "global exposure unresolved",
+        "observed": "global exposure unresolved; goal not sealed",
+        "head_unchanged": true
+      },
+      {
+        "expected": "global exposure unresolved",
+        "observed": "global exposure unresolved; goal not sealed",
+        "head_unchanged": true
+      },
+      {
+        "unsealed_export": {
+          "historical_head": "9ed5cc2e9c4c77ecb76f21686f9df260397fd6511fa43dd8653071b36f696487",
+          "revision": 2,
+          "accepted_at_anchor": null,
+          "spent_at_anchor": 2,
+          "current_authority": false,
+          "fully_reconciled_at_anchor": false,
+          "global_complete_at_anchor": false,
+          "goal_local_ready_at_anchor": true
+        },
+        "resolved_global_complete": true,
+        "spent": 2
+      }
+    ],
+    "state": {
+      "head": "4e9d5847d034a735240b91d447a8657a06ce2ed28c05c44cdd4bd9be7e73f263",
+      "revision": 2,
+      "goal_accepted": true,
+      "slots": 2,
+      "limit": 2,
+      "effect_states": {
+        "X": "committed",
+        "Z": "committed"
+      }
+    }
+  },
+  {
+    "case": "declared_not_reserved",
+    "engine": "sqlite",
+    "passed": true,
+    "details": [
+      {
+        "expected": "immutable intent collision",
+        "observed": "immutable intent collision",
+        "head_unchanged": true
+      },
+      {
+        "expected": "immutable intent collision",
+        "observed": "immutable intent collision",
+        "head_unchanged": true
+      },
+      {
+        "registered": "2c67954e95c8e8ad986636c3722a7c90019acd780dc75818b31f3c01c25f977a",
+        "admitted": "2c67954e95c8e8ad986636c3722a7c90019acd780dc75818b31f3c01c25f977a"
+      }
+    ],
+    "state": {
+      "head": "704999235ef7e96504ad05da214fbf5bbd1dc91dfab4a3e6590f87ed27bfc3df",
+      "revision": 3,
+      "goal_accepted": true,
+      "slots": 2,
+      "limit": 5,
+      "effect_states": {
+        "X": "committed",
+        "Z": "committed"
+      }
+    }
+  },
+  {
+    "case": "declared_not_reserved",
+    "engine": "manifest",
+    "passed": true,
+    "details": [
+      {
+        "expected": "immutable intent collision",
+        "observed": "immutable intent collision",
+        "head_unchanged": true
+      },
+      {
+        "expected": "immutable intent collision",
+        "observed": "immutable intent collision",
+        "head_unchanged": true
+      },
+      {
+        "registered": "2c67954e95c8e8ad986636c3722a7c90019acd780dc75818b31f3c01c25f977a",
+        "admitted": "2c67954e95c8e8ad986636c3722a7c90019acd780dc75818b31f3c01c25f977a"
+      }
+    ],
+    "state": {
+      "head": "704999235ef7e96504ad05da214fbf5bbd1dc91dfab4a3e6590f87ed27bfc3df",
+      "revision": 3,
+      "goal_accepted": true,
+      "slots": 2,
+      "limit": 5,
+      "effect_states": {
+        "X": "committed",
+        "Z": "committed"
+      }
+    }
+  },
+  {
+    "case": "superseded_registry",
+    "engine": "sqlite",
+    "passed": true,
+    "details": [
+      {
+        "expected": "immutable intent collision",
+        "observed": "immutable intent collision",
+        "head_unchanged": true
+      },
+      {
+        "expected": "prior receipt superseded",
+        "observed": "prior receipt superseded",
+        "head_unchanged": true
+      }
+    ],
+    "state": {
+      "head": "bc1708aa39a7142439c1483bf8d658fd2b21e697f190107af6cbba75e799a06f",
+      "revision": 4,
+      "goal_accepted": false,
+      "slots": 2,
+      "limit": 5,
+      "effect_states": {
+        "X": "committed",
+        "Y": "committed"
+      }
+    }
+  },
+  {
+    "case": "superseded_registry",
+    "engine": "manifest",
+    "passed": true,
+    "details": [
+      {
+        "expected": "immutable intent collision",
+        "observed": "immutable intent collision",
+        "head_unchanged": true
+      },
+      {
+        "expected": "prior receipt superseded",
+        "observed": "prior receipt superseded",
+        "head_unchanged": true
+      }
+    ],
+    "state": {
+      "head": "bc1708aa39a7142439c1483bf8d658fd2b21e697f190107af6cbba75e799a06f",
+      "revision": 4,
+      "goal_accepted": false,
+      "slots": 2,
+      "limit": 5,
+      "effect_states": {
+        "X": "committed",
+        "Y": "committed"
+      }
+    }
+  },
+  {
+    "case": "predecessor_and_empty",
+    "engine": "sqlite",
+    "passed": true,
+    "details": [
+      {
+        "expected": "changed predecessor",
+        "observed": "changed predecessor authority cannot reuse exact intent",
+        "head_unchanged": true
+      },
+      {
+        "expected": "not all current effects",
+        "observed": "not all current effects verified",
+        "head_unchanged": true
+      },
+      {
+        "expected": "empty effect contract",
+        "observed": "empty effect contract",
+        "head_unchanged": true
+      },
+      {
+        "exact_reuse": {
+          "decision": "reuse",
+          "receipt": "69dff120a7b4e1c867d93ec8a4bb72838be9f53fc05fb7c0179c7ae9a38a63d3"
+        },
+        "slots": 1
+      }
+    ],
+    "state": {
+      "head": "7ee065a21a0aeae74d5d64a259366af493a2c3e1e58ad0db05cd0298c5e93569",
+      "revision": 3,
+      "goal_accepted": true,
+      "slots": 1,
+      "limit": 5,
+      "effect_states": {
+        "X": "committed"
+      }
+    }
+  },
+  {
+    "case": "predecessor_and_empty",
+    "engine": "manifest",
+    "passed": true,
+    "details": [
+      {
+        "expected": "changed predecessor",
+        "observed": "changed predecessor authority cannot reuse exact intent",
+        "head_unchanged": true
+      },
+      {
+        "expected": "not all current effects",
+        "observed": "not all current effects verified",
+        "head_unchanged": true
+      },
+      {
+        "expected": "empty effect contract",
+        "observed": "empty effect contract",
+        "head_unchanged": true
+      },
+      {
+        "exact_reuse": {
+          "decision": "reuse",
+          "receipt": "69dff120a7b4e1c867d93ec8a4bb72838be9f53fc05fb7c0179c7ae9a38a63d3"
+        },
+        "slots": 1
+      }
+    ],
+    "state": {
+      "head": "7ee065a21a0aeae74d5d64a259366af493a2c3e1e58ad0db05cd0298c5e93569",
+      "revision": 3,
+      "goal_accepted": true,
+      "slots": 1,
+      "limit": 5,
+      "effect_states": {
+        "X": "committed"
+      }
+    }
+  }
+]

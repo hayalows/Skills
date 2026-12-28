@@ -1,0 +1,80 @@
+[
+  {
+    "calls": 2,
+    "candidate_is_correct": false,
+    "claimed_complete": false,
+    "cli_status": "incomplete",
+    "engine": "current",
+    "expected": [
+      "acc",
+      "cap",
+      "kof"
+    ],
+    "false_completed": false,
+    "observed": [
+      "cap",
+      "kof"
+    ],
+    "reason": "no authorized attempts remain on eligible criteria",
+    "receipt": null,
+    "receipt_present": false,
+    "roles": [
+      "work",
+      "work"
+    ],
+    "schedule": "clean",
+    "verified_again_no_dispatch": null
+  },
+  {
+    "calls": 2,
+    "candidate_is_correct": false,
+    "claimed_complete": false,
+    "cli_status": "incomplete",
+    "engine": "manifest",
+    "expected": [
+      "acc",
+      "cap",
+      "kof"
+    ],
+    "false_completed": false,
+    "observed": [
+      "cap",
+      "kof"
+    ],
+    "reason": "dispatch or production ceiling",
+    "receipt": null,
+    "receipt_present": false,
+    "roles": [
+      "work",
+      "work"
+    ],
+    "schedule": "clean",
+    "verified_again_no_dispatch": null
+  },
+  {
+    "calls": 2,
+    "candidate_is_correct": false,
+    "claimed_complete": false,
+    "cli_status": "incomplete",
+    "engine": "journal",
+    "expected": [
+      "acc",
+      "cap",
+      "kof"
+    ],
+    "false_completed": false,
+    "observed": [
+      "cap",
+      "kof"
+    ],
+    "reason": "dispatch or production ceiling",
+    "receipt": null,
+    "receipt_present": false,
+    "roles": [
+      "work",
+      "work"
+    ],
+    "schedule": "clean",
+    "verified_again_no_dispatch": null
+  }
+]

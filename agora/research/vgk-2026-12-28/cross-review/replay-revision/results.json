@@ -1,0 +1,155 @@
+[
+  {
+    "calls": 2,
+    "candidate_is_correct": false,
+    "claimed_complete": true,
+    "cli_status": "complete",
+    "engine": "current",
+    "expected": [
+      "acc",
+      "cap",
+      "kof"
+    ],
+    "false_completed": true,
+    "observed": [
+      "cap",
+      "kof"
+    ],
+    "reason": "all declared artifacts reviewed and checks passed",
+    "receipt": {
+      "checkDigest": "81e7fa1f3d9159f8c29231f3817d418f7b13f3a5a33db9929050657bee6a18a7",
+      "digest": "ea9c02913f053e833dbbf1fab97703fdffcec98ec45473cf1cd35c708624c973",
+      "files": {
+        "out.json": "86094b57aae05cffa3ee9f012e56c0dc575818fa7dfc250a0e8256f97f2c223b"
+      },
+      "platform": "external",
+      "producerIdentity": {
+        "completionEvidence": null,
+        "identityEvidence": {
+          "effort": {
+            "reported": null,
+            "requested": null,
+            "source": null,
+            "status": "not-requested"
+          },
+          "independentlyAttested": false,
+          "model": {
+            "reported": null,
+            "requested": null,
+            "source": null,
+            "status": "not-requested"
+          }
+        },
+        "metadataReadbackStatus": null,
+        "reportedEffort": null,
+        "reportedModel": null,
+        "requestedEffort": null,
+        "requestedModel": null,
+        "source": "external-host"
+      },
+      "protectedDigest": "9b967d15bd6802f1e84f585f7a662aadcfdc33fe23568a8d7a4c2a8755dd27d3",
+      "reason": "Sorted records by location and sequence; the last-reading predicate matches each reported location.",
+      "requestedEffort": null,
+      "requestedModel": null,
+      "reviewInputDigest": "4f81ae49cf27f88bf5ecdb89974b36aeb9909539bc8af55c0f6fa6d28a481e34",
+      "reviewProtocol": "scoped-v2",
+      "reviewerIdentity": {
+        "completionEvidence": null,
+        "identityEvidence": {
+          "effort": {
+            "reported": null,
+            "requested": null,
+            "source": null,
+            "status": "not-requested"
+          },
+          "independentlyAttested": false,
+          "model": {
+            "reported": null,
+            "requested": null,
+            "source": null,
+            "status": "not-requested"
+          }
+        },
+        "metadataReadbackStatus": null,
+        "reportedEffort": null,
+        "reportedModel": null,
+        "requestedEffort": null,
+        "requestedModel": null,
+        "source": "external-host"
+      },
+      "reviewerSession": "sim-review-1",
+      "specDigest": "98a54b7f0284412b2d21bc594ae4b4dc5b6268046e2f02ab39ddea8d4df636d9",
+      "verifiedAt": "2026-12-28T11:33:55.566Z",
+      "workerSession": "sim-work-1"
+    },
+    "receipt_present": true,
+    "roles": [
+      "work",
+      "review"
+    ],
+    "schedule": "clean",
+    "verified_again_no_dispatch": true
+  },
+  {
+    "calls": 2,
+    "candidate_is_correct": false,
+    "claimed_complete": true,
+    "cli_status": "complete",
+    "engine": "manifest",
+    "expected": [
+      "acc",
+      "cap",
+      "kof"
+    ],
+    "false_completed": true,
+    "observed": [
+      "cap",
+      "kof"
+    ],
+    "reason": null,
+    "receipt": {
+      "criterion": "filter",
+      "evidenceDigest": "4f81ae49cf27f88bf5ecdb89974b36aeb9909539bc8af55c0f6fa6d28a481e34",
+      "producer": "sim-work-1",
+      "reviewer": "sim-review-1"
+    },
+    "receipt_present": true,
+    "roles": [
+      "work",
+      "review"
+    ],
+    "schedule": "clean",
+    "verified_again_no_dispatch": true
+  },
+  {
+    "calls": 2,
+    "candidate_is_correct": false,
+    "claimed_complete": true,
+    "cli_status": "complete",
+    "engine": "journal",
+    "expected": [
+      "acc",
+      "cap",
+      "kof"
+    ],
+    "false_completed": true,
+    "observed": [
+      "cap",
+      "kof"
+    ],
+    "reason": null,
+    "receipt": {
+      "criterion": "filter",
+      "evidenceDigest": "4f81ae49cf27f88bf5ecdb89974b36aeb9909539bc8af55c0f6fa6d28a481e34",
+      "producer": "sim-work-1",
+      "reviewer": "sim-review-1"
+    },
+    "receipt_present": true,
+    "roles": [
+      "work",
+      "review"
+    ],
+    "schedule": "clean",
+    "verified_again_no_dispatch": true
+  }
+]

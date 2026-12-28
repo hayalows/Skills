@@ -1,0 +1,34 @@
+node:fs:2880
+      const stats = binding.lstat(base, true, undefined, true /* throwIfNoEntry */);
+                            ^
+
+Error: ENOENT: no such file or directory, lstat '/tmp/agora2-candidate-1011/packaging/lab/agent-intelligence/agora'
+    at Object.realpathSync (node:fs:2880:29)
+    at copy (file:///tmp/agora2-candidate-1011/packaging/agora/scripts/package-runtime.mjs:35:12)
+    at copy (file:///tmp/agora2-candidate-1011/packaging/agora/scripts/package-runtime.mjs:42:7)
+    at copy (file:///tmp/agora2-candidate-1011/packaging/agora/scripts/package-runtime.mjs:42:7)
+    at copy (file:///tmp/agora2-candidate-1011/packaging/agora/scripts/package-runtime.mjs:42:7)
+    at prepare (file:///tmp/agora2-candidate-1011/packaging/agora/scripts/package-runtime.mjs:46:5)
+    at file:///tmp/agora2-candidate-1011/packaging/agora/scripts/package-runtime.mjs:74:34
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'lstat',
+  path: '/tmp/agora2-candidate-1011/packaging/lab/agent-intelligence/agora'
+}
+
+Node.js v24.24.0
+file:///tmp/agora2-candidate-1011/packaging/agora/scripts/pack-repro.mjs:12
+const run=sub=>{const r=spawnSync(process.execPath,[path.join(root,'scripts/package-runtime.mjs'),sub],{stdio:'inherit'});if(r.error||r.status!==0)throw Error('Runtime '+sub+' failed');};
+                                                                                                                                                         ^
+
+Error: Runtime prepare failed
+    at run (file:///tmp/agora2-candidate-1011/packaging/agora/scripts/pack-repro.mjs:12:154)
+    at file:///tmp/agora2-candidate-1011/packaging/agora/scripts/pack-repro.mjs:36:1
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.24.0

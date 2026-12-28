@@ -1,0 +1,34 @@
+{
+  "strict": {
+    "reachable_states": 4292,
+    "enumerated_edges": 16739
+  },
+  "any-effect-satisfies-goal": {
+    "violation_depth": 8,
+    "witnessed_rule": "no verified exact requirement"
+  },
+  "erase-obsolete-liability": {
+    "violation_depth": 2,
+    "witnessed_rule": "liability erased in projection"
+  },
+  "ignore-old-liability": {
+    "violation_depth": 9,
+    "witnessed_rule": "unfinished obligations hidden"
+  },
+  "no-head-CAS": {
+    "violation_depth": 8,
+    "witnessed_rule": "no verified exact requirement"
+  },
+  "import-clones-authority": {
+    "violation_depth": 2,
+    "witnessed_rule": "unauthorized actual outbound request"
+  },
+  "refund-across-revision": {
+    "violation_depth": 2,
+    "witnessed_rule": "reservation erased in projection"
+  },
+  "stale-dispatch-grant": {
+    "violation_depth": 3,
+    "witnessed_rule": "unauthorized actual outbound request"
+  }
+}

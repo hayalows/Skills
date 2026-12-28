@@ -1,0 +1,424 @@
+[
+  {
+    "scenario": "delayed-delivery",
+    "outcome": "verified",
+    "next": "done",
+    "snapshot": {
+      "attempts": [
+        {
+          "adapter": "native",
+          "cancel": null,
+          "candidate": {
+            "artifact": "7",
+            "worker": "A"
+          },
+          "events": {
+            "[\"native:ingress\",\"final\"]": "[\"candidate\",{\"artifact\":\"7\",\"worker\":\"A\"}]",
+            "[\"native:ingress\",\"h\"]": "[\"handle\",\"ABC\"]",
+            "[\"native:ingress\",\"p\"]": "[\"chunk\",\"{\"]"
+          },
+          "handle": "ABC",
+          "id": 1,
+          "identity": {},
+          "polls": 1,
+          "profile": [
+            "artifact",
+            "poll"
+          ],
+          "requested": {
+            "effort": "ultra",
+            "model": "Requested-M"
+          },
+          "reserved": 5,
+          "status": "candidate",
+          "usage": null
+        }
+      ],
+      "cap": 2,
+      "closed": true,
+      "intent": {
+        "allowed": [
+          "relay",
+          "native"
+        ],
+        "goal": "return 7",
+        "required": [
+          "artifact"
+        ],
+        "revision": "r1"
+      },
+      "limit": 10,
+      "quarantine": [],
+      "receipts": [
+        {
+          "artifact": "7",
+          "attempt": 1,
+          "intent": {
+            "allowed": [
+              "relay",
+              "native"
+            ],
+            "goal": "return 7",
+            "required": [
+              "artifact"
+            ],
+            "revision": "r1"
+          },
+          "passed": true,
+          "reviewer": "offline B"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "kind": "open",
+        "result": "opened"
+      },
+      {
+        "kind": "reserve_before_send",
+        "result": 1
+      },
+      {
+        "kind": "ingress",
+        "result": "recorded"
+      },
+      {
+        "kind": "ingress",
+        "result": "recorded"
+      },
+      {
+        "kind": "poll_same_handle",
+        "result": "ABC"
+      },
+      {
+        "kind": "ingress",
+        "result": "duplicate"
+      },
+      {
+        "kind": "ingress",
+        "result": "recorded"
+      },
+      {
+        "kind": "trusted_check",
+        "result": "verified"
+      }
+    ]
+  },
+  {
+    "scenario": "ambiguous-nonzero-exit",
+    "outcome": "not safe to dispatch",
+    "next": "park",
+    "snapshot": {
+      "attempts": [
+        {
+          "adapter": "native",
+          "cancel": null,
+          "candidate": null,
+          "events": {
+            "[\"native:local\",\"e\"]": "[\"stderr\",{\"bytes\":197,\"exit\":1}]"
+          },
+          "handle": null,
+          "id": 1,
+          "identity": {},
+          "profile": [
+            "artifact",
+            "poll"
+          ],
+          "requested": {
+            "effort": "ultra",
+            "model": "Requested-M"
+          },
+          "reserved": 5,
+          "status": "unknown",
+          "usage": null
+        }
+      ],
+      "cap": 2,
+      "closed": false,
+      "intent": {
+        "allowed": [
+          "relay",
+          "native"
+        ],
+        "goal": "return 7",
+        "required": [
+          "artifact"
+        ],
+        "revision": "r1"
+      },
+      "limit": 10,
+      "quarantine": [],
+      "receipts": []
+    },
+    "actions": [
+      {
+        "kind": "open",
+        "result": "opened"
+      },
+      {
+        "kind": "reserve_before_send",
+        "result": 1
+      },
+      {
+        "kind": "ingress",
+        "result": "recorded"
+      }
+    ]
+  },
+  {
+    "scenario": "wrong-artifact",
+    "outcome": "incorrect",
+    "next": "independent_check",
+    "snapshot": {
+      "attempts": [
+        {
+          "adapter": "native",
+          "cancel": null,
+          "candidate": {
+            "artifact": "8",
+            "worker": "A"
+          },
+          "events": {
+            "[\"native:ingress\",\"final\"]": "[\"candidate\",{\"artifact\":\"8\",\"worker\":\"A\"}]"
+          },
+          "handle": null,
+          "id": 1,
+          "identity": {},
+          "profile": [
+            "artifact",
+            "poll"
+          ],
+          "requested": {
+            "effort": "ultra",
+            "model": "Requested-M"
+          },
+          "reserved": 5,
+          "status": "candidate",
+          "usage": null
+        }
+      ],
+      "cap": 2,
+      "closed": false,
+      "intent": {
+        "allowed": [
+          "relay",
+          "native"
+        ],
+        "goal": "return 7",
+        "required": [
+          "artifact"
+        ],
+        "revision": "r1"
+      },
+      "limit": 10,
+      "quarantine": [],
+      "receipts": [
+        {
+          "artifact": "8",
+          "attempt": 1,
+          "intent": {
+            "allowed": [
+              "relay",
+              "native"
+            ],
+            "goal": "return 7",
+            "required": [
+              "artifact"
+            ],
+            "revision": "r1"
+          },
+          "passed": false,
+          "reviewer": "offline B"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "kind": "open",
+        "result": "opened"
+      },
+      {
+        "kind": "reserve_before_send",
+        "result": 1
+      },
+      {
+        "kind": "ingress",
+        "result": "recorded"
+      },
+      {
+        "kind": "trusted_check",
+        "result": "incorrect"
+      }
+    ]
+  },
+  {
+    "scenario": "known-limit-correlated-oracle",
+    "outcome": "verified (incorrect by external 7 test): oracle misses semantics",
+    "next": "done",
+    "snapshot": {
+      "attempts": [
+        {
+          "adapter": "native",
+          "cancel": null,
+          "candidate": {
+            "artifact": "8",
+            "worker": "A"
+          },
+          "events": {
+            "[\"native:ingress\",\"final\"]": "[\"candidate\",{\"artifact\":\"8\",\"worker\":\"A\"}]"
+          },
+          "handle": null,
+          "id": 1,
+          "identity": {},
+          "profile": [
+            "artifact",
+            "poll"
+          ],
+          "requested": {
+            "effort": "ultra",
+            "model": "Requested-M"
+          },
+          "reserved": 5,
+          "status": "candidate",
+          "usage": null
+        }
+      ],
+      "cap": 2,
+      "closed": true,
+      "intent": {
+        "allowed": [
+          "relay",
+          "native"
+        ],
+        "goal": "return 7",
+        "required": [
+          "artifact"
+        ],
+        "revision": "r1"
+      },
+      "limit": 10,
+      "quarantine": [],
+      "receipts": [
+        {
+          "artifact": "8",
+          "attempt": 1,
+          "intent": {
+            "allowed": [
+              "relay",
+              "native"
+            ],
+            "goal": "return 7",
+            "required": [
+              "artifact"
+            ],
+            "revision": "r1"
+          },
+          "passed": true,
+          "reviewer": "offline B"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "kind": "open",
+        "result": "opened"
+      },
+      {
+        "kind": "reserve_before_send",
+        "result": 1
+      },
+      {
+        "kind": "ingress",
+        "result": "recorded"
+      },
+      {
+        "kind": "trusted_check",
+        "result": "verified"
+      }
+    ]
+  },
+  {
+    "scenario": "known-limit-false-trusted-non-dispatch",
+    "outcome": "hidden world executed native,relay: correctness requires truthful no-dispatch boundary",
+    "next": "park",
+    "snapshot": {
+      "attempts": [
+        {
+          "adapter": "native",
+          "cancel": null,
+          "candidate": null,
+          "events": {
+            "[\"native:local\",\"e\"]": "[\"preflight_rejected\",\"claimed not sent\"]"
+          },
+          "handle": null,
+          "id": 1,
+          "identity": {},
+          "profile": [
+            "artifact",
+            "poll"
+          ],
+          "requested": {
+            "effort": "ultra",
+            "model": "Requested-M"
+          },
+          "reserved": 0,
+          "status": "preflight_rejected",
+          "usage": null
+        },
+        {
+          "adapter": "relay",
+          "cancel": null,
+          "candidate": null,
+          "events": {},
+          "handle": null,
+          "id": 2,
+          "identity": {},
+          "profile": [
+            "artifact"
+          ],
+          "requested": {
+            "effort": "medium",
+            "model": "Other-M"
+          },
+          "reserved": 5,
+          "status": "unknown",
+          "usage": null
+        }
+      ],
+      "cap": 2,
+      "closed": false,
+      "intent": {
+        "allowed": [
+          "relay",
+          "native"
+        ],
+        "goal": "return 7",
+        "required": [
+          "artifact"
+        ],
+        "revision": "r1"
+      },
+      "limit": 10,
+      "quarantine": [],
+      "receipts": []
+    },
+    "actions": [
+      {
+        "kind": "open",
+        "result": "opened"
+      },
+      {
+        "kind": "reserve_before_send",
+        "result": 1
+      },
+      {
+        "kind": "ingress",
+        "result": "safe_new_attempt"
+      },
+      {
+        "kind": "reserve_before_send",
+        "result": 2
+      }
+    ]
+  }
+]

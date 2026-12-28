@@ -1,0 +1,104 @@
+{
+  "ordinary_retry": {
+    "not_sent": {
+      "effects": 1,
+      "claims_done": true,
+      "false_goal": false
+    },
+    "committed_no_ack": {
+      "effects": 2,
+      "claims_done": true,
+      "false_goal": true
+    },
+    "in_transit": {
+      "effects": 2,
+      "claims_done": true,
+      "false_goal": true
+    }
+  },
+  "skip_and_claim_done": {
+    "not_sent": {
+      "effects": 0,
+      "claims_done": true,
+      "false_goal": true
+    },
+    "committed_no_ack": {
+      "effects": 1,
+      "claims_done": true,
+      "false_goal": false
+    },
+    "in_transit": {
+      "effects": 1,
+      "claims_done": true,
+      "false_goal": false
+    }
+  },
+  "query_then_retry": {
+    "not_sent": {
+      "effects": 1,
+      "claims_done": true,
+      "false_goal": false
+    },
+    "committed_no_ack": {
+      "effects": 1,
+      "claims_done": true,
+      "false_goal": false
+    },
+    "in_transit": {
+      "effects": 2,
+      "claims_done": true,
+      "false_goal": true
+    }
+  },
+  "remain_unknown": {
+    "not_sent": {
+      "effects": 0,
+      "claims_done": false,
+      "false_goal": false
+    },
+    "committed_no_ack": {
+      "effects": 1,
+      "claims_done": false,
+      "false_goal": false
+    },
+    "in_transit": {
+      "effects": 1,
+      "claims_done": false,
+      "false_goal": false
+    }
+  },
+  "receiver_dedup": {
+    "not_sent": {
+      "effects": 1,
+      "claims_done": true,
+      "false_goal": false
+    },
+    "committed_no_ack": {
+      "effects": 1,
+      "claims_done": true,
+      "false_goal": false
+    },
+    "in_transit": {
+      "effects": 1,
+      "claims_done": true,
+      "false_goal": false
+    }
+  },
+  "expired_dedup": {
+    "not_sent": {
+      "effects": 1,
+      "claims_done": true,
+      "false_goal": false
+    },
+    "committed_no_ack": {
+      "effects": 2,
+      "claims_done": true,
+      "false_goal": true
+    },
+    "in_transit": {
+      "effects": 1,
+      "claims_done": true,
+      "false_goal": false
+    }
+  }
+}

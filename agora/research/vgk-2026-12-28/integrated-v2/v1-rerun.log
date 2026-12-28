@@ -1,0 +1,92 @@
+[
+  {
+    "case": "old_pending_review",
+    "engine": "sqlite",
+    "passed": true
+  },
+  {
+    "case": "old_pending_review",
+    "engine": "manifest",
+    "passed": true
+  },
+  {
+    "case": "different_effect",
+    "engine": "sqlite",
+    "passed": true
+  },
+  {
+    "case": "different_effect",
+    "engine": "manifest",
+    "passed": true
+  },
+  {
+    "case": "unknown_overlap",
+    "engine": "sqlite",
+    "passed": true
+  },
+  {
+    "case": "unknown_overlap",
+    "engine": "manifest",
+    "passed": true
+  },
+  {
+    "case": "exact_reuse",
+    "engine": "sqlite",
+    "passed": true
+  },
+  {
+    "case": "exact_reuse",
+    "engine": "manifest",
+    "passed": true
+  },
+  {
+    "case": "conservation",
+    "engine": "sqlite",
+    "passed": true
+  },
+  {
+    "case": "conservation",
+    "engine": "manifest",
+    "passed": true
+  },
+  {
+    "case": "concurrent_last",
+    "engine": "sqlite",
+    "passed": true
+  },
+  {
+    "case": "concurrent_last",
+    "engine": "manifest",
+    "passed": true
+  },
+  {
+    "case": "stale_even_same_revision",
+    "engine": "sqlite",
+    "passed": true
+  },
+  {
+    "case": "stale_even_same_revision",
+    "engine": "manifest",
+    "passed": true
+  },
+  {
+    "case": "verify_is_readonly",
+    "engine": "sqlite",
+    "passed": true
+  },
+  {
+    "case": "verify_is_readonly",
+    "engine": "manifest",
+    "passed": true
+  },
+  {
+    "case": "stale_reuse",
+    "engine": "sqlite",
+    "passed": true
+  },
+  {
+    "case": "stale_reuse",
+    "engine": "manifest",
+    "passed": true
+  }
+]
