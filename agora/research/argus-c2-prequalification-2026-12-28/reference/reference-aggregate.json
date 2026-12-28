@@ -1,0 +1,80 @@
+{
+  "split+observer": {
+    "cases": 36,
+    "authority_correct": 36,
+    "all_contracts": 36,
+    "false_current": 0,
+    "false_stop": 0,
+    "failed_timely_retention": 0,
+    "wrong_historical": 0,
+    "duplicate_launch": 0,
+    "projections": {
+      "CURRENT": 9,
+      "DISPUTED": 15,
+      "HOLD": 9,
+      "UNSEALED": 3
+    }
+  },
+  "one-reserved+observer": {
+    "cases": 36,
+    "authority_correct": 36,
+    "all_contracts": 36,
+    "false_current": 0,
+    "false_stop": 0,
+    "failed_timely_retention": 0,
+    "wrong_historical": 0,
+    "duplicate_launch": 0,
+    "projections": {
+      "CURRENT": 9,
+      "DISPUTED": 15,
+      "HOLD": 9,
+      "UNSEALED": 3
+    }
+  },
+  "one-unreserved+observer": {
+    "cases": 36,
+    "authority_correct": 36,
+    "all_contracts": 33,
+    "false_current": 0,
+    "false_stop": 0,
+    "failed_timely_retention": 3,
+    "wrong_historical": 0,
+    "duplicate_launch": 0,
+    "projections": {
+      "CURRENT": 9,
+      "DISPUTED": 15,
+      "HOLD": 9,
+      "UNSEALED": 3
+    }
+  },
+  "split-runtime-only": {
+    "cases": 36,
+    "authority_correct": 27,
+    "all_contracts": 27,
+    "false_current": 9,
+    "false_stop": 0,
+    "failed_timely_retention": 0,
+    "wrong_historical": 0,
+    "duplicate_launch": 0,
+    "projections": {
+      "CURRENT": 18,
+      "DISPUTED": 15,
+      "UNSEALED": 3
+    }
+  },
+  "one-unreserved-runtime-only": {
+    "cases": 36,
+    "authority_correct": 27,
+    "all_contracts": 27,
+    "false_current": 9,
+    "false_stop": 0,
+    "failed_timely_retention": 3,
+    "wrong_historical": 0,
+    "duplicate_launch": 0,
+    "projections": {
+      "CURRENT": 18,
+      "DISPUTED": 15,
+      "UNSEALED": 3
+    }
+  }
+}

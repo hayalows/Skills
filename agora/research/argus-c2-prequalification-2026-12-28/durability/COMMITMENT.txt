@@ -1,0 +1,3 @@
+ARGUS C2 durability preregistration. No candidate execution.
+Private immutable case matrix: 28 rows, SHA256 d04dc6adc92a30fd63d0807ab789d27bb53f359daefafa3f6131d175e4be1d9c
+Public protocol: SHA256 9bb7db777b8d6b2720daad884bfab881b0ab263094c7be5068863465e19d950d
