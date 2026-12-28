@@ -1,6 +1,6 @@
-# Agora · standalone goal runner (1.0.8)
+# Agora · standalone goal runner (1.0.9)
 
-[Agora 1.0.8 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.8.md) · [Agora 1.0.7 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.7.md) · [Agora 1.0.6 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.6.md) · [Agora 1.0.5 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.5.md) · [Agora 1.0.4 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.4.md) · [Agora 1.0.3 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.3.md) · [Agora 1.0.2 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.2.md) · [Agora 1.0.1 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.1.md) · [Agora 1.0 release evidence](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.md) · [Earlier RC2 evidence and its limits](https://github.com/hayalows/Skills/blob/7d44686818c4bb202da33320bb2cb2d7d626f6d4/agora/RELEASE-RC2.md)
+[Agora 1.0.9 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.9.md) · [Agora 1.0.8 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.8.md) · [Agora 1.0.7 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.7.md) · [Agora 1.0.6 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.6.md) · [Agora 1.0.5 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.5.md) · [Agora 1.0.4 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.4.md) · [Agora 1.0.3 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.3.md) · [Agora 1.0.2 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.2.md) · [Agora 1.0.1 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.1.md) · [Agora 1.0 release evidence](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.md) · [Earlier RC2 evidence and its limits](https://github.com/hayalows/Skills/blob/7d44686818c4bb202da33320bb2cb2d7d626f6d4/agora/RELEASE-RC2.md)
 
 Ask one coding host to do a job, check the artifacts, then have a fresh session review them. You do **not** need Codex and OpenCode open together. Choose just the host you're already using. No MasterCraft, API gateway, database, or npm runtime dependency is required.
 
@@ -39,7 +39,7 @@ npm run pack:repro
 This creates a self-contained canonical `.tgz` with a fixed archive format and UTF-8 LF text, independent of checkout folder, file mode and ordinary CRLF conversion. It prints the archive and installed-manifest SHA-256. Conventional `npm pack` also works but archive metadata can vary. Compare the canonical archive hash or use the trusted manifest digest: Copy that file to the target machine if needed. Install **that tarball**, not an unrelated npm-registry package named “agora”:
 
 ```sh
-npm install --global --offline --ignore-scripts --no-audit --no-fund ./hayalows-agora-local-1.0.8.tgz
+npm install --global --offline --ignore-scripts --no-audit --no-fund ./hayalows-agora-local-1.0.9.tgz
 agora --version
 agora verify-install
 # Optionally pin the trusted release manifest SHA-256 printed when the archive was built:

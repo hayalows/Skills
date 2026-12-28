@@ -14,11 +14,13 @@ function fixture(t,{stop='during',cost=.001,limits={},repeatable=false,checkFail
   const p=f=>path.join(dir,f),roles=[];
   fs.writeFileSync(p('accept.cjs'),`const fs=require('node:fs');
     if(!fs.existsSync('first-accept')){
-      fs.writeFileSync('first-accept','1');
       ${mutateDuring?"fs.writeFileSync('out.txt','changed');":''}
-      ${stop==='during'?"setTimeout(()=>{},15000);":''}
+      // Acknowledge the completed mutation, then stay alive until an actual
+      // STOP arrives. process.exit(1) would discard the scheduled timer.
+      fs.writeFileSync('first-accept','1');
+      ${stop==='during'?"setInterval(()=>{},1000);":''}
     }
-    if(${checkFails}||fs.readFileSync('out.txt','utf8')!=='42')process.exit(1);`);
+    if(${checkFails}||fs.readFileSync('out.txt','utf8')!=='42')process.exitCode=1;`);
   const spec={objective:'Post one simulated record',platform:'external',allowedPlatforms:['external'],
     verification:{mode:'independent',protectedFiles:['accept.cjs'],...(repeatable?{interruptPolicy:'retry-repeatable'}:{})},
     criteria:[{id:'answer',description:'Post once and save 42 receipt',artifacts:['out.txt'],check:[process.execPath,'accept.cjs']}],
@@ -29,6 +31,7 @@ function fixture(t,{stop='during',cost=.001,limits={},repeatable=false,checkFail
     const verify=ctx.role==='verifier';
     if(!verify){fs.appendFileSync(p('posts'),'local-simulation\n');fs.writeFileSync(p('out.txt'),'42');if(roles.length===1&&stop==='before')touchFlag(dir,'STOP');}
     const binding=verify?JSON.parse(ctx.prompt.match(/^Review binding: (.*)$/m)[1]):{};
+    if(!verify&&roles.length===2&&stop==='after-failed-check')touchFlag(dir,'STOP');
     return {ok:true,sessionId:'fixture-'+roles.length,costUsd:roles.length===1?cost:.001,costKnown:true,text:JSON.stringify({...binding,verdict:'pass',reason:'Independently checked the receipt.'})};
   });
   return {p,roles,dir,run:opts=>runController(dir,opts),posts:()=>fs.readFileSync(p('posts'),'utf8').trim().split('\n').length,load:()=>loadCheckpoint(dir)};
@@ -66,4 +69,10 @@ test('Explicit retry-repeatable still repairs rejected original bytes',async t=>
   const x=fixture(t,{stop:'before',repeatable:true});await stopped(x,'before');fs.writeFileSync(x.p('out.txt'),'edited');
   const done=await x.run();assert.equal(done.status,'complete',done.stopReason);assert.equal(x.posts(),2);assert.deepEqual(x.roles,['worker','repair','verifier']);
   // A rejected original output does not itself launch a verifier.
+});
+
+test('STOP after a returned check failure and a newly reserved repair retains both attempts',async t=>{
+  const x=fixture(t,{stop:'after-failed-check',mutateDuring:true});
+  const mid=await x.run();assert.equal(mid.status,'cancelled');assert.equal(mid.sessionCount,2);
+  assert.deepEqual(x.roles,['worker','repair']);assert.equal(x.posts(),2);assert.equal(mid.nodes.answer.receipt,null);
 });

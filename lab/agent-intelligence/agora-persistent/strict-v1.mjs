@@ -212,7 +212,7 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
   const maxSessions=limits.maxSessions??16;
   if(!Number.isSafeInteger(maxSessions)||maxSessions<1)throw Error('Invalid maxSessions');
   const {maxAttemptsPerNode:maxAttempts=3,maxCycles=12,estCostPerAgent:estimate=0.005,budgetUsd:budget=Infinity}=limits;
-  const window=limits.windowSec??profiles[limits.profile||'standard']??900;
+  let window=limits.windowSec??profiles[limits.profile||'standard']??900;
   // The original lifetime bounds execution, not display of an already
   // finalized proof. In an ordinary expired resume, do this BEFORE any
   // checkpoint mutation, recovery or check. Use the saved original window
@@ -224,6 +224,23 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
     const summary=strictSummary(state);
     summary.checkpoint={source:diagnostic.source,accountingConsistent:diagnostic.executionSafe,reason:diagnostic.reason};
     return expiredFinalizedSummary(summary,expiredFinalizedProof(dir,spec,diagnostic));
+  }
+  // An optional recheck of a fully sealed, current goal is provisional. Do
+  // not publish "running" over its durable proof until an actual negative or
+  // correction is observed. If the original deadline cuts the sweep short,
+  // re-evaluate the *prior* immutable evidence rather than committing the
+  // interrupted attempt as the goal's result.
+  let priorTerminal=null;
+  const recheck={attempted:0,passed:0};
+  if(state?.status==='complete'&&state.reviewProtocol==='scoped-v2'){
+    const diagnostic=loadCheckpointDiagnostic(dir);
+    if(JSON.stringify(diagnostic.state)===JSON.stringify(state)&&
+       !expiredFinalizedProof(dir,spec,diagnostic).reason){
+      priorTerminal=diagnostic.state;
+      const savedLimits=state.limits??spec.limits??{};
+      const originalWindow=savedLimits.windowSec??profiles[savedLimits.profile||'standard']??900;
+      if(window>originalWindow){window=originalWindow;limits.windowSec=window;}
+    }
   }
   const nodeList=Object.fromEntries(spec.criteria.map(c=>[c.id,{state:'pending',attempts:0,lastError:null,failedStrategies:[],receipt:null}]));
   const externalPaths=spec.verification.protectedExternalFiles??[];
@@ -246,8 +263,25 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
   }
   state.limits=limits;state.maxSessions=maxSessions;state.reviewProtocol=reviewProtocol;
   const remaining=()=>state.startedAtMs+window*1000-Date.now();
-  function save(){if(readOwner(dir)?.controllerId!==controllerId)throw Error('Controller ownership lost');state.rev++;saveCheckpoint(dir,state);}
-  const finish=(status,reason)=>{state.status=status;state.stopReason=reason;save();return strictSummary(state);};
+  function save(){if(readOwner(dir)?.controllerId!==controllerId)throw Error('Controller ownership lost');priorTerminal=null;state.rev++;saveCheckpoint(dir,state);}
+  const finish=(status,reason)=>{
+    if(priorTerminal&&reason==='wall-clock limit'&&status==='incomplete'&&
+       expiredFinalizedWindow(spec,priorTerminal,profiles)&&!hasFlag(dir,'STOP')){
+      if(readOwner(dir)?.controllerId!==controllerId)throw Error('Controller ownership lost');
+      const diagnostic=loadCheckpointDiagnostic(dir);
+      // Use the current plan, not the copy loaded before the check. A changed
+      // primary state or seal is not excused by a revalidation deadline.
+      let actualSpec=null;try{actualSpec=JSON.parse(fs.readFileSync(path.join(dir,'agora.json'),'utf8'));}catch{}
+      if(JSON.stringify(diagnostic.state)!==JSON.stringify(priorTerminal))diagnostic.executionSafe=false;
+      const summary=strictSummary(priorTerminal);
+      summary.checkpoint={source:diagnostic.source,accountingConsistent:diagnostic.executionSafe,reason:diagnostic.reason};
+      const proof=expiredFinalizedProof(dir,actualSpec,{...diagnostic,state:priorTerminal});
+      const terminal=expiredFinalizedSummary(summary,proof);
+      terminal.terminalSnapshot.recheck={outcome:'deadline',attempted:recheck.attempted,passed:recheck.passed};
+      return terminal;
+    }
+    state.status=status;state.stopReason=reason;save();return strictSummary(state);
+  };
 
   function settle(r,entry) {
 
@@ -378,7 +412,7 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
       }
     }
   }
-  state.status='running';state.stopReason=null;save();
+  state.status='running';state.stopReason=null;if(!priorTerminal)save();
   const journalRow=()=>spec.verification.hostJournal?state.ledger.find(r=>r.hostTicket):null;
   const witnessContext=()=>({c:spec.criteria[0],spec,signature,pinned:state.pinned,pinnedPaths});
   function journalCurrent(){
@@ -426,14 +460,14 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
         const rule=rules.find(x=>x.owner===w.owner&&x.artifact===w.artifact);
         try{
           if(rule&&!stopGate()&&trust()&&fingerprint(dir,rule.checkedPaths).digest===scope.digest&&scope.files[w.artifact]===w.artifactSha256)
-            return {ok:false,reason:'trusted integration counterexample ('+c.id+')',counterexample:{rule,w,sourceEvidenceDigest:scope.digest}};
+            return {ok:false,reason:'trusted integration counterexample ('+c.id+')',counterexample:{rule,w,sourceEvidenceDigest:scope.digest},checkStarted:r.checkStarted};
         }catch{/* changed or incomplete evidence */}
       }
-      return {ok:false,reason:r.reason};
+      return {ok:false,reason:r.reason,checkStarted:r.checkStarted,...(r.interruption?{interruption:r.interruption}:{})};
     }
-    try{if(!journalCurrent()||!trust()||fingerprint(dir,outputs(c)).digest!==before.digest)return {ok:false,reason:'check modified declared artifacts or trusted inputs'};}
-    catch{return {ok:false,reason:'declared artifacts changed during check'};}
-    return {ok:true,...before};
+    try{if(!journalCurrent()||!trust()||fingerprint(dir,outputs(c)).digest!==before.digest)return {ok:false,reason:'check modified declared artifacts or trusted inputs',checkStarted:r.checkStarted};}
+    catch{return {ok:false,reason:'declared artifacts changed during check',checkStarted:r.checkStarted};}
+    return {ok:true,...before,checkStarted:r.checkStarted};
   }
   function invalidate(id,reason,dependents=true){
     const n=state.nodes[id];
@@ -587,10 +621,22 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
       if(n.state!=='done')continue;
       let a;
       try { a=full?await assess(c):{ok:true,...fingerprint(dir,outputs(c))}; } catch(e) { a={ok:false,reason:e.message}; }
-      // Cancellation of a check is not a negative result. Leave the receipt in
-      // place until the next run rechecks it; finish() never certifies this run.
-      if(stopGate())return;
-      if(!a.ok||a.digest!==n.receipt?.digest){if(reopenAncestor(c,a.counterexample))save();else invalidate(c.id,a.reason||'reviewed bytes changed');}
+      const changed=!a.ok||a.digest!==n.receipt?.digest;
+      if(priorTerminal&&full&&a.checkStarted){recheck.attempted++;if(!changed)recheck.passed++;}
+      const gate=stopGate();
+      if(gate){
+        // Timeout of a confirmed still-running check is not a negative.
+        // But a definite failure or an unconfirmed termination must never
+        // be laundered into the earlier complete result by the deadline.
+        if(priorTerminal&&gate[1]==='wall-clock limit'&&changed&&a.interruption!=='deadline'){
+          invalidate(c.id,a.reason||'reviewed bytes changed');save();
+        }
+        return;
+      }
+      if(changed){
+        if(reopenAncestor(c,a.counterexample))save();
+        else {invalidate(c.id,a.reason||'reviewed bytes changed');if(priorTerminal)save();}
+      }
     }
   }
   const repeatableGraph=reviewProtocol==='scoped-v2'&&spec.verification.interruptPolicy==='retry-repeatable'&&!spec.verification.hostJournal;

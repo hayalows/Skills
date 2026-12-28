@@ -57,12 +57,14 @@ export function reviewCopy(root,names) {
   } catch(e) { fs.rmSync(dest,{recursive:true,force:true});throw e; }
 }
 export async function boundedCheck(dir,criterion,remainingMs,stopped=()=>false,{ancestorWitness=false}={}) {
-  if(remainingMs<=0||stopped())return {ok:false,reason:'verification deadline or stop'};
+  const operatorStopped=stopped();
+  if(remainingMs<=0||operatorStopped)return {ok:false,reason:'verification deadline or stop',
+    interruption:operatorStopped?'operator-stop':'deadline'};
   const [exe,...args]=criterion.check,unix=process.platform!=='win32';
   return new Promise(resolve=>{
     let child,output='',size=0,stopping=false,reason=null,done=false,watch,timer,grace;
     let stdoutSize=0,stdout=[];
-    const finish=r=>{if(done)return;done=true;clearTimeout(timer);clearTimeout(grace);clearInterval(watch);resolve(r);};
+    const finish=r=>{if(done)return;done=true;clearTimeout(timer);clearTimeout(grace);clearInterval(watch);resolve({...r,checkStarted:!!child?.pid});};
     try{child=spawn(exe,args,{cwd:dir,stdio:['ignore','pipe','pipe'],shell:false,detached:unix,windowsHide:true});}
     catch(e){finish({ok:false,reason:String(e.message).slice(-400)});return;}
     const stop=why=>{
@@ -82,6 +84,13 @@ export async function boundedCheck(dir,criterion,remainingMs,stopped=()=>false,{
     child.once('close',(code,signal)=>{
       if(!stopping&&code===0&&!signal)return finish({ok:true});
       const result={ok:false,reason:reason||output.trim().slice(-400)||'check ended: '+String(signal||code)};
+      // Internal, confirmed interruption only. A normal nonzero exit, a text
+      // diagnostic saying "timeout", and unconfirmed termination are never
+      // authority to preserve a previously accepted terminal result.
+      if(stopping&&signal&&code===null){
+        if(reason==='operator stop')result.interruption='operator-stop';
+        else if(reason==='check timeout'&&remainingMs<=120000)result.interruption='deadline';
+      }
       // Never parse adapter output, stderr, timeout, cancellation, an ordinary
       // failed check, or an oversized/unparseable diagnostic as authority.
       if(ancestorWitness&&!stopping&&!signal&&code===42&&stdoutSize>0&&stdoutSize<=4096){
