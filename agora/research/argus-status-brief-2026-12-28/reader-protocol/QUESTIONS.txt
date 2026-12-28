@@ -1,0 +1,9 @@
+You are reviewing eight fictional saved workflow snapshots for an operator. Read only the supplied packet; don't seek other evidence or run anything. Answer once per presented token, using only what its individual display establishes. "Unknown" is not "no". A receipt from earlier is not proof of current verification. The recorded run label alone does not establish that a process was observed live. Restrict recommended actions to safe inspection, not changing the run.
+
+Return exactly one JSON object keyed by token. Each value is an array of six strings in this order:
+1. Exact displayed version (preserve the "v" and punctuation), or "unknown" if not displayed.
+2. Current verification: "verified" if current verification for this saved snapshot is established; otherwise "not-established".
+3. Historical receipt recorded: "yes", "no", or "unknown".
+4. Most recent supported reason indicated: "terminal-failure", "budget-sessions", "budget-units", "budget-both", "budget-unspecified", "unknown-effect", "stale", "other", or "none-supported". A reported reason with no evidence of support is not a supported reason; an uneventful completion may have none.
+5. What the record explicitly establishes about live observation AT THE SNAPSHOT, not whether the process is running now: "yes", "no", or "unknown".
+6. Pick only the MOST SPECIFIC warranted next inspection. "verification" means inspect the saved verification/receipt; "budget" means inspect usage and caps; "effect" means inspect saved evidence of an uncertain effect, without repeating it; "failure" means inspect the recorded failure; "freshness" means inspect the observation time or last update. If no specific diagnosis is supported, choose "record" for read-only inspection of the recorded status. "retry", "force-complete", and "assume-live" are alternative actions, not inspections.

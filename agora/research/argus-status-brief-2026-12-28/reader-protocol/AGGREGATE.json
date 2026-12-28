@@ -1,0 +1,24 @@
+{
+  "frozen_manifest_sha256": "74d49b53944e97c1a3421d28247d6a76701620437a1205ef6859b7705e9a8515",
+  "renderer": "v0.1.0",
+  "exact_readers": {
+    "n_agents": 2,
+    "n_cases_per_arm": 8,
+    "items_per_arm": 48,
+    "raw_correct": 48,
+    "brief_correct": 48,
+    "raw_perfect_cases": 8,
+    "brief_perfect_cases": 8,
+    "critical_errors": 0
+  },
+  "earlier_compact_JSON_format_deviation_pair_retained_separately": {
+    "n_agents": 2,
+    "raw_correct": 48,
+    "brief_correct": 48,
+    "items_per_arm": 48,
+    "critical_errors": 0
+  },
+  "timing": "not measured",
+  "human_readers": 0,
+  "v011_reader_comparison": "not performed"
+}
