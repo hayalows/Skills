@@ -1,0 +1,65 @@
+{
+  "timestamp": "2026-12-28T12:55:32.830204+00:00",
+  "baseline": "0e77c5b1f03cb86ca165f1b7038dde5511cf4e49",
+  "candidatePackage": "1ce5c34e7d2f86e29abae1abfc83c4f2e9bba1d7aef61ea82d93767821a7103b",
+  "candidateManifest": "5aadb9d48991bdade9d3804314852bea2cf1ebb460fe59cbb4966280d65485a4",
+  "suiteCommitment": "14b1661e23167223ea69dc63b10e1b7d887120780d591abcbe62281c2c03cf16",
+  "candidateVersion": "1.1.0-lab.b2",
+  "Node": "v24.24.0",
+  "Python": "3.12.16",
+  "results": {
+    "b1": {
+      "fresh": {
+        "tested": 17,
+        "inDomain": 14,
+        "exactComplete": 5,
+        "outOfDomain": 3,
+        "preAdmissionRefusals": 0,
+        "semantic": 5,
+        "strict": 5
+      },
+      "known-B1": {
+        "tested": 3,
+        "inDomain": 2,
+        "exactComplete": 1,
+        "outOfDomain": 1,
+        "preAdmissionRefusals": 0,
+        "semantic": 1,
+        "strict": 1
+      }
+    },
+    "b2": {
+      "fresh": {
+        "tested": 17,
+        "inDomain": 14,
+        "exactComplete": 14,
+        "outOfDomain": 3,
+        "preAdmissionRefusals": 3,
+        "semantic": 17,
+        "strict": 14
+      },
+      "known-B1": {
+        "tested": 3,
+        "inDomain": 2,
+        "exactComplete": 2,
+        "outOfDomain": 1,
+        "preAdmissionRefusals": 1,
+        "semantic": 3,
+        "strict": 2
+      }
+    }
+  },
+  "controls": {
+    "producer-abs-weights": {
+      "tested": 14,
+      "exactCaught": 10,
+      "formatOnlyCaught": 0
+    },
+    "producer-float": {
+      "tested": 14,
+      "exactCaught": 9,
+      "formatOnlyCaught": 0
+    }
+  },
+  "limits": "Offline deterministic synthetic integer-reconciliation workload only; no providers, billing, merge decision or unbounded arithmetic certification."
+}
