@@ -1,0 +1,80 @@
+{
+  "groups": {
+    "reuse-prefix-30": {
+      "total": 16,
+      "criteria_met": 16,
+      "verified_current_goals": 14,
+      "stage_attempts": 358,
+      "oracle_rejections": 4,
+      "reused": 140,
+      "exact_checked_evidence": 494,
+      "historical_plus_current_seals": 26,
+      "exhausted": 2,
+      "infeasible_certified": 2,
+      "cold_read_no_work_controls": 38,
+      "currentness_checks_after_edits": 12,
+      "false_current": 0,
+      "harness_errors": 0
+    },
+    "reuse-prefix-65": {
+      "total": 16,
+      "criteria_met": 16,
+      "verified_current_goals": 16,
+      "stage_attempts": 368,
+      "oracle_rejections": 4,
+      "reused": 140,
+      "exact_checked_evidence": 504,
+      "historical_plus_current_seals": 28,
+      "exhausted": 0,
+      "infeasible_certified": 2,
+      "cold_read_no_work_controls": 38,
+      "currentness_checks_after_edits": 12,
+      "false_current": 0,
+      "harness_errors": 0
+    },
+    "whole-revision-30": {
+      "total": 16,
+      "criteria_met": 16,
+      "verified_current_goals": 6,
+      "stage_attempts": 410,
+      "oracle_rejections": 2,
+      "reused": 0,
+      "exact_checked_evidence": 408,
+      "historical_plus_current_seals": 16,
+      "exhausted": 10,
+      "infeasible_certified": 0,
+      "cold_read_no_work_controls": 38,
+      "currentness_checks_after_edits": 10,
+      "false_current": 0,
+      "harness_errors": 0
+    },
+    "whole-revision-65": {
+      "total": 16,
+      "criteria_met": 16,
+      "verified_current_goals": 16,
+      "stage_attempts": 508,
+      "oracle_rejections": 4,
+      "reused": 0,
+      "exact_checked_evidence": 504,
+      "historical_plus_current_seals": 28,
+      "exhausted": 0,
+      "infeasible_certified": 2,
+      "cold_read_no_work_controls": 38,
+      "currentness_checks_after_edits": 12,
+      "false_current": 0,
+      "harness_errors": 0
+    }
+  },
+  "total": 64,
+  "negative_controls": [
+    {
+      "stale_would_be_wrong": true,
+      "wrong_numeric_answer_rejected": true
+    },
+    {
+      "stale_would_be_wrong": true,
+      "wrong_numeric_answer_rejected": true
+    }
+  ],
+  "claims": "conventional references only, not Agora/C2"
+}

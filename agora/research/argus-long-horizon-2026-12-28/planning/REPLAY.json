@@ -1,0 +1,20 @@
+{
+  "matched_raw_and_aggregate": true,
+  "fresh_directory_replays": 1,
+  "logical_primary_cells": 64,
+  "matching_file_counts": {
+    "sqlite": 64,
+    "json": 66,
+    "jsonl": 1
+  },
+  "nonidentical_files": 0,
+  "third_oracle": {
+    "checked": {
+      "seals_checked_backward": 98,
+      "short_frontiers_checked_by_full_enumeration": 550,
+      "rejected_stage_retried_and_accepted": 14
+    },
+    "errors": [],
+    "primary_denominator_unchanged": true
+  }
+}

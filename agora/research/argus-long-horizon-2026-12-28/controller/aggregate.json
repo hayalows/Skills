@@ -1,0 +1,32 @@
+{
+  "stable": {
+    "pass": 4,
+    "total": 4,
+    "case_counts": {
+      "A_nominal_fresh_recovery": 1,
+      "B_OS_interruption_after_two_verified_branches": 1,
+      "C_stale_and_restored": 1,
+      "D_immutable_goal_reject_then_authorized_fresh_epoch": 1
+    },
+    "calls_clean": 8,
+    "calls_after_redrive": 9,
+    "calls_authorized_revision_new_epoch": 8,
+    "calls_all_test_records": 25,
+    "new_calls_during_refused_inplace_revision": 0
+  },
+  "baseline": {
+    "pass": 4,
+    "total": 4,
+    "case_counts": {
+      "A_nominal_fresh_recovery": 1,
+      "B_OS_interruption_after_two_verified_branches": 1,
+      "C_stale_and_restored": 1,
+      "D_immutable_goal_reject_then_authorized_fresh_epoch": 1
+    },
+    "calls_clean": 8,
+    "calls_after_redrive": 9,
+    "calls_authorized_revision_new_epoch": 8,
+    "calls_all_test_records": 25,
+    "new_calls_during_refused_inplace_revision": 0
+  }
+}

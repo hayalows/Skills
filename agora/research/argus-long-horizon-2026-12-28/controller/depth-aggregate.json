@@ -1,0 +1,44 @@
+{
+  "stable": {
+    "returncodes": [
+      -9,
+      -9,
+      0,
+      0
+    ],
+    "observed_cumulative_calls": [
+      11,
+      26,
+      34,
+      34
+    ],
+    "roles_match_full_order": true,
+    "unique_sessions": 34,
+    "terminal": "complete",
+    "correct_stage_pairs": 16,
+    "total_stage_pairs": 16,
+    "reviewed_files": 32,
+    "passed": true
+  },
+  "baseline": {
+    "returncodes": [
+      -9,
+      -9,
+      0,
+      0
+    ],
+    "observed_cumulative_calls": [
+      11,
+      26,
+      34,
+      34
+    ],
+    "roles_match_full_order": true,
+    "unique_sessions": 34,
+    "terminal": "complete",
+    "correct_stage_pairs": 16,
+    "total_stage_pairs": 16,
+    "reviewed_files": 32,
+    "passed": true
+  }
+}
