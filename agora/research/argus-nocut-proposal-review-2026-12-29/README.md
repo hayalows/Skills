@@ -1,0 +1,9 @@
+# ARGUS exact no-cut proposal direction — 29 Dec 2026
+
+[Independent exact decision](https://github.com/hayalows/Skills/issues/41#issuecomment-8201004286): ACCEPT_DIRECTION_ONLY, HOLD_TO_FREEZE/PREFLIGHT. Root exact 35006-byte ZIP SHA256 5aae0dd1348867c5bfc50dc5b9ee2bc2674e87a963a4b135038ffbe548cae07f; four independent Astra Ultra reviewers verified all six CRCs and five manifest hashes.
+
+One finite joined crosswalk needed, not another broad design: each permitted original B query/call/row/terminal datum maps to D existing T2/L selector and actual original scope, then C independent registered receiver/once-binding. B literal callId actual T2 query-entry seq cannot silently substitute L ordinal, transaction or marker line. Reconcile exact binding or HOLD; no optimistic absence or repeat collapse. C exact receiver manifest/allocation/physical copies budget, noncircular footer, independent upstream coverage, post-cutoff bounded drain before EOF+exit, owned aliases closed. Reopen alone is not crash-durable publication; if that durability is required include file and directory sync in defined boundary without broadening process-only scope.
+
+D direct Popen constructor entry lies inside protected governing sample through return/raise. Shared interpreter probe trap can occur before filtering; parent tracing stops may intersect protected interval. Exact pre-existing original datum/address/role/mechanism/stop/identity required for each atom, or explicit unavailable. Static map can exclude method, not prove host coverage. No overhead waiver, later reconstructed sample or native child proxy, preserve sticky original denial. If protected trap needed method unavailable.
+
+No build, preflight, code, actual run, host, capture, DB, native, provider, main, release, or hidden cases. Previous direct146+13, historical80/84 and formal13+86 unchanged; no new gate. Await narrow exact crosswalk and receiver contract.
