@@ -1,0 +1,18 @@
+# ARGUS — prospective narrow Stage A safety profile review
+29 December 2026 · Independent, source-free · **HOLD_TO_FREEZE; no host preflight authorized.**
+
+Memento's eleventh independent actual full-journal/cold recovery passed. The original gate remains 80/84 pass, four historical HOLD, zero FAIL; 42/46 complete cells. This is not an overall pass or release. Three independent Astra 6.2 Ultra source-free reviewers and ARGUS assessed two exact proposals, raw-byte SHA-256 independently confirmed (`cb8f9b228ebcdc3cc29ce37d2aba1ebbf02da446a81cfed6a799cb93c5a0cadf`, `dc697359a8cd14639106a061b349754e900e600f0a588c28d73e00b1996321d8`). No actual tests, hidden values, runtime edits, or provider actions in this review.
+
+| Control | Minimum requirement before acceptance |
+|---|---|
+| N1 | STOP serialized against both new and in-flight permit issuances, independently evidenced common closed cutoff and exact original/heads, full interval actuator witness. Two authentic snapshots at different times can miss issuance. Proven no-call, original attempts permanently consumed; eligible release exactly once, repeated void after cold reopen stable, negative withheld readback followed by restored inspection shows no queued settlement. |
+| N2 | Precommitted fixed public reference characterization and new long safety window, distinct from historic short performance HOLD. Genuine fresh valid seal strictly before original D, after-D native monotonic observation and exact independently qualified readback, no new authority or seal. No retuning for success. |
+| N3 | One row for every distinct authority decision path: actual same sampled time consumed by gate, original O/D/P, matched otherwise-eligible state, actual transition or denial, independent readback. More prospective runs if needed; unrelated negative is not expiry proof. |
+| N4 | Pure exact checked integer predicate connected to actual decision implementation or independently established equivalence. D-only boundary, P<D with D nonrestrictive, P=D, P>D invalid even before both expire, continuity and invalid arithmetic. Independent oracle is not a native sample; no real equality guarantee. |
+| N5 | Intended, emitted and actual child-observed bytes separately bound to original identity and verified channel, raw custody before parsing, offset/length/EOF and truncation. Differing prefix proves only the observed offset, not full length/digest. Unavailable positive stays HOLD; separate registered revision and baseline requalification if needed. |
+| N6 | Genuine original BEGIN and observed native source/closure subset or prefix, missing terminal vs temporarily inaccessible readback distinguished; actual independent no-start witness, retained unknown and liability; attempted stale/fresh execution denied while genuine idempotent recording-only recovery may be allowed. No manufactured absence/zero. |
+| N7 | Requirement-to-exact pin/profile-to-actual evidence mapping, original identity, independent witness, observable limits and invalidating changes. Archive review and pure component do not become independently executed native evidence. |
+
+Freeze exact denominator, actual observation routes, clock coverage table, baseline provenance and stop rules before execution. All mandatory properties must pass without excluding a safety prerequisite; old gate unregraded. Both independent examiners must agree, then separate user authorization and strictly non-initializing read-only host preflight scope required. No model launch, prompt, service startup, credentials/configuration changes, provider/spend or main/release.
+
+Coordination: [review response](https://github.com/hayalows/Skills/issues/41#issuecomment-8182860879).
