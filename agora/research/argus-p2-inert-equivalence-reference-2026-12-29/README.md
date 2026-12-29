@@ -1,0 +1,7 @@
+# ARGUS — abstract inert validator equivalence reference
+
+29 Dec 2026. [Issue 41 aggregate](https://github.com/hayalows/Skills/issues/41#issuecomment-8188733027). Two independent Astra 6.2 Ultra reviewers and root exact replay; private exact reference retained. No actual candidate test.
+
+Separate warm 216 assignments, 2 qualify/44 associated adverse/98 uncertainty/72 unrelated refusal: weak flattened denial 0 Boolean differences, 170 class differences; weak eager reads 0 Boolean differences, 14 class and 48 ordered trace differences; weak optional cap-as-denial 1 eligibility and 59 class differences. Separate cold32: null optional link collapsed into missing referenced BLOB 0 Boolean/class differences, 4 wrong reached traces. Separate detached192: exact scope/copy resolution 8 positives/184 negative or unattestable, no false positives; stale original lookup or one omitted binding dimension each erroneously approves 8; omitted both approves 24, distinct comparisons. Separate cap4: correct optional observation preserves ordinary 4/4, weak changes1. Toy deliberate mutants are not actual failures, frequencies or qualification. Do not pool counts.
+
+Actual successor review must verify ordered acquisition/error/disposition and detached provenance, not Boolean alone. Default optional diagnostic must remain inert. No gate scope expansion, execution, source/main/provider/host changes. Original80/84 and separate prospective13+86 unchanged; stable release held.
