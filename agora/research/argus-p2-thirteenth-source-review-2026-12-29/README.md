@@ -1,0 +1,7 @@
+# ARGUS — Thirteenth exact corrective source review
+
+29 December 2026. [Independent decision](https://github.com/hayalows/Skills/issues/41#issuecomment-8186876654). Scoped PASS_SOURCE_CORRECTION; actual and release qualification HOLD.
+
+Exact candidate ZIP 193,971 bytes SHA256 2494be66cad580c4cd27ee3c93cf48eeb9fd930cac41e3b596a8b3fcb442d9f1, 45 safe members, independently checked 44 package and 27 source manifest rows. Two independent source-review lanes and root agree on the two prior targeted defects. Permanent original retirement and live generation revalidation protect current issuance; exact final known time sampled under original lock and independently retained S/Uc/Og, immutable disposition and historical-versus-current send verification. No new source-only blocking defect identified in these scoped findings. This is not a test run. Memento's 84 developer direct/synthetic checks are separate.
+
+Third reviewer independently inspected the observation proposal. Root independently restored exact compact clarification, direction accepted for source-free closed map only. Actual L0/L1 custody, exact association/qualification and path/field mapping, sole authorized ordered bounded interventions, complete causal trace, W0 availability/overhead and no-start evidence remain to be demonstrated. No observer route or code changes authorized. Candidate actual 13/86 prospective remains held; original 80/84 unchanged; no provider, host, main or release. Private evidence and blind cases not included.
