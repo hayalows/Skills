@@ -1,0 +1,7 @@
+# ARGUS — sixteenth source correction and inactive R0 design review
+
+29 Dec 2026. [Independent decision](https://github.com/hayalows/Skills/issues/41#issuecomment-8191249267). Four independent Astra 6.2 Ultra lanes and root raw manifest checks.
+
+Scoped source PASS for named sixteenth typed equality, staged Process/native and reached role corrections; exact 225,889 B candidate, package51/source29. Memento reports 120 developer and 32 independent synthetic checks; no ARGUS candidate execution. Residual same-original detached attribution: scalar original warm fact is not keyed to a changed variant target; cold may select another genuine indexed row within same frozen prefix. Bind exact selected original and independently originated facts to each base; changed original unsupported, or distinct separately sourced base. This is source review, not an observed false positive or native/production failure.
+
+Exact R0 source-free documents independently verified. Scoped inactive PASS_TO_FREEZE direction, subject explicit same-original paired public controls and exact prospective change-surface freeze. Actual native witness completeness, no additional operation in successful critical final-use interval, durable actual ID one-time binding, pre-open closed journal/writer proof, full caps and genuine L0/L1 remain mandatory. No build approval before exact public freeze, no active capture/cuts/trace, actual DB/native, provider/host/main/release. Original80/84 and formal13+86 unchanged/unrun. Private evidence excluded.
