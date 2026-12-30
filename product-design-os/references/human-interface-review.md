@@ -34,6 +34,22 @@ For each changed role, give the old value, proposed token, resolved value and wh
 | Shape and depth | Keep square corners where specified. Otherwise reuse the control radius. Flat rows, strong control borders, shadow-2 for a floating menu. | Depth should explain overlap. Check boundaries in each theme. |
 | Action variants | Primary uses accent and on-accent, hover uses accent-hover, focus uses the focus ring. Specify pressed, disabled, pending, error and success treatments where applicable. | Keep focus visible across states. Pair status colour with words or another cue. |
 
+## Check for generic design habits
+
+Use these checks when building a screen or when it feels generic, cluttered or inconsistent. They draw on [Una Kravets' unslop-ui](https://github.com/una/unslop-ui/blob/c8b18b584a1af490132067fb710a87f09b183c40/skills/unslop-ui/SKILL.md). Treat each cue as a question. User choices and meaningful differences matter. A typeface, colour or corner shape alone tells you little about quality.
+
+1. **Read the rendered screen first.** Compare adjacent screens at the same width. Try one item, a long name, no matches and a failed save in supported themes. In a static review, separate visible defects from behaviour you still need to test.
+2. **Remove false signals before adjusting spacing.** Check if a live indicator reflects fresh data, a number implies a real sequence or a coloured stripe carries status. Remove unsupported claims. Keep an intentional brand motif. Try removing one enclosing card or repeated badge and see if the grouping still reads.
+3. **Read the copy as a decision.** Replace a slogan with the actual object or task where someone needs orientation. For a failed save, say what was saved, what remains and how to retry, only to the extent known. Keep useful references available for support. Avoid a second success message when the result is already clear. Preserve accessible feedback and useful undo actions.
+4. **Compare the same job across screens.** Keep the same control for the same commitment. An immediate switch and a checkbox applied on Save may rightly differ. Put actions near their objects. For comparable amounts, align decimals, use tabular figures and keep currency, precision and period clear. Stack a wide action below its label before the text becomes a thin column.
+5. **Measure the surviving layout.** For peers sharing an anchor, compare left and right edges, widths, adjacent gaps and computed radii. On the web use getBoundingClientRect() in a settled layout. Measure the same peers after fonts and content arrive. Trace differences to their parent grid, padding or border before adding offsets. Check for optical corrections and rounding. Keep deliberate square edges square.
+6. **Operate the full target.** If a row looks actionable, try its text, whitespace and keyboard focus. Use a real link for navigation. Keep secondary actions independent and avoid nested controls. Check that closing a detail view returns focus to the trigger. Prefer a step in the current dialog over stacking another one.
+7. **Wait, leave and come back.** Avoid showing an empty result while a request is unresolved. Reserve space for late content and keep essential text visible without entrance effects. Try Back and reload after filtering. Put shareable filters in the URL only when appropriate. Keep sensitive queries private.
+
+On the second look, try one further removal. Keep it only if the task, meaning and character survive. Record significant choices left intact and why, alongside fixes and untested states.
+
+**Example, hypothetical event list.** A row opens an event, but its trailing menu manages bookings. A full-row button wrapping the menu creates competing controls. Use a title link with an extended hit area that excludes the menu. Verify that tapping the row opens the event, the menu stays on the list, keyboard users can reach each separately and Back restores the selected date.
+
 ## Edit and compare
 
 For a substantial redesign, try a materially different grouping or interaction that removes a decision. Compare it with the best small repair using the same task. Remove duplicate labels, wrappers, decorative rules and competing emphasis one at a time. Restore anything whose loss makes price, scope, consent, identity or recovery harder to understand. Keep a product-specific detail that helps the task. Explain what it does.

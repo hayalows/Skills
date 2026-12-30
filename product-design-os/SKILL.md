@@ -98,7 +98,7 @@ For every screen identify: one primary purpose, one dominant next action if an a
 
 Design from the smallest realistic width upward. A single desktop frame is not the product. Specify container and gutter behaviour, alignment anchors, vertical rhythm, how components wrap or stack, breakpoints chosen where the content breaks, sticky elements, safe areas, the mobile keyboard, long text and localisation, and zoom and reflow.
 
-Follow the project spacing tokens. Otherwise use 4, 8, 12, 16, 24, 32 and 48 for component spacing. Document justified exceptions. Apply the [human interface review](references/human-interface-review.md) to compare repeated components, walk the task without coaching and explain major changes with before/after evidence and revised spacing, type and icon specs.
+Follow the project spacing tokens. Otherwise use 4, 8, 12, 16, 24, 32 and 48 for component spacing. Document justified exceptions. For generic or AI-looking screens, check decoration, copy, hierarchy, measured layout and interaction before restyling. Apply the [human interface review](references/human-interface-review.md) to compare repeated components, walk the task without coaching and explain major changes with before/after evidence and revised spacing, type and icon specs.
 
 Reference: `references/interface-craft.md` for layout, grids, spacing, type, colour, depth, tables and dashboards. Use method 07 to test the existing or proposed visual scales against the hierarchy and density; preserve meaningful semantic exceptions.
 
