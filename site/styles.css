@@ -204,3 +204,65 @@ aside h2{font-size:16px;line-height:48px;border-bottom:1px solid var(--rule);mar
 
 @media(max-width:340px){.drawing{display:none}}
 @media(forced-colors:active){.filter[aria-pressed=true],.library-switch input:checked+span{outline:2px solid Highlight}}
+
+/* The paper, books and bookmark sit at different depths. */
+.hero {
+  background:radial-gradient(ellipse at 87% 3%,#ffe8f780,transparent 33%),
+    radial-gradient(ellipse at 70% 95%,#d7e5ff,transparent 48%),var(--paper);
+}
+.catalog-shell .skill-card:not(.is-featured):not(:hover):not(:focus-visible) {
+  background:linear-gradient(155deg,#fff 60%,#f5f8ff);
+}
+.search-field {box-shadow:0 3px 0 #1f459817,0 12px 28px -12px #17357338}
+.drawing>path:first-of-type {mask-image:radial-gradient(ellipse,#000 42%,transparent 74%)}
+.volume {filter:drop-shadow(0 5px 3px #102a722e)}
+.site-footer {
+  background:radial-gradient(ellipse at 76% 63%,#203e82,transparent 43%),var(--night);
+}
+.leaf {transform-origin:240px 197px;opacity:0}
+.starlight {transform-origin:240px 59px}
+@media (max-width:760px) {
+  .site-footer {background:radial-gradient(ellipse at 50% 64%,#203e82,transparent 49%),var(--night)}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .volume {
+    animation:shelve 760ms cubic-bezier(.22,.72,.22,1) backwards;
+    transition:transform 480ms cubic-bezier(.2,.8,.25,1);
+  }
+  .middle {animation-delay:130ms}
+  .upper {animation-delay:260ms}
+  .ribbon {transition:transform 450ms ease;transform-origin:316px 98px;animation:unfurl 920ms 480ms backwards}
+  .glints {animation:ink 800ms 680ms backwards}
+  .reading .leaf {animation:turn 1650ms 150ms ease-in-out}
+  .reading .starlight {animation:shine 1450ms 350ms ease-in-out}
+  .arrow,#back-top span {transition:transform 200ms ease-out}
+  .skill-card:is(:hover,:focus-visible) .arrow {transform:translate(3px,-3px)}
+  #back-top:is(:hover,:focus-visible) span {transform:translateY(-3px)}
+  @media (hover:hover) and (pointer:fine) {
+    .drawing:hover .upper {transform:translate(8px,-21px)}
+    .drawing:hover .middle {transform:translate(-12px,-7px)}
+    .drawing:hover .lower {transform:translate(4px,2px)}
+    .drawing:hover .ribbon {transform:rotate(-12deg)}
+  }
+}
+@keyframes shelve {
+  from {transform:translate(-12px,-32px);opacity:0}
+  65% {transform:translateY(2px);opacity:1}
+}
+@keyframes unfurl {
+  from {transform:scale(.2) rotate(-20deg)}
+  60% {transform:scale(1.06) rotate(6deg)}
+}
+@keyframes ink {from {opacity:0;transform:translateY(10px)}}
+@keyframes turn {
+  0% {opacity:0;transform:scaleX(-1)}
+  12% {opacity:1}
+  50% {transform:scale(.06,1.1)}
+  88% {opacity:1}
+  100% {opacity:0;transform:scaleX(1)}
+}
+
+@keyframes shine {
+  45% {transform:translateY(-10px) scale(1.06);opacity:.65}
+  70% {transform:translateY(2px)}
+}

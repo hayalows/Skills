@@ -659,3 +659,12 @@ document.addEventListener("keydown",event=>{
   }
 });
 init();
+
+// Replay the page turn only when the illustration comes back into view.
+const footerBook = document.querySelector('.open-book');
+if (footerBook && 'IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(([entry]) => {
+    footerBook.classList.toggle('reading', entry.intersectionRatio >= 0.5);
+  }, {threshold: 0.5});
+  observer.observe(footerBook);
+}

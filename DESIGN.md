@@ -32,6 +32,10 @@ Use system sans-serif for controls and catalogue, system monospace for version m
 - Preserve existing URLs, keyboard interactions, search, filters, loading, retry, clipboard and downloads. No new font downloads or runtime dependencies.
 - Check 320, 375, 760, 761, 768 and 1280 px layouts for horizontal overflow, search visibility, focus, route and catalogue parity, and readable text.
 
+## Illustration and depth
+
+Keep the grid behind the stack, with a soft pool of light, printed shadows and pink bookmark in front. Let the volumes settle in sequence on entry. Fan them apart on fine-pointer hover. In the footer turn a leaf around the spine when the book enters view. Limit motion to short sequences, with no idle loop. Keep cards stationary, accent the arrow and give search a raised edge. Show all content immediately and keep a static composition for reduced motion.
+
 ## References and provenance
 
 General principles informed by the third-party analyses in [VoltAgent awesome-design-md](https://github.com/VoltAgent/awesome-design-md): [Vercel analysis](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/vercel/DESIGN.md) (blob 987140b5394c2a4ada4ef324f2d19ef66caf4338), for restrained technical surfaces and spacing; [GitBook analysis](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/gitbook/DESIGN.md) (blob 280521e54bddf87ab306e9f01b1caefe0bf644d0), for documentation clarity and hierarchy. The latter identifies getdesign.md as its analyst and carries its own [licence](https://getdesign.md/license). No third-party file, logo, proprietary font or branded asset is redistributed.
