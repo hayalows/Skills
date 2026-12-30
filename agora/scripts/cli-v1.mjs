@@ -13,6 +13,7 @@ Start in a trusted project. The selected platform runs its own sessions; no othe
   agora resume [directory] [--json] (saved limits only; put . before options for this directory)
 Use run instead of init + start for immediate execution. init is always offline.
   agora status | inspect | report | pause | resume | stop | archive [directory]
+  agora native --help              opt-in private native-owner research (Node 24+)
   agora skill [--path]              read this installation's agent guidance or print its path
   agora info --json                 machine-readable contract
   agora models [platform]           executable discovery, not a live model catalogue
@@ -28,7 +29,7 @@ Use a disposable worktree or real sandbox. A file integrity check is not an OS p
 const info = {schemaVersion:1,name:pkg.name,version:pkg.version,node:pkg.engines.node,
   hosts,requiresOtherHosts:false,quickGoalMode:'independent',freshVerifier:true,reviewProtocolDefault:'scoped-v2',
   skillCommand:'agora skill',
-  commands:['skill','init','run','start','status','inspect','report','pause','resume','stop','archive','doctor','providers','models','info','legacy','verify-install','host-launch','host-return'],
+  commands:['skill','init','run','start','status','inspect','report','pause','resume','stop','archive','doctor','providers','models','info','legacy','verify-install','host-launch','host-return','native'],
   extractions:{success:'status === "complete" and verification.mode === "independent" for strict goals',financial:'budgetUsd is a reservation estimate, not an enforceable provider spending cap'},
   protocol:{external:'AGORA_WORKER: absolute trusted executable, stdin JSON request, stdout JSON result; diagnostics go to stderr'}};
 function relPath(v){
@@ -101,8 +102,21 @@ function validateLifecycleOptions(cmd,rest) {
 function validHost(host) { if (!hosts.includes(host)) throw Error('Unknown platform: '+host);return host; }
 export async function main(args,base) {
   const [cmd,...rest]=args;
-  if(process.env.AGORA_WORKER_CONTEXT==='1' && ['init','run','start','resume','stop','pause','archive','legacy','host-launch','host-return'].includes(cmd)) throw Error('Nested AGORA orchestration is disabled inside worker sessions.');
+  if(process.env.AGORA_WORKER_CONTEXT==='1' && ['init','run','start','resume','stop','pause','archive','legacy','host-launch','host-return','native'].includes(cmd)) throw Error('Nested AGORA orchestration is disabled inside worker sessions.');
   if(!cmd||['help','-h','--help'].includes(cmd)) {console.log(help);return;}
+
+  if(cmd==='native'){
+    const hold=(reason)=>{console.log(JSON.stringify({status:'HOLD',reason,controllerAuthority:false,nativeHostVerified:false}));process.exitCode=2};
+    if(rest.length===0||rest.length===1&&['--help','help','-h'].includes(rest[0])){console.log('Experimental owner-recorded native helper (Node 24+; no automatic role dispatch or server). Commands: init|status|adopt|intent|observe|check|verify|stop|resume ROOT EXACT_APP_PARENT [args]. Unknown original: HOLD, never replay.');return;}
+    if(Number(process.versions.node.split('.')[0])<24){hold('Native mode requires Node 24 or newer; stable serial unchanged');return;}
+    let available=false;try{const {DatabaseSync}=await import('node:sqlite');const db=new DatabaseSync(':memory:',{timeout:0,allowExtension:false});try{db.exec('BEGIN IMMEDIATE');available=db.isTransaction===true;db.exec('ROLLBACK');available=available&&db.isTransaction===false}finally{db.close()}}catch{}if(!available){hold('Native SQLite capability unavailable');return;}
+    const {spawnSync}=await import('node:child_process');const file=fileURLToPath(new URL('./native-owner/agora-native.mjs',import.meta.url));const env={...process.env};delete env.NODE_OPTIONS;delete env.NODE_PATH;
+    const r=spawnSync(process.execPath,['--no-warnings',file,...rest],{env,shell:false,windowsHide:true,stdio:['ignore','pipe','pipe'],timeout:120000,maxBuffer:2097152});
+    if(r.error||r.signal||![0,2].includes(r.status)||!Buffer.isBuffer(r.stdout)){hold('Native command outcome unavailable; inspect original root, do not replay');return;}
+    let v;try{v=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(r.stdout));if(!v||typeof v.status!=='string'||v.controllerAuthority!==false||v.nativeHostVerified===true)throw Error('scope')}catch{hold('Native response unavailable; inspect original root, do not replay');return;}
+    if(v.status==='OWNER_LOCAL_INTENT_READBACK_ONLY'){try{if(r.status!==0)throw Error('unqualified child outcome');const {advanceOwnerHandoffWall,bytes}=await import('./native-owner/protocol.mjs');const handoff=advanceOwnerHandoffWall(v.handoff,Date.now());if(!handoff)throw Error('expired or rollback');v.handoff=handoff;process.stdout.write(Buffer.concat([bytes(v),Buffer.from('\n')]));process.exitCode=0;return;}catch{hold('Original committed intent expired or wall regressed before installed handoff; inspect original root, do not replay');return;}}
+    process.stdout.write(r.stdout);process.exitCode=r.status;return;
+  }
   if(cmd==='host-launch'||cmd==='host-return'){
     if(rest.length!==1)throw Error('Supply the ticket UUID and a host-attested JSON record on stdin');
     const {recordHost}=await import(new URL('host-handoff-v1.mjs',base));let parts=[],n=0;

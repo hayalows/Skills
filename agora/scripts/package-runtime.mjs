@@ -16,7 +16,7 @@ function safe(rel) {
     !rel.split('/').some(s => !s || s === '.' || s === '..');
 }
 function manifestContent() {
-  const names=['package.json','README.md','LICENSE','SKILL.md','AGENTS.md','scripts/agora.mjs','scripts/cli-v1.mjs','scripts/verify-install.mjs','examples/host-bridge.mjs'];
+  const names=['package.json','README.md','LICENSE','SKILL.md','AGENTS.md','scripts/agora.mjs','scripts/cli-v1.mjs','scripts/verify-install.mjs','examples/host-bridge.mjs','scripts/native-owner/agora-native.mjs','scripts/native-owner/checker.mjs','scripts/native-owner/hosted-preview.mjs','scripts/native-owner/native-app-state.mjs','scripts/native-owner/owner-public-input.mjs','scripts/native-owner/protocol.mjs','scripts/native-owner/sqlite-ledger.mjs','scripts/native-owner/windows-owner-private.mjs','scripts/native-owner/SOURCE-PINS.json','scripts/native-owner/README.md'];
   function walk(d, rel) {for(const ent of fs.readdirSync(d,{withFileTypes:true})){const f=rel+'/'+ent.name;if(ent.isDirectory())walk(path.join(d,ent.name),f);else if(ent.isFile())names.push(f);else throw Error('Linked package item: '+f);}}
   walk(target,'runtime');
   const files=Object.fromEntries(names.sort().map(n=>[n,createHash('sha256').update(fs.readFileSync(path.join(pkg,n))).digest('hex')]));

@@ -1,6 +1,6 @@
 {
   "name": "hayalows-agora-local",
-  "version": "1.0.11",
+  "version": "1.1.0",
   "private": true,
   "description": "A standalone, checkpointed local goal runner with independent verification.",
   "license": "MIT",
@@ -21,7 +21,17 @@
     "AGENTS.md",
     "examples/host-bridge.mjs",
     "scripts/verify-install.mjs",
-    "PACKAGE-MANIFEST.json"
+    "PACKAGE-MANIFEST.json",
+    "scripts/native-owner/agora-native.mjs",
+    "scripts/native-owner/checker.mjs",
+    "scripts/native-owner/hosted-preview.mjs",
+    "scripts/native-owner/native-app-state.mjs",
+    "scripts/native-owner/owner-public-input.mjs",
+    "scripts/native-owner/protocol.mjs",
+    "scripts/native-owner/sqlite-ledger.mjs",
+    "scripts/native-owner/windows-owner-private.mjs",
+    "scripts/native-owner/SOURCE-PINS.json",
+    "scripts/native-owner/README.md"
   ],
   "scripts": {
     "prepack": "node scripts/package-runtime.mjs prepare",

@@ -24,6 +24,6 @@ test('canonical package bytes repeat across separate folder copies and CRLF chec
  const tar=readTar(gunzipSync(archives[0])), manifest=JSON.parse(tar.get('PACKAGE-MANIFEST.json'));
  assert.equal(tar.size,Object.keys(manifest.files).length+1);
  for(const [n,v]of Object.entries(manifest.files))assert.equal(hash(tar.get(n)),v,n);
- assert(tar.has('runtime/agora-persistent/review-packet-v1.mjs'));
+ assert(tar.has('runtime/agora-persistent/review-packet-v1.mjs'));const nativeMembers=["scripts/native-owner/agora-native.mjs", "scripts/native-owner/checker.mjs", "scripts/native-owner/hosted-preview.mjs", "scripts/native-owner/native-app-state.mjs", "scripts/native-owner/owner-public-input.mjs", "scripts/native-owner/protocol.mjs", "scripts/native-owner/sqlite-ledger.mjs", "scripts/native-owner/windows-owner-private.mjs", "scripts/native-owner/SOURCE-PINS.json", "scripts/native-owner/README.md"];for(const n of nativeMembers)assert(tar.has(n)&&manifest.files[n],n);assert.deepEqual([...tar.keys()].filter(n=>n.startsWith('scripts/native-owner/')).sort(),nativeMembers.slice().sort());
  for(const n of ['AGENTS.md','SKILL.md'])assert(tar.has(n)&&manifest.files[n],n+' must be shipped and verified');
 });

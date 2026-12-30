@@ -39,7 +39,7 @@ test('Standalone tarball through offline npm install, with no source checkout or
   const invoke=(args,extra={})=>process.platform==='win32'?run(process.execPath,[path.join(install,'scripts','agora.mjs'),...args],{cwd:project,env:{...env,...extra}}):run(binary,args,{cwd:project,env:{...env,...extra}});
   const version=JSON.parse(fs.readFileSync(path.join(install,'package.json'),'utf8')).version;
   assert.equal(ok(invoke(['--version'])),version);
-  const info=JSON.parse(ok(invoke(['info','--json'])));assert.equal(info.quickGoalMode,'independent');assert.equal(info.reviewProtocolDefault,'scoped-v2');
+  const info=JSON.parse(ok(invoke(['info','--json'])));assert.equal(info.quickGoalMode,'independent');assert.equal(info.reviewProtocolDefault,'scoped-v2');assert(info.commands.includes('native'));assert.match(ok(invoke(['native','--help'])),/Experimental owner-recorded/);assert.notEqual(invoke(['native','--help'],{AGORA_WORKER_CONTEXT:'1'}).status,0);
   const installed=JSON.parse(ok(invoke(['verify-install'])));assert.equal(installed.ok,true);assert.ok(installed.verifiedFiles>=18);assert.equal(JSON.parse(ok(invoke(['verify-install',installed.manifestDigest]))).ok,true);assert.notEqual(invoke(['verify-install','0'.repeat(64)]).status,0);
   assert.ok(info.commands.includes('skill'));assert.equal(info.skillCommand,'agora skill');
   // Discovery reads the trusted package, never an unrelated file in the caller's cwd.
