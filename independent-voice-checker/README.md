@@ -1,6 +1,8 @@
 # Independent Voice Checker 1.0.0
 
-A separate evaluator for Papa Kojo's writing. It does not load or modify the active skill, write prose, or decide which draft sounds like its author. This is an initial experimental release, not a validated replacement for Original's own checks.
+Use this to flag a passage for another read. To write or revise in my voice, start with [Papa Kojo Writing Style](../papa-kojo-writing-style/README.md). The checker’s 1.0.0 version is separate from the writing skill’s 4.1.2 version.
+
+This is an evaluator for drafts. It does not load or modify the active skill, write prose, or decide which draft sounds like its author. This is an initial experimental release, not a validated replacement for Original's own checks.
 
 This implementation builds on the user's feedback, the Gemini-supplied v4.1 design (broader illustrative setups, common-word syllable exceptions, lexical and rhythm diagnostics, written numbers and scope cues), and the frozen Original v3.0.4 tools. The four baseline modules are copied from commit `43a1d69a840a64d8aed4a1d288c5fe18fbb5ab95` into this directory for reproducible comparisons; no active skill imports are required. The new checker uses the baseline metric formulas and style vocabulary, so it is operationally separate, not statistically independent of the skill.
 

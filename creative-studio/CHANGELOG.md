@@ -1,3 +1,7 @@
+# 4.3.0 · Register
+
+Kiln now keeps a record of each application in a job. Once the requested pieces and the approved artwork are locked, you can repair one piece and keep the reviews for the others. Export checks that every requested piece has an accepted render of its current version. The [production pilot](benchmarks/production-pilot/README.md) documents 42 applications across five fictional identities. Those were concept proofs, not client or manufacturing approvals. See the [production guide](references/persistent-production.md) to try the workflow.
+
 # 4.2.0 · Kiln
 Integrates Form & Signal and Human Poster Craft as conditional composition and communication specialists, with a poster-scope audit, specialist inventory, supporting protocols and routing tests. Retains 4.1 surface-aware mockups, logo intelligence, V4 divergence and book production. No independent creative benchmark implied.
 

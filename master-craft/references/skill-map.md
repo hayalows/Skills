@@ -1,12 +1,14 @@
 # Master Craft: skill map
 
+This is the legacy checkout map. The inventory check reads the paths below relative to the `master-craft` directory. A Markdown viewer opens them from `references` instead, so those links may not open in GitHub. For clickable entries use the [published directory](https://skills.hayalows.com/) or open the folder beside `master-craft` in your checkout. The [current routing guide](../SKILL.md) explains which method to use.
+
 This is a **curated routing hint list**, not the authoritative inventory and not a command to load every skill. New skills, renamed folders and updated instructions are automatically detected by the live Git tree; do not reject a skill because it is absent from this map. Read the [freshness protocol](freshness.md) before selecting skills. Paths are relative to `master-craft/` in a complete `hayalows/Skills` checkout. **Before applying a selected skill, read its actual `SKILL.md` and any relevant references.** This map summarizes triggers; the skill file controls its own method. New files may be added after this index was written. Use the current main branch tree or `node master-craft/scripts/inventory.mjs --latest --json` to find them automatically. The map may be revised later for better descriptions, but must never override currently committed skill content. Do not assume a copied skill is installed in the active agent runtime.
 
 **Selection:** usually choose one task-domain owner, `personal-craft` for substantial execution, and zero to three conditional specialists. Use additional skills only where a specific quality gate needs them. A tiny rewrite, read-only audit, or explanation may need only one. Avoid loading competing procedures simultaneously. Distinguish model-invoked vs user-invoked and experimental skills; reading a manual is not the same as invoking a named command.
 
 ## Core execution, product, brand, writing and reporting
 
-Six skills touch interface work. The chooser table is in the [entrypoint](../SKILL.md#which-design-skill): one lead per job.
+For the original interface chooser see [Which design skill?](../legacy.md#which-design-skill).
 
 - [personal-craft](../personal-craft/SKILL.md) — Execution baseline for substantial code, research, design, QA; obey verification policy.
 - [product-design-os](../product-design-os/SKILL.md) — Product tasks: flows, UI/UX, visual direction, accessibility, interaction states, responsive systems, build-and-look verification and rubric scoring. Self-contained.
@@ -28,7 +30,7 @@ Six skills touch interface work. The chooser table is in the [entrypoint](../SKI
 - [lunour-naming](../lunour-naming/SKILL.md) — Company/product/feature naming and screening.
 - [human-copywriting](../human-copywriting/SKILL.md) — Audience-aware persuasive or explanatory original writing.
 - [humanize-my-writing](../humanize-my-writing/SKILL.md) — Repair existing prose while preserving meaning and voice.
-- [papa-kojo-writing-style](../papa-kojo-writing-style/SKILL.md) — Papa Kojo's own voice (v3.0 "Original") for messages, posts, emails, talks and essays.
+- [papa-kojo-writing-style](../papa-kojo-writing-style/SKILL.md) — Papa Kojo’s own voice for messages, posts, emails, talks and essays. The [writing skill in this checkout](../../papa-kojo-writing-style/SKILL.md) is Living Thought Refined 4.1.2.
 - [thoughtful-cold-email](../thoughtful-cold-email/SKILL.md) — Relevant ethical outreach and proposal messages.
 - [create-opportunities](../create-opportunities/SKILL.md) — Find real clients/jobs, generate proof of work and bounded proposals.
 - [consulting-grade-reports-decks](../consulting-grade-reports-decks/SKILL.md) — Research-led business analyses, briefs and persuasive report structure.

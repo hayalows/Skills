@@ -1,12 +1,14 @@
 # Persistent Craft 1.0.0
 
-A portable execution discipline, not a native reasoning setting or autonomous scheduler.
+When I come back to an unfinished job, I want to know what I can trust without starting over. If a report is drafted but a figure has no original source, save the draft and mark that figure as unverified. The next session can look for the source instead of writing the report again.
+
+[Persistent Craft](SKILL.md) describes what to record. It does not keep a model running after the host stops.
 
 Invoke: "Use Persistent Craft to investigate this claim until you recover the original source or establish why it cannot be verified." For builds, supply acceptance criteria; for monitoring, supply a cadence or event and end condition.
 
 Works alongside Master Craft (routing), Personal Craft (quality), Deep Intelligence (research) and Agent Team Architect (delegation). Use one lead and avoid redundant workflows. No account IDs or secrets belong in checkpoints. Store task state privately outside this public repository.
 
-Files: SKILL.md, references/reverse-tracing.md, references/continuity.md, templates/checkpoint.json, evaluations/scenarios.md, scripts/validate.mjs.
+Start with the [checkpoint template](templates/checkpoint.json) and the [resume guide](references/continuity.md). If a citation is missing, the [reverse-tracing guide](references/reverse-tracing.md) explains how to find the original. For an actual checkpointed run with a worker and a fresh reviewer, see the [Agora guide](../agora/USER-GUIDE.md).
 
 Run `node persistent-craft/scripts/validate.mjs path/to/checkpoint.json`. This checks structural completion gates only, not truth or model performance.
 

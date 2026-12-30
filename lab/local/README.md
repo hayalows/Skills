@@ -1,5 +1,7 @@
 # Master Craft 3.4 local search
 
+If you just want to find a skill or copy a guide, use the [online library](https://skills.hayalows.com/). The optional setup below is for an assistant that needs to find methods in a verified copy on your computer.
+
 Ask “Use Master Craft to check whether this font covers Ghanaian names.” The assistant needs the updated [entry](../../master-craft/SKILL.md), [device instructions](../../master-craft/local.md), a permitted process tool and a designated computer. The model finds candidate files. The host must inspect them, run permitted checks and report evidence. A connected plugin alone cannot load a skill or wake an offline PC.
 
 | Available | What happens |

@@ -1,14 +1,20 @@
-# Logo Design Intelligence v1.0.0
+# Logo Design Intelligence 1.0.0
 
-Standalone skill candidate for Creative Studio 2.5.1. Based on design methods studied in George Bokhua's *Principles of Logo Design* and James Martin's *Made by James*. This is an original workflow and technical preflight toolkit, not a reproduction of the books. Read `SKILL.md` first, then the relevant reference modules. The proposed merge steps are in `references/integration.md`.
+If the logo looks right on a mockup but disappears on a small label, the mark still needs work. Start with the [skill guide](SKILL.md) for a new mark, a refinement or an audit of an existing logo. The [public directory listing](https://skills.hayalows.com/#/specialist/logo-design-intelligence) is the public entry point.
 
-Try: "Use Logo Design Intelligence to develop a brand mark for [brand]. Start with the actual brief, map ideas, produce rough sketches across distinct territories, compare and refine the best candidates, render the vectors and show the evidence. Flag anything untested."
+[Creative Studio 4.3.0](../creative-studio/README.md) includes this specialist. A logo audit leaves the existing artwork alone. A redesign needs the owner's permission. The [integration guide](references/integration.md) explains when the planner calls the specialist and how it protects approved artwork.
 
-Technical preflight: install the dependencies from `scripts/requirements.txt`, then run `python scripts/audit_svg.py examples/fixtures/pass.svg --out /tmp/logo-proof`. Run the fail fixture to confirm that live text and image dependencies are flagged. The script is deliberately conservative; it is not a general SVG sanitizer or subjective quality scorer. Inspect the proof manually.
+Try this: *Use Logo Design Intelligence for a café sign. Show me how the two strongest sketches read in black and white and at the size of a receipt stamp. Keep the sketches beside the recommendation so I can see what changed.*
 
-`evals/benchmark.md` is a proposed creative evaluation suite; no LLM benchmark claims are made. This branch proposes integration into Creative Studio 2.5.1. The specialist planner is wired; full repository CI and independent creative tests remain pending. No original book artwork or text extracts are included in this package.
+## Check a vector
 
-`examples/optical-lab.svg` and `.png` contain original diagnostic illustrations of overshoot, reversal and counterspace. Values shown are examples for comparison, not universal recommendations. `examples/pass-proof` and `examples/fail-proof` contain actual preflight results from the two simple fixtures. The pass fixture is a technical test, not a proposed brand logo.
+From this folder, install the dependencies in [requirements.txt](scripts/requirements.txt) in your Python environment. Then run:
 
-## Creative Studio 3.1 integration
-Registered in the shared catalogue and planner for new or authorized logo work. Existing logos remain protected. The book-source map and original research are retained. Custom Lettering Lab is a studio extension. Run `python tests/preflight_test.py` for the pass/reject fixtures.
+```sh
+python scripts/audit_svg.py examples/fixtures/pass.svg --out /tmp/logo-proof
+python tests/preflight_test.py
+```
+
+The test checks that the clean fixture passes and the fixture with live text and an image dependency fails. Open the [optical study](examples/optical-lab.svg) to see how overshoot, reversal and narrow spaces affect the drawing. A clean preflight cannot tell you whether a mark is original or memorable.
+
+The [source notes](references/source-map.md) credit George Bokhua's *Principles of Logo Design* and James Martin's *Made by James*. No book artwork or extracts are bundled here. The [creative evaluation](evals/benchmark.md) is a proposed test, not a published score.

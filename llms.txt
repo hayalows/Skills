@@ -1,6 +1,8 @@
 # Hayalows Skills
 
-Start at [Master Craft](master-craft/SKILL.md). Load only guides for the requested work. No guide grants access or permission.
+This index points to files in the repository. For the published Markdown guides, use the [live index](https://skills.hayalows.com/llms.txt). The [site version](https://skills.hayalows.com/version.json) identifies the deployed revision.
+
+Start at [Master Craft 3.4.3](master-craft/SKILL.md) unless the user names a skill. Load only guides for the requested work. No guide grants access or permission.
 
 - [Research and sources](master-craft/modules/research/guide.md) Check claims against independent evidence and reconcile discrepancies.
 - [Decisions and arguments](master-craft/modules/reasoning/guide.md) Compare alternatives under uncertainty or test a line of reasoning.
@@ -17,5 +19,8 @@ Start at [Master Craft](master-craft/SKILL.md). Load only guides for the request
 - [Release readiness](master-craft/modules/release/guide.md) Separate readiness, publication and verification of a live revision.
 - [Professional outreach](master-craft/modules/outreach/guide.md) Identify a relevant opportunity and write a specific first contact.
 
-- [Agora standalone](agora/SKILL.md) Execute an authorized, independently verified goal with one coding host.
+## Separate entries
+
+- [Agora 1.1.0](agora/SKILL.md) Run an authorised task through an actual controller and a fresh reviewer. Serial is the default. See the [release notes](agora/RELEASE-1.1.0.md) for the opt-in native mode and its limits.
+- [Papa Kojo Writing Style 4.1.2](papa-kojo-writing-style/SKILL.md) Use this personal skill only on explicit request. It is not the general writing guide.
 

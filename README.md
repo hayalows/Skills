@@ -1,14 +1,14 @@
 # Hayalows Skills
 
-Tell your assistant what you need. [Master Craft](master-craft/SKILL.md) chooses a method, checks what it can do and asks for evidence before calling the work finished.
+[Browse Hayalows Skills](https://skills.hayalows.com/) if you want one guide you can use today. If you want the files behind a guide or need to know which version you have, use this repository. The [site’s version record](https://skills.hayalows.com/version.json) tells you which commit is live. It can differ from `main`.
 
-**Master Craft 3.4.3** · [How it works and what passed](lab/local/README.md) · [Host integration](lab/guard4/README.md) · [Migration](master-craft/README.md)
+## Where I’d start
 
-## Standalone Agora
+If you know the result you need but not which skill to use, start with [Master Craft 3.4.3](master-craft/SKILL.md). Give it a task and something you can check. It can choose a method for reviewing a sign-up screen, for example, but your assistant still needs to open the screen and show you where someone gets stuck. [Browse the guides](https://skills.hayalows.com/#/skill/master-craft) or [install the planner](#start-in-a-minute).
 
-[Agora](agora/README.md) is a separate, checkpointed local goal runner with independent verification. It is not a Master Craft integration and does not require another coding host.
+For a job you need to pause and resume, use [Agora 1.1.0](agora/README.md). It saves progress and asks a fresh reviewer to check the work. You can run it without Master Craft. It runs one job step at a time by default. Parallel work is an experimental option on Node 24 or newer and needs a host that can launch the agents. The [release notes](agora/RELEASE-1.1.0.md) show where real agent runs overlapped and what the Windows trials did not prove. See the [operator guide](agora/USER-GUIDE.md) before choosing a mode.
 
-See [installation and invocation](agora/README.md), [the skill guide](agora/SKILL.md), and the documented provider limits. Verify with `npm run test:agora`.
+For something I’ll send in my own name, ask for [Papa Kojo Writing Style 4.1.2](papa-kojo-writing-style/SKILL.md). For your own writing there’s a separate guide to [working from your examples](lab/writing/README.md). My profile is not part of the standard installation.
 
 ## Start in a minute
 
@@ -16,7 +16,7 @@ With a file-reading assistant, open this checkout and ask it to read `master-cra
 
 > Use Master Craft to check our sign-up screen on a phone. Return the first three places someone might get stuck and explain how you know. Don't edit anything.
 
-With only chat, paste the [entry](master-craft/SKILL.md) or a guide from the [directory](llms.txt) above your task. Give the assistant the screen or text it should examine. Ask which decision changed because of the guide and what evidence it checked.
+If your assistant only has chat, open a guide on the [public site](https://skills.hayalows.com/) and paste its instructions above your task. The [online guide index](https://skills.hayalows.com/llms.txt) also links directly to the Markdown files. Give the assistant the screen or text it should examine. Ask which decision changed because of the guide and what evidence it checked.
 
 For a local installation, use a trusted checkout, Node 22 or newer and a fresh destination outside the repository.
 
@@ -27,11 +27,11 @@ node lab/install.mjs ../craft-trial
 node ../craft-trial/master-craft/core/cli.mjs "Research a scholarship and draft my application"
 ```
 
-Point your assistant at the resulting master-craft folder or place it in its supported skills directory. The installer refuses to replace an existing folder. The standard pack carries 14 guides and 30 specialist workflows with reviewed references and production tools. Add `--lite` for guides and core code only. Keep your trusted fingerprint. No account, package download or API key is required to run the planner. Use a full Git clone for historical research and [optional collection recovery](lab/optional/README.md).
+Point your assistant at the resulting master-craft folder or place it in its supported skills directory. The installer refuses to replace an existing folder. The standard pack carries 14 guides and 31 specialist workflows with reviewed references and production tools. Add `--lite` for guides and core code only. Keep your trusted fingerprint. No account, package download or API key is required to run the planner. Use a full Git clone for historical research and [optional collection recovery](lab/optional/README.md).
 
 ## Current 3.4 professional pack
 
-Gemini Frontend Design is a reviewed supporting method for visual website design and full-page critique, alongside Product Design OS. The public catalogue includes Business Craft; 31 reviewed specialist entries are downloadable and the other direct-only sources are linked without repackaging their contents. The commercial workflow automatically selects Business Craft for operating-business decisions, including both standard-library financial calculators. The original v3.3.0 tag remains the historical rollback baseline. The current optional Windows advisor uses the separately verified `3.4.3-current` installation.
+Gemini Frontend Design is a reviewed supporting method for visual website design and full-page critique, alongside Product Design OS. The [specialist catalogue](https://skills.hayalows.com/specialist-index.json) distinguishes the 31 downloadable specialist entries from entries that link to the original source. Downloading a guide does not install its tools. The commercial workflow automatically selects Business Craft for operating-business decisions, including both standard-library financial calculators. The original v3.3.0 tag remains the historical rollback baseline. The current optional Windows advisor uses the separately verified `3.4.3-current` installation.
 
 Master Craft 3.4 adds resilient partial advisory plans, explicit specialist selection and approved source-only consultation, per-objective planning and stricter evidence receipts. See [the adaptive research and verification](lab/local/ADAPTIVE34.md). The engine remains a planner and advisor; the host must execute and verify real work.
 
@@ -82,10 +82,10 @@ The CLI suggests routes from English cues. An assistant should use the meaning o
 - [Intelligence refoundation and experimental findings](lab/deep/README.md)
 - [Capability preservation matrix](lab/preservation/matrix.md)
 - [Neural model evaluation](lab/model/README.md)
-
 - [Using the planner, extensions and migration](master-craft/README.md)
 - [Configure a private writing profile](lab/writing/README.md)
 - [Earlier architecture and routing baseline](lab/README.md)
+- [Master Craft host integration](lab/guard4/README.md)
 - [Inventory of all 81 previous entries](lab/audit/inventory.md) and [provenance](lab/audit/README.md)
 
 Run `npm test` for regression and package checks, `npm run build` for the local directory and `npm run benchmark` for the routing comparison. The benchmark needs Git history and tar. Do not publish a full checkout as a public skill pack. Original work uses the [MIT licence](LICENSE). Retained sources carry their own notices and restrictions.

@@ -1,18 +1,19 @@
-# AI Ops Team (Google ADK 2.x + Gemini 4 Neon)
+# AI Ops Team
 
-## What It Solves
-Turns messy weekly/daily inputs (notes, links, local files) into a verified, **<1-page** deliverable using a 4-agent ADK 2.x graph (`Lead` → parallel `ScoutWeb` + `ScoutFiles` → `JoinNode` → `Scribe` → `Checker` loop capped at 2 rounds → Human-in-the-Loop `Approve`).
+Use this example when you have notes from the week and want a short brief you can check before sharing. The Lead sets the question. Two Scout branches collect material for the Scribe, and the Checker can send a draft back for a second round. An approval result hands the draft back to you. It does not send it to anyone.
 
-## Install in 3 Steps
-1. `cd C:\Users\USER\.gemini\antigravity\scratch\ai-ops-team`
-2. `pip install -r requirements.txt`
-3. Set your environment variable when ready for live runs:
-   - PowerShell: `$env:GEMINI_API_KEY="your-key-here"`
+## Try the example locally
 
-## Run in 1 Command
-- **Offline graph verification (no API key needed):**
-  `python main.py --dry-run "Summarize our Q4 launch priorities"`
-- **Live run on `gemini-4-neon`:**
-  `python main.py "Summarize our Q4 launch priorities"`
-- **Weekly improvement loop:**
-  `python main.py --weekly-review`
+Start at the root of your Skills checkout. Use a Python environment set aside for this example.
+
+```sh
+cd ai-ops-team
+python -m pip install -r requirements.txt
+python main.py --dry-run "Summarise this week's launch priorities"
+```
+
+The dry run builds the Google ADK graph and prints a **scripted example** of two review rounds. It writes a dry-run entry to `logs/runs.jsonl`. Its sample scores and citations are part of the example. It does not contact a model, read the files named in your task or establish a fact about your project.
+
+For a live run, the [runner](main.py) expects `GEMINI_API_KEY` in your environment and requests the model named in [the agent definitions](team/agents.py), currently `gemini-4-neon`. Check that your account supports it. An authorised run starts with `python main.py "Your task"`. The file Scout can read local file paths, so give it only material you can share with the provider. The web Scout has no search tool attached in this example. Check its citations against the originals before relying on them.
+
+`python main.py --weekly-review` prints a summary from the local log. The summary counts dry runs too, so its first-pass rate is not a live performance measure. The [skill guide](SKILL.md) explains the roles; the [graph](team/graph.py) shows how a failed review is routed.

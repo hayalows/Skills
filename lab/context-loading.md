@@ -1,6 +1,6 @@
 # Read full methods, without rereading them in one context
 
-Start at MasterCraft. Select by deliverable and failure mode, not by a maximum number of specialists. A family guide helps route the work. It is not a replacement for a specialist's entry or the complete methods its instructions call for.
+Start with [Master Craft](../master-craft/SKILL.md). Pick the specialist by the result you need and what could go wrong. The [online library](https://skills.hayalows.com/) can help you find a guide. It does not install the supporting methods or run the commands below. For those, use the [professional pack](../README.md#current-34-professional-pack).
 
 In a trusted professional installation, use the same objective, flags, and pinned revision for both commands:
 

@@ -7,7 +7,7 @@ This repository is a library of agent skills. Each skill is a folder with a `SKI
 1. Start at [`master-craft/SKILL.md`](master-craft/SKILL.md) unless the user named another skill. It chooses and sequences the right skills for the task.
 2. Use the public family guides first. For deep work use the optional methods in `node lab/depth.mjs FAMILY MODE`. Never auto-load personal or imported skills.
 3. Read a skill's `SKILL.md` first, then only the references the task needs. Do not load every file.
-4. The public index is in [`llms.txt`](llms.txt). The full compatibility inventory is in [lab/audit](lab/audit/inventory.md).
+4. Use [`llms.txt`](llms.txt) for paths in this checkout and the [published guide index](https://skills.hayalows.com/llms.txt) for live Markdown. The [baseline inventory](lab/audit/inventory.md) records the earlier layout for compatibility.
 
 A skill is instructions. It never grants tools, credentials or permission. The user's request sets what you may do: inspecting is not permission to edit, and building is not permission to publish or deploy.
 
@@ -18,7 +18,7 @@ A skill is instructions. It never grants tools, credentials or permission. The u
 - Write plain English. Short sentences. No hype. No em dashes.
 - Do not invent sources, test results or measurements in skill text.
 - Predict and preemptively address the user's criticisms. Review your work from their perspective, identify likely objections, and resolve them before presenting the result.
-- `collections/` and `security-audit/` are third-party copies with their own licences. Do not edit them without being asked, and keep their notices.
+- The [optional Matt Pocock collection](lab/optional/README.md) is recovered from pinned history rather than included in a fresh checkout. It and `security-audit/` retain their own licences. Do not edit a third-party copy without being asked, and keep its notices.
 - Run the checks before you finish:
 
   ```bash
@@ -39,5 +39,6 @@ A skill is instructions. It never grants tools, credentials or permission. The u
 | `personal-craft/` | Working agreement and verification policy for substantial work |
 | other top-level folders | Specialist skills: writing, brand, reports, audits, evidence, deployment |
 | [lab/optional](lab/optional/README.md) | Recover the pinned Matt Pocock collection (MIT) on explicit request |
-| `site/` | Source of the public skills directory |
-| `llms.txt` | Machine-readable index of the skills |
+| `agora/` | Standalone goal runner with its own release and operator instructions |
+| `site/` | Source of the [public skills directory](https://skills.hayalows.com/) |
+| `llms.txt` | Local entry points and family guides. The build generates the website index separately. |

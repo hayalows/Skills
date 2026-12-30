@@ -1,6 +1,6 @@
 # Hayalows Skills: visual system
 
-Scope: the public directory and skill reading pages in site/. This is an original Hayalows design contract, not an official brand specification or a copy of another product.
+Scope: the [public directory](https://skills.hayalows.com/) and its skill reading pages. Their source is in [site/](site/). This is an original Hayalows design contract, not an official brand specification or a copy of another product.
 
 ## Direction
 

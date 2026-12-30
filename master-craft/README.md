@@ -1,12 +1,14 @@
 # Master Craft 3.4.3
 
-See [local search and offline fallback](../lab/local/README.md) for optional Windows setup and measured results.
+If you already know which skill you want, open the [Hayalows Skills directory](https://skills.hayalows.com/) and choose it directly. I use Master Craft when the job crosses disciplines. A forecast in a board note is a good example: someone needs to check the figures before the note is written.
+
+Start with [the skill entry](SKILL.md) for that choice. The [local search and offline guide](../lab/local/README.md) covers the optional Windows setup.
 
 The entry works in plain text. The optional ES modules let a host check a proposed plan and evidence ledger without calling a model. Nothing automatically sends the prompt anywhere.
 
 ## Professional installation
 
-Start with [the installation guide](../README.md). Use the [professional graph API](../lab/deep/README.md) to select actual methods. [Dispatch](../lab/execution/README.md) is an optional adapter for trusted Node hosts. The planning commands alone never invoke tools or agents. The public directory provides portable guides only. The following sections describe the lower-level planning API.
+Start with [the installation guide](../README.md). Use a trusted checkout and an empty destination for the installation; keep the fingerprint it prints. Use the [professional graph API](../lab/deep/README.md) to select actual methods. [Dispatch](../lab/execution/README.md) is an optional adapter for trusted Node hosts. The planning commands alone never invoke tools or agents. The public directory provides portable guides only. The following sections describe the lower-level planning API.
 
 Read the [3.0 dispatch contract](../lab/runtime3/README.md) before upgrading. Declared effects require live authorization. Reconcile earlier receipts before resuming. The [retrieval guide](../lab/transfer3/README.md) explains how to bring an additional tool into a plan.
 
@@ -14,7 +16,7 @@ Read the [3.0 dispatch contract](../lab/runtime3/README.md) before upgrading. De
 
 Read [the 3.1 safeguards](../lab/guard4/README.md) before resuming. Keep an earlier install for old receipts and reconcile outstanding effects before starting a new revision. For total work budgets, use [horizon](../lab/horizon/README.md). Carry only the remaining budget across a new plan. Successful callbacks must represent actual observations. Allow for repeated checks.
 
-In compose options, use `links: [['type','experience']]` when an interface task needs the typography result. Both jobs must be selected. Direction runs producer to consumer. Automatic reporting edges already include selected trials, audits and other findings. With explicit goals or families, request independent review explicitly via `independentReview: true`. Neither selection nor scheduling creates a worker.
+From the installed `master-craft` directory, run the CLI example below. In compose options, use `links: [['type','experience']]` when an interface task needs the typography result. Both jobs must be selected. Direction runs producer to consumer. Automatic reporting edges already include selected trials, audits and other findings. With explicit goals or families, request independent review explicitly via `independentReview: true`. Neither selection nor scheduling creates a worker.
 
 ```sh
 node core/cli.mjs "Check an interface with multilingual prices" --goals type,experience --link type:experience --review

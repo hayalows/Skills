@@ -1,6 +1,8 @@
 # Agent Team Architect v1.2.0: Evidence-First Evaluation
 
-A portable skill adapted from a user-supplied agent architecture prompt. It builds the smallest dependable team and evaluates outputs against a frozen rubric with explicit evidence, weighted scores, unknowns, mandatory floors, bounded repairs and approval scope.
+I would start with the check before adding another agent. If a brief needs three figures from a source table, decide how you will verify those figures before you see the draft. A high writing score cannot make up for a missing figure if that figure is a requirement.
+
+This skill helps you design that review and compare it with what one agent could do. Its reference engine evaluates the evidence you supply. For a job that needs actual model sessions and a checkpoint you can resume, see [how Agora runs a goal](../agora/USER-GUIDE.md).
 
 ## Start
 
