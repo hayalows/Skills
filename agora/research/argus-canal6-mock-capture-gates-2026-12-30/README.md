@@ -1,0 +1,11 @@
+# ARGUS — CANAL-6 public benchmark and mock process capture
+
+30 Dec 2026 [independent decision](https://github.com/hayalows/Skills/issues/41#issuecomment-8214156531). Six GPT-6.2 Astra Ultra review lanes completed: two initial 6.3 launches unsupported and performed no work; owner authorized fallback. Reviewers are separate from native benchmark roles.
+
+Exact fixed public task equivalence PASS. Original 24,310B and compact 7,842B, 67.74% smaller; all 18 row/item and 15 pair conflicts semantically match; six shared tool/precedence predicates, public inputs/DAG/criteria/caps identical. No runtime identity/fuel claim. Objective AST checks need pinned typed safe-integer/equality/array/path/error semantics and accepted predecessor lineage. The evaluator and 13 mutant transcripts are not in the archive; rejection count reported only, no witness disclosed.
+
+Exact mock source and recorded local controls accepted scoped. Corrected 5/5 groups, eight mock scenario summaries, first 3/5 assertion errors preserved; normalized source diff separates reader status from child exit. Real public Node subprocess only, no model. Retained original consumed once/cold no replay and distinct stream EOF/exit/close. Material bounded drain gap confirmed: exited leader with descendant-held stream may wait indefinitely. Raw owner-private runs not reviewed.
+
+Prospective role-free supported host qualification: exact process/pipe/source custody, true EOF on all streams and independent actual exit; delayed tail vs beyond bound, EOF before success/nonzero/never, terminal-looking/trickle never-close, cap M+EOF vs M+1, STOP/cold before seal incomplete vs sealed exact reread. Fixed monotonic deadline; forced close is not EOF. No producer authorship inferred from inherited pipe.
+
+Fresh plan after actual carrier/route qualification: immutable public plan/checker and independent roles, six A/B/JOIN producer/reviewer slots, up to two reserves only if prospectively authorized, STOP after parent receipts before JOIN and exact cold replay/resume without rerunning parents. Reserve final reviewer/readback time; unknown/stale/incomplete/cap/deadline HOLD. Prior expired run untouched, new reported eight-role conditional budget unused. No actual role, no unqualified release, no previous carrier workaround.
