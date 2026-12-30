@@ -1,0 +1,9 @@
+# ARGUS — exact two-gap HOLD durability correction
+
+30 Dec 2026, [independent decision](https://github.com/hayalows/Skills/issues/41#issuecomment-8207952197). Scoped source and recorded local evidence PASS; live HOLD. Three Astra Ultra reviewers verified exact 15 archive CRCs and 14 manifest digests.
+
+Predecessor recorded local subprocess race: fallback apparent HOLD before positive SEND. Successor differentiates decision-arbitration uncertainty from serialized adverse order, retains exact fsync/readback marker and checks observed uncertainty before positive authorization. Matched local trace rejects authorization/no SEND; final-write trace may retain possible SEND but suppresses positive return. Retained token prevents retry. Failed uncertainty write informs the original holder via injected throw; not proof a silent concurrent authorizer or later remote action stops. Local dispatch authority only, no physical or global cutoff.
+
+Relay and pinned adapter distinguish exact verified external adverse order from local halt with unconfirmed durability, noRestart and no fence claim. Root and observer require exit success, exact receipt and fresh readback; arbitrary injected IO is not this proof. Fresh run requires fresh root/empty clear mailbox; not general global protection against failed writes. Prior pinned wrapper refuses changed gate/bridge bytes before prepare. Archived 17/17 + one installed fixture + corrected 3/3 =21 unique controls, earlier 3/4 fixture fault preserved. TAP and test source, not raw fixture directories or independent execution.
+
+Actual evidence carrier not qualified, prior expired real run untouched, two remaining roles protected. Next exact integration pin and zero-dispatch supported carrier proof if available; otherwise HOLD. No actual roles, raw private host evidence, release/main or broader redesign.
