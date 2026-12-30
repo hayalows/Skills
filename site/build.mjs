@@ -78,7 +78,7 @@ fs.writeFileSync('dist/LICENSE.txt',license)
 const productPaths=Object.keys(approved).filter(path=>/^product-design-os\/(SKILL|references\/[^/]+)\.md$/.test(path)).sort()
 const portableProductFiles=[
   'product-design-os/SKILL.md',
-  ...['visual-direction','build-and-verify','quality-rubric','comprehensive-interface-review','design-contract-bridge','interaction-specialists'].map(name=>'product-design-os/references/'+name+'.md')
+  ...['visual-direction','build-and-verify','quality-rubric','comprehensive-interface-review','human-interface-review','design-contract-bridge','interaction-specialists'].map(name=>'product-design-os/references/'+name+'.md')
 ]
 for (const path of portableProductFiles) if(!productPaths.includes(path))throw Error('Incomplete product bundle: '+path)
 for (const suffix of ['', '-full']) {
@@ -92,7 +92,7 @@ for (const suffix of ['', '-full']) {
 // The full downloadable bundle remains available without making every reader fetch it.
 const productEntry='product-design-os/SKILL.md'
 const integratedReview='product-design-os/references/comprehensive-interface-review.md'
-const focused=[productEntry,integratedReview].map(path=>source(path,approved[path]).toString()).join('\n\n---\n\n')
+const focused=[productEntry,integratedReview,'product-design-os/references/human-interface-review.md'].map(path=>source(path,approved[path]).toString()).join('\n\n---\n\n')
 fs.writeFileSync('dist/bundles/product-design-os-review.md',focused+'\n<!--\n'+license+'\n-->\n')
 
 // The reference identifies source. Compare actual file hashes to a trusted build.

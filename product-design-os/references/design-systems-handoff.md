@@ -65,20 +65,21 @@ Do not create component tokens for every one-off value. Add layers when reuse an
 
 ## 4. Spacing tokens
 
-Use a limited scale.
+Follow the project scale. For new systems the starter uses these CSS tokens at a 16px root.
 
-Example:
+| Token | CSS px equivalent |
+| --- | --- |
+| `--space-1` | 4 |
+| `--space-2` | 8 |
+| `--space-3` | 12 |
+| `--space-4` | 16 |
+| `--space-5` | 24 |
+| `--space-6` | 32 |
+| `--space-7` | 48 |
+| `--space-8` | 64 |
+| `--space-9` | 96 |
 
-```text
-space.1 = 4
-space.2 = 8
-space.3 = 12
-space.4 = 16
-space.6 = 24
-space.8 = 32
-space.12 = 48
-space.16 = 64
-```
+Reserve the final two steps for page composition.
 
 Map component spacing to tokens.
 
