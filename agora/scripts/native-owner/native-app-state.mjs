@@ -9,7 +9,8 @@ const nonempty=(v,max)=>typeof v==='string'&&Buffer.byteLength(v)>0&&Buffer.byte
 const prefix=(v,p)=>hostId(v)&&v.startsWith(p);
 export const OWNER_SCOPE='owner-recorded-cooperative-app-tool-v1';
 export const isOwnerPlan=p=>p?.sourceScope===OWNER_SCOPE;
-export const isSemanticRepairPlan=p=>isOwnerPlan(p)&&p.schema==='agora-native-app-owner-cooperative-repair-plan-v2';
+export const isReviewerRepairPlan=p=>isOwnerPlan(p)&&p.schema==='agora-native-app-owner-cooperative-repair-plan-v3';
+export const isSemanticRepairPlan=p=>isOwnerPlan(p)&&(p.schema==='agora-native-app-owner-cooperative-repair-plan-v2'||isReviewerRepairPlan(p));
 export const isRepairPlan=p=>isOwnerPlan(p)&&(p.schema==='agora-native-app-owner-cooperative-repair-plan-v1'||isSemanticRepairPlan(p));
 export function ownerRoleArtifactAuthority(p,ticket){
  if(!isRepairPlan(p))return null;ok(uuid(ticket),'exact artifact ticket');
@@ -18,8 +19,17 @@ export function ownerRoleArtifactAuthority(p,ticket){
 function roleAttempts(s,id,which){return s.roles.filter(r=>r.criterion===id&&r.role===which)}
 function followupsUsed(s){return s.roles.filter(r=>integer(r.attempt,2)).length}
 function repairPrior(ctx,s,id,which){
- if(!isRepairPlan(ctx.plan)||which!=='producer')return null;
+ if(!isRepairPlan(ctx.plan))return null;
  const n=node(s,id),a=roleAttempts(s,id,which),prior=a.at(-1);
+ if(which==='reviewer'){
+  if(!isReviewerRepairPlan(ctx.plan)||a.length!==1||!prior||prior.status!=='completed-unusable'||
+    prior.terminalUnusable?.cause!=='REVIEW_REASON_TOO_LONG'||n.status!=='blocked'||
+    n.reviewTicket!==prior.ticket||n.receipt!==null||n.checkResult?.verdict!=='pass')return null;
+  // Fingerprint the original production, checker and all ancestor evidence, not
+  // just the status label. A replacement cannot rebind an old failed review.
+  return prior.reviewBasisDigest===reviewBasisDigest(ctx,s,id)?prior:null;
+ }
+ if(which!=='producer')return null;
  if(!prior||n.status!=='blocked'||n.producerTicket!==prior.ticket||n.reviewTicket!==null||n.receipt!==null)return null;
  if(prior.status==='completed-unusable'&&prior.terminalUnusable)return prior;
  // Only the newer prospectively frozen schema admits one exact, determinate
@@ -28,7 +38,14 @@ function repairPrior(ctx,s,id,which){
  if(isSemanticRepairPlan(ctx.plan)&&prior.status==='completed'&&prior.checkerFailure&&n.checkResult?.verdict==='fail'&&n.checkResult.code==='predicate-false'&&n.artifactDigest===prior.checkerFailure.resultDigest&&n.checkResultDigest===prior.checkerFailure.checkResultDigest)return prior;
  return null;
 }
-function repairPacket(ctx,s,id,which){const prior=repairPrior(ctx,s,id,which);return prior?{priorTicket:prior.ticket,priorChildId:prior.childId,terminalObservationDigest:prior.terminalObservationDigest,...(prior.terminalUnusable??prior.checkerFailure)}:null;}
+function repairPacket(ctx,s,id,which){
+ const prior=repairPrior(ctx,s,id,which);if(!prior)return null;
+ const lineage={priorTicket:prior.ticket,priorChildId:prior.childId,terminalObservationDigest:prior.terminalObservationDigest};
+ // The new reviewer gets original evidence, not the earlier reviewer's
+ // reasoning or verdict. Original completed bytes stay in the journal.
+ if(which==='reviewer')return {...lineage,cause:prior.terminalUnusable.cause,reviewBasisDigest:prior.reviewBasisDigest};
+ return {...lineage,...(prior.terminalUnusable??prior.checkerFailure)};
+}
 
 const parent=(ctx,s)=>isOwnerPlan(ctx.plan)?s.currentParent:ctx.plan.parentContext;
 const scopeLabel=p=>isOwnerPlan(p)?'owner-recorded-unverified-host':'independently-signed-public-synthetic-fixture';
@@ -71,11 +88,21 @@ function canAct(s){ok(!s.stopped&&!unknown(s),'stopped or unknown original inten
 function allDeps(ctx,s,id){return ctxAnc(ctx.plan,id).every(k=>node(s,k).receipt!==null)}
 function inputs(ctx,c){return ctx.plan.inputs.filter(r=>c.inputs.includes(r.id)).sort(sort).map(r=>fileRecord(r.id,r.value))}
 function parents(ctx,s,id){ok(allDeps(ctx,s,id),'unverified dependency');return ctxAnc(ctx.plan,id).map(k=>{const n=node(s,k);return {criterion:k,receipt:n.receiptDigest,artifacts:n.artifacts}})}
+const REVIEW_REASON_BYTES=1024, REVIEW_RESULT_BYTES=8192;
+function reviewBasisDigest(ctx,s,id){
+ const n=node(s,id);
+ return digest({planDigest:ctx.planDigest,runId:ctx.runId,criterion:id,producerTicket:n.producerTicket,
+   artifacts:n.artifacts,artifactDigest:n.artifactDigest,checkResultDigest:n.checkResultDigest,
+   evidenceDigest:n.reviewEvidenceDigest,parents:parents(ctx,s,id)});
+}
 export function nativePacket(ctx,s,criterion,which,ticket){
  const c=crit(ctx,criterion),n=node(s,criterion);ok(uuid(ticket)&&['producer','reviewer'].includes(which),'packet identity');
  const review=which==='reviewer'?{producerTicket:n.producerTicket,artifactDigest:n.artifactDigest,artifacts:n.artifacts,checkResult:n.checkResult,evidenceDigest:n.reviewEvidenceDigest}:null;
  if(which==='reviewer')ok(n.checkResult?.verdict==='pass'&&n.reviewEvidenceDigest,'no exact checked producer');
- return {schema:isOwnerPlan(ctx.plan)?'agora-native-app-owner-cooperative-packet-v1':'agora-native-app-public-packet-v1',...(isRepairPlan(ctx.plan)?{artifactAuthority:ownerRoleArtifactAuthority(ctx.plan,ticket),attempt:roleAttempts(s,criterion,which).length+1,repair:repairPacket(ctx,s,criterion,which)}:{}),runId:ctx.runId,planDigest:ctx.planDigest,parentContext:parent(ctx,s),ticket,role:which,criterion:c,goal:ctx.plan.goal,requested:ctx.plan.requested,inputs:inputs(ctx,c),predecessors:parents(ctx,s,criterion),review};
+ return {schema:isOwnerPlan(ctx.plan)?'agora-native-app-owner-cooperative-packet-v1':'agora-native-app-public-packet-v1',...(isRepairPlan(ctx.plan)?{artifactAuthority:ownerRoleArtifactAuthority(ctx.plan,ticket),attempt:roleAttempts(s,criterion,which).length+1,repair:repairPacket(ctx,s,criterion,which)}:{}),runId:ctx.runId,planDigest:ctx.planDigest,parentContext:parent(ctx,s),ticket,role:which,criterion:c,goal:ctx.plan.goal,requested:ctx.plan.requested,inputs:inputs(ctx,c),predecessors:parents(ctx,s,criterion),review,...(isReviewerRepairPlan(ctx.plan)&&which==='reviewer'?{reviewContract:{
+  schema:'agora-native-app-owner-review-v1',fields:['schema','ticket','evidenceDigest','verdict','reason'],verdicts:['pass','reject'],
+  reasonMinUtf8Bytes:1,reasonMaxUtf8Bytes:REVIEW_REASON_BYTES,resultMaxUtf8Bytes:REVIEW_RESULT_BYTES,output:'one JSON object'
+ }}:{})};
 }
 export function nativeIntentData(ctx,s,criterion,which,ticket){
  canAct(s);const n=node(s,criterion);ok(s.roles.length<ctx.plan.maxRoles&&active(s)<ctx.plan.width&&!s.roles.some(x=>x.ticket===ticket)&&allDeps(ctx,s,criterion),'native original role cap/dependency');
@@ -83,7 +110,12 @@ export function nativeIntentData(ctx,s,criterion,which,ticket){
   if(n.status==='pending'&&n.producerTicket===null){}
   else{const prior=repairPrior(ctx,s,criterion,which);ok(prior&&roleAttempts(s,criterion,which).length<ctx.plan.maxAttemptsPerRole&&followupsUsed(s)<ctx.plan.maxFollowups&&(!isSemanticRepairPlan(ctx.plan)||s.roles.length+2<=ctx.plan.maxRoles),'fresh repair unavailable: only known terminal-unusable under frozen remaining cap');}
  }
- else ok(which==='reviewer'&&n.status==='checked'&&n.reviewTicket===null,'reviewer requires fresh checked source');
+ else{
+  ok(which==='reviewer','unknown role');
+  if(!(n.status==='checked'&&n.reviewTicket===null))ok(repairPrior(ctx,s,criterion,which)&&
+   roleAttempts(s,criterion,which).length<ctx.plan.maxAttemptsPerRole&&followupsUsed(s)<ctx.plan.maxFollowups,
+   'reviewer requires fresh checked source or exact bounded format retry');
+ }
  const packet=nativePacket(ctx,s,criterion,which,ticket);return {ticket,criterion,role:which,packetDigest:digest(packet),...(isOwnerPlan(ctx.plan)?{parentContext:parent(ctx,s)}:{}),...(isRepairPlan(ctx.plan)?{attempt:packet.attempt,repairedTicket:packet.repair?.priorTicket??null}:{})};
 }
 function signedNotice(ctx,data,expected,e,originalParent){
@@ -115,9 +147,12 @@ function artifact(ctx,r,raw){
  ok(new Set(out.map(x=>x.id)).size===out.length&&total<=MAX_OWN,'duplicate/oversize artifact');
  return out;
 }
+class ReviewReasonTooLong extends Error{}
 function review(ctx,r,n,raw){
- const a=exact(strict(raw,{kind:'control',maxBytes:8192,canonical:!isOwnerPlan(ctx.plan)}),['schema','ticket','evidenceDigest','verdict','reason']);
- ok(a.schema===(isOwnerPlan(ctx.plan)?'agora-native-app-owner-review-v1':'agora-native-app-public-review-v1')&&a.ticket===r.ticket&&a.evidenceDigest===n.reviewEvidenceDigest&&['pass','reject'].includes(a.verdict)&&nonempty(a.reason,1024),'wrong actual reviewer binding');return a;
+ const a=exact(strict(raw,{kind:'control',maxBytes:REVIEW_RESULT_BYTES,canonical:!isOwnerPlan(ctx.plan)}),['schema','ticket','evidenceDigest','verdict','reason']);
+ ok(a.schema===(isOwnerPlan(ctx.plan)?'agora-native-app-owner-review-v1':'agora-native-app-public-review-v1')&&a.ticket===r.ticket&&a.evidenceDigest===n.reviewEvidenceDigest&&['pass','reject'].includes(a.verdict)&&typeof a.reason==='string','wrong actual reviewer binding');
+ if(isReviewerRepairPlan(ctx.plan)&&a.verdict==='pass'&&Buffer.byteLength(a.reason)>REVIEW_REASON_BYTES)throw new ReviewReasonTooLong();
+ ok(nonempty(a.reason,REVIEW_REASON_BYTES),'wrong actual reviewer binding');return a;
 }
 // Independent authenticated source classification for a proposed NEW local
 // sequence. Immutable prior events already replay-authenticated. Neither
@@ -196,7 +231,7 @@ export function nativeVerifiedData(ctx,s,criterion){
  canAct(s);const n=node(s,criterion),p=role(s,n.producerTicket),r=role(s,n.reviewTicket);
  ok(n.status==='reviewed'&&n.checkResult?.verdict==='pass'&&r.status==='completed'&&r.review?.verdict==='pass'&&r.review.evidenceDigest===n.reviewEvidenceDigest&&
  p.ticket!==r.ticket&&p.childId!==r.childId&&allDeps(ctx,s,criterion),'no distinct exact reviewer + deterministic acceptance');
- const receipt={schema:isOwnerPlan(ctx.plan)?'agora-native-app-owner-recorded-receipt-v1':'agora-native-app-public-synthetic-receipt-v1',runId:ctx.runId,planDigest:ctx.planDigest,parentContext:parent(ctx,s),criterion,...(isOwnerPlan(ctx.plan)?{producerParent:p.parentContext,reviewerParent:r.parentContext,sourceTrust:scopeLabel(ctx.plan)}:{}),...(isRepairPlan(ctx.plan)?{producerAttempt:p.attempt,producerArtifactAuthority:ownerRoleArtifactAuthority(ctx.plan,p.ticket),reviewerArtifactAuthority:ownerRoleArtifactAuthority(ctx.plan,r.ticket),repairedProducerTicket:p.repairedTicket}:{}),
+ const receipt={schema:isOwnerPlan(ctx.plan)?'agora-native-app-owner-recorded-receipt-v1':'agora-native-app-public-synthetic-receipt-v1',runId:ctx.runId,planDigest:ctx.planDigest,parentContext:parent(ctx,s),criterion,...(isOwnerPlan(ctx.plan)?{producerParent:p.parentContext,reviewerParent:r.parentContext,sourceTrust:scopeLabel(ctx.plan)}:{}),...(isRepairPlan(ctx.plan)?{producerAttempt:p.attempt,producerArtifactAuthority:ownerRoleArtifactAuthority(ctx.plan,p.ticket),reviewerArtifactAuthority:ownerRoleArtifactAuthority(ctx.plan,r.ticket),repairedProducerTicket:p.repairedTicket}:{}),...(isReviewerRepairPlan(ctx.plan)?{reviewerAttempt:r.attempt,repairedReviewerTicket:r.repairedTicket,repairedReviewerNoticeDigest:r.repairedTicket===null?null:role(s,r.repairedTicket).terminalObservationDigest,reviewBasisDigest:r.reviewBasisDigest}:{}),
   producerTicket:p.ticket,producerChildId:p.childId,producerPacketDigest:p.packetDigest,artifactDigest:n.artifactDigest,
   checkerContractDigest:checkerContractDigest(crit(ctx,criterion)),checkerResultDigest:n.checkResultDigest,reviewEvidenceDigest:n.reviewEvidenceDigest,
   reviewerTicket:r.ticket,reviewerChildId:r.childId,reviewerNoticeDigest:r.terminalObservationDigest,parents:parents(ctx,s,criterion).map(z=>[z.criterion,z.receipt]),
@@ -224,7 +259,10 @@ export function foldNativeEvents(ctx,events){
     // has no stale qualified artifact, checker, review, or acceptance fields.
     if(isSemanticRepairPlan(p)&&d.attempt===2){n.artifacts=null;n.artifactDigest=null;n.checkResult=null;n.checkResultDigest=null;n.reviewEvidenceDigest=null;n.reviewTicket=null;n.receipt=null;n.receiptDigest=null;}
     n.producerTicket=d.ticket;n.status='producer-intent'
-   }else{n.reviewTicket=d.ticket;n.status='review-intent'}
+   }else{
+    if(isReviewerRepairPlan(p))role(s,d.ticket).reviewBasisDigest=reviewBasisDigest(ctx,s,d.criterion);
+    n.reviewTicket=d.ticket;n.status='review-intent'
+   }
   }else if(e.type==='HOST_ADMITTED'){
    const r=role(s,d.body.ticket),b=signedNotice(ctx,d,'admission',e,r.parentContext);
    ok(r.status==='intent'&&b.packetDigest===r.packetDigest&&b.observedWall>=r.intentWall&&b.outcome==='running'&&b.resultB64===null&&
@@ -239,12 +277,12 @@ export function foldNativeEvents(ctx,events){
    r.status=b.outcome;r.terminalObservationDigest=recordDigest;
    if(b.outcome!=='completed'){ok(b.resultB64===null,'failure is not an artifact');n.status='blocked';continue}
    if(owner){
-    const raw=b.resultB64===null?null:b64(b.resultB64,32768);let verified=null;
+    const raw=b.resultB64===null?null:b64(b.resultB64,32768);let verified=null,oversizeReason=false;
     // Missing, malformed, out-of-scope or any unvalidated result cannot
     // confer artifact/review authority. Do not invent a host error or leave
     // a known owner-reported completed original running. Exact raw remains.
-    if(raw!==null)try{verified=r.role==='producer'?artifact(ctx,r,raw):review(ctx,r,n,raw)}catch{}
-    if(verified===null){r.status='completed-unusable';n.status='blocked';if(isRepairPlan(p))r.terminalUnusable={cause:raw===null?'MISSING_AUTHORITY_RESULT':'ARTIFACT_NOT_VALIDATED',sourceDigest:b.publicSourceDigest,resultDigest:raw===null?null:sha(raw),resultB64:b.resultB64};continue}
+    if(raw!==null)try{verified=r.role==='producer'?artifact(ctx,r,raw):review(ctx,r,n,raw)}catch(e){oversizeReason=e instanceof ReviewReasonTooLong}
+    if(verified===null){r.status='completed-unusable';n.status='blocked';if(isRepairPlan(p))r.terminalUnusable={cause:oversizeReason?'REVIEW_REASON_TOO_LONG':raw===null?'MISSING_AUTHORITY_RESULT':'ARTIFACT_NOT_VALIDATED',sourceDigest:b.publicSourceDigest,resultDigest:raw===null?null:sha(raw),resultB64:b.resultB64};continue}
     if(r.role==='producer'){n.artifacts=verified;n.artifactDigest=sha(raw);n.status='producer-done';if(isSemanticRepairPlan(p))r.selectedArtifact={sourceDigest:b.publicSourceDigest,resultDigest:sha(raw),resultB64:b.resultB64};}
     else{r.review=verified;n.status=verified.verdict==='pass'?'reviewed':'blocked'}
    }else{

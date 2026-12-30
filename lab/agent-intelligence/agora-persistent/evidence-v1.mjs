@@ -84,6 +84,9 @@ export async function boundedCheck(dir,criterion,remainingMs,stopped=()=>false,{
     child.once('close',(code,signal)=>{
       if(!stopping&&code===0&&!signal)return finish({ok:true});
       const result={ok:false,reason:reason||output.trim().slice(-400)||'check ended: '+String(signal||code)};
+      // A normal nonzero process exit may inform repair guidance. A transport
+      // error, signal or limit is not the same observation. Never infer it from prose.
+      if(!stopping&&!signal&&Number.isInteger(code)&&code>0)result.checkRejected=true;
       // Internal, confirmed interruption only. A normal nonzero exit, a text
       // diagnostic saying "timeout", and unconfirmed termination are never
       // authority to preserve a previously accepted terminal result.

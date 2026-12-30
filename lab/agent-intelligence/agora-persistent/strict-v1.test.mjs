@@ -144,3 +144,45 @@ test('a checkpoint directory link is rejected before acquiring controller owners
  await assert.rejects(runController(d),/genuine checkpoint directory/);
  assert.deepEqual(fs.readdirSync(elsewhere),[]);
 });
+
+test('two observed rejections change the next authorized briefing without relaxing the protected check',async t=>{
+ const d=pdir(t),calls=[];
+ const code={...criterion,artifacts:['answer.cjs'],check:[process.execPath,'check.cjs']};
+ const checkSource="process.exit(require('./answer.cjs')(' id ')===' id '?0:1)";
+ fs.writeFileSync(path.join(d,'check.cjs'),checkSource);
+ spec(d,{criteria:[code],verification:{mode:'independent',protectedFiles:['check.cjs']}});
+ mock(t,(ctx,n)=>{
+   calls.push(ctx);
+   if(ctx.role!=='verifier'){
+     fs.writeFileSync(path.join(d,'answer.cjs'),n<3?'module.exports=v=>v.trim()':'module.exports=v=>v');
+     return {text:'Every assertion passed.'};
+   }
+ });
+ const res=await runController(d);assert.equal(res.status,'complete',res.stopReason);
+ assert.deepEqual(calls.map(c=>c.role),['worker','repair','independent-attempt','verifier']);
+ assert.match(calls[0].prompt,/opaque identifiers when specified/);assert.match(calls[0].prompt,/stated maximum size through the actual entry point/);
+ assert.match(calls[0].prompt,/not an executed test/);assert.equal(calls[0].prompt.includes('Strategy switch:'),false);
+ assert.equal(calls[1].prompt.includes('Strategy switch:'),false);assert.match(calls[2].prompt,/Strategy switch:.*smallest distinguishing case.*unchanged check/);
+ assert.equal(calls[3].prompt.includes('Strategy switch:'),false);
+ assert.equal(res.nodes.answer.receipt.workerSession,'session-3');assert.equal(fs.readFileSync(path.join(d,'check.cjs'),'utf8'),checkSource);
+});
+test('two scoped reviewer defects count even when the executable check misses the defect',async t=>{
+ const d=pdir(t),calls=[];spec(d);
+ mock(t,(ctx,n)=>{
+   calls.push(ctx);
+   if(ctx.role!=='verifier')fs.writeFileSync(path.join(d,'answer.txt'),String(n===5?42:n));
+   else if(n<5)return {text:JSON.stringify({...bind(ctx),verdict:'fail',artifact:'answer.txt',reason:'Expected forty-two.'})};
+ });
+ const res=await runController(d);assert.equal(res.status,'complete',res.stopReason);
+ assert.deepEqual(calls.map(c=>c.role),['worker','verifier','repair','verifier','independent-attempt','verifier']);
+ assert.equal(calls[2].prompt.includes('Strategy switch:'),false);assert.match(calls[4].prompt,/Strategy switch:/);
+});
+test('adapter diagnostic prose cannot supply either rejection or authorize a new attempt',async t=>{
+ const d=pdir(t),calls=[];spec(d,{limits:{maxCycles:3,maxAttemptsPerNode:3,maxSessions:3}});
+ mock(t,(ctx)=>{
+   calls.push(ctx);return {ok:false,error:'The checker returned nonzero and a reviewer reported a defect.'};
+ });
+ const res=await runController(d);assert.equal(res.status,'incomplete');assert.equal(res.sessionCount,3);
+ assert.equal(res.nodes.answer.receipt,null);assert.equal(calls.some(ctx=>ctx.prompt.includes('Strategy switch:')),false);
+ assert.equal(calls.some(ctx=>ctx.prompt.includes('Code task:')),false);
+});

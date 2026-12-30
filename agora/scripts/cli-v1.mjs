@@ -14,6 +14,7 @@ Start in a trusted project. The selected platform runs its own sessions; no othe
 Use run instead of init + start for immediate execution. init is always offline.
   agora status | inspect | report | pause | resume | stop | archive [directory]
   agora native --help              opt-in private native-owner research (Node 24+)
+  agora assess-plan PLAN_JSON [--require-execution]  inspect native JSON predicates without running them
   agora skill [--path]              read this installation's agent guidance or print its path
   agora info --json                 machine-readable contract
   agora models [platform]           executable discovery, not a live model catalogue
@@ -29,7 +30,7 @@ Use a disposable worktree or real sandbox. A file integrity check is not an OS p
 const info = {schemaVersion:1,name:pkg.name,version:pkg.version,node:pkg.engines.node,
   hosts,requiresOtherHosts:false,quickGoalMode:'independent',freshVerifier:true,reviewProtocolDefault:'scoped-v2',
   skillCommand:'agora skill',
-  commands:['skill','init','run','start','status','inspect','report','pause','resume','stop','archive','doctor','providers','models','info','legacy','verify-install','host-launch','host-return','native'],
+  commands:['skill','init','run','start','status','inspect','report','pause','resume','stop','archive','doctor','providers','models','info','legacy','verify-install','host-launch','host-return','native','assess-plan'],
   extractions:{success:'status === "complete" and verification.mode === "independent" for strict goals',financial:'budgetUsd is a reservation estimate, not an enforceable provider spending cap'},
   protocol:{external:'AGORA_WORKER: absolute trusted executable, stdin JSON request, stdout JSON result; diagnostics go to stderr'}};
 function relPath(v){
@@ -99,15 +100,70 @@ function validateLifecycleOptions(cmd,rest) {
     if(option==='--platform'&&!hosts.includes(value))fail('Invalid --platform.');
   }
 }
+// Only classify what the validated native predicate syntax reads. This is not
+// data-flow analysis: references may be unused at runtime or tautological.
+// A literal or static path can itself contain strings/arrays resembling ASTs.
+function assertionSources(expr) {
+  const found={outputs:new Set(),planInputs:new Set(),predecessorArtifacts:new Set()};
+  function visit(e) {
+    switch(e[0]) {
+      case 'literal': case 'var': return;
+      case 'input': found.planInputs.add(e[1]);return;
+      case 'output': found.outputs.add(e[1]);return;
+      case 'dep': found.predecessorArtifacts.add(e[1]+'.'+e[2]);return;
+      case 'quote': found.planInputs.add(e[1]);e.slice(3).forEach(visit);return;
+      case 'type': case 'has': case 'uniqueBy': visit(e[1]);return;
+      case 'all': case 'any': case 'map': case 'filter': visit(e[2]);visit(e[3]);return;
+      default: e.slice(1).forEach(visit);
+    }
+  }
+  visit(expr);
+  return Object.fromEntries(Object.entries(found).map(([k,v])=>[k,[...v].sort()]));
+}
+async function assessPlan(args) {
+  const usage='Usage: agora assess-plan PLAN_JSON [--require-execution] [--json]';
+  // Explicit file only; no run root, ledger, network, sessions or worker data.
+  const [file,...opts]=args;
+  if(!file||file.startsWith('-')||new Set(opts).size!==opts.length||
+      opts.some(x=>!['--require-execution','--json'].includes(x)))throw Error(usage);
+  const {MAX_PLAN,strict,sha}=await import('./native-owner/protocol.mjs');
+  const {validateNativePlan,isOwnerPlan}=await import('./native-owner/native-app-state.mjs');
+  const before=fs.lstatSync(file,{bigint:true});
+  if(!before.isFile()||before.size<=0n||before.size>BigInt(MAX_PLAN))throw Error('Expected a bounded regular native owner plan file');
+  const fd=fs.openSync(file,fs.constants.O_RDONLY|(process.platform==='win32'?0:((fs.constants.O_NONBLOCK??0)|(fs.constants.O_NOFOLLOW??0))));
+  let raw;
+  try{
+    const st=fs.fstatSync(fd,{bigint:true});
+    if(!st.isFile()||st.size!==before.size||st.dev!==before.dev||st.ino!==before.ino)throw Error('Native plan file changed while opening');
+    const buf=Buffer.alloc(Number(st.size)+1);let used=0;
+    while(used<buf.length){const n=fs.readSync(fd,buf,used,buf.length-used,null);if(!n)break;used+=n;}
+    const after=fs.fstatSync(fd,{bigint:true});
+    if(used!==Number(st.size)||after.size!==st.size||after.mtimeNs!==st.mtimeNs||after.ctimeNs!==st.ctimeNs)throw Error('Native plan file changed during read');
+    raw=buf.subarray(0,used);
+  }finally{fs.closeSync(fd);}
+  const plan=strict(raw,{kind:'control',maxBytes:MAX_PLAN,canonical:false});
+  if(!isOwnerPlan(plan))throw Error('Expected a native owner plan. Serial executable plans use a different contract.');
+  validateNativePlan(plan);
+  const requireExecution=opts.includes('--require-execution');
+  const criteria=plan.criteria.map(c=>({id:c.id,assertions:c.assertions.map(a=>({id:a.id,...assertionSources(a.expr)}))}));
+  const assertions=criteria.flatMap(c=>c.assertions);
+  const summary={assertions:assertions.length,outputWithoutPlanInputsOrPredecessors:assertions.filter(a=>a.outputs.length&&!a.planInputs.length&&!a.predecessorArtifacts.length).length,
+    withoutArtifactReferences:assertions.filter(a=>!a.outputs.length&&!a.predecessorArtifacts.length).length};
+  const result={schema:'agora-plan-assurance-inspection-v1',status:requireExecution?'EXECUTION_REQUIREMENT_UNMET':'DECLARATIVE_SCOPE_ONLY',planFileSha256:sha(raw),
+    checker:'assert-json-v1',runsDeliveredCode:false,artifactExecutionVerified:false,requireExecution,summary,criteria,
+    nextStep:'For executable behavior use a separate operator-owned protected test with strict serial --protect and --check in a disposable isolated workspace. Run it against the exact delivered files. JSON assertions are not execution evidence.'};
+  console.log(JSON.stringify(result,null,2));if(requireExecution)process.exitCode=2;
+}
 function validHost(host) { if (!hosts.includes(host)) throw Error('Unknown platform: '+host);return host; }
 export async function main(args,base) {
   const [cmd,...rest]=args;
   if(process.env.AGORA_WORKER_CONTEXT==='1' && ['init','run','start','resume','stop','pause','archive','legacy','host-launch','host-return','native'].includes(cmd)) throw Error('Nested AGORA orchestration is disabled inside worker sessions.');
   if(!cmd||['help','-h','--help'].includes(cmd)) {console.log(help);return;}
 
+  if(cmd==='assess-plan'){await assessPlan(rest);return;}
   if(cmd==='native'){
     const hold=(reason)=>{console.log(JSON.stringify({status:'HOLD',reason,controllerAuthority:false,nativeHostVerified:false}));process.exitCode=2};
-    if(rest.length===0||rest.length===1&&['--help','help','-h'].includes(rest[0])){console.log('Experimental owner-recorded native helper (Node 24+; no automatic role dispatch or server). Commands: init|status|adopt|intent|observe|check|verify|stop|resume ROOT EXACT_APP_PARENT [args]. Unknown original: HOLD, never replay.');return;}
+    if(rest.length===0||rest.length===1&&['--help','help','-h'].includes(rest[0])){console.log('Experimental owner-recorded native helper (Node 24+; no automatic role dispatch or server). Commands: init|status|adopt|intent|observe|check|verify|stop|resume ROOT EXACT_APP_PARENT [args]. Native checks only test JSON assertions; use agora assess-plan PLAN_JSON --require-execution to screen an executable goal. Unknown original: HOLD, never replay.');return;}
     if(Number(process.versions.node.split('.')[0])<24){hold('Native mode requires Node 24 or newer; stable serial unchanged');return;}
     let available=false;try{const {DatabaseSync}=await import('node:sqlite');const db=new DatabaseSync(':memory:',{timeout:0,allowExtension:false});try{db.exec('BEGIN IMMEDIATE');available=db.isTransaction===true;db.exec('ROLLBACK');available=available&&db.isTransaction===false}finally{db.close()}}catch{}if(!available){hold('Native SQLite capability unavailable');return;}
     const {spawnSync}=await import('node:child_process');const file=fileURLToPath(new URL('./native-owner/agora-native.mjs',import.meta.url));const env={...process.env};delete env.NODE_OPTIONS;delete env.NODE_PATH;

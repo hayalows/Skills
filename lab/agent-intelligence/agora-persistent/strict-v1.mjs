@@ -477,7 +477,7 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
             return {ok:false,reason:'trusted integration counterexample ('+c.id+')',counterexample:{rule,w,sourceEvidenceDigest:scope.digest},checkStarted:r.checkStarted};
         }catch{/* changed or incomplete evidence */}
       }
-      return {ok:false,reason:r.reason,checkStarted:r.checkStarted,...(r.interruption?{interruption:r.interruption}:{})};
+      return {ok:false,reason:r.reason,checkStarted:r.checkStarted,...(r.checkRejected?{checkRejected:true}:{}),...(r.interruption?{interruption:r.interruption}:{})};
     }
     try{if(!journalCurrent()||!trust()||fingerprint(dir,outputs(c)).digest!==before.digest)return {ok:false,reason:'check modified declared artifacts or trusted inputs',checkStarted:r.checkStarted};}
     catch{return {ok:false,reason:'declared artifacts changed during check',checkStarted:r.checkStarted};}
@@ -682,6 +682,22 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
     }
     return retry||reviews[0]||producer;
   }
+  // Changes only the briefing of an already-authorized dispatch. Never grant
+  // attempts, classify provider prose as a product defect, or reuse a verdict.
+  function needsStrategySwitch(c){
+    const attempts=new Set();
+    for(let i=state.ledger.length-1;i>=0;i--){
+      const l=state.ledger[i];if(l.node!==c.id)continue;
+      if(l.role==='verifier'&&l.outcome==='pass')break;
+      if(l.outcome!=='fail'||!Number.isSafeInteger(l.attempt)||l.attempt<1)continue;
+      const rejected=l.role==='verifier'
+        ?l.reviewProtocol==='scoped-v2'&&l.reviewDisposition==='defect'
+        :l.checkRejected===true;
+      if(rejected)attempts.add(l.attempt);
+      if(attempts.size===2)return true;
+    }
+    return false;
+  }
   function locatedRepairHistory(c){
     const findings=[],seen=new Set(),artifacts=new Set(outputs(c));
     for(let i=state.ledger.length-1;i>=0&&findings.length<4;i--){
@@ -840,6 +856,10 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
           'Operate only on this trusted project and the declared outputs. Do not change the check, frozen inputs, agora.json, or .agora. Do not publish, deploy, change permissions, or start nested jobs.',
           'Objective: '+spec.objective,'Role: '+role,'Criterion '+c.id+': '+c.description,'Declared outputs: '+artifacts.join(', '),
           'Verification argv: '+JSON.stringify(c.check),(c.dependsOn||[]).length?'Verified predecessors: '+c.dependsOn.join(', '):'',
+          artifacts.some(f=>/\.(?:[cm]?[jt]sx?|py|rs|go|java|kt|cs|c|cc|cpp|hh?|hpp|rb|swift|scala|sh|ps1)$/i.test(f))
+            ?'Code task: derive cases from the original specification, not just examples. Preserve every legal input, including opaque identifiers when specified; do not invent restrictions. When applicable, probe ties and the stated maximum size through the actual entry point within existing limits. A producer-reported assertion is not an executed test. Distinguish observed results from untested cases.':'',
+          !restart&&node.attempts>=2&&needsStrategySwitch(c)
+            ?'Strategy switch: a check returned nonzero or a scoped reviewer reported a defect on two distinct attempts. Separate a checker problem from an artifact problem. Reproduce the smallest distinguishing case against the original criteria and test a different underlying approach, not another edit aimed only at the symptom. Preserve prior passing behavior and rerun the unchanged check. If evidence is unavailable or the checker conflicts with the spec, report that limit; do not invent a pass.':'',
           restart?'Previous dispatch interrupted by operator before a verified product defect was established. Restart the original declared work; preserve any valid local evidence.':
             node.lastError?'Previous attempt: '+node.lastError+'. '+(role==='independent-attempt'?'Use a genuinely different approach.':'Repair the specific defect.'):'',
           restart?earlierLocalFeedback(c):'',
@@ -1017,6 +1037,7 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
         }
         if(reason){
           row.outcome='fail';row.error=reason.slice(0,MAX_TEXT);
+          if(!review&&a?.checkRejected===true)row.checkRejected=true;
           if(!review&&repeatableGraph&&a?.ok===false)row.localAcceptanceFeedback=true;
           // A missing verifier receipt is not evidence of a producer defect.
           // Retain a still-frozen proposal and try only a fresh bounded reviewer.

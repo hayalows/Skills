@@ -1,6 +1,6 @@
-# Agora · standalone goal runner (1.1.0)
+# Agora · standalone goal runner (1.1.1)
 
-[Agora 1.1.0 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.1.0.md) · [Agora 1.0.11 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.11.md) · [Agora 1.0.10 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.10.md) · [Agora 1.0.9 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.9.md) · [Agora 1.0.8 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.8.md) · [Agora 1.0.7 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.7.md) · [Agora 1.0.6 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.6.md) · [Agora 1.0.5 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.5.md) · [Agora 1.0.4 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.4.md) · [Agora 1.0.3 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.3.md) · [Agora 1.0.2 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.2.md) · [Agora 1.0.1 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.1.md) · [Agora 1.0 release evidence](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.md) · [Earlier RC2 evidence and its limits](https://github.com/hayalows/Skills/blob/7d44686818c4bb202da33320bb2cb2d7d626f6d4/agora/RELEASE-RC2.md)
+[Agora 1.1.1 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.1.1.md) · [Agora 1.1.0 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.1.0.md) · [Agora 1.0.11 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.11.md) · [Agora 1.0.10 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.10.md) · [Agora 1.0.9 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.9.md) · [Agora 1.0.8 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.8.md) · [Agora 1.0.7 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.7.md) · [Agora 1.0.6 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.6.md) · [Agora 1.0.5 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.5.md) · [Agora 1.0.4 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.4.md) · [Agora 1.0.3 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.3.md) · [Agora 1.0.2 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.2.md) · [Agora 1.0.1 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.1.md) · [Agora 1.0 release evidence](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.md) · [Earlier RC2 evidence and its limits](https://github.com/hayalows/Skills/blob/7d44686818c4bb202da33320bb2cb2d7d626f6d4/agora/RELEASE-RC2.md)
 
 Ask one coding host to do a job, check the artifacts, then have a fresh session review them. You do **not** need Codex and OpenCode open together. Choose just the host you're already using. No MasterCraft, API gateway, database, or npm runtime dependency is required.
 
@@ -39,7 +39,7 @@ npm run pack:repro
 This creates a self-contained canonical `.tgz` with a fixed archive format and UTF-8 LF text, independent of checkout folder, file mode and ordinary CRLF conversion. It prints the archive and installed-manifest SHA-256. Conventional `npm pack` also works but archive metadata can vary. Compare the canonical archive hash or use the trusted manifest digest. Copy that file to the target machine if needed. Install **that tarball**, not an unrelated npm-registry package named “agora”:
 
 ```sh
-npm install --global --offline --ignore-scripts --no-audit --no-fund ./hayalows-agora-local-1.1.0.tgz
+npm install --global --offline --ignore-scripts --no-audit --no-fund ./hayalows-agora-local-1.1.1.tgz
 agora --version
 agora verify-install
 # Optionally pin the trusted release manifest SHA-256 printed when the archive was built:
@@ -47,6 +47,18 @@ agora verify-install <manifest-sha256>
 ```
 
 No network or installation scripts are needed **to install the built tarball**. Packing the source needs its build scripts enabled. The source checkout and the canonical tarball built from that checkout contain identical runtime modules, not an npm link back to the author’s machine. The GitHub source release does not imply an npm registry publication. On Windows PowerShell use `npm.cmd` and `agora.cmd` if local script policy blocks the PowerShell shims. If global installation isn't permitted, use `npm install --prefix <your-tools-directory> --offline --ignore-scripts <tarball>`, then call that directory's `node_modules/.bin/agora`.
+
+## Does this plan actually run the software?
+
+If the goal is to ship working software, inspect the plan before you spend a session:
+
+```sh
+agora assess-plan PLAN.json --require-execution --json
+```
+
+For a native plan that only checks declared JSON values, the assessment exits with code 2 and reports `EXECUTION_REQUIREMENT_UNMET`. An assertion on a producer’s reported score or the length of their code does not run the program. Use the serial workflow below with an independent executable check and protected inputs. The assessment reads the plan offline. It does not run the checker, start a worker or certify the software.
+
+For code tasks, the serial producer brief now calls for tests derived from the actual specification, including valid edge cases and stated maximum-size inputs where applicable. If a protected checker returns nonzero or a scoped reviewer identifies a defect on two separate attempts, the next already-authorized repair asks for a distinguishing counterexample and a different underlying approach. This changes guidance, not the frozen check, artifact scope or spending/role limits. It does not guarantee the model will find a better algorithm.
 
 ## One host, one real goal
 
@@ -166,4 +178,6 @@ If the operator separately authorizes a host smoke test, use a brand-new empty l
 
 # Optional native-owner cooperative mode (explicit opt-in; experimental)
 Node 24+ required for native mode; serial default and Node 20+ unchanged. The helper never launches a role, connects to an app/provider, accesses credentials, or runs a server. The parent uses its existing fresh subagent tool for one exact authorized returned packet, records actual bounded public owner-observed original child IDs and output, runs deterministic check, then a distinct fresh reviewer and verify. Owner-recorded host facts are unverified host reports, not provider signatures, actual effective model, physical overlap, billing, independent host epoch or global STOP proof. Public repeatable tasks only, no private/nonrepeatable effects. If exact packet/original source/host tool is uncertain, HOLD and inspect original; never fetch replacement packet or replay. Existing plan-v1 is fixed role only; repair-plan-v2 uses explicit finite reserve/caps and exact frozen artifact authority, never automatic extra roles. STOP is local and does not cancel external child. New parent adopt only all originals terminal; old roots refuse; exact source digest bound to root manifest/sentinels. Windows requires independently qualified local fixed private NTFS/ACL and role-free preflight. No release or preview publication.
+On a **new v3 plan** you can reserve one extra role for a narrowly defined reviewer format error. See [when a reviewer can be retried](scripts/native-owner/README.md#retrying-a-reviewer-format-error-new-v3-plan-only). Existing runs stay on their original pinned runtime.
+
 Commands: `agora native init|status|adopt|intent|observe|check|verify|stop|resume ROOT EXACT_APP_PARENT ...`. Capability is optional and explicit, no provider fallback. The following archived scope notes describe predecessor research, not native host qualification.

@@ -1,0 +1,28 @@
+# Agora 1.1.1: retain the goal through reviewer failure
+
+The EVENTFLOW comparison made two different problems visible: a valid program artifact could be held because a reviewer returned an oversized reason, and a declarative check could pass on a producer's reported test result without running the delivered program. The comparison also exposed specification edge cases and a tie-heavy optimization problem. This patch addresses the controller behavior and the verification workflow, not either historical submission.
+
+## Same-goal bounded reviewer recovery
+
+For **new explicitly opted-in owner-cooperative repair-plan-v3 plans**, the owner may request one fresh reviewer when the preceding completed reviewer returned a correctly bound positive verdict whose sole validation defect is a reason exceeding 1,024 UTF-8 bytes; the complete envelope must be within 8,192 bytes. The old terminal envelope stays unusable and is never edited or promoted. The new packet supplies the review contract and exact immutable basis, not the failed reviewer's raw text. A valid reject, malformed binding, oversized reject, missing or unknown result, expired/stopped plan, or exhausted reserve does not authorize retry. The single follow-up is shared with producer correction; frozen width, role count, per-role attempts and deadline still apply. The original producer, check result, artifact and verified predecessor receipts remain bound; the accepted receipt identifies the prior reviewer and terminal observation digest. Descendants remain gated until the criterion is actually verified in the original plan.
+
+The historical 1.1.0 EVENTFLOW run remains blocked. It is not retroactively converted into complete work. Existing native roots need their exact original runtime and are not upgraded in place. v1/v2 plan behavior on new roots stays fixed to their original semantics; v3 is a prospective opt-in.
+
+## Know what the check actually verifies
+
+`agora assess-plan PLAN.json --require-execution --json` inspects a bounded native owner plan offline. It describes the IDs read by each declarative assertion, reports whether a predicate reads only output without inputs or predecessor evidence, and exits 2 with `EXECUTION_REQUIREMENT_UNMET` when executable evidence is required. It does not run code, prove the predicates sound, confer authority, or claim genuine execution. The default serial workflow supports operator-owned protected executable checks against actual delivered files. Treat a native JSON plan as declarative validation, not as a test of a program unless separate real executable evidence is provided.
+
+Serial producer prompts now ask for legal edge inputs and stated maximum sizes, and, after two distinct evidence-grounded failed attempts, ask for a distinguishing counterexample and strategy change. These changes guide already-authorized workers without increasing the budget or weakening the original protected check. They do not guarantee the model will select a better solver or improve its measured task success rate.
+
+## Verification
+
+Verification evidence: regression 433 passed / 0 failed / 1 skipped; installed 2 passed / 0 failed / 0 skipped; independent 26/26.
+
+- Regression was checked independently on Node 24.24.0 and Node 20.20.0: 433 passed, 0 failed, 1 inherited skip **on each**, 434 tests per run. Separate native tests on Node 24: 71/71, including 14 new direct reviewer-format cases. Independent prospective recovery gate 24/24 plus 2/2 supplemental controls on the exact integrated native source. Historical benchmark/recovery tests 19/19; site build passed. Distinct suites may overlap; do not add repeated counts as unique checks.
+- The two preserved EVENTFLOW plans are correctly classified as declarative-only by the new assessment (28/28 and 7/7 assertions refer to outputs without plan inputs or predecessors). Exit 2 is a correct diagnostic, not a rerun or improvement in that competition. Node 20 and Node 24 command tests passed.
+- Linux Node 24 owner-recorded Dot trial used five distinct actual fresh child roles on a new public two-criterion arithmetic plan. Deliberately injected 1,793-byte reason was held; the premature dependent intent was denied. A local STOP/resume preserved the original check, a distinct replacement reviewer verified the same producer artifact, and the dependent stage completed with its own fresh producer/reviewer. Four declared predicates passed, both original receipts verified, no sixth role, zero unresolved originals, and two identical cold source readbacks at sequence 24. Installed 1.1.1 returned the same cold readback. An independent read-only journal-copy audit independently rederived 82/82 arithmetic, evidence, receipt and chain checks, including five distinct observed role records. This is an owner-cooperative local fault-injection demonstration, not provider attestation, physical parallel inference, or a new EVENTFLOW software score.
+- Canonical shipping archive rebuilt twice byte-identically: 527,935 bytes, SHA-256 `4b594428c7cc55091562c980bfd375cde92e5defe2dacfb62d363ed7f70b06cc`; manifest `f31568b10dde28f81ed444dbbc63222699e3ac0aa8297a8f186f6c6347355004`; 35/35 installed verified files; native source pins digest `3b35f10e02771afbdcdaf0dd14a557e4ec6d86168de7ebdc319926aa1bbb9e79`. Offline installation and installed version/check/readback verified on Linux. No new Windows native-role trial was conducted.
+
+Serial default remains Node 20+; native owner-cooperative mode remains optional and experimental on Node 24+. Same-user hostile processes, arbitrary filesystems, global remote STOP, provider identity, physical inference overlap, and general comparative superiority are not established.
+
+No npm registry publication, no production deployment.
