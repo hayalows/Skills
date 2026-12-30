@@ -13,7 +13,7 @@ Turn a brief, a screenshot, a codebase or a rough idea into a product experience
 
 This skill is self-contained. Every reference it needs is inside this folder. It works with any model or agent that can read files. With a shell it can also run its own checks.
 
-Version 1.2.0 (scoped design contracts and interaction specialists)
+Version 1.3.0 (task walkthroughs and design system consistency)
 
 ## Core standard
 
@@ -98,7 +98,7 @@ For every screen identify: one primary purpose, one dominant next action if an a
 
 Design from the smallest realistic width upward. A single desktop frame is not the product. Specify container and gutter behaviour, alignment anchors, vertical rhythm, how components wrap or stack, breakpoints chosen where the content breaks, sticky elements, safe areas, the mobile keyboard, long text and localisation, and zoom and reflow.
 
-Use a small spacing scale instead of arbitrary values. A 4px or 8px base is a useful start, not a law.
+Follow the project spacing tokens. Otherwise use 4, 8, 12, 16, 24, 32 and 48 for component spacing. Document justified exceptions. For generic or AI-looking screens, check decoration, copy, hierarchy, measured layout and interaction before restyling. Apply the [human interface review](references/human-interface-review.md) to compare repeated components, walk the task without coaching and explain major changes with before/after evidence and revised spacing, type and icon specs.
 
 Reference: `references/interface-craft.md` for layout, grids, spacing, type, colour, depth, tables and dashboards. Use method 07 to test the existing or proposed visual scales against the hierarchy and density; preserve meaningful semantic exceptions.
 

@@ -65,11 +65,17 @@
   --space-5: 1.5rem;    /* 24 */
   --space-6: 2rem;      /* 32 */
   --space-7: 3rem;      /* 48 */
+  /* Page composition only */
   --space-8: 4rem;      /* 64 */
   --space-9: 6rem;      /* 96 */
 
   --page-gutter: clamp(1rem, 4vw, 2.5rem);
   --content-max: 72rem;
+
+  /* Icons use a separate control hit area */
+  --icon-inline: 1rem;
+  --icon-control: 1.25rem;
+  --icon-stroke: 2; /* 24-unit SVG grid */
 
   /* Shape and depth */
   --radius-sm: 4px;

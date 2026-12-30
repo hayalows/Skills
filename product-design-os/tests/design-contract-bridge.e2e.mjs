@@ -35,3 +35,19 @@ test('the main entry routes to the local bridge without replacing default review
   assert.ok(guide.includes('(visual-research.md)'));
   assert.ok(read('../references/visual-research.md').length>0);
 });
+
+test('component and page spacing in the handoff resolve to the starter CSS at a 16px root',()=>{
+  const css = read('../assets/tokens.css');
+  const handoff = read('../references/design-systems-handoff.md');
+  const values = [...css.matchAll(/--space-(\d+):\s*([\d.]+)rem;/g)].map(([,i,n])=>[Number(i),16*Number(n)]);
+  const documented = [...handoff.matchAll(/^\| `--space-(\d+)` \| (\d+) \|$/gm)].map(([,i,n])=>[Number(i),Number(n)]);
+  assert.deepEqual(values.map(([,n])=>n),[4,8,12,16,24,32,48,64,96]);
+  assert.deepEqual(documented,values);
+});
+test('audit and redesign both reach the same task walkthrough',()=>{
+  const file = 'human-interface-review.md';
+  assert.ok(skill.includes('(references/'+file+')'));
+  assert.ok(read('../references/comprehensive-interface-review.md').includes('('+file+')'));
+  const review = read('../references/'+file);
+  for(const term of ['Affordance','Mapping','Constraints','Feedback','expert walkthrough','proposals','remaining test']) assert.ok(review.includes(term),term);
+});

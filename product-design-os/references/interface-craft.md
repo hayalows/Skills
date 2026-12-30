@@ -91,7 +91,7 @@ Choose a small spacing vocabulary.
 
 A useful starting scale:
 
-`4, 8, 12, 16, 24, 32, 48, 64, 80`
+`4, 8, 12, 16, 24, 32, 48` for components. Reserve 64 and 96 for larger page divisions. Follow the project scale where defined.
 
 Not every product needs every step.
 

@@ -11,6 +11,8 @@ Original Product Design OS workflow, informed by Emil Kowalski's [AI for UI prom
 
 Before work, capture revision, routes, supported roles, brand and design system, baseline behavior, expected tasks, invariants (including accessibility, data integrity, security, localization and integrations), test environment, time budget and evidence location. Select existing browser tooling (Playwright, equivalent, or available browser). Do not install a new dependency merely to claim verification. If no rendering tool exists, use source inspection and mark browser checks unverified.
 
+Apply the [human interface review](human-interface-review.md) within methods 05–07 and 14. Include task friction, shared component differences and the revised specifications in the same evidence record.
+
 ## Integrated stage map
 
 This is a single feedback loop with the core skill, not a second competing design process. Screen methods 01–16 up front and revisit applicability as the work develops.
