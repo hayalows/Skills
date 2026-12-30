@@ -43,7 +43,6 @@ const stopWords=new Set(["a","an","the","to","for","and","my","our","how","can",
 function tokens(value){return normalise(value).split(/\s+/).filter(word=>word&&!stopWords.has(word));}
 function updateFilterStates(){filtersEl.querySelectorAll(".filter").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.category===activeCategory)));}
 function focusSearch(){searchInput.scrollIntoView({block:"center",behavior:"instant"});searchInput.focus({preventScroll:true});}
-function setQuery(value){query=value;searchInput.value=value;renderCards();}
 
 
 const categoryOrder = ["All", "Product & UX", "Design & Frontend", "Engineering", "Writing", "Brand", "Reports & Research", "Workflow"];
@@ -181,6 +180,20 @@ function renderMarkdown(markdown) {
   return html.join("\n");
 }
 
+const symbols = {
+  All:"M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
+  "Product & UX":"M3 4h18v16H3zM3 9h18M9 9v11",
+  Engineering:"m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18",
+  Writing:"m4 15 12-12 5 5-12 12-6 1zM13 6l5 5",
+  Brand:"m12 2 10 10-10 10L2 12zM12 7v10M7 12h10",
+  "Reports & Research":"M3 3v18h18M8 16v-5m5 5V5m5 11V8",
+  Workflow:"M3 3h7v7H3zM14 14h7v7h-7zM7 10v7h7m0-11h6m-3-3v6",
+  master:"m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"
+};
+function icon(key) {
+  return '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="'+symbols[key]+'"/></svg>';
+}
+
 function renderFilters() {
   filtersEl.innerHTML = "";
   const categories = categoryOrder.filter((category) => category === "All" || allItems().some((skill) => skill.category === category));
@@ -189,7 +202,8 @@ function renderFilters() {
     button.type = "button";
     button.className = "filter";
     button.dataset.category = category;
-    button.textContent = `${category} ${category === "All" ? allItems().length : allItems().filter(s=>s.category===category).length}`;
+    const count = category==="All" ? allItems().length : allItems().filter(s=>s.category===category).length;
+    button.innerHTML = icon(category)+'<span>'+escapeHtml(category)+'</span><small>'+count+'</small>';
     button.setAttribute("aria-pressed", String(activeCategory === category));
     button.addEventListener("click", () => {
       activeCategory = category;
@@ -203,15 +217,50 @@ function renderFilters() {
 function score(skill) {
   if(activeCategory!=="All"&&skill.category!==activeCategory)return -1;
   const words=tokens(query);
-  const haystack=normalise([skill.name,skill.description,skill.category,skill.canonicalName,skill.family,skill.slug,...(skill.aliases||[]),taskTerms[skill.slug]||taskTerms[skill.family]||"",isProductDesign(skill.slug)?"AI for UI UX design polish layout shift skeleton keyboard accessibility font loading visual taste state machine performance design system comprehensive review":""].join(" "));
-  if(!words.length)return skill.slug==="master-craft"?100:0;
+  const topics=isProductDesign(skill.slug)?"redesign app redesign website human interface AI for UI UX design polish layout shift skeleton keyboard accessibility font loading visual taste state machine performance design system comprehensive review":"";
+  const haystack=normalise([skill.name,skill.description,summaries[skill.slug],skill.category,skill.canonicalName,skill.family,skill.slug,...(skill.aliases||[]),taskTerms[skill.slug]||taskTerms[skill.family]||"",topics].join(" "));
+  if(!words.length)return skill.slug==="master-craft"?100:isProductDesign(skill.slug)?90:0;
   const name=normalise(skill.name+" "+skill.slug),description=normalise(skill.description||"");
   const terms=haystack.split(" ");
   if(!words.every(word=>terms.some(term=>term===word||(word.length>=4&&term.startsWith(word)))))return -1;
   const phrase=words.join(" ");
-  return (name===phrase?200:0)+(name.includes(phrase)?80:0)+words.reduce((n,w)=>n+(name.split(" ").includes(w)?12:description.split(" ").includes(w)?4:1),0);
+  return (words.length>1&&normalise(topics).includes(phrase)?8:0)+(name===phrase?200:0)+(name.includes(phrase)?80:0)+words.reduce((n,w)=>n+(name.split(" ").includes(w)?12:description.split(" ").includes(w)?4:1),0);
 }
 
+const summaries = {
+  "master-craft":"Describe what you want to do. Master Craft picks the skills, puts them in order and tells you what to check.",
+  "product-design-os":"Design a screen or improve an existing one. Check how people find their way, complete a task and recover from mistakes.",
+  "agent-team-architect":"Split work across agents and give a separate reviewer clear criteria for checking the result.",
+  "behavioral-interaction-design":"Help people start a task or return to it without pressuring them to stay.",
+  "business-craft":"Review your offer, pricing, sales and costs to decide what to change next.",
+  "consulting-grade-reports-decks":"Turn a decision into a report or slide deck with supporting charts and sources.",
+  "create-opportunities":"Find a specific need and plan a small project that shows how you could help.",
+  "creative-studio":"Explore several visual concepts, pick a direction and carry it through a set of finished designs.",
+  "deep-intelligence":"Investigate a question, compare independent sources and test competing explanations.",
+  "design-taste-frontend":"Build a page around real content and refine its layout, spacing and typography.",
+  "engineering-workshop":"Reproduce a software bug, trace its cause and test the fix where the failure began.",
+  "form-and-signal":"Try different layouts for the same artwork using scale, type and colour to guide the eye.",
+  "gemini-frontend-design":"Plan the opening of a webpage, choose imagery and review how the whole page reads.",
+  "goldweight":"Check cultural references, local names and character support before using them in a design.",
+  "graphic-design-taste":"Choose a grid and arrange text and images so the reader sees the main point first.",
+  "human-copywriting":"Write sales copy that answers a reader’s doubts and supports the offer with evidence.",
+  "human-poster-craft":"Simplify a poster’s message and compare three layouts before refining the artwork.",
+  "identity-studio":"Create alternative SVG concepts and prepare the artwork for a blind review.",
+  "interface-workshop":"Build and test a specific interaction, including what happens before and after a click.",
+  "logo-design-intelligence":"Develop a logo symbol and lettering, refine their proportions and test how they work together.",
+  "lunour-brand-strategy":"Clarify who the brand serves and decide between a refresh and a full rebrand.",
+  "lunour-naming":"Explore names for a brand and compare candidates against the naming brief.",
+  "model-assurance":"Check a forecast or model by tracing formulas, repeating a calculation and changing assumptions.",
+  "persistent-craft":"Resume interrupted work by finding the first unfinished step and checking what still holds.",
+  "premium-editorial-report-pdf":"Lay out a report or slide deck with readable charts, source notes and a clear page sequence.",
+  "product-evidence":"Plan how to measure a product change and decide if the results support a wider rollout.",
+  "proof-studio":"Inspect finished artwork for alignment errors and check what draws the eye first.",
+  "thoughtful-cold-email":"Write a first email around a verified detail and make it easy for the recipient to reply.",
+  "ui-ux-craft":"Use design research to explain a layout decision and check how it affects the user’s task.",
+  "vercel-deployment-steward":"Check the Vercel project, deployment limits and rollback options before publishing.",
+  "visual-intelligence":"Study a design reference, record its source and apply a useful idea to your own work.",
+  "website-ux-audit":"Walk through a website without editing it. Identify where people may get stuck and rank the fixes."
+};
 function renderCards() {
   const filtered = allItems().map(skill=>({skill,score:score(skill)})).filter(x=>x.score>=0).sort((a,b)=>b.score-a.score||a.skill.name.localeCompare(b.skill.name)).map(x=>x.skill);
   if(!libraryReady)return;
@@ -222,18 +271,22 @@ function renderCards() {
   for (const skill of filtered) {
     const card = template.content.firstElementChild.cloneNode(true);
     card.href = libraryMode==='specialists'&&skill.slug!=='master-craft'?`#/specialist/${skill.slug}`:`#/skill/${skill.slug}`;
-    if(libraryMode==='specialists')card.querySelector(".card-status").textContent=skill.status==='professional'?'Professional pack':skill.status==='source-only'?'Source only':'Start here';
+    if(skill.status==="source-only")card.querySelector(".card-status").textContent="Source only";
     if (skill.featured||skill.slug==="master-craft") {card.classList.add("is-featured");card.querySelector(".card-status").textContent="Start here";}
     card.querySelector(".card-category").textContent = skill.category;
     card.querySelector(".card-title").textContent = skill.name;
-    card.querySelector(".card-description").textContent = skill.description;
-    card.querySelector(".card-action").textContent=libraryMode==="guides"?"Open guide":skill.status==="source-only"?"View source details":"Read skill";
+    card.querySelector(".symbol").innerHTML=icon(skill.slug==="master-craft"?"master":skill.category);
+    card.querySelector(".card-description").textContent = summaries[skill.slug] || skill.description;
+    if(skill.status==="professional"||libraryMode==="guides")card.querySelector(".card-status").hidden=true;
     card.setAttribute("aria-label", `Open ${skill.name}`);
     fragment.appendChild(card);
   }
   grid.appendChild(fragment);
 
-  resultsCount.textContent = `${filtered.length} skill${filtered.length === 1 ? "" : "s"} shown`;
+  const noun=libraryMode==="guides"?"guide":"skill";
+  resultsCount.textContent = filtered.length+" "+noun+(filtered.length===1?"":"s");
+  resultsCount.classList.toggle("sr-only",activeCategory==="All"&&!query.trim());
+  try { sessionStorage.setItem("hayalows.library",JSON.stringify({libraryMode,activeCategory,query})); } catch {}
   emptyState.hidden = filtered.length !== 0;
   grid.hidden = filtered.length === 0;
   clearFilters.hidden = activeCategory === "All" && !query.trim();
@@ -285,19 +338,19 @@ async function openSkill(slug) {
           <textarea id="task-objective" rows="3" placeholder="Describe the result, constraints and what should be verified."></textarea>
           <p class="task-hint">Optional. Your text stays in this browser. Copy the prompt into your AI assistant; this site does not run the task.</p>
           <div class="detail-actions">
-            <button class="button" type="button" data-copy-prompt>Copy use prompt</button>
-            <button class="button secondary" type="button" data-download>Download Guide</button>
+            <button class="button" type="button" data-copy-prompt>Copy task prompt</button>
+            <button class="button secondary" type="button" data-download>Download guide</button>
           </div>
           <p class="copy-status" role="status"></p>
           <textarea id="manual-copy" readonly hidden aria-label="Prompt for manual copying"></textarea>
         </div>
-        <div class="source-links"><a href="https://github.com/hayalows/Skills/tree/main#start-in-a-minute">Full professional installation ↗</a>${full.slug==="master-craft"?' · <a href="https://github.com/hayalows/Skills/blob/main/master-craft/SKILL.md">Master Craft source ↗</a>':''}</div>
+        <div class="source-links"><a href="https://github.com/hayalows/Skills/tree/main#start-in-a-minute">Full professional installation</a>${full.slug==="master-craft"?' · <a href="https://github.com/hayalows/Skills/blob/main/master-craft/SKILL.md">Master Craft source</a>':''}</div>
       </header>
       <article class="skill-document" aria-label="Guide instructions">${renderMarkdown(full.markdown)}</article>
       <section class="specialist-panel" aria-labelledby="specialist-title" ${full.aliases?.length?'':'hidden'}>
         <h2 id="specialist-title">Full specialist methods</h2>
         <p>These are the source methods behind this guide. Read or install them for technical depth.</p>
-        <ul>${(full.aliases||[]).filter(s=>/^[a-z0-9-]+$/.test(s)).map(s=>'<li><a href="https://github.com/hayalows/Skills/tree/main/'+s+'">'+escapeHtml(s.replaceAll('-',' '))+' ↗</a></li>').join('')}</ul>
+        <ul>${(full.aliases||[]).filter(s=>/^[a-z0-9-]+$/.test(s)).map(s=>'<li><a href="https://github.com/hayalows/Skills/tree/main/'+s+'">'+escapeHtml(s.replaceAll('-',' '))+'</a></li>').join('')}</ul>
       </section>
     `;
 
@@ -351,7 +404,7 @@ function addContents(){
 function addSpecialistPrompt(item,body,view){
   const panel=document.createElement('section');panel.className='task-panel';
   panel.innerHTML='<label for="specialist-task">Use this skill for a task</label><textarea id="specialist-task" rows="3" placeholder="Describe the outcome and constraints."></textarea><p class="task-hint">Copy the instructions into your assistant. Your task stays in this browser.</p><button class="button" type="button" data-copy-specialist>Copy task prompt</button><p class="copy-status" role="status"></p><textarea readonly hidden class="specialist-manual" aria-label="Prompt for manual copying"></textarea>';
-  detail.querySelector('.detail-header').append(panel);
+  detail.querySelector('.specialist-check').before(panel);
   panel.querySelector('[data-copy-specialist]').addEventListener('click',async()=>{
     const task=panel.querySelector('#specialist-task').value.trim();
     const prompt='Use '+item.name+' within my permissions. Task: '+(task||'[describe the result]')+'\n\n'+body;
@@ -378,22 +431,24 @@ async function openSpecialist(slug){
   if(item.slug==='master-craft'){openSkill(item.slug);return}
   window.scrollTo(0,0)
   const reviewed=item.status==='professional'
-  detail.innerHTML='<header class="detail-header"><p class="detail-description specialist-type"></p><h1 tabindex="-1"></h1><p class="detail-description specialist-description"></p><p class="specialist-check"></p><div class="detail-actions"><a class="button specialist-source">Read full source on GitHub ↗</a><a class="button secondary specialist-download" hidden>Download reviewed entry</a></div><p class="task-hint specialist-note"></p></header><article class="skill-document" aria-label="Reviewed specialist instructions"></article>'
+  detail.innerHTML='<header class="detail-header"><p class="detail-description specialist-type"></p><h1 tabindex="-1"></h1><p class="detail-description specialist-description"></p><p class="specialist-check"></p><div class="detail-actions"><a class="button secondary specialist-source">GitHub source</a><a class="button secondary specialist-download" hidden>Download reviewed entry</a></div><p class="task-hint specialist-note"></p></header><article class="skill-document" aria-label="Reviewed specialist instructions"></article>'
   detail.querySelector('h1').textContent=item.name
   detail.querySelector('.specialist-type').textContent=item.category+' · '+(reviewed?'Reviewed specialist':'Source only')
-  detail.querySelector('.specialist-description').textContent=item.description
+  detail.querySelector('.specialist-description').textContent=summaries[item.slug] || item.description
   detail.querySelector('.specialist-check').textContent='Verification: '+item.check
   detail.querySelector('.specialist-source').href=item.source
   detail.querySelector('.specialist-note').textContent=reviewed?'Reviewed professional entry. Full references, scripts, assets and their licences are available in the professional installation or source repository.':'Direct invocation / source only. The public catalogue does not copy owner-specific examples, restricted assets or operational instructions.'
   if(reviewed){
     const a=detail.querySelector('.specialist-download')
     a.href=isProductDesign(slug)?'/bundles/product-design-os-full.md':'/specialists/'+encodeURIComponent(slug)+'.md';a.download=isProductDesign(slug)?'product-design-os-full.md':slug+'.md';a.hidden=false
-    if(isProductDesign(slug)) { a.textContent='Download complete skill'; detail.querySelector('.specialist-note').textContent='Product Design OS 1.1.0 automatically applies all 16 review methods as relevant. Read and copy the core instructions and integrated review below; download the complete Markdown bundle for all supporting references.'; }
+    if(isProductDesign(slug)) { a.textContent='Download complete skill'; detail.querySelector('.specialist-note').textContent='Copy the instructions and review below, or download all supporting references.'; }
     try{
       const readingUrl=isProductDesign(slug)?'/bundles/product-design-os-review.md':a.href;
       const r=await fetch(readingUrl);if(!r.ok)throw Error('Unavailable')
       const md=await r.text();if(view!==currentView)return
       const body=md.replace(/\n<!--[\s\S]*?-->\s*$/,'')
+      const version=body.match(/^Version (\d+\.\d+\.\d+)/m);
+      if(isProductDesign(slug)&&version)detail.querySelector('.specialist-type').textContent+=' · v'+version[1];
       detail.querySelector('.skill-document').innerHTML=renderMarkdown(body)
       addContents();
       addSpecialistPrompt(item,body,view);
@@ -428,10 +483,17 @@ async function init() {
     if(!response.ok)throw Error("Library unavailable");
     const data=await response.json();if(!Array.isArray(data)||!data.length)throw Error("Invalid library");
     skills=data;libraryReady=true;
-    document.querySelector("#skill-count").textContent = specialists.length;
+    try {
+      const state=JSON.parse(sessionStorage.getItem("hayalows.library"));
+      if(state && !query && !searchInput.value) {
+        libraryMode=state.libraryMode==="guides"?"guides":"specialists";
+        document.querySelectorAll("[name=library-view]").forEach(i=>i.checked=i.value===libraryMode);
+        if(allItems().some(s=>s.category===state.activeCategory))activeCategory=state.activeCategory;
+        if(typeof state.query==="string")query=searchInput.value=state.query;
+      }
+    } catch {}
     document.querySelector("#full-count").textContent = specialists.length;
-    document.querySelector("#guide-count").textContent = `${skills.length} guides`;
-    document.querySelector("#category-count").textContent = new Set(skills.map((skill) => skill.category)).size;
+    document.querySelector("#guide-count").innerHTML = `Guides <b>${skills.length}</b>`;
     renderFilters();
     renderCards();
     route();
@@ -453,5 +515,9 @@ window.addEventListener("hashchange", route);
 
 document.querySelectorAll("[name=library-view]").forEach(input=>input.addEventListener("change",()=>setMode(input.value)));
 document.querySelector("#retry-library").addEventListener("click",init);
-document.querySelectorAll("[data-search]").forEach(button=>button.addEventListener("click",()=>{activeCategory="All";updateFilterStates();setQuery(button.dataset.search);focusSearch();}));
+document.addEventListener("keydown",event=>{
+  if(event.key==="/"&&!directoryView.hidden&&!event.ctrlKey&&!event.altKey&&!event.metaKey&&!event.target.matches("input,textarea,[contenteditable]")){
+    event.preventDefault();focusSearch();
+  }
+});
 init();

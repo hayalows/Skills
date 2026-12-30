@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f9fb">
+  <meta name="theme-color" content="#ffffff">
   <meta name="description" content="A public library of reusable Hayalows skills for product design, writing, brand strategy, research, frontend craft and more.">
   <title>Hayalows Skills</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -13,56 +13,75 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <a class="brand" href="#/" aria-label="Hayalows Skills home">
-      <span class="brand-mark" aria-hidden="true">H</span>
-      <span class="brand-copy"><strong>Hayalows</strong><span>Skill library</span></span>
-    </a>
+    <a class="brand" href="#/" aria-label="Hayalows Skills home"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="currentColor"><path d="M2 6 10 2v13l12-6v8L10 23v7l-8 4zm24 0 8-4v28l-8 4V21l-12 6v-8l12-6z"/></svg>Hayalows</a>
     <a class="header-version" href="/version.json">Master Craft {{version}}</a>
+    <a class="install" href="https://github.com/hayalows/Skills/tree/main#start-in-a-minute" aria-label="Installation guide">Installation guide <span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M3 3h10v10"/></svg></span></a>
+    <a class="github" href="https://github.com/hayalows/Skills" aria-label="GitHub repository"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1a11 11 0 0 0-3.5 21.43c.55.1.75-.24.75-.53v-2.06c-3.05.66-3.7-1.3-3.7-1.3-.5-1.28-1.22-1.62-1.22-1.62-1-.68.07-.67.07-.67 1.1.08 1.68 1.14 1.68 1.14.98 1.68 2.57 1.19 3.2.91.1-.71.38-1.19.7-1.47-2.44-.28-5-1.22-5-5.44 0-1.2.42-2.18 1.13-2.95-.12-.28-.49-1.4.1-2.92 0 0 .92-.29 3.03 1.13a10.6 10.6 0 0 1 5.52 0c2.1-1.42 3.02-1.13 3.02-1.13.6 1.52.22 2.64.11 2.92a4.3 4.3 0 0 1 1.13 2.95c0 4.23-2.57 5.16-5.01 5.43.4.35.75 1.02.75 2.06v3.02c0 .3.2.64.76.53A11 11 0 0 0 12 1Z"/></svg><span>GitHub</span></a>
   </header>
-
   <main id="main" tabindex="-1">
     <section id="directory-view">
       <section class="hero" aria-labelledby="hero-title">
-        
-        <h1 id="hero-title">Find the right skill.</h1>
-        <p class="hero-copy">Choose a skill for your next task, or let Master Craft select one.</p>
-        <div class="hero-actions"><a class="button" href="#/skill/master-craft" aria-label="Master Craft">Start with Master Craft <span aria-hidden="true">↗</span></a><a class="button secondary" href="#/specialist/product-design-os">Product Design OS <span aria-hidden="true">↗</span></a></div>
-        <div class="hero-meta" aria-label="Library statistics"><span><strong id="skill-count">—</strong> skills</span><span><strong id="category-count">—</strong> disciplines</span><a href="https://github.com/hayalows/Skills/tree/main#start-in-a-minute">Installation guide</a></div>
-      </section>
-
-      <section class="catalog-shell" aria-labelledby="catalog-heading">
-        <div class="catalog-head">
-          <div>
-            
-            <h2 id="catalog-heading">The skill library</h2>
-          </div>
-          <p class="catalog-intro">Search by task or skill name.</p>
-        </div>
-
-        <div class="controls" aria-label="Skill filters">
-          <fieldset class="library-switch"><legend class="sr-only">Catalogue view</legend><label><input type="radio" name="library-view" value="guides"> <span id="guide-count">Guides</span></label><label><input type="radio" name="library-view" value="specialists" checked> All skills <span id="full-count">—</span></label></fieldset>
-          <label class="search-field">
+        <div class="hero-inner">
+          <div class="intro">
+            <h1 id="hero-title">Skill <em>library</em></h1>
+            <p>Reusable instructions for your AI assistant.</p>
+            <label class="search-field">
             <span class="sr-only">Search skills</span>
             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m21 21-4.35-4.35m1.35-5.65a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg>
-            <input id="search-input" type="search" placeholder="Try a task, skill or specialist…" aria-describedby="search-hint" autocomplete="off">
-          </label>
-          <div class="search-examples" id="search-hint"><span>Try:</span> <button type="button" data-search="audit a website">Audit a website</button><button type="button" data-search="resume interrupted work">Resume work</button><button type="button" data-search="write an email">Write an email</button><button type="button" data-search="check a forecast">Check a forecast</button></div>
+            <input id="search-input" type="search" placeholder="Search by skill or task" aria-describedby="search-hint" autocomplete="off" list="tasks" aria-keyshortcuts="/">
+          <kbd aria-hidden="true">/</kbd></label>
+
+            <datalist id="tasks"><option value="Audit a website"></option><option value="Resume interrupted work"></option><option value="Write an email"></option><option value="Check a forecast"></option></datalist>
+            <div id="search-hint">Need help choosing? <a href="#/skill/master-craft" aria-label="Master Craft">Start with Master Craft →</a></div>
+          </div>
+          <svg class="drawing" aria-hidden="true" viewBox="0 0 460 300" fill="none" stroke="#224bc2" stroke-width="1.4" stroke-linejoin="round">
+            <defs>
+              <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 24V0h24" stroke="#b3cafc" stroke-width="1"/></pattern>
+              <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M1 5V0" stroke-width="1"/></pattern>
+              <g id="book"><path d="M-139 0 34-75 139-28v21L-34 68l-105-47Z" fill="#204ac8"/>
+              <path d="m-34 50 171-74V-9L-34 65Z" fill="white"/><path d="m-32 55 167-73M-32 60l167-73" stroke-width=".6"/>
+              <path d="M-139 0 34-75 139-28-34 47Z" fill="white"/><path d="M-123 7 50-68" />
+              <path d="m-124 11 7 3v11l-7-3zm13 6 4 2v11l-4-2zm49 22 14 6v4l-14-6Z" fill="white" stroke="none"/></g>
+            </defs>
+            <path fill="url(#grid)" stroke="none" d="M0 8h456v288H0z"/>
+            <path stroke-dasharray="3 5" stroke-width="1" d="M10 199 429 17M27 287 455 101M0 100l434 191M46 15l410 181"/>
+            <path d="M19 48h12m-6-6v12m390 186h12m-6-6v12M43 264h12m-6-6v12M379 48h12m-6-6v12" />
+            <path d="m87 204 178-77 139 60-182 81z" fill="url(#hatch)" stroke="none"/>
+            <use href="#book" x="239" y="187"/>
+            <use href="#book" x="203" y="153"/>
+            <use href="#book" x="237" y="111"/>
+            <path fill="#2856dc" d="M98 111 271 36l105 47-173 75Z"/>
+            <path stroke="white" d="m115 119 173-75m-126 75 112-49m-103 53 67-29" opacity=".8"/>
+            <g transform="matrix(1 -.435 1 .445 211 88)" fill="white" stroke="none">
+              <path d="M0 0h10v15h24V0h10v40H34V24H10v16H0z"/>
+            </g>
+            <path d="m316 98 18-8 44 20-14 1-4 7Z" fill="#ff77ae"/>
+          </svg>
+        </div>
+      </section>
+      <section class="catalog-shell" aria-label="Browse library">
+        <aside>
+          <h2>Disciplines</h2>
           <div id="filters" class="filters" role="group" aria-label="Filter by discipline"></div>
-        </div>
-
-        <div class="results-row">
-          <p id="results-count" aria-live="polite">Loading skills…</p>
-          <button id="clear-filters" class="text-button" type="button" hidden>Clear filters</button>
-        </div>
-
-        <div id="load-error" class="empty-state" hidden><h3>The library could not load.</h3><p>Check your connection and try again. Your search is kept.</p><button type="button" class="button secondary" id="retry-library">Try again</button></div>
+        </aside>
+        <div class="catalogue">
+          <div class="toolbar">
+            <fieldset class="library-switch"><legend class="sr-only">Catalogue view</legend>
+              <label><input type="radio" name="library-view" value="specialists" checked><span>All skills <b id="full-count"></b></span></label>
+              <label><input type="radio" name="library-view" value="guides"><span id="guide-count">Guides</span></label>
+            </fieldset>
+            <p id="results-count" aria-live="polite">Loading skills…</p>
+            <button id="clear-filters" class="text-button" type="button" hidden>Clear filters</button>
+          </div>
+          <div id="load-error" class="empty-state" hidden><h3>The library could not load.</h3><p>Check your connection and try again. Your search is kept.</p><button type="button" class="button secondary" id="retry-library">Try again</button></div>
         <div id="skill-grid" class="skill-grid" aria-busy="true"><div class="catalog-placeholder" aria-hidden="true"></div><div class="catalog-placeholder" aria-hidden="true"></div><div class="catalog-placeholder" aria-hidden="true"></div><div class="catalog-placeholder" aria-hidden="true"></div></div>
 
         <div id="empty-state" class="empty-state" hidden>
-          
+
           <h3>Nothing fits that search yet.</h3>
           <p>Try a broader term or clear the filters.</p>
           <button class="button secondary" type="button" data-clear>Clear search</button>
+        </div>
         </div>
       </section>
     </section>
@@ -83,6 +102,7 @@
   <template id="skill-card-template">
     <a class="skill-card">
       <div class="card-topline">
+        <span class="symbol" aria-hidden="true"></span>
         <span class="card-category"></span>
         <span class="card-status">Guide</span>
       </div>
@@ -90,7 +110,7 @@
         <h3 class="card-title"></h3>
         <p class="card-description"></p>
       </div>
-      <div class="card-footer"><span class="card-action">Open skill</span><span aria-hidden="true">→</span></div>
+      <span class="arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M3 3h10v10"/></svg></span>
     </a>
   </template>
 
