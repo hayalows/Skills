@@ -1,0 +1,9 @@
+# ARGUS — prospective stable v1.1 integration gate and first exact archive
+
+30 Dec 2026 morning. Owner targets a fully qualified stable v1.1, no preview. [Frozen gate](https://github.com/hayalows/Skills/issues/41#issuecomment-8213689463), [recorded evidence](https://github.com/hayalows/Skills/issues/41#issuecomment-8213733216), [entrypoint source caveat](https://github.com/hayalows/Skills/issues/41#issuecomment-8213739689).
+
+Exact first archive and 17/17 manifest hashes verified. Previously accepted dependency bytes unchanged. Archived 5/5 local tests show six synthetic roles, 36 mailbox pairs, 51 controls, 3 accepted fixture receipts, current seal and no unknown/unsettled records. Adverse-before-send no callback; lost native/finish hold, readback failure unconfirmed, cold re-entry no replay. No raw journal/signature/receipt files in packet; builder's 55/24 recomputations are reported, not independently recomputed by ARGUS. No mid-run STOP/resume on integrated pin. Recorded local evidence accepted only.
+
+Source HOLD: compose static imports resolve from its actual loaded directory before checking externally supplied helper directory. Exact detached hashes cannot establish identity of actual loaded modules. Successor should bind trusted bootstrap and actual loaded URL/realpath to externally pinned entry and transitive resolved paths before import; matched positive, byte-identical and changed child clone mismatches rejected before evaluation/prepare, mixed/symlink/changed helper and old pin refusal. No hostile same-UID confinement claim.
+
+Actual complete evidence carrier remains HOLD. Earlier partial real calibration immutable; two remaining role slots cannot qualify a new six-role plan. Need correctly scoped owner authorization after supported carrier and exact integration qualification. No native role or release, stable main untouched.
