@@ -57,16 +57,29 @@ function escapeHtml(value = "") {
   })[char]);
 }
 
-function inlineMarkdown(value) {
+function formatInline(value,slug) {
   let text = escapeHtml(value);
   text = text.replace(/`([^`]+)`/g, "<code>$1</code>");
   text = text.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
   text = text.replace(/\*([^*]+)\*/g, "<em>$1</em>");
   text = text.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noreferrer">$1</a>');
+  // Resolve only repo-relative resources from a reviewed specialist entry.
+  if (slug) {
+    text = text.replace(/\[([^\]]+)\]\((\.\.\/)?([\w-]+(?:\/[\w-]+)*\.(?:md|txt|mjs))\)/g,
+      (_, label, parent, path) => {
+        const target = parent ? path : slug+'/'+path;
+        const sibling = target.match(/^([a-z0-9-]+)\/SKILL\.md$/);
+        if (sibling && specialists.some(item=>item.slug===sibling[1])) {
+          return '<a href="#/specialist/'+sibling[1]+'">'+label+'</a>';
+        }
+        return '<a href="https://github.com/hayalows/Skills/blob/main/'+target+'" target="_blank" rel="noreferrer">'+label+'</a>';
+      });
+  }
   return text;
 }
 
-function renderMarkdown(markdown) {
+function renderMarkdown(markdown,slug="") {
+  const inlineMarkdown = value => formatInline(value,slug);
   const body = markdown.replace(/^---\n[\s\S]*?\n---\n?/, "").trim();
   const lines = body.split(/\r?\n/);
   const html = [];
@@ -163,6 +176,7 @@ function renderMarkdown(markdown) {
       continue;
     }
 
+    if (line.trim()===">") { flushParagraph(); closeList(); continue; }
     if (line.startsWith("> ")) {
       flushParagraph();
       closeList();
@@ -389,18 +403,140 @@ async function openSkill(slug) {
   }
 }
 
-function addContents(){
-  const doc=detail.querySelector('.skill-document'),headings=[...doc.querySelectorAll('h2')];
-  if(headings.length<2)return;
-  const nav=document.createElement('nav');nav.className='contents';nav.setAttribute('aria-label','On this page');
-  const label=document.createElement('h2');label.textContent='On this page';nav.append(label);
-  const list=document.createElement('ul');
-  headings.forEach((h,i)=>{const li=document.createElement('li'),b=document.createElement('button');
-    b.type='button';b.textContent=h.textContent;h.tabIndex=-1;h.id='section-'+i;
-    b.addEventListener('click',()=>{h.scrollIntoView({block:'start',behavior:'instant'});h.focus({preventScroll:true})});
-    li.append(b);list.append(li)});
-  nav.append(list);doc.before(nav);
+let stopReading = () => {};
+
+function backToTop() {
+  const heading = directoryView.hidden ? detail.querySelector('h1') : document.querySelector('#hero-title');
+  if (heading) {
+    heading.tabIndex = -1;
+    heading.focus({preventScroll:true});
+  }
+  window.scrollTo({top:0,behavior:'instant'});
 }
+document.querySelector('#back-top').addEventListener('click',backToTop);
+document.querySelectorAll('.site-footer a[href="#/"], .brand').forEach(link=>{
+  link.addEventListener('click',event=>{
+    if (directoryView.hidden || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    backToTop();
+  });
+});
+
+function addContents() {
+  stopReading();
+  const article = detail.querySelector('.skill-document');
+  const headings = [...article.querySelectorAll('h2')];
+  if (headings.length < 2) return;
+
+  const nav = document.createElement('nav');
+  nav.className = 'contents';
+  nav.setAttribute('aria-label','On this page');
+  nav.setAttribute('aria-live','off');
+  nav.innerHTML = `
+    <div class="contents-head">
+      <h2>On this page</h2>
+      <span class="position" aria-hidden="true"></span>
+    </div>
+    <ul></ul>
+    <label class="section-picker">
+      <span class="sr-only">On this page</span>
+      <select></select>
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+    </label>
+    <button type="button" class="reader-top" aria-label="Back to top of instructions">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 16V3M3 9l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+      <span>Back to top</span>
+    </button>
+    <a class="reader-library" href="#/">← Library</a>`;
+  const list = nav.querySelector('ul');
+  const picker = nav.querySelector('select');
+  const position = nav.querySelector('.position');
+  const buttons = headings.map((heading,index) => {
+    heading.id = 'section-'+index;
+    heading.tabIndex = -1;
+    const li = document.createElement('li');
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = heading.textContent;
+    button.setAttribute('aria-controls',heading.id);
+    button.addEventListener('click',()=>jump(index));
+    picker.add(new Option((index+1)+'. '+heading.textContent,index));
+    li.append(button);
+    list.append(li);
+    return button;
+  });
+  nav.querySelector('.reader-top').addEventListener('click',backToTop);
+  picker.addEventListener('change',()=>jump(picker.selectedIndex));
+  article.before(nav);
+
+  let active = -1;
+  let frame = 0;
+  let selectedAt = null;
+  const narrow = matchMedia('(max-width:760px)');
+  function mark(index,force=false) {
+    if (!force && active===index) return;
+    buttons[active]?.removeAttribute('aria-current');
+    active = index;
+    const button = buttons[index];
+    button.setAttribute('aria-current','location');
+    picker.selectedIndex = index;
+    position.textContent = (index+1)+' / '+headings.length;
+    if (narrow.matches || list.contains(document.activeElement)) return;
+    // Move only the contents list. The reader controls page scroll and focus.
+    const row = button.getBoundingClientRect();
+    const box = list.getBoundingClientRect();
+    if (row.top < box.top) list.scrollTop += row.top-box.top-4;
+    else if (row.bottom > box.bottom) list.scrollTop += row.bottom-box.bottom+4;
+  }
+  function jump(index) {
+    const heading = headings[index];
+    heading.scrollIntoView({block:'start',behavior:'instant'});
+    heading.focus({preventScroll:true});
+    mark(index,true);
+    // Several short sections can share the last reachable scroll position.
+    selectedAt = scrollY;
+  }
+  function sync() {
+    frame = 0;
+    if (selectedAt===scrollY) return;
+    selectedAt = null;
+    const line = Math.min(144,Math.max(narrow.matches ? 84 : 48, innerHeight*0.18));
+    // A short final section may never reach the reading line.
+    const atEnd = Math.ceil(scrollY+innerHeight) >= document.documentElement.scrollHeight-1;
+    let index = headings.length-1;
+    if (!atEnd) {
+      let lo=0, hi=headings.length;
+      while (lo<hi) {
+        const mid=Math.floor((lo+hi)/2);
+        if (headings[mid].getBoundingClientRect().top<=line) lo=mid+1;
+        else hi=mid;
+      }
+      index=Math.max(0,lo-1);
+    }
+    mark(index);
+  }
+  function schedule() {
+    if (!frame) frame=requestAnimationFrame(sync);
+  }
+  const events = new AbortController();
+  window.addEventListener('scroll',schedule,{passive:true,signal:events.signal});
+  window.addEventListener('resize',()=>{selectedAt=null; schedule();},{signal:events.signal});
+  const observer = new ResizeObserver(()=>{
+    if(active>=0) mark(active,true);
+    schedule();
+  });
+  observer.observe(article);
+  observer.observe(detail.querySelector('.detail-header'));
+  observer.observe(nav);
+  sync();
+  stopReading = () => {
+    events.abort();
+    observer.disconnect();
+    cancelAnimationFrame(frame);
+    stopReading = () => {};
+  };
+}
+
 function addSpecialistPrompt(item,body,view){
   const panel=document.createElement('section');panel.className='task-panel';
   panel.innerHTML='<label for="specialist-task">Use this skill for a task</label><textarea id="specialist-task" rows="3" placeholder="Describe the outcome and constraints."></textarea><p class="task-hint">Copy the instructions into your assistant. Your task stays in this browser.</p><button class="button" type="button" data-copy-specialist>Copy task prompt</button><p class="copy-status" role="status"></p><textarea readonly hidden class="specialist-manual" aria-label="Prompt for manual copying"></textarea>';
@@ -418,6 +554,7 @@ function showDirectory() {
   currentView++;
   detailView.hidden = true;
   directoryView.hidden = false;
+  if(!directoryReturn) window.scrollTo(0,0);
   if(directoryReturn){const {scroll,element}=directoryReturn;directoryReturn=null;window.scrollTo({top:scroll,behavior:"instant"});if(element instanceof HTMLElement&&element.isConnected)element.focus({preventScroll:true});else searchInput.focus({preventScroll:true});}
 }
 
@@ -449,7 +586,7 @@ async function openSpecialist(slug){
       const body=md.replace(/\n<!--[\s\S]*?-->\s*$/,'')
       const version=body.match(/^Version (\d+\.\d+\.\d+)/m);
       if(isProductDesign(slug)&&version)detail.querySelector('.specialist-type').textContent+=' · v'+version[1];
-      detail.querySelector('.skill-document').innerHTML=renderMarkdown(body)
+      detail.querySelector('.skill-document').innerHTML=renderMarkdown(body,slug)
       addContents();
       addSpecialistPrompt(item,body,view);
     }catch{if(view===currentView){const doc=detail.querySelector(".skill-document");doc.innerHTML='<p role="alert">The skill could not load. Use the source link or retry.</p><button type="button" class="button secondary" data-retry-specialist>Try again</button>';doc.querySelector("[data-retry-specialist]").addEventListener("click",()=>openSpecialist(slug));}}
@@ -458,6 +595,7 @@ async function openSpecialist(slug){
 }
 
 function route() {
+  stopReading();
   if(!libraryReady)return;
   const specialist=location.hash.match(/^#\/specialist\/([a-z0-9-]+)$/);
   if(specialist)return openSpecialist(specialist[1]);

@@ -159,6 +159,33 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_
             assert b"# From a design reference to a local decision" in downloaded
             assert b"# Interaction specialists" in downloaded
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            # Scroll without activating the navigation first, then try an explicit jump.
+            page.goto(base + "/#/specialist/business-craft")
+            page.wait_for_selector("#skill-detail h1:text-is('Business Craft')")
+            page.wait_for_selector("#section-2")
+            page.locator("#section-2").evaluate("h=>h.scrollIntoView()")
+            current = page.locator(".contents [aria-current=location]")
+            expect(current).to_have_text("Financial gates")
+            expect(page.locator(".section-picker select")).to_have_value("2")
+            if width <= 760:
+                page.locator(".section-picker select").select_option("1")
+            else:
+                target = page.locator(".contents li button").nth(1)
+                target.focus()
+                page.keyboard.press("Enter")
+            expect(current).to_have_text("Currency and context")
+            expect(page.locator("#section-1")).to_be_focused()
+            assert page.locator("#section-1").bounding_box()["y"] >= (60 if width <= 760 else 0)
+            page.evaluate("window.scrollTo(0,document.documentElement.scrollHeight)")
+            expect(current).to_have_text("Integration")
+            reference = page.locator('.skill-document a[href$="/business-craft/references/operating-methods.md"]')
+            expect(reference.first).to_be_visible()
+            page.locator("#back-top").click()
+            assert page.evaluate("scrollY") == 0
+            expect(current).to_have_text("Choose the work")
+            page.locator(".back-link").click()
+            page.wait_for_selector(".skill-card")
+            expect(page.locator(".contents:visible")).to_have_count(0)
             assert not errors, errors
             print(width, "passed", flush=True)
         except Exception as exc:

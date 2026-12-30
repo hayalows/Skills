@@ -4,29 +4,31 @@ Scope: the public directory and skill reading pages in site/. This is an origina
 
 ## Direction
 
-A quiet technical library. Search and content should be visible early. Preserve Hayalows' blue identity and editorial heading; use sans-serif for the catalogue and generous line spacing for instructions. No decorative gradients or marketing illustrations.
+A quiet technical library. Search and content should be visible early. Preserve Hayalows' blue identity and editorial heading; use sans-serif for the catalogue and generous line spacing for instructions. The library mark, book stack and open book in the footer share blue linework and a pink bookmark. Keep the artwork out of reading and search controls.
 
 ## Tokens
 
 | Token | Value |
 | --- | --- |
 | Page | #ffffff |
-| Quiet surface | #f7f8fa |
-| Ink | #172338 |
-| Secondary text | #506074 |
-| Action and focus | #254fb7 |
-| Subtle border | #dbe0e8 |
-| Interactive border | #8996a9 |
-| Selected surface | #eaf0ff |
+| Quiet surface | #f3f7ff |
+| Ink | #102044 |
+| Secondary text | #4b5b74 |
+| Action and focus | #204ac8 |
+| Subtle border | #d5ddec |
+| Interactive border | #8497bc |
+| Selected surface | #e9f0ff |
 
 Use system sans-serif for controls and catalogue, system monospace for version metadata, serif for main page and detail titles. Spacing: 4, 8, 12, 16, 24, 32 px. Control radius: 8 px. Keep controls at least 44 px high and preserve visible keyboard focus. Body and descriptions: 16 px with comfortable line height; technical metadata: 12–13 px.
 
 ## Components and behavior
 
 - Search is the dominant control; use a quiet surface and visible border.
-- Primary actions use Hayalows ink. Secondary actions use blue text and a border. Never rely on colour alone for state.
-- Catalogue entries form a two-column ruled directory, one column at 760 px and below. Use a light hover state, not movement or shadow. Keep descriptions unclipped. Use an accent-tinted featured entry.
+- Primary actions use Hayalows blue. Secondary actions use blue text and a border. Never rely on colour alone for state.
+- Catalogue entries form a two-column card directory, one column at 760 px and below. Use a light hover state, not movement or shadow. Keep descriptions unclipped. Use an accent-tinted featured entry.
 - Reading pages use a maximum 72-character text measure with clearly separated headings and code blocks.
+- Highlight the section being read with a blue rule, tinted surface, heavier text and aria-current. Keep it within the sidebar without moving page focus. On small screens use a sticky native section picker with a separate return to top.
+- Keep a dark footer with library, installation, source and licence links. The book is decorative. All navigation must work without it.
 - Preserve existing URLs, keyboard interactions, search, filters, loading, retry, clipboard and downloads. No new font downloads or runtime dependencies.
 - Check 320, 375, 760, 761, 768 and 1280 px layouts for horizontal overflow, search visibility, focus, route and catalogue parity, and readable text.
 

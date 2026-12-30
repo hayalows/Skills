@@ -95,8 +95,43 @@
   </main>
 
   <footer class="site-footer">
-    <p>Hayalows Skills · <a href="/version.json">Master Craft {{version}}</a></p>
-    <p><a href="https://github.com/hayalows/Skills">Source on GitHub</a> · <a href="/LICENSE.txt">Licences</a></p>
+    <div class="footer-inner">
+      <div class="colophon">
+        <div>
+          <a class="wordmark" href="#/" aria-label="Hayalows skill library">Hayalows<span>.</span></a>
+          <nav aria-label="Library links">
+            <a href="#/">Skill library</a>
+            <a href="https://github.com/hayalows/Skills/tree/main#start-in-a-minute">How to install</a>
+            <a href="https://github.com/hayalows/Skills">GitHub</a>
+            <a href="/LICENSE.txt">Licences</a>
+          </nav>
+        </div>
+        <svg class="open-book" viewBox="0 0 480 240" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+          <defs>
+            <g id="leaves">
+              <path d="M240 202Q156 156 40 190L14 171Q126 118 240 202Z" fill="#315adc" stroke="#8eadff"/>
+              <path d="M240 197Q154 141 24 177L49 93Q166 74 240 197Z" fill="#183980" stroke="#b5cdff"/>
+              <path d="M240 197Q146 133 27 167M240 197Q144 125 31 156M240 197Q141 115 34 145M240 197Q138 106 38 134M240 197Q144 96 41 123M240 197Q151 83 45 110" stroke="#729dff"/>
+              <path d="M240 197Q161 96 49 93L106 57Q199 75 240 197Z" fill="#2954cd" stroke="#c2d5ff"/>
+              <path d="M240 197Q171 90 60 86M240 197Q171 87 73 78M240 197Q175 80 84 70M240 197Q189 82 96 63" stroke="#92baff"/>
+              <path d="M240 197Q207 78 106 57L163 24Q225 61 240 197Z" fill="#afccff" stroke="#e6efff"/>
+              <path d="M240 197Q207 72 119 50M240 197Q215 74 131 43M240 197Q216 64 142 36M240 197Q223 68 154 29" stroke="#3764ce"/>
+            </g>
+            <path id="star" d="M0-13Q1 0 12 0Q1 1 0 13Q-1 1-12 0Q-1 0 0-13Z"/>
+          </defs>
+          <path d="M240 4v211M10 196h460M48 90h384M99 51l270 155M381 51 111 206" stroke="#38558c" stroke-dasharray="3 6"/>
+          <use href="#leaves"/><use href="#leaves" transform="translate(480 0) scale(-1 1)"/>
+          <path d="M343 124Q331 147 346 178L371 227 371 208 389 215 365 169Q351 138 362 114Z" fill="#ff74b7"/>
+          <use href="#star" x="240" y="59" fill="#ff74b7" transform="translate(-120 -29.5) scale(1.5)"/>
+          <use href="#star" x="66" y="44" fill="white"/><use href="#star" x="413" y="56" fill="white"/>
+          <path stroke="#a9c7ff" d="M195 11h10m-5-5v10m78 10h10m-5-5v10M19 98h12m-6-6v12m424-6h12m-6-6v12"/>
+        </svg>
+      </div>
+      <div class="footer-baseline">
+        <a href="/version.json">Master Craft {{version}}</a>
+        <button type="button" id="back-top">Back to top <span aria-hidden="true">↑</span></button>
+      </div>
+    </div>
   </footer>
 
   <template id="skill-card-template">
