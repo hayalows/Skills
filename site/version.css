@@ -1,0 +1,10 @@
+/* Build information uses the same reading surface, but its inventory must fit phones. */
+.version-page .site-header .github{margin-left:auto}
+.version-page .detail-shell > .skill-document{margin-top:32px;width:100%}
+.version-page .skill-document table{min-width:0}
+@media(max-width:760px){
+  .version-page .skill-document table{table-layout:fixed;font-size:13px}
+  .version-page .skill-document :is(td,th){padding:8px;overflow-wrap:anywhere}
+  .version-page .skill-document th:first-child{width:46%}
+  .version-page .skill-document th:nth-child(2){width:23%}
+}

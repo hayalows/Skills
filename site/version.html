@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="The source revision and skill versions included in this Hayalows Skills build.">
+  <title>Versions and release information | Hayalows Skills</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/version.css">
+</head>
+<body class="version-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Hayalows Skills home"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="currentColor"><path d="M2 6 10 2v13l12-6v8L10 23v7l-8 4zm24 0 8-4v28l-8 4V21l-12 6v-8l12-6z"/></svg>Hayalows</a>
+    <a class="github" href="https://github.com/hayalows/Skills">GitHub</a>
+  </header>
+  <main id="main" tabindex="-1" class="detail-view">
+    <div class="detail-shell">
+      <a class="back-link" href="/">← Skill library</a>
+      <header class="detail-header">
+        <p class="detail-description">Versions and release information</p>
+        <h1>Master Craft {{version}}</h1>
+        <p class="detail-description">This build lists {{count}} skills with {{reviewedCount}} reviewed specialist entries and offers {{guidesCount}} family guide entries (including Master Craft).</p>
+      </header>
+      <article class="skill-document">
+        <h2>This build</h2>
+        <p>Source revision: <a href="{{sourceUrl}}"><code>{{revision}}</code></a></p>
+        <p>These are the versions declared in this build's source. A source version does not necessarily have a matching published GitHub release. See <a href="https://github.com/hayalows/Skills/releases">GitHub Releases</a> for separately published releases.</p>
+        <p>Read the <a href="{{masterNotesUrl}}">Master Craft source notes</a> and <a href="{{agoraNotesUrl}}">Agora source notes</a> for the versions in this build.</p>
+        <p><a href="/version.json">Machine-readable version and file checksums</a></p>
+        <h2>Declared skill versions</h2>
+        <p>Only entries with an explicitly declared version are listed here. A missing version does not mean a skill is unavailable. Source-only entries link to the repository and are not included in the downloadable professional catalogue.</p>
+        <div class="table-scroll" role="region" aria-label="Declared skill versions" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Skill</th><th scope="col">Version</th><th scope="col">Availability</th></tr></thead>
+            <tbody>{{versions}}</tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

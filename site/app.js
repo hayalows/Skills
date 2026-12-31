@@ -5,6 +5,8 @@ const filtersEl = document.querySelector("#filters");
 const searchInput = document.querySelector("#search-input");
 const resultsCount = document.querySelector("#results-count");
 const emptyState = document.querySelector("#empty-state");
+const emptyHint = document.querySelector("#empty-hint");
+const clearCategory = document.querySelector("[data-clear-category]");
 const clearFilters = document.querySelector("#clear-filters");
 const detail = document.querySelector("#skill-detail");
 const template = document.querySelector("#skill-card-template");
@@ -12,36 +14,142 @@ const template = document.querySelector("#skill-card-template");
 let skills = [];
 let specialists = [];
 let libraryMode = 'specialists';
+let directoryStateTouched = false;
 const allItems=()=>libraryMode==='specialists'?specialists:skills;
-function setMode(mode){libraryMode=mode;document.querySelectorAll('[name=library-view]').forEach(i=>i.checked=i.value===mode);activeCategory='All';renderFilters();renderCards();}
+function setMode(mode){
+  directoryStateTouched=true;
+  libraryMode=mode==='guides'?'guides':'specialists';
+  document.querySelectorAll('[name=library-view]').forEach(i=>i.checked=i.value===libraryMode);
+  activeCategory='All';
+  renderFilters();
+  renderCards();
+}
 let currentView = 0;
 let activeCategory = "All";
 let query = "";
 let directoryReturn = null;
+const libraryTitle = "Hayalows Skills";
+const detailTitle = name => name + " · " + libraryTitle;
+const staticDetail = !detailView.hidden && detail.querySelector("h1")
+  ? { path: location.pathname.replace(/\/$/, ""), html: detail.innerHTML }
+  : null;
+let activeRoute = null;
+function skillPath(slug) { return "/skill/" + encodeURIComponent(slug); }
+function specialistPath(slug) {
+  return slug === "master-craft" ? skillPath(slug) : "/specialist/" + encodeURIComponent(slug);
+}
+function setTitle(value) { document.title = value ? detailTitle(value) : libraryTitle; }
+function syncRouteMeta(target) {
+  const site = "https://skills.hayalows.com";
+  const guide = target.kind === "skill" && skills.find(s=>s.slug===target.slug);
+  const specialist = target.kind === "specialist" && specialists.find(s=>s.slug===target.slug);
+  const item = guide || specialist;
+  const missing = target.kind === "missing";
+  const description = item
+    ? item.description
+    : missing ? "This link is unavailable. Find an available skill in the library."
+    : "A public library of reusable Hayalows instructions for AI assistants.";
+  const title = item ? detailTitle(item.name) : missing ? detailTitle("Page not found") : libraryTitle;
+  const canonical = missing ? null : site + target.path;
+  const link = document.head.querySelector('link[rel="canonical"]');
+  if (canonical) {
+    const node = link || document.createElement("link");
+    node.rel="canonical";node.href=canonical;if(!link)document.head.append(node);
+  } else link?.remove();
+  function meta(attribute,key,value) {
+    const old=document.head.querySelector('meta['+attribute+'="'+key+'"]');
+    if (value===null) { old?.remove();return; }
+    const node=old||document.createElement("meta");
+    node.setAttribute(attribute,key);node.content=value;if(!old)document.head.append(node);
+  }
+  meta("name","robots",missing || specialist?.status==="source-only"?"noindex, follow":"index, follow");
+  meta("name","description",description);
+  meta("property","og:type",item?"article":"website");
+  meta("property","og:title",title);
+  meta("property","og:description",description);
+  meta("property","og:url",canonical);
+  meta("name","twitter:title",title);
+  meta("name","twitter:description",description);
+  const jsonLd=document.head.querySelector('script[type="application/ld+json"]');
+  // On direct requests the static build owns the full structured data.
+  // Clear a previous page's record rather than misrepresent a new SPA location.
+  if(jsonLd) {
+    try { if (JSON.parse(jsonLd.textContent).url !== canonical) jsonLd.remove(); }
+    catch { jsonLd.remove(); }
+  }
+}
+function focusDetailHeading() {
+  const heading = detail.querySelector("h1");
+  if (heading) { heading.tabIndex = -1; heading.focus({preventScroll:true}); }
+}
+function rememberDirectory() {
+  if (!directoryView.hidden) {
+    directoryReturn = {scroll:window.scrollY, element:document.activeElement};
+  }
+}
+function beginDetail() {
+  rememberDirectory();
+  directoryView.hidden = true;
+  detailView.hidden = false;
+  window.scrollTo({top:0,behavior:"instant"});
+  return ++currentView;
+}
+function showNotFound() {
+  beginDetail();
+  setTitle("Page not found");
+  detail.innerHTML = '<header class="detail-header"><p class="detail-description">Page not found</p><h1>That skill isn’t here.</h1><p class="detail-description">The link may be out of date. Return to the library to find an available skill.</p><a class="button" href="/">Back to the library</a></header>';
+  focusDetailHeading();
+}
+function preserveStaticError(path, retry) {
+  if (staticDetail?.path !== path) return false;
+  detail.innerHTML = staticDetail.html;
+  const warning = document.createElement("div");
+  warning.className = "loading-panel";
+  warning.setAttribute("role","alert");
+  warning.innerHTML = 'The interactive reading view could not load. You can still read this page or <button type="button" class="button secondary">Try again</button>.';
+  warning.querySelector("button").addEventListener("click",retry);
+  detail.prepend(warning);
+  focusDetailHeading();
+  return true;
+}
 const isProductDesign = slug => slug === "product-design-os";
 let loadingLibrary = false;
 let libraryReady = false;
 const taskTerms = {
  "master-craft":"combine skills complex interdisciplinary work objective choose methods",
+ "persistent-craft":"resume interrupted work",
+ "product-design-os":"redesign dashboard design interface ux ui",
  research:"fact check investigate verify sources model release latest news evidence",
  reasoning:"resume interrupted work continue after crash checkpoint recovery persistent craft decisions compare options",
- engineering:"fix bug debug code slow search engine website performance tests",
+ engineering:"fix bug bugs debug debugging code slow search engine website performance tests software",
  coordination:"delegate agents coordinate team independent reviewers",
  product:"customer needs prioritise features metrics experiments conversion",
- interface:"audit a website redesign mobile app keyboard accessibility user experience ux ui",
+ interface:"audit a website redesign dashboard form onboarding search layout mobile app keyboard accessibility user experience ux ui",
  brand:"design a logo brand name positioning visual identity",
  visual:"make a flyer poster carousel campaign graphics",
  writing:"write an email essay letter revise copy personal voice",
  quantitative:"check a forecast calculate break even mathematical model optimise finance",
- assurance:"review security privacy permission risks",
+ assurance:"review security privacy permission risks quality assurance",
  reports:"make a report presentation powerpoint slides",
- release:"deploy publish verify release rollback",
+ release:"deploy publish verify release rollback website web app deployment",
  outreach:"find opportunities contact prospect cold email"
 };
-const normalise = (s) => s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
-const stopWords=new Set(["a","an","the","to","for","and","my","our","how","can","i","of","in"]);
-function tokens(value){return normalise(value).split(/\s+/).filter(word=>word&&!stopWords.has(word));}
-function updateFilterStates(){filtersEl.querySelectorAll(".filter").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.category===activeCategory)));}
+const normalise = (value) => String(value ?? "").toLowerCase().normalize("NFKD")
+  .replace(/\p{M}/gu,"").replace(/[^\p{L}\p{N}]+/gu," ").trim();
+const stopWords=new Set(["a","an","the","to","for","and","my","our","how","can","i","of","in","is","it","be","as","with","on","by","please","help","me","want","need","would","like","this","that","you","your","skill","skills","guide","guides"]);
+function tokens(value){return normalise(value).split(/\s+/).filter(Boolean);}
+function queryTerms(value) {
+  const all=tokens(value), meaningful=all.filter(word=>!stopWords.has(word));
+  // Keep standalone short words searchable (e.g. "a", "the"); do not turn
+  // punctuation, a non-Latin query, or a stop-word-only query into "show all".
+  return [...new Set(meaningful.length?meaningful:all)];
+}
+function tokenPrefix(terms,word) {return terms.some(term=>term.startsWith(word));}
+function containsPhrase(haystack,phrase) {return (' '+haystack+' ').includes(' '+phrase+' ');}
+function updateFilterStates(){
+  filtersEl.querySelectorAll(".filter").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.category===activeCategory)));
+  if(activeCategory==="All")filtersEl.scrollLeft=0;
+}
 function focusSearch(){searchInput.scrollIntoView({block:"center",behavior:"instant"});searchInput.focus({preventScroll:true});}
 
 
@@ -70,7 +178,7 @@ function formatInline(value,slug) {
         const target = parent ? path : slug+'/'+path;
         const sibling = target.match(/^([a-z0-9-]+)\/SKILL\.md$/);
         if (sibling && specialists.some(item=>item.slug===sibling[1])) {
-          return '<a href="#/specialist/'+sibling[1]+'">'+label+'</a>';
+          return '<a href="'+specialistPath(sibling[1])+'">'+label+'</a>';
         }
         return '<a href="https://github.com/hayalows/Skills/blob/main/'+target+'" target="_blank" rel="noreferrer">'+label+'</a>';
       });
@@ -216,10 +324,10 @@ function renderFilters() {
     button.type = "button";
     button.className = "filter";
     button.dataset.category = category;
-    const count = category==="All" ? allItems().length : allItems().filter(s=>s.category===category).length;
-    button.innerHTML = icon(category)+'<span>'+escapeHtml(category)+'</span><small>'+count+'</small>';
+    button.innerHTML = icon(category)+'<span>'+escapeHtml(category)+'</span><small></small>';
     button.setAttribute("aria-pressed", String(activeCategory === category));
     button.addEventListener("click", () => {
+      directoryStateTouched = true;
       activeCategory = category;
       updateFilterStates();
       renderCards();
@@ -228,17 +336,41 @@ function renderFilters() {
   }
 }
 
-function score(skill) {
-  if(activeCategory!=="All"&&skill.category!==activeCategory)return -1;
-  const words=tokens(query);
-  const topics=isProductDesign(skill.slug)?"redesign app redesign website human interface AI for UI UX design polish layout shift skeleton keyboard accessibility font loading visual taste state machine performance design system comprehensive review":"";
-  const haystack=normalise([skill.name,skill.description,summaries[skill.slug],skill.category,skill.canonicalName,skill.family,skill.slug,...(skill.aliases||[]),taskTerms[skill.slug]||taskTerms[skill.family]||"",topics].join(" "));
-  if(!words.length)return skill.slug==="master-craft"?100:isProductDesign(skill.slug)?90:0;
-  const name=normalise(skill.name+" "+skill.slug),description=normalise(skill.description||"");
-  const terms=haystack.split(" ");
-  if(!words.every(word=>terms.some(term=>term===word||(word.length>=4&&term.startsWith(word)))))return -1;
+// Search the identity first. For short inputs, word prefixes are limited to
+// names, slugs and published aliases; exact acronyms can also match task terms.
+// Longer terms may match word prefixes anywhere in the public description.
+function score(skill,words,rawQuery,hasQuery) {
+  if(!hasQuery)return skill.slug==="master-craft"?100:isProductDesign(skill.slug)?90:0;
+  if(!words.length)return -1;
+  const topics=isProductDesign(skill.slug)?"redesign app website dashboard human interface AI UI UX design polish layout shift skeleton keyboard accessibility font loading visual taste state machine performance design system comprehensive review":"";
+  const identity=normalise([skill.name,skill.slug,skill.canonicalName,...(skill.aliases||[])].join(" "));
+  const title=normalise(skill.name), titleTerms=tokens(title);
+  const identityTerms=tokens(identity), disciplineTerms=tokens([skill.category,skill.family].join(" "));
+  const ownTask=normalise(taskTerms[skill.slug]);
+  const task=normalise([ownTask,taskTerms[skill.family],topics].join(" "));
+  const contextTerms=tokens([skill.description,summaries[skill.slug],task].join(" "));
+  let relevance=0;
+  for (const word of words) {
+    const length=[...word].length;
+    let weight=0;
+    if(titleTerms.includes(word)) weight=24;
+    else if(identityTerms.includes(word)) weight=18;
+    else if(tokenPrefix(titleTerms,word)) weight=12;
+    else if(tokenPrefix(identityTerms,word)) weight=9;
+    else if(length>=2 && disciplineTerms.includes(word)) weight=6;
+    else if(length>=2 && contextTerms.includes(word) && !stopWords.has(word)) weight=4;
+    else if(length>=4 && tokenPrefix(disciplineTerms,word)) weight=3;
+    else if(length>=4 && tokenPrefix(contextTerms,word)) weight=1;
+    // Match compounds in public titles (e.g. "copy writing" or "copywriting"),
+    // never arbitrary substrings in a long description.
+    else if(length>=4 && identityTerms.some(term=>term.includes(word))) weight=2;
+    if(!weight)return -1;
+    relevance+=weight;
+  }
   const phrase=words.join(" ");
-  return (words.length>1&&normalise(topics).includes(phrase)?8:0)+(name===phrase?200:0)+(name.includes(phrase)?80:0)+words.reduce((n,w)=>n+(name.split(" ").includes(w)?12:description.split(" ").includes(w)?4:1),0);
+  return relevance+(title===rawQuery||title===phrase?200:0)+(containsPhrase(title,phrase)?80:0)
+    +(words.length>1&&containsPhrase(task,phrase)?8:0)
+    +(skill.family&&words.length>1&&containsPhrase(ownTask,phrase)?16:0);
 }
 
 const summaries = {
@@ -276,15 +408,26 @@ const summaries = {
   "website-ux-audit":"Walk through a website without editing it. Identify where people may get stuck and rank the fixes."
 };
 function renderCards() {
-  const filtered = allItems().map(skill=>({skill,score:score(skill)})).filter(x=>x.score>=0).sort((a,b)=>b.score-a.score||a.skill.name.localeCompare(b.skill.name)).map(x=>x.skill);
   if(!libraryReady)return;
+  const words=queryTerms(query),rawQuery=normalise(query),hasQuery=Boolean(query.trim());
+  const matches=allItems().map(skill=>({skill,score:score(skill,words,rawQuery,hasQuery)}))
+    .filter(x=>x.score>=0);
+  const counts=new Map();
+  for(const {skill} of matches)counts.set(skill.category,(counts.get(skill.category)||0)+1);
+  filtersEl.querySelectorAll(".filter").forEach(button=>{
+    const category=button.dataset.category;
+    const count=category==="All"?matches.length:(counts.get(category)||0);
+    button.querySelector("small").textContent=count;
+  });
+  const filtered=matches.filter(({skill})=>activeCategory==="All"||skill.category===activeCategory)
+    .sort((a,b)=>b.score-a.score||a.skill.name.localeCompare(b.skill.name)).map(x=>x.skill);
   grid.replaceChildren();
   grid.setAttribute("aria-busy","false");
   const fragment=document.createDocumentFragment();
 
   for (const skill of filtered) {
     const card = template.content.firstElementChild.cloneNode(true);
-    card.href = libraryMode==='specialists'&&skill.slug!=='master-craft'?`#/specialist/${skill.slug}`:`#/skill/${skill.slug}`;
+    card.href = libraryMode==='specialists'?specialistPath(skill.slug):skillPath(skill.slug);
     if(skill.status==="source-only")card.querySelector(".card-status").textContent="Source only";
     if (skill.featured||skill.slug==="master-craft") {card.classList.add("is-featured");card.querySelector(".card-status").textContent="Start here";}
     card.querySelector(".card-category").textContent = skill.category;
@@ -302,11 +445,18 @@ function renderCards() {
   resultsCount.classList.toggle("sr-only",activeCategory==="All"&&!query.trim());
   try { sessionStorage.setItem("hayalows.library",JSON.stringify({libraryMode,activeCategory,query})); } catch {}
   emptyState.hidden = filtered.length !== 0;
+  const otherMatches=activeCategory!=="All"&&matches.length>0&&filtered.length===0;
+  clearCategory.hidden=!otherMatches;
+  clearCategory.textContent=otherMatches?"Search all disciplines ("+matches.length+")":"Search all disciplines";
+  emptyHint.textContent=otherMatches
+    ? "No matches in "+activeCategory+". Other disciplines have results."
+    : words.length ? "Try a different skill name or task." : "Enter a skill name or task to search.";
   grid.hidden = filtered.length === 0;
   clearFilters.hidden = activeCategory === "All" && !query.trim();
 }
 
 function clearAll() {
+  directoryStateTouched = true;
   activeCategory = "All";
   query = "";
   searchInput.value = "";
@@ -316,22 +466,14 @@ function clearAll() {
 }
 
 async function openSkill(slug) {
-  const view = ++currentView;
-  if(!directoryView.hidden)directoryReturn={scroll:window.scrollY,element:document.activeElement};
-  directoryView.hidden = true;
-  detailView.hidden = false;
-  detail.innerHTML = '<div class="loading-panel" role="status">Loading guide…</div>';
-  window.scrollTo(0, 0);
-
-  const skill = skills.find((item) => item.slug === slug || item.aliases?.includes(slug));
-  if (!skill) {
-    detail.innerHTML = '<div class="loading-panel">This guide is unavailable. Return to the directory to choose a public guide.</div>';
-    return;
-  }
-
-  if (slug !== skill.slug) {
-    slug = skill.slug;
-    history.replaceState(null, "", "#/skill/" + encodeURIComponent(slug));
+  const skill = skills.find(item => item.slug === slug);
+  if (!skill) return showNotFound();
+  const view = beginDetail();
+  setTitle(skill.name);
+  if (staticDetail?.path !== skillPath(slug)) {
+    detail.innerHTML = '<div class="loading-panel" role="status">Loading guide…</div>';
+  } else {
+    detail.innerHTML = staticDetail.html;
   }
   try {
     const response = await fetch(`/skills/${encodeURIComponent(slug)}.json`);
@@ -364,7 +506,7 @@ async function openSkill(slug) {
       <section class="specialist-panel" aria-labelledby="specialist-title" ${full.aliases?.length?'':'hidden'}>
         <h2 id="specialist-title">Full specialist methods</h2>
         <p>These are the source methods behind this guide. Read or install them for technical depth.</p>
-        <ul>${(full.aliases||[]).filter(s=>/^[a-z0-9-]+$/.test(s)).map(s=>'<li><a href="https://github.com/hayalows/Skills/tree/main/'+s+'">'+escapeHtml(s.replaceAll('-',' '))+'</a></li>').join('')}</ul>
+        <ul>${(full.aliases||[]).filter(s=>/^[a-z0-9-]+$/.test(s)).map(s=>'<li><a href="'+(specialists.some(item=>item.slug===s)?specialistPath(s):'https://github.com/hayalows/Skills/tree/main/'+s)+'">'+escapeHtml(s.replaceAll('-',' '))+'</a></li>').join('')}</ul>
       </section>
     `;
 
@@ -395,11 +537,14 @@ async function openSkill(slug) {
     });
 
     addContents();
-    const heading=detail.querySelector("h1");heading.tabIndex=-1;heading.focus({preventScroll:true});
+    focusDetailHeading();
   } catch {
     if (view !== currentView) return;
-    detail.innerHTML = '<div class="loading-panel" role="alert">The guide could not load. <button type="button" class="button secondary" data-retry-guide>Try again</button></div>';
+    if (preserveStaticError(skillPath(slug),()=>openSkill(slug))) return;
+    detail.innerHTML = '<header class="detail-header"><h1></h1><p role="alert">The guide could not load.</p><button type="button" class="button secondary" data-retry-guide>Try again</button></header>';
+    detail.querySelector("h1").textContent=skill.name;
     detail.querySelector("[data-retry-guide]").addEventListener("click",()=>openSkill(slug));
+    focusDetailHeading();
   }
 }
 
@@ -414,12 +559,26 @@ function backToTop() {
   window.scrollTo({top:0,behavior:'instant'});
 }
 document.querySelector('#back-top').addEventListener('click',backToTop);
-document.querySelectorAll('.site-footer a[href="#/"], .brand').forEach(link=>{
-  link.addEventListener('click',event=>{
-    if (directoryView.hidden || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    backToTop();
-  });
+document.addEventListener("click",event=>{
+  if (!libraryReady || event.defaultPrevented || event.button !== 0 ||
+      event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
+      !(event.target instanceof Element)) return;
+  const link = event.target.closest("a[href]");
+  if (!link || link.hasAttribute("download") || (link.target && link.target !== "_self")) return;
+  const url = new URL(link.href,location.href);
+  if (url.origin !== location.origin || (url.hash && !url.hash.startsWith("#/"))) return;
+  const target = resolveRoute(url);
+  if (target.kind === "missing") return; // Let actual missing URLs return HTTP 404.
+  const next = target.path + url.search;
+  event.preventDefault();
+  if (activeRoute === target.path && location.pathname+location.search===next) {
+    if (location.hash) history.pushState(null,"",next);
+    if (target.kind === "directory") backToTop();
+    return;
+  }
+  if (!directoryView.hidden && target.kind !== "directory") link.focus({preventScroll:true});
+  history.pushState(null,"",next);
+  route();
 });
 
 function addContents() {
@@ -551,26 +710,35 @@ function addSpecialistPrompt(item,body,view){
 }
 
 function showDirectory() {
+  const fromDetail = directoryView.hidden;
   currentView++;
+  setTitle();
   detailView.hidden = true;
   directoryView.hidden = false;
-  if(!directoryReturn) window.scrollTo(0,0);
-  if(directoryReturn){const {scroll,element}=directoryReturn;directoryReturn=null;window.scrollTo({top:scroll,behavior:"instant"});if(element instanceof HTMLElement&&element.isConnected)element.focus({preventScroll:true});else searchInput.focus({preventScroll:true});}
+  if(directoryReturn) {
+    const {scroll,element}=directoryReturn;
+    directoryReturn=null;
+    window.scrollTo({top:scroll,behavior:"instant"});
+    if (element instanceof HTMLElement && element.isConnected && directoryView.contains(element)) {
+      element.focus({preventScroll:true});
+    } else {
+      searchInput.focus({preventScroll:true});
+    }
+  } else if(fromDetail) {
+    backToTop();
+  }
 }
 
 async function openSpecialist(slug){
-  const view=++currentView
-  if(!directoryView.hidden)directoryReturn={scroll:window.scrollY,element:document.activeElement}
-  directoryView.hidden=true;detailView.hidden=false
-  detail.innerHTML='<div class="loading-panel" role="status">Loading skill…</div>'
   const item=specialists.find(s=>s.slug===slug)
-  if(!item){detail.innerHTML="<h1 tabindex=\"-1\">Skill not found</h1><p>Return to the library to choose an available skill.</p>";detail.querySelector("h1").focus();return}
-  if(item.slug==='master-craft'){openSkill(item.slug);return}
-  window.scrollTo(0,0)
+  if(!item)return showNotFound();
+  if(item.slug==='master-craft')return openSkill(item.slug);
+  const view=beginDetail();
+  setTitle(item.name);
   const reviewed=item.status==='professional'
   detail.innerHTML='<header class="detail-header"><p class="detail-description specialist-type"></p><h1 tabindex="-1"></h1><p class="detail-description specialist-description"></p><p class="specialist-check"></p><div class="detail-actions"><a class="button secondary specialist-source">GitHub source</a><a class="button secondary specialist-download" hidden>Download reviewed entry</a></div><p class="task-hint specialist-note"></p></header><article class="skill-document" aria-label="Reviewed specialist instructions"></article>'
   detail.querySelector('h1').textContent=item.name
-  detail.querySelector('.specialist-type').textContent=item.category+' · '+(reviewed?'Reviewed specialist':'Source only')
+  detail.querySelector('.specialist-type').textContent=item.category+' · '+(reviewed?'Reviewed specialist':'Source only')+(item.version?' · v'+item.version:'')
   detail.querySelector('.specialist-description').textContent=summaries[item.slug] || item.description
   detail.querySelector('.specialist-check').textContent='Verification: '+item.check
   detail.querySelector('.specialist-source').href=item.source
@@ -584,35 +752,63 @@ async function openSpecialist(slug){
       const r=await fetch(readingUrl);if(!r.ok)throw Error('Unavailable')
       const md=await r.text();if(view!==currentView)return
       const body=md.replace(/\n<!--[\s\S]*?-->\s*$/,'')
-      const version=body.match(/^Version (\d+\.\d+\.\d+)/m);
-      if(isProductDesign(slug)&&version)detail.querySelector('.specialist-type').textContent+=' · v'+version[1];
       detail.querySelector('.skill-document').innerHTML=renderMarkdown(body,slug)
       addContents();
       addSpecialistPrompt(item,body,view);
-    }catch{if(view===currentView){const doc=detail.querySelector(".skill-document");doc.innerHTML='<p role="alert">The skill could not load. Use the source link or retry.</p><button type="button" class="button secondary" data-retry-specialist>Try again</button>';doc.querySelector("[data-retry-specialist]").addEventListener("click",()=>openSpecialist(slug));}}
+    }catch{if(view===currentView){if(preserveStaticError(specialistPath(slug),()=>openSpecialist(slug)))return;const doc=detail.querySelector(".skill-document");doc.innerHTML='<p role="alert">The skill could not load. Use the source link or retry.</p><button type="button" class="button secondary" data-retry-specialist>Try again</button>';doc.querySelector("[data-retry-specialist]").addEventListener("click",()=>openSpecialist(slug));}}
   }
-  if(view===currentView)detail.querySelector('h1').focus({preventScroll:true})
+  if(view===currentView)focusDetailHeading();
 }
 
+// The path is the public URL. Old hash bookmarks remain supported.
+function resolveRoute(url) {
+  const legacy = url.hash.startsWith("#/");
+  const missing = {kind:"missing",path:url.pathname+url.hash};
+  const raw = legacy ? url.hash.slice(1) : url.pathname.replace(/\/$/,"") || "/";
+  if (raw === "/") return {kind:"directory",path:"/"};
+  const match = raw.match(legacy ? /^\/skill\/([^/?#]+)/ : /^\/skill\/([^/]+)$/);
+  if (match) {
+    let slug;
+    try { slug=decodeURIComponent(match[1]); } catch { return missing; }
+    const item=skills.find(s=>s.slug===slug || (legacy && s.aliases?.includes(slug)));
+    if (!item) return missing;
+    return {kind:"skill",slug:item.slug,path:skillPath(item.slug)};
+  }
+  const specialist=raw.match(/^\/specialist\/([a-z0-9-]+)$/);
+  if (specialist) {
+    const item=specialists.find(s=>s.slug===specialist[1]);
+    if (!item) return missing;
+    return {kind:item.slug==="master-craft"?"skill":"specialist",slug:item.slug,path:specialistPath(item.slug)};
+  }
+  return missing;
+}
 function route() {
+  if (!libraryReady) return;
+  const target=resolveRoute(new URL(location.href));
+  // Ordinary in-page anchors (including the Skip link) do not reset the reader.
+  if (target.kind!=="missing" && (location.pathname!==target.path || location.hash.startsWith("#/"))) {
+    const anchor=location.hash.startsWith("#/")?"":location.hash;
+    history.replaceState(history.state,"",target.path+location.search+anchor);
+  }
+  const key=target.kind==="missing"?"missing:"+target.path:target.path;
+  if (activeRoute===key) return;
+  activeRoute=key;
+  syncRouteMeta(target);
   stopReading();
-  if(!libraryReady)return;
-  const specialist=location.hash.match(/^#\/specialist\/([a-z0-9-]+)$/);
-  if(specialist)return openSpecialist(specialist[1]);
-  const match = location.hash.match(/^#\/skill\/([^/?#]+)/);
-  if (!match) return showDirectory();
-  let slug;
-  try { slug = decodeURIComponent(match[1]); }
-  catch { return showDirectory(); }
-  openSkill(slug);
+  if(target.kind==="skill")return openSkill(target.slug);
+  if(target.kind==="specialist")return openSpecialist(target.slug);
+  if(target.kind==="directory")return showDirectory();
+  showNotFound();
 }
 
 async function init() {
   if(loadingLibrary)return;
   loadingLibrary=true;
   document.querySelector("#load-error").hidden=true;
+  emptyState.hidden=true;
   resultsCount.textContent="Loading skills…";
-  grid.hidden=false;grid.setAttribute("aria-busy","true");
+  const hasStaticCards = !!grid.querySelector("a.skill-card[href]");
+  grid.hidden=false;grid.setAttribute("aria-busy",String(!hasStaticCards));
   if(!grid.children.length)for(let i=0;i<4;i++){const el=document.createElement("div");el.className="catalog-placeholder";el.setAttribute("aria-hidden","true");grid.append(el)}
   try {
     const [response,fullResponse] = await Promise.all([fetch("/skill-index.json"),fetch("/specialist-index.json")]);
@@ -623,32 +819,54 @@ async function init() {
     skills=data;libraryReady=true;
     try {
       const state=JSON.parse(sessionStorage.getItem("hayalows.library"));
-      if(state && !query && !searchInput.value) {
+      if(state && !directoryStateTouched && !query && !searchInput.value) {
         libraryMode=state.libraryMode==="guides"?"guides":"specialists";
         document.querySelectorAll("[name=library-view]").forEach(i=>i.checked=i.value===libraryMode);
         if(allItems().some(s=>s.category===state.activeCategory))activeCategory=state.activeCategory;
         if(typeof state.query==="string")query=searchInput.value=state.query;
       }
     } catch {}
+    query=searchInput.value;
     document.querySelector("#full-count").textContent = specialists.length;
     document.querySelector("#guide-count").innerHTML = `Guides <b>${skills.length}</b>`;
     renderFilters();
     renderCards();
     route();
   } catch {
-    resultsCount.textContent = "The library could not be loaded.";
-    grid.replaceChildren();grid.setAttribute("aria-busy","false");grid.hidden=true;
+    resultsCount.textContent = hasStaticCards ? "Interactive search is unavailable." : "The library could not be loaded.";
+    if(!hasStaticCards) {grid.replaceChildren();grid.hidden=true;}
+    grid.setAttribute("aria-busy","false");
     document.querySelector("#load-error").hidden=false;
   } finally {loadingLibrary=false;}
 }
 
-searchInput.addEventListener("input", () => {
-  query = searchInput.value;
+function updateSearch(event) {
+  directoryStateTouched=true;
+  if(event.isComposing)return;
+  query=searchInput.value;
   renderCards();
+}
+searchInput.addEventListener("input", updateSearch);
+searchInput.addEventListener("compositionend", updateSearch);
+searchInput.addEventListener("keydown", event=>{
+  if(event.key==="Escape"&&!event.isComposing&&searchInput.value) {
+    event.preventDefault();
+    searchInput.value="";
+    updateSearch(event);
+  }
+});
+clearCategory.addEventListener("click",()=>{
+  directoryStateTouched=true;
+  activeCategory="All";
+  updateFilterStates();
+  renderCards();
+  focusSearch();
 });
 clearFilters.addEventListener("click", clearAll);
 document.querySelectorAll("[data-clear]").forEach((button) => button.addEventListener("click", clearAll));
+history.scrollRestoration = "manual";
 window.addEventListener("hashchange", route);
+window.addEventListener("popstate", route);
 
 
 document.querySelectorAll("[name=library-view]").forEach(input=>input.addEventListener("change",()=>setMode(input.value)));
