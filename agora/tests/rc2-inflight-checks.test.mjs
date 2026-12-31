@@ -10,7 +10,7 @@ const root=process.env.AGORA_AUDIT_ROOT||fileURLToPath(new URL('../../',import.m
 const mod=n=>import(pathToFileURL(path.resolve(root,'lab/agent-intelligence/agora-persistent',n)).href);
 const {runController}=await mod('controller.mjs'),{adapters}=await mod('adapters.mjs'),{touchFlag,clearFlag}=await mod('checkpoint.mjs');
 for(const [name,target,targetRoles] of [['a pre-review evidence recheck','review',['worker','verifier']],['the final sweep of already-reviewed evidence','done',['worker','verifier']]]){
- test('STOP during '+name+' does not trigger duplicate production when the frozen check later passes',async t=>{
+ test('STOP during '+name+' fences the workspace even when the checker would later pass',async t=>{
    const dir=fs.mkdtempSync(path.join(os.tmpdir(),'agora-recheck-'));t.after(()=>fs.rmSync(dir,{force:true,recursive:true}));
    const p=name=>path.join(dir,name),calls=[];
    fs.writeFileSync(p('check.cjs'),`
@@ -28,7 +28,7 @@ process.exit(fs.readFileSync('answer.txt','utf8')==='74'?0:1);`);
    });
    let observed=false;const watcher=setInterval(()=>{if(!observed&&fs.existsSync(p('one-shot-flag'))){observed=true;touchFlag(dir,'STOP');}},10);
    let mid;try{mid=await runController(dir);}finally{clearInterval(watcher);}
-   assert.equal(observed,true,'must stop the actual acceptance subprocess');assert.equal(mid.status,'cancelled');
-   clearFlag(dir,'STOP');const resumed=await runController(dir);assert.equal(resumed.status,'complete',resumed.stopReason);assert.deepEqual(calls,targetRoles);
+   assert.equal(observed,true,'must stop the actual acceptance subprocess');assert.equal(mid.status,'incomplete');assert.match(mid.stopReason,/writer termination unconfirmed/);
+   clearFlag(dir,'STOP');const resumed=await runController(dir);assert.equal(resumed.status,'incomplete',resumed.stopReason);assert.deepEqual(calls,target==='review'?['worker']:targetRoles);
  });
 }

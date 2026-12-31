@@ -5,6 +5,7 @@ import path from 'node:path';
 import { runController, loadSummary, loadDiagnosticSpec, diagnosticSummary, withControllerOwnership, PROFILES } from './controller.mjs';
 import { loadCheckpoint, loadCheckpointForRun, loadCheckpointDiagnostic, touchFlag, clearFlag, readOwner, pidAlive, observeController } from './checkpoint.mjs';
 import { liveSignals } from './signals.mjs';
+import {amendLimits,parseLimitAmendmentArgs} from './operator-amendment.mjs';
 import { listAdapters, getAdapter } from './adapters.mjs';
 
 const [cmd, supplied, ...rest] = process.argv.slice(2);
@@ -31,6 +32,13 @@ Run/init use the current directory. Options before --check include --budget USD,
 --profile persistent and --model ID. Everything after --check is command argv.
 Only run in a trusted project. Checks must be safe to rerun.`);
     return;
+  }
+  if(cmd==='amend'){
+    if(process.env.AGORA_WORKER_CONTEXT==='1')throw Error('Worker cannot amend operator limits');
+    if(!supplied||supplied.startsWith('-')||!fs.existsSync(path.join(dir,'.agora','state.json')))throw Error('Supply existing project directory before amendment options');
+    const amendment=parseLimitAmendmentArgs(rest);
+    const result=await withControllerOwnership(dir,controllerId=>amendLimits(dir,amendment,controllerId,PROFILES));
+    console.log(JSON.stringify(result,null,2));return;
   }
   if (cmd === 'archive') {
     const folder = supplied || '.';

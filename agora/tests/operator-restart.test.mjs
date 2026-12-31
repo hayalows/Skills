@@ -69,9 +69,9 @@ test('adapter-supplied operator stop prose is not a real STOP or restart entitle
  const x=fixture(t,['literal-stop-error','ok','ok']);const end=x.run();assert.equal(end.status,'complete',end.stopReason);
  assert.deepEqual(x.roles(),['worker','repair','verifier']);assert.equal(end.dispatches[1].producerIntent,undefined);
 });
-test('stable returned producer interrupted during its checkpointed acceptance is rechecked and not repeated',async t=>{
- const x=fixture(t,['ok','ok'],{holdCheck:true});const mid=await x.cancel('start','check-ready');assert.equal(mid.status,'cancelled');assertCosts(mid,.002,1,1);assert.equal(mid.nodes.out.state,'review');assert.equal(mid.nodes.out.receipt,null);
- const end=x.run('resume');assert.equal(end.status,'complete',end.stopReason);assert.deepEqual(x.roles(),['worker','verifier']);assertCosts(end,.004,1,2);assert.equal(end.nodes.out.receipt.workerSession,'fixture-1');
+test('stable returned producer interrupted during its checkpointed acceptance is fenced and not repeated',async t=>{
+ const x=fixture(t,['ok','ok'],{holdCheck:true});const mid=await x.cancel('start','check-ready');assert.equal(mid.status,'incomplete');assert.match(mid.stopReason,/writer termination unconfirmed/);assertCosts(mid,.002,1,1);assert.equal(mid.nodes.out.state,'review');assert.equal(mid.nodes.out.receipt,null);
+ const end=x.run('resume');assert.equal(end.status,'incomplete',end.stopReason);assert.deepEqual(x.roles(),['worker']);assertCosts(end,.002,1,1);assert.equal(end.nodes.out.receipt,null);
 });
 test('operator STOP during independent review retains original producer and requires bounded fresh review',async t=>{
  const x=fixture(t,['ok','hang','ok']);const mid=await x.cancel('start','started-2');assert.equal(mid.status,'cancelled');assertCosts(mid,.007,1,2);assert.equal(mid.nodes.out.state,'review');assert.equal(mid.nodes.out.receipt,null);

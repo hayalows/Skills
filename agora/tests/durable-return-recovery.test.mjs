@@ -41,7 +41,7 @@ async function killedAfterReturn(t,{repeatable=false}={}){
   const child=fork(p('producer.mjs'),[],{cwd:dir,silent:true,execArgv:[]}),exit=once(child,'exit');
   t.after(()=>{if(child.exitCode===null&&child.signalCode===null)child.kill('SIGKILL');});
   await exists(p('checking'));const atDeath=loadCheckpoint(dir);
-  assert.equal(atDeath.inFlight.role,'worker');assert.equal(atDeath.ledger[0].returnEvidence.ok,true);
+  assert.equal(atDeath.activeCheck.node,'post');assert.equal(atDeath.ledger[0].role,'worker');assert.equal(atDeath.ledger[0].costUsd,.002);assert.equal(atDeath.ledger[0].returnEvidence.ok,true);
   assert.equal(atDeath.ledger[0].returnEvidence.sessionId,'return-1');
   child.kill('SIGKILL');await exit;
   // The departed local oracle was trusted/rerunnable and had no external
@@ -57,12 +57,15 @@ async function killedAfterReturn(t,{repeatable=false}={}){
   return {p,dir,roles,atDeath,run:()=>runController(dir),posts:()=>fs.readFileSync(p('local-posts'),'utf8').trim().split('\n').length};
 }
 function completed(x,r){
-  assert.equal(r.status,'complete',r.stopReason);assert.equal(x.posts(),1);assert.deepEqual(x.roles,['verifier']);assert.equal(r.nodes.post.receipt.workerSession,'return-1');assert.equal(r.nodes.post.receipt.reviewerSession,'after-1');assert.equal(r.spentUsd,.003);assert.equal(r.sessionCount,2);
+  assert.equal(r.status,'incomplete',r.stopReason);assert.match(r.stopReason,/writer termination unconfirmed/);
+  assert.equal(x.posts(),1);assert.deepEqual(x.roles,[]);assert.equal(r.nodes.post.receipt,null);
+  assert.equal(r.spentUsd,.002);assert.equal(r.sessionCount,1);
+  assert.equal(loadCheckpoint(x.dir).nodes.post.proposal.workerSession,'return-1');
 }
 test('hard controller death during first local acceptance retains the durable returned producer',async t=>{
-  const x=await killedAfterReturn(t);completed(x,await x.run());assert.equal((await x.run()).sessionCount,2);assert.equal(x.posts(),1);
+  const x=await killedAfterReturn(t);completed(x,await x.run());assert.equal((await x.run()).sessionCount,1);assert.equal(x.posts(),1);
 });
-for(const change of ['output edited','output removed','protected check edited'])test('hard-crash return: '+change+' cannot inherit acceptance; restoration reuses original',async t=>{
+for(const change of ['output edited','output removed','protected check edited'])test('hard-crash return: '+change+' cannot inherit acceptance, even after restoration',async t=>{
   const x=await killedAfterReturn(t);const file=x.p(change==='protected check edited'?'accept.cjs':'receipt.txt'),original=fs.readFileSync(file);
   if(change==='output removed')fs.unlinkSync(file);else fs.appendFileSync(file,' // newer bytes');
   const blocked=await x.run();assert.notEqual(blocked.status,'complete');assert.equal(blocked.sessionCount,1);assert.equal(x.posts(),1);assert.equal(x.roles.length,0);
@@ -76,7 +79,7 @@ for(const kind of ['legacy missing snapshot','identity conflict','invalid snapsh
   saveCheckpoint(x.dir,state);
   const blocked=await x.run();assert.notEqual(blocked.status,'complete');assert.equal(blocked.sessionCount,1);assert.equal(blocked.nodes.post.receipt,null);assert.equal(x.posts(),1);assert.equal(x.roles.length,0);
 });
-test('explicit repeatable policy keeps a replay path when returned bytes were edited',async t=>{
+test('explicit repeatable policy does not waive unresolved checker writers',async t=>{
   const x=await killedAfterReturn(t,{repeatable:true});fs.writeFileSync(x.p('receipt.txt'),'changed');
-  const done=await x.run();assert.equal(done.status,'complete',done.stopReason);assert.equal(x.posts(),2);assert.deepEqual(x.roles,['repair','verifier']);
+  const done=await x.run();assert.equal(done.status,'incomplete',done.stopReason);assert.equal(x.posts(),1);assert.deepEqual(x.roles,[]);assert.equal(done.nodes.post.receipt,null);
 });

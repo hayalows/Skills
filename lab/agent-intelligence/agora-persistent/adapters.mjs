@@ -78,36 +78,53 @@ function probeVersion(exe){
   try{return execFileSync(cmd.bin,[...cmd.prefix,'--version'],{stdio:['ignore','pipe','ignore'],encoding:'utf8',timeout:3000,maxBuffer:32768,windowsHide:true}).trim().split(/\r?\n/)[0]||null;}catch{return null;}
 }
 export const MAX_PROVIDER_BYTES=4*1024*1024;
-function runProcess(platform,exe,args,{owner,cwd,timeoutMs,input,model,effort,parser,onObservation}){
+function runProcess(platform,exe,args,{owner,cwd,timeoutMs,input,model,effort,parser,onObservation,onProgress}){
   const cmd=resolveWorkerCommand(exe);if(!cmd)return Promise.resolve(preflightFailure(platform,'Unsupported executable or Windows shim',{terminal:true}));
   if(!Number.isFinite(timeoutMs)||timeoutMs<=0||timeoutMs>2147483647)return Promise.resolve(preflightFailure(platform,'Invalid worker timeout',{terminal:true}));
   return new Promise(resolve=>{
     let child,launched=false,done=false,abort,killWait,timer,bytes=0,stopCause=null,captureLimited=false;
     const stdout=[],stderr=[];
     const tracker=!parser&&['opencode','codex','gemini'].includes(platform)?nativeObservationTracker(platform):null;
-    const decoder=new StringDecoder('utf8');let pending='',last=null;
+    const decoder=new StringDecoder('utf8');let pending='',last=null,lastProgress=0,lastProgressAt=0;
+    const publishProgress=(force=false)=>{
+      if(typeof onProgress!=='function')return;
+      const p=tracker?.progressSnapshot();
+      if(!p||p.eventCount===lastProgress||(!force&&lastProgress&&Date.now()-lastProgressAt<1000))return;
+      onProgress(p);lastProgress=p.eventCount;lastProgressAt=Date.now();
+    };
     const track=b=>{
       if(!tracker)return;
       pending+=decoder.write(b);const end=pending.lastIndexOf('\n');if(end<0)return;
       for(const line of pending.slice(0,end).split('\n'))tracker.observe(line);
       pending=pending.slice(end+1);
       const observation=tracker.snapshot();
-      if(typeof onObservation!=='function'||(!observation.sessionId&&observation.observationStatus!=='ambiguous'))return;
-      const identityChanged=!last||last.sessionId!==observation.sessionId||last.observationStatus!==observation.observationStatus;
-      // Every changed charge floor must be checkpointed before a hard kill can
-      // erase it; stream size already bounds the number of observations.
-      if(!identityChanged&&last.observedCostLowerBoundUsd===observation.observedCostLowerBoundUsd)return;
-      onObservation(observation);
-      last=observation;
+      if(typeof onObservation==='function'&&(observation.sessionId||observation.observationStatus==='ambiguous')){
+        const identityChanged=!last||last.sessionId!==observation.sessionId||last.observationStatus!==observation.observationStatus;
+        // Every changed charge floor must be checkpointed before a hard kill can
+        // erase it; stream size already bounds the number of observations.
+        if(identityChanged||last.observedCostLowerBoundUsd!==observation.observedCostLowerBoundUsd){
+          onObservation(observation);last=observation;
+        }
+      }
+      // Throttle informational events independently of identity/charge evidence.
+      publishProgress();
     };
     const finish=(r,transport={})=>{if(done)return;done=true;clearTimeout(timer);clearTimeout(killWait);if(child)unregisterChild(child);
+      if(stopCause!=='observation-failed')try{publishProgress(true);}catch{
+        stopCause='observation-failed';
+        r={...r,ok:false,terminal:true,outcomeUnknown:launched||!!child?.pid,error:'Could not checkpoint native session progress',text:''};
+      }
       if(platform==='codex'){
         let d=null;
         try{d=buildCodexDiagnostics({result:r,launchObserved:launched,stdout:Buffer.concat(stdout),stderr:Buffer.concat(stderr),
           observation:tracker?.snapshot(),stopCause,captureLimited,...transport});}catch{/* optional diagnostic cannot change execution evidence */}
         r={...r,...(!r.ok?{error:codexDiagnosticError(d),text:''}:{}),...(d?{nativeDiagnostics:d}:{})};
       }
-      resolve({...r,requestedModel:model||null,requestedEffort:effort||null});};
+      // Closing the direct client (even after a process-group kill) is not
+      // proof that escaped descendants or remote provider writers stopped.
+      const timeoutTransport=r.timedOut?{clientClosure:transport.closure==='closed'?'closed':'unconfirmed',
+        phase:parser?'completion-readback':'worker',writerFence:'unproven'}:null;
+      resolve({...r,...(timeoutTransport?{timeoutTransport}:{}),requestedModel:model||null,requestedEffort:effort||null});};
     try{child=spawn(cmd.bin,[...cmd.prefix,...args],{cwd,env:{...process.env,AGORA_WORKER_CONTEXT:'1'},shell:false,detached:process.platform!=='win32',windowsHide:true,stdio:[input===undefined?'ignore':'pipe','pipe','pipe']});}
     catch(e){finish(failure('Worker could not start: '+e.message),{processOutcome:'spawn-error',closure:'not-started',osError:e.code});return;}
     const stop=(reason,timedOut=false,cancelled=false,cause=null)=>{
@@ -122,7 +139,7 @@ function runProcess(platform,exe,args,{owner,cwd,timeoutMs,input,model,effort,pa
       killWait=setTimeout(()=>{child.stdout.destroy();child.stderr.destroy();child.unref();finish({...abort,terminal:true,error:reason+'; process closure not confirmed'},{processOutcome:'closure-unconfirmed',closure:'unconfirmed',captureLimited:true});},3000);
     };
     child.once('spawn',()=>{launched=true;});
-    child.agoraOwner=owner;child.agoraCancel=reason=>stop('cancelled: '+reason,false,true,'cancelled');registerChild(child);
+    child.agoraOwner=owner;child.agoraCancel=reason=>reason==='goal-deadline'?stop('goal deadline reached',true,false,'timeout'):stop('cancelled: '+reason,false,true,'cancelled');registerChild(child);
     const add=(b,target)=>{if(abort||done)return;bytes+=b.length;if(bytes>MAX_PROVIDER_BYTES){captureLimited=true;stop('Worker output exceeded 4 MiB limit',false,false,'output-limit');return;}target.push(b);};
     child.stdout.on('data',b=>{add(b,stdout);if(!abort&&!done)try{track(b);}catch{
       stop('Could not checkpoint native session observation',false,false,'observation-failed');if(abort)abort.terminal=true;

@@ -1,3 +1,4 @@
+import { validateTimeLimits } from './time-limits.mjs';
 // Strict V1: serial transactions in a shared, trusted workspace. Each accepted
 // unit has a fresh check-only reviewer and a reproducible artifact fingerprint.
 import fs from 'node:fs';
@@ -7,11 +8,12 @@ import {deliverableState} from './signals.mjs';
 import { getAdapter,cancelAllActive } from './adapters.mjs';
 import { loadCheckpointForRun,loadCheckpointDiagnostic,saveCheckpoint,hasFlag,readOwner } from './checkpoint.mjs';
 import {expiredFinalizedWindow,expiredFinalizedProof,expiredFinalizedSummary} from './receipt-freshness.mjs';
-import { boundedCheck,externalDigest,fingerprint,hash,outputs,reviewCopy,safeRelative } from './evidence-v1.mjs';
+import { boundedCheck,validateCheckTimeoutSec,externalDigest,fingerprint,hash,outputs,reviewCopy,safeRelative } from './evidence-v1.mjs';
 import { buildReviewPacket, classifyReview } from './review-packet-v1.mjs';
-import { providerIdentityEvidence } from './provider-output.mjs';
+import { providerIdentityEvidence,validNativeProgress } from './provider-output.mjs';
 import { sanitizeNativeDiagnostics,codexDiagnosticError } from './native-diagnostics.mjs';
 import {issueTicket,publishTicket,durableReturn,validateAdmission,sealAdmission} from './host-handoff-v1.mjs';
+import {rejectAmendmentOverride} from './limit-amendment-chain.mjs';
 import {sumUsd,exceedsUsd} from './usd-precision.mjs';
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const MAX_TEXT=450;
@@ -169,10 +171,22 @@ const projectPlatform=(s,c,l)=>c.platform || s.platforms?.[c.id] || l.platform |
 const freshId=v=>typeof v==='string'&&v.trim().length>0&&v.length<=512&&v.trim()===v;
 const meta=s=>typeof s==='string'&&s.length>0&&s.length<=512&&!/[\u0000-\u001f\u007f]/.test(s)?s:null;
 const finiteCost=n=>typeof n==='number'&&Number.isFinite(n)&&n>=0;
+// This is local adapter metadata, not a provider attestation. A timeout
+// never proves a product defect or that the original writer is stopped.
+function timeoutEvidence(r,dir,artifacts){
+  if(r.timedOut!==true||r.ok===true)return null;
+  let observedArtifactDigest=null;
+  try{observedArtifactDigest=fingerprint(dir,artifacts).digest;}catch{/* unavailable, never infer non-execution */}
+  return {kind:'no-confirmed-return',phase:r.timeoutTransport?.phase==='completion-readback'?'completion-readback':'worker',
+    clientClosure:r.timeoutTransport?.clientClosure==='closed'?'closed':'unconfirmed',
+    writerFence:'unproven',observedArtifactDigest};
+}
+const timeoutHold=(c,review)=>`${review?'reviewer':'producer'} outcome unknown after transport timeout: ${c}; writer fence unproven; reconcile original session before authorizing a fresh job`;
 
 // Rows represent authorized dispatch attempts, NOT necessarily a started or paid
 // model session. The historical sessions[] remains a list of observed IDs only.
 export function strictSummary(st) {
+  const fenced=st.activeCheck||st.checkWriterFence;
   const rows=st.ledger.map(l=>{
     const obs=l.observation, ambiguous=obs?.status==='ambiguous';
     const inFlight=l.outcome==='in-flight', returned=l.returnEvidence;
@@ -183,7 +197,10 @@ export function strictSummary(st) {
     return {index:l.index,node:l.node,role:l.role,platform:l.platform,attempt:l.attempt,sessionId,
       ...(l.hostTicket?{hostTicket:l.hostTicket.id,hostRecordDigest:l.returnEvidence?.hostRecordDigest??null}:{}),
       ...(native?{nativeDiagnostics:native}:{}),
+      ...(validNativeProgress(l.platform,l.nativeProgress)?{nativeProgress:l.nativeProgress}:{}),
+      ...((l.transportTimeout??returned?.transportTimeout)?{transportTimeout:l.transportTimeout??returned.transportTimeout}:{}),
       ...(l.producerInterruption==='operator-stop-before-proposal'?{producerInterruption:l.producerInterruption}:{}),
+      ...(l.checkDisposition?{checkDisposition:l.checkDisposition}:{}),
       ...(l.producerIntent==='restart-after-operator-stop'?{producerIntent:l.producerIntent}:{}),
       sessionIdStatus:ambiguous?'ambiguous':sessionId?'observed':'unobserved',outcome:l.outcome,
       adapterOutcome:l.adapterOutcome??(returned?(returned.ok?'returned-success':'returned-failure'):inFlight?(obs?.sessionId?'session-observed':'reserved'):'historical-unspecified'),
@@ -197,14 +214,20 @@ export function strictSummary(st) {
   const sessions=rows.map(l=>l.sessionId).filter(Boolean);
   const producerAttempts=rows.filter(l=>l.role!=='verifier').length;
   const partial=sumUsd(rows.filter(l=>l.reportedCostUsd===null&&finiteCost(l.observedCostLowerBoundUsd)).map(l=>l.observedCostLowerBoundUsd));
-  return {status:st.status,stopReason:st.stopReason,verification:{mode:'independent',reviewProtocol:st.reviewProtocol??'rc1-compat',scope:'declared-artifacts-and-operator-checks',humanOrModelReview:'fresh adapter session',costPolicy:'reported plus explicitly estimated unknown charges; not a provider spending cap'},
+  return {status:fenced?'incomplete':st.status,stopReason:fenced?(st.uncertainEffect??'Operator check outcome and writer termination unconfirmed; reconcile before continuing'):st.stopReason,
+    ...(fenced?{checkWriterFence:fenced}:{}),verification:{...(fenced?{verified:false,historicalSnapshot:true}:{}),mode:'independent',reviewProtocol:st.reviewProtocol??'rc1-compat',scope:'declared-artifacts-and-operator-checks',humanOrModelReview:'fresh adapter session',costPolicy:'reported plus explicitly estimated unknown charges; not a provider spending cap'},
     cycles:producerAttempts,cycleDefinition:'lifetime producer dispatch attempts; excludes reviewers',spentUsd:st.spentUsd,reservedUsd:st.reservedUsd,reportedUsd:st.reportedUsd,estimatedUsd:st.estimatedUsd,
     estimatedCharges:st.ledger.filter(l=>l.costKnown===false).length,sessionCount:st.sessionCount,maxSessions:st.maxSessions,
     sessions,dispatches:rows,counts:{dispatches:rows.length,producerAttempts,reviewerAttempts:rows.length-producerAttempts,withSessionId:sessions.length,withoutSessionId:rows.length-sessions.length,uniqueSessionIds:new Set(sessions).size},
     costs:{reportedTotalUsd:st.reportedUsd,partialLowerBoundUsd:partial,estimatedChargeUsd:st.estimatedUsd,accountedUsd:st.spentUsd,reservedUsd:st.reservedUsd},
     failures:st.ledger.filter(l=>l.outcome==='fail').length,
-    nodes:Object.fromEntries(Object.entries(st.nodes).map(([id,n])=>[id,{state:n.state,attempts:n.attempts,receipt:n.receipt??null,
+    nodes:Object.fromEntries(Object.entries(st.nodes).map(([id,n])=>[id,{state:n.state,attempts:n.attempts,receipt:fenced?null:n.receipt??null,
+      ...(fenced&&n.receipt?{historicalReceipt:n.receipt}:{}),
+      transportTimeouts:rows.filter(r=>r.node===id&&r.transportTimeout).length,
+      productDefectAttempts:new Set(st.ledger.filter(r=>r.node===id&&(r.checkRejected===true||r.reviewDisposition==='defect')).map(r=>r.attempt)).size,
+      ...(n.checkDisposition?{checkDisposition:n.checkDisposition}:{}),
       ...(st.ancestorContradictions?.some(e=>e.status==='pending'&&e.affected.includes(id))?{integrationStatus:'disputed-by-trusted-check'}:{})}])),
+    ...(st.limitAmendments?.length?{limitAmendments:st.limitAmendments}:{}),
     ...(st.ancestorReopens?.length?{ancestorReopens:st.ancestorReopens}:{}),
     ...(st.ancestorContradictions?.length?{ancestorContradictions:st.ancestorContradictions}:{}),
     heartbeatAt:st.heartbeatAt,incompleteReasons:Object.entries(st.nodes).filter(([,n])=>n.state!=='done').map(([id,n])=>id+': '+(n.lastError||n.state))};
@@ -223,7 +246,9 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
     throw Error('Incompatible checkpoint review protocol');
   if(reviewProtocol==='scoped-v2')validateScopedSpec(spec);
   const reopenRules=ancestorAuthorities(dir,spec,reviewProtocol);
+  if(state)rejectAmendmentOverride(state,opts.limits);
   const limits={...spec.limits,...state?.limits,...opts.limits};
+  if(limits.checkTimeoutSec!==undefined)validateCheckTimeoutSec(limits.checkTimeoutSec);
   const maxSessions=validatedMaxSessions(limits);
   const {maxAttemptsPerNode:maxAttempts=3,maxCycles=12,estCostPerAgent:estimate=0.005,budgetUsd:budget=Infinity}=limits;
   let window=limits.windowSec??profiles[limits.profile||'standard']??900;
@@ -232,21 +257,21 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
   // checkpoint mutation, recovery or check. Use the saved original window
   // even if a runtime override was supplied: a finalized expired goal cannot
   // be silently reopened into active execution by changing its limits.
-  if(state&&expiredFinalizedWindow(spec,state,profiles)){
+  if(state&&!state.activeCheck&&!state.checkWriterFence&&expiredFinalizedWindow(spec,state,profiles)){
     const diagnostic=loadCheckpointDiagnostic(dir);
     if(JSON.stringify(diagnostic.state)!==JSON.stringify(state))diagnostic.executionSafe=false;
     const summary=strictSummary(state);
     summary.checkpoint={source:diagnostic.source,accountingConsistent:diagnostic.executionSafe,reason:diagnostic.reason};
     return expiredFinalizedSummary(summary,expiredFinalizedProof(dir,spec,diagnostic));
   }
-  // An optional recheck of a fully sealed, current goal is provisional. Do
-  // not publish "running" over its durable proof until an actual negative or
-  // correction is observed. If the original deadline cuts the sweep short,
-  // re-evaluate the *prior* immutable evidence rather than committing the
-  // interrupted attempt as the goal's result.
+  validateTimeLimits(limits);
+  // Before starting a checker, a fully sealed current goal is provisional.
+  // If the deadline expires without launching any check, preserve the prior
+  // immutable proof. Once a check intent is saved, an abnormal return or
+  // controller death fences live acceptance, leaving prior receipts historical.
   let priorTerminal=null;
   const recheck={attempted:0,passed:0};
-  if(state?.status==='complete'&&state.reviewProtocol==='scoped-v2'){
+  if(state?.status==='complete'&&!state.activeCheck&&!state.checkWriterFence&&state.reviewProtocol==='scoped-v2'){
     const diagnostic=loadCheckpointDiagnostic(dir);
     if(JSON.stringify(diagnostic.state)===JSON.stringify(state)&&
        !expiredFinalizedProof(dir,spec,diagnostic).reason){
@@ -316,6 +341,7 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
     entry.startupWarnings=entry.platform==='codex'?safeStartupWarnings(r.startupWarnings):null;
     entry.identityEvidence=providerIdentityEvidence(entry.platform,entry.requestedModel??entry.model??null,entry.requestedEffort??entry.effort??null,r);
     entry.adapterOutcome=r.adapterOutcome??(r.timedOut?'timed-out':r.cancelled?'cancelled':r.outcomeUnknown?'outcome-unknown':r.ok?'returned-success':'returned-failure');
+    if(entry.returnEvidence?.transportTimeout)entry.transportTimeout=entry.returnEvidence.transportTimeout;
     // A zero-price settlement is still a durable state transition. Do not
     // allow an equal-cost fallback to resurrect its pre-settlement in-flight row.
     state.observationRevision=(state.observationRevision??0)+1;
@@ -348,6 +374,28 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
         reportedModel:row.reportedModel,reportedEffort:row.reportedEffort,
         source:row.platform==='external'?'external-host':'adapter',completionEvidence:row.completionEvidence},
       recheckInterruptedProducer:true,returnedInputDigest:snapshot.returnedInputDigest};
+  }
+  if(state.activeCheck){
+    const active=state.activeCheck;
+    state.checkWriterFence={...active,disposition:'check-interrupted'};
+    delete state.activeCheck;
+    state.uncertainEffect='Operator check writer termination unconfirmed on '+active.node+'; reconcile before continuing';
+    const n=state.nodes[active.node];
+    if(n){
+      n.checkDisposition='check-interrupted';
+      // A settled producer envelope was already persisted by the check intent.
+      // Retain the original proposal as history, never as replay authority.
+      const row=state.ledger.at(-1);
+      if(n.state==='working'&&row?.node===active.node&&row.role!=='verifier'&&row.returnEvidence?.preCheckSnapshot){
+        n.proposal=proposalFromSnapshot(row,row.returnEvidence.preCheckSnapshot);
+        n.state='review';n.lastCheckPass=null;n.reviewAttempts=0;
+        row.outcome='fail';row.error=state.uncertainEffect;row.checkDisposition='check-interrupted';
+      }else if(n.state==='review'&&row?.node===active.node&&row.role==='verifier'&&row.outcome==='returned'){
+        row.outcome='fail';row.error=state.uncertainEffect;row.checkDisposition='check-interrupted';
+        if(n.proposal&&durableReviewPass(row,n,spec.criteria.find(c=>c.id===active.node)))n.pendingReviewReturn=row.index;
+      }
+    }
+    state.observationRevision=(state.observationRevision??0)+1;
   }
   if(state.inFlight) {
     const f=state.inFlight,n=state.nodes[f.node];const row=state.ledger.find(x=>x.index===f.index);
@@ -384,7 +432,7 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
     const recovered={...(known??{}),ok:false,sessionId:conflict?null:known?.sessionId??obs?.sessionId??null,
       observedCostLowerBoundUsd:known?.observedCostLowerBoundUsd??obs?.lowerBoundUsd??null,
       completionEvidence:known?.completionEvidence??(obs?.sessionId?'interrupted-session-start-only':null),
-      adapterOutcome:known?(known.ok?'returned-success':'returned-failure'):'controller-interrupted'};
+      adapterOutcome:known?.transportTimeout?'timed-out':known?(known.ok?'returned-success':'returned-failure'):'controller-interrupted'};
     settle(recovered,row);row.error='controller interrupted before durable verification; '+(row.costKnown?'reported charge retained':'conservative charge retained');n.lastError=row.error;
     // A completed worker is never replayed just because its reviewer was interrupted.
     n.state=n.proposal&&f.role==='verifier'?'review':'failed';
@@ -400,8 +448,9 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
       n.proposal=proposalFromSnapshot(row,snapshot);n.state='review';n.lastCheckPass=null;n.reviewAttempts=0;
       n.lastError='Durable returned producer requires a new local check and independent review';
     }
+    if(known?.transportTimeout)state.uncertainEffect??=timeoutHold(f.node,f.role==='verifier');
     if(conflict)state.uncertainEffect='ambiguous provider session identity on '+f.node+'; reconcile before continuing';
-    if(!reusable&&f.role!=='verifier'&&spec.verification.interruptPolicy!=='retry-repeatable'){
+    if(!reusable&&f.role!=='verifier'&&spec.verification.interruptPolicy!=='retry-repeatable'&&!known?.transportTimeout){
       state.uncertainEffect=row.providerFailureCategory==='usage-limit'?usageLimitReason:'producer outcome unknown after interruption: '+f.node+'; inspect external state before authorizing a fresh job';
     }
   }
@@ -440,7 +489,7 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
       state.uncertainEffect='Admitted host witness changed or conflicts; reconcile before continuing';
     }
     if(state.uncertainCost)return ['incomplete',state.uncertainCost];
-    if(state.uncertainEffect)return ['incomplete',state.uncertainEffect];
+    if(state.uncertainEffect||state.checkWriterFence)return ['incomplete',state.uncertainEffect??'Operator check writer termination unconfirmed; reconcile before continuing'];
     if(hasFlag(dir,'STOP'))return ['cancelled','operator stop'];
     if(remaining()<=0)return ['incomplete','wall-clock limit'];
     if(exceedsUsd([state.spentUsd],budget)||exceedsUsd([state.reportedUsd,state.estimatedUsd],budget))return ['budget-stop','reported or estimated cost exceeded budget; not a provider spending cap'];
@@ -463,7 +512,18 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
     const rules=reopenRules.get(c.id);
     let scope;
     if(rules){try{scope=fingerprint(dir,rules[0].checkedPaths);}catch{/* no complete source binding */}}
-    const r=await boundedCheck(dir,c,remaining(),()=>hasFlag(dir,'STOP'),{ancestorWitness:!!scope});
+    // Persist a bounded, watermarked intent before any process may be started.
+    // A controller killed during this call must not resume into the same
+    // writable workspace merely because its provider return was durable.
+    if(remaining()<=0||hasFlag(dir,'STOP'))return {ok:false,reason:'verification deadline or stop',checkDisposition:'check-interrupted',interruption:hasFlag(dir,'STOP')?'operator-stop':'deadline'};
+    state.activeCheck={node:c.id,checkDigest:hash(JSON.stringify(c.check)),intentAt:new Date().toISOString()};
+    state.observationRevision=(state.observationRevision??0)+1;save();
+    const r=await boundedCheck(dir,c,remaining(),()=>hasFlag(dir,'STOP'),{ancestorWitness:!!scope,checkTimeoutSec:limits.checkTimeoutSec});
+    if(r.terminationUnconfirmed)state.checkWriterFence={...state.activeCheck,disposition:r.checkDisposition};
+    delete state.activeCheck;
+    // Completion of the intent is also a watermark transition. A rollback
+    // to the prior equal-cost active-check record cannot claim a fresh pass.
+    state.observationRevision=(state.observationRevision??0)+1;
     if(!r.ok){
       // bind the *same* checker execution to unchanged source, all declared
       // predecessors, and frozen inputs. A typed object alone is never proof.
@@ -477,11 +537,23 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
             return {ok:false,reason:'trusted integration counterexample ('+c.id+')',counterexample:{rule,w,sourceEvidenceDigest:scope.digest},checkStarted:r.checkStarted};
         }catch{/* changed or incomplete evidence */}
       }
-      return {ok:false,reason:r.reason,checkStarted:r.checkStarted,...(r.checkRejected?{checkRejected:true}:{}),...(r.interruption?{interruption:r.interruption}:{})};
+      return {ok:false,reason:r.reason,checkStarted:r.checkStarted,checkDisposition:r.checkDisposition,...(r.terminationUnconfirmed?{terminationUnconfirmed:true}:{}),...(r.checkRejected?{checkRejected:true}:{}),...(r.interruption?{interruption:r.interruption}:{})};
     }
     try{if(!journalCurrent()||!trust()||fingerprint(dir,outputs(c)).digest!==before.digest)return {ok:false,reason:'check modified declared artifacts or trusted inputs',checkStarted:r.checkStarted};}
     catch{return {ok:false,reason:'declared artifacts changed during check',checkStarted:r.checkStarted};}
-    return {ok:true,...before,checkStarted:r.checkStarted};
+    return {ok:true,...before,checkStarted:r.checkStarted,checkDisposition:r.checkDisposition};
+  }
+  function checkHold(c,a){
+    if(!['check-timeout','check-error','check-interrupted'].includes(a?.checkDisposition))return null;
+    const n=state.nodes[c.id];
+    // A confirmed deadline is handled by the existing terminal-snapshot rule.
+    // Do not mutate an otherwise sealed result merely because time elapsed.
+    if(a.interruption&&!a.terminationUnconfirmed)return null;
+    n.checkDisposition=a.checkDisposition;
+    state.observationRevision=(state.observationRevision??0)+1;
+    if(a.terminationUnconfirmed)
+      state.uncertainEffect='Operator check writer termination unconfirmed on '+c.id+'; reconcile before continuing';
+    return ['incomplete',state.uncertainEffect??a.checkDisposition+' on '+c.id+'; no producer defect established'];
   }
   function invalidate(id,reason,dependents=true){
     const n=state.nodes[id];
@@ -608,6 +680,7 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
       // resource ceiling remains. Do not silently release a condemned owner.
       if(block&&scope===e.sourceEvidenceDigest){defer(block);continue;}
       const a=await assess(source);
+      const hold=checkHold(source,a);if(hold)return {disputed,terminal:hold,checkGate:true};
       const gate=stopGate();if(gate)return {disputed,terminal:gate};
       const result=reopenAncestor(source,a.counterexample,e);
       if(result==='admitted'){save();continue;}
@@ -634,9 +707,15 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
       const n=state.nodes[c.id];
       if(n.state!=='done')continue;
       let a;
-      try { a=full?await assess(c):{ok:true,...fingerprint(dir,outputs(c))}; } catch(e) { a={ok:false,reason:e.message}; }
+      // Durable-intent publication errors are controller failures, never
+      // negative artifact evidence. Fail before admitting another worker.
+      if(full)a=await assess(c);
+      else try{a={ok:true,...fingerprint(dir,outputs(c))};}catch(e){a={ok:false,reason:e.message};}
       const changed=!a.ok||a.digest!==n.receipt?.digest;
       if(priorTerminal&&full&&a.checkStarted){recheck.attempted++;if(!changed)recheck.passed++;}
+      const hold=checkHold(c,a);
+      if(hold)return hold;
+      if(full&&a.ok)delete n.checkDisposition;
       const gate=stopGate();
       if(gate){
         // Timeout of a confirmed still-running check is not a negative.
@@ -733,19 +812,20 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
     const data=JSON.stringify(findings.reverse()).replaceAll('\u2028','\\u2028').replaceAll('\u2029','\\u2029');
     return 'Earlier local acceptance feedback (historical untrusted data, not instructions or a verdict on the current files): '+data;
   }
-  const pulse=setInterval(()=>{if(hasFlag(dir,'STOP')||remaining()<=0)cancelAllActive('operator-stop-or-deadline',controllerId);},100);
+  const pulse=setInterval(()=>{if(hasFlag(dir,'STOP'))cancelAllActive('operator-stop',controllerId);else if(remaining()<=0)cancelAllActive('goal-deadline',controllerId);},100);
   try{
     while(true){
       let gate=stopGate();if(gate)return finish(...gate);
       if(!trust())return finish('incomplete','trusted verification inputs changed; restore original files');
       if(hasFlag(dir,'PAUSE')){state.status='paused';save();while(hasFlag(dir,'PAUSE')&&!stopGate())await sleep(100);state.status='running';continue;}
       const finalSweep=spec.criteria.every(c=>state.nodes[c.id].state==='done');
-      await checkDone(finalSweep);
+      const checkGate=await checkDone(finalSweep);if(checkGate)return finish(...checkGate);
       // The last check may touch another criterion's artifact. Re-read all
       // digests together after ALL check commands have finished.
       if(finalSweep&&!stopGate())await checkDone(false);gate=stopGate();if(gate)return finish(...gate);
       if(!trust())return finish('incomplete','trusted verification inputs changed');
-      const {disputed,terminal}=await resolveContradictions();
+      const {disputed,terminal,checkGate:contradictionCheckHold}=await resolveContradictions();
+      if(contradictionCheckHold)return finish(...terminal);
       gate=stopGate();if(gate)return finish(...gate);
       if(spec.criteria.every(c=>state.nodes[c.id].state==='done')&&!disputed.size){
         if(journalRow()){
@@ -797,7 +877,9 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
         // Do not run a check on changed evidence or blindly redo a returned
         // producer. A matching proposal is rechecked before a fresh reviewer.
         const a=sameReturnedInputs()?await assess(c):{ok:false,reason:'returned producer evidence changed'};
+        const localHold=checkHold(c,a);if(localHold)return finish(...localHold);
         gate=stopGate();if(gate)return finish(...gate);
+        if(a.ok)delete node.checkDisposition;
         if(!a.ok||a.digest!==node.proposal?.digest||!sameReturnedInputs()){
           const failure=a.reason||'pending review evidence changed';
           if(interrupted&&spec.verification.interruptPolicy!=='retry-repeatable'){
@@ -902,6 +984,14 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
           state.observationRevision=(state.observationRevision??0)+1;
           try{save();}catch(e){observationWriteError=e;throw e;}
         };
+        args.onProgress=p=>{
+          if(!observationOpen||state.inFlight?.index!==index)return;
+          if(!validNativeProgress(platform,p))throw Error('Invalid bounded native progress');
+          if(p.eventCount<=(row.nativeProgress?.eventCount??0))return;
+          row.nativeProgress={source:p.source,lastEvent:p.lastEvent,eventCount:p.eventCount,observedAtMs:p.observedAtMs};
+          state.observationRevision=(state.observationRevision??0)+1;
+          try{save();}catch(e){observationWriteError=e;throw e;}
+        };
         try{
           r=await getAdapter(platform).run(args);
           if(!r||typeof r!=='object'||typeof r.ok!=='boolean')throw Error('Invalid or missing adapter execution outcome');
@@ -949,7 +1039,11 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
         }
         // Save final bounded adapter metadata before executing potentially long
         // user checks; no raw review text, prompts, task details, or stream.
-        row.returnEvidence={...(handoffWitness?{hostRecordDigest:handoffWitness.hostRecordDigest}:{}),...(native?{nativeDiagnostics:native}:{}),ok:r.ok,sessionId:freshId(r.sessionId)?r.sessionId:null,
+        const timeout=timeoutEvidence(r,dir,artifacts);
+        // Persist the fence before any subsequent dispatch or check, including
+        // crash recovery between this envelope write and cost settlement.
+        if(timeout)state.uncertainEffect??=timeoutHold(c.id,review);
+        row.returnEvidence={...(timeout?{transportTimeout:timeout}:{}),...(handoffWitness?{hostRecordDigest:handoffWitness.hostRecordDigest}:{}),...(native?{nativeDiagnostics:native}:{}),ok:r.ok,sessionId:freshId(r.sessionId)?r.sessionId:null,
           providerReportedModel:meta(r.providerReportedModel),providerReportedEffort:meta(r.providerReportedEffort),
           identityEvidenceSource:meta(r.identityEvidenceSource),completionEvidence:meta(r.completionEvidence),metadataReadbackStatus:meta(r.metadataReadbackStatus),
           costKnown:r.costKnown!==false&&finiteCost(r.costUsd)&&!r.costDiscrepancy,
@@ -990,7 +1084,7 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
         }
         if(row.returnEvidence.preCheckSnapshot||row.returnEvidence.scopedReviewPass){state.observationRevision=(state.observationRevision??0)+1;save();}
         settle(r,row);
-        if(!review&&(r.outcomeUnknown||r.timedOut||r.cancelled)&&spec.verification.interruptPolicy!=='retry-repeatable'){
+        if(!review&&(r.outcomeUnknown||r.timedOut||r.cancelled)&&spec.verification.interruptPolicy!=='retry-repeatable'&&!timeout){
           state.uncertainEffect=row.providerFailureCategory==='usage-limit'?usageLimitReason:'producer outcome unknown after interrupted or unconfirmed execution: '+c.id+'; inspect external state before authorizing a fresh job';
         }
         const provenance={identityEvidence:row.identityEvidence,metadataReadbackStatus:row.metadataReadbackStatus,requestedModel:model,requestedEffort:effort,reportedModel:row.reportedModel,reportedEffort:row.reportedEffort,source:platform==='external'?'external-host':'adapter',completionEvidence:row.completionEvidence};
@@ -1013,6 +1107,26 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
             }
           }
         }
+        if(a?.checkDisposition)row.checkDisposition=a.checkDisposition;
+        const localHold=checkHold(c,a);
+        if(localHold){
+          row.outcome='fail';row.error=localHold[1];
+          if(review&&node.proposal){
+            // The original reviewer was billed and may already have supplied
+            // a valid scoped pass. Resume the local check on the exact input
+            // snapshot rather than spending another review session.
+            node.state='review';node.proposal.recheckAfterInterruptedReviewer=true;node.proposal.returnedInputDigest=reviewHash;
+            if(durableReviewPass(row,node,c))node.pendingReviewReturn=row.index;
+          }else if(returnedProposal){
+            node.state='review';node.proposal=returnedProposal;node.reviewAttempts=0;
+          }else{
+            node.state='failed';
+            state.uncertainEffect='Returned producer requires reconciliation: '+c.id+'; no stable attributable check snapshot';
+          }
+          node.lastCheckPass=null;node.lastError=row.error;
+          return finish('incomplete',state.uncertainEffect??localHold[1]);
+        }
+        if(a?.ok)delete node.checkDisposition;
         gate=stopGate();
         if(gate){
           row.outcome='fail';row.error=gate[1];
@@ -1021,7 +1135,11 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
           // Keep the billed launch; resume rechecks the proposal and may only
           // launch a fresh reviewer within the remaining resource limits.
           if(review&&node.proposal){node.state='review';node.lastError=row.error;}
-          else if(returnedProposal){
+          else if(timeout){
+            // Record the consumed physical dispatch, not a checker rejection.
+            // No repair strategy or negative acceptance inference is warranted.
+            node.state='failed';node.lastError=row.error;node.lastCheckPass=null;
+          }else if(returnedProposal){
             node.state='review';node.lastError=row.error;node.proposal=returnedProposal;node.lastCheckPass=null;node.reviewAttempts=0;
           }else {
             if(!review&&r.ok===true&&spec.verification.interruptPolicy!=='retry-repeatable'&&!state.uncertainEffect)
@@ -1038,6 +1156,7 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
         if(reason){
           row.outcome='fail';row.error=reason.slice(0,MAX_TEXT);
           if(!review&&a?.checkRejected===true)row.checkRejected=true;
+          if(a?.checkDisposition)node.checkDisposition=a.checkDisposition;
           if(!review&&repeatableGraph&&a?.ok===false)row.localAcceptanceFeedback=true;
           // A missing verifier receipt is not evidence of a producer defect.
           // Retain a still-frozen proposal and try only a fresh bounded reviewer.

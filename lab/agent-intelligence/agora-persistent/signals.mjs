@@ -1,7 +1,7 @@
 // Live scheduling signals derived from observed artifacts and state.
 import fs from 'node:fs';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
+import { boundedCheck } from './evidence-v1.mjs';
 
 export function deliverableState(projectDir, criterion) {
   if (!criterion.deliverable) return { exists: true, valid: true, detail: 'no deliverable declared' };
@@ -37,15 +37,12 @@ export function deliverableState(projectDir, criterion) {
   return { exists: true, valid: content.trim().length > 0, detail: content.trim() ? 'non-empty' : 'empty deliverable' };
 }
 
-// Run a criterion check command (argv array). Returns {pass, output}.
-export function runCheck(projectDir, criterion, options = {}) {
-  if (!criterion.check) return { pass: null, output: 'no check declared' };
-  try {
-    const out = execFileSync(criterion.check[0], criterion.check.slice(1), { cwd: projectDir, stdio: 'pipe', timeout: Math.max(1,Math.min(120000,options.timeoutMs??120000)), maxBuffer: 1024*1024, windowsHide:true, shell:false }).toString();
-    return { pass: true, output: out.slice(-2000) };
-  } catch (e) {
-    return { pass: false, output: (String(e.stdout || '') + String(e.stderr || e.message)).slice(-2000) };
-  }
+// Legacy local verification uses the same bounded execution and outcome
+// classification. A timeout/error is not a functional rejection.
+export async function runCheck(projectDir, criterion, options = {}) {
+  if (!criterion.check) return {pass:null,output:'no check declared'};
+  const r=await boundedCheck(projectDir,criterion,options.remainingMs??Infinity,options.stopped??(()=>false),{checkTimeoutSec:options.checkTimeoutSec});
+  return {...r,pass:r.ok?true:r.checkRejected===true?false:null,output:r.reason??''};
 }
 
 export function liveSignals(state, criterion, projectDir, limits) {

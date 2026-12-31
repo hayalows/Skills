@@ -24,11 +24,21 @@ export function providerIdentityEvidence(platform, requestedModel, requestedEffo
 // complete native envelope lines: never retain partial output, a claim inside the
 // answer, a candidate verdict or a completion inference.
 const openEventTypes=new Set(['session','step_start','step_finish','text','reasoning','tool_use','tool_result','error']);
+const progressEvents={
+  opencode:openEventTypes,
+  codex:new Set(['thread.started','turn.started','turn.completed','turn.failed','item.started','item.updated','item.completed','error']),
+  gemini:new Set(['init','message','tool_use','tool_result','result','error'])
+};
+export function validNativeProgress(platform,p){
+  return p?.source==='local-cli-observation'&&Object.hasOwn(progressEvents,platform)&&progressEvents[platform].has(p.lastEvent)&&
+    Number.isSafeInteger(p.eventCount)&&p.eventCount>0&&p.eventCount<=4194304&&
+    Number.isSafeInteger(p.observedAtMs)&&p.observedAtMs>0;
+}
 // Receives complete native JSONL lines only. No prompt, reply, tool arguments
 // or speculative model identity crosses this boundary. A charge on an
 // interrupted session is only a lower bound, never a completed total.
 export function nativeObservationTracker(platform){
-  let id=null,invalid=false,lower=null,unkeyed=0,keyed=0;
+  let id=null,invalid=false,lower=null,unkeyed=0,keyed=0,progress=null;
   const charges=new Map();
   const observe=line=>{
     if(invalid||!line.trim()||!['codex','gemini','opencode'].includes(platform))return;
@@ -38,9 +48,15 @@ export function nativeObservationTracker(platform){
     if(platform==='opencode'&&e.sessionID!=null&&e.part?.sessionID!=null&&e.sessionID!==e.part.sessionID){invalid=true;return;}
     const candidate=platform==='codex'?(e.type==='thread.started'?e.thread_id:undefined):
       platform==='gemini'?(e.type==='init'?e.session_id:undefined):e.sessionID??e.part?.sessionID;
+    if(candidate!==undefined){
+      if(!sid(candidate)||(id&&id!==candidate)){invalid=true;return;}
+      id=candidate;
+    }
+    // Retain only a known event label, not tool names, arguments, output,
+    // reasoning, token contents or any claim of substantive completion.
+    if(id&&progressEvents[platform]?.has(e.type))progress={source:'local-cli-observation',lastEvent:e.type,
+      eventCount:Math.min(4194304,(progress?.eventCount??0)+1),observedAtMs:Date.now()};
     if(candidate===undefined)return;
-    if(!sid(candidate)||(id&&id!==candidate)){invalid=true;return;}
-    id=candidate;
     if(platform!=='opencode'||e.type!=='step_finish'||money(e.part?.cost)===null)return;
     const cost=e.part.cost,key=sid(e.part.id);
     // One occurrence per part, never count a replay twice. Conflicting
@@ -52,7 +68,7 @@ export function nativeObservationTracker(platform){
   };
   const snapshot=()=>({sessionId:invalid?null:id,observedCostLowerBoundUsd:invalid?null:lower,
     observationStatus:invalid?'ambiguous':'observed'});
-  return {observe,snapshot};
+  return {observe,snapshot,progressSnapshot:()=>invalid||!progress?null:{...progress}};
 }
 export function interruptedSessionId(platform,stdout) {
   const tracker=nativeObservationTracker(platform),lines=stdout.split(/\r?\n/);lines.pop();
