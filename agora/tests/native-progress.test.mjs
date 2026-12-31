@@ -26,7 +26,7 @@ setInterval(()=>{},1000);
   fs.writeFileSync(f('agora.json'),JSON.stringify({objective:'Synthetic native progress',platform:'opencode',allowedPlatforms:['opencode'],verification:{mode:'independent',protectedFiles:['check.cjs']},limits:{windowSec:15,sessionTimeoutSec:5,maxSessions:3,maxCycles:2,maxAttemptsPerNode:2,budgetUsd:1},criteria:[{id:'out',description:'Synthetic output',artifacts:['out.txt'],check:[process.execPath,'check.cjs']}]}));
   const env={...process.env,AGORA_OPENCODE_EXE:f('opencode')};
   const child=spawn(process.execPath,[cli,'start',dir,'--json'],{env,stdio:['ignore','pipe','pipe']});
-  let raw='';child.stdout.on('data',b=>raw+=b);child.stderr.on('data',b=>raw+=b);
+  let stdout='',stderr='';child.stdout.on('data',b=>stdout+=b);child.stderr.on('data',b=>stderr+=b);
   const finished=new Promise(resolve=>child.on('close',resolve));
   let row=null;
   try {
@@ -34,7 +34,8 @@ setInterval(()=>{},1000);
     while(Date.now()<until){
       if(fs.existsSync(f('tool-marker'))){
         const r=spawnSync(process.execPath,[cli,'status',dir,'--json'],{env,encoding:'utf8',timeout:1000});
-        if(r.stdout){const j=JSON.parse(r.stdout);assert.ok(!r.stdout.includes(canary));row=j.dispatches[0];if(row.nativeProgress?.lastEvent==='tool_use')break;}
+        assert.ok(!String(r.stdout||'').includes(canary));assert.ok(!String(r.stderr||'').includes(canary));
+        if(r.stdout){const j=JSON.parse(r.stdout);row=j.dispatches[0];if(row.nativeProgress?.lastEvent==='tool_use')break;}
       }
       await delay(60);
     }
@@ -49,7 +50,10 @@ setInterval(()=>{},1000);
   } finally {
     await finished;
   }
-  const final=JSON.parse(raw);assert.equal(final.status,'incomplete');assert.equal(final.sessionCount,1);
+  // The cold feasibility warnings are advisory stderr, not part of the JSON result.
+  assert.match(stderr,/AGORA plan warning \[WINDOW_BELOW_FIRST_PASS_CEILINGS\]/);
+  assert.match(stderr,/AGORA plan warning \[CHECK_TIMEOUT_ABOVE_WINDOW\]/);
+  assert.ok(!stdout.includes(canary));assert.ok(!stderr.includes(canary));
+  const final=JSON.parse(stdout);assert.equal(final.status,'incomplete');assert.equal(final.sessionCount,1);
   assert.equal(final.dispatches[0].nativeProgress.lastEvent,'tool_use');
-  assert.ok(!raw.includes(canary));
 });

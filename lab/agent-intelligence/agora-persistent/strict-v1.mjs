@@ -319,7 +319,18 @@ export async function strictRun(dir,spec,opts,controllerId,profiles) {
       terminal.terminalSnapshot.recheck={outcome:'deadline',attempted:recheck.attempted,passed:recheck.passed};
       return terminal;
     }
-    state.status=status;state.stopReason=reason;save();return strictSummary(state);
+    state.status=status;state.stopReason=reason;save();
+    // The final checker advanced the observation watermark. Its previous
+    // generation still describes an active check and is intentionally unsafe
+    // to recover. Once the complete, settled generation is durably published,
+    // rotate that exact evidence into the backup as well. No observation,
+    // consumed slot, cost floor, receipt or limit is changed by this save.
+    // Never mirror an active/unknown checker or unsettled provider outcome.
+    if(status==='complete'&&!state.activeCheck&&!state.checkWriterFence&&
+       !state.inFlight&&!state.uncertainEffect&&!state.uncertainCost&&state.reservedUsd===0&&
+       Object.values(state.nodes).every(n=>n.state==='done'&&n.receipt))
+      save();
+    return strictSummary(state);
   };
 
   function settle(r,entry) {

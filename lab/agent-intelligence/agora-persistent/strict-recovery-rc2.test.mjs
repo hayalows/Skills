@@ -49,10 +49,17 @@ for(const [stage,index,retained] of [['review preflight',2,'review'],['reviewer 
   const running=runController(dir),marker=path.join(dir,'waiting');
   const end=Date.now()+5000;while(!fs.existsSync(marker)&&Date.now()<end)await delay(10);
   const reached=fs.existsSync(marker);fs.writeFileSync(stop,'1');const first=await running;
-  assert.ok(reached,'controlled check reached');assert.equal(first.status,'cancelled');assert.equal(loadCheckpoint(dir).nodes.answer.state,retained);
+  assert.ok(reached,'controlled check reached');assert.equal(first.status,'incomplete');assert.match(first.stopReason,/writer termination unconfirmed/);
+  const checkpoint=loadCheckpoint(dir);assert.equal(checkpoint.nodes.answer.state,retained);
+  assert.equal(checkpoint.nodes.answer.attempts,1);assert.equal(checkpoint.checkWriterFence.node,'answer');
+  assert.equal(first.nodes.answer.receipt,null);assert.equal(first.nodes.answer.productDefectAttempts,0);
+  if(retained==='done')assert.equal(first.nodes.answer.historicalReceipt.workerSession,'id-1');
+  else assert.equal(checkpoint.nodes.answer.proposal.workerSession,'id-1');
   fs.unlinkSync(stop);const result=await runController(dir);
-  assert.equal(result.status,'complete');assert.equal(result.nodes.answer.attempts,1);assert.equal(result.nodes.answer.receipt.workerSession,'id-1');
-  assert.deepEqual(roles,index===3?['worker','verifier','verifier']:['worker','verifier']);
+  assert.equal(result.status,'incomplete');assert.match(result.stopReason,/writer termination unconfirmed/);
+  assert.equal(result.nodes.answer.attempts,1);assert.equal(result.nodes.answer.receipt,null);
+  assert.equal(result.nodes.answer.productDefectAttempts,0);assert.equal(fs.readFileSync(path.join(dir,'answer.txt'),'utf8'),'42');
+  assert.deepEqual(roles,index===2?['worker']:['worker','verifier']);
  });
 }
 test('a changed artifact cannot ride a retained proposal to acceptance',async t=>{
