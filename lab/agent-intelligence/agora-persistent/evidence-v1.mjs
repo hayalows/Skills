@@ -56,43 +56,59 @@ export function reviewCopy(root,names) {
     return dest;
   } catch(e) { fs.rmSync(dest,{recursive:true,force:true});throw e; }
 }
-export async function boundedCheck(dir,criterion,remainingMs,stopped=()=>false,{ancestorWitness=false}={}) {
+// This operator limit is never a promise of runtime or a provider budget.
+export const DEFAULT_CHECK_TIMEOUT_SEC=120;
+export const MAX_CHECK_TIMEOUT_SEC=3600;
+export function validateCheckTimeoutSec(value) {
+  if(!Number.isSafeInteger(value)||value<1||value>MAX_CHECK_TIMEOUT_SEC)
+    throw Error('Invalid checkTimeoutSec: expected integer seconds from 1 to '+MAX_CHECK_TIMEOUT_SEC);
+  return value;
+}
+export async function boundedCheck(dir,criterion,remainingMs,stopped=()=>false,{ancestorWitness=false,checkTimeoutSec=DEFAULT_CHECK_TIMEOUT_SEC}={}) {
+  const timeoutMs=validateCheckTimeoutSec(checkTimeoutSec)*1000;
   const operatorStopped=stopped();
   if(remainingMs<=0||operatorStopped)return {ok:false,reason:'verification deadline or stop',
-    interruption:operatorStopped?'operator-stop':'deadline'};
+    interruption:operatorStopped?'operator-stop':'deadline',checkDisposition:'check-interrupted'};
   const [exe,...args]=criterion.check,unix=process.platform!=='win32';
   return new Promise(resolve=>{
     let child,output='',size=0,stopping=false,reason=null,done=false,watch,timer,grace;
     let stdoutSize=0,stdout=[];
-    const finish=r=>{if(done)return;done=true;clearTimeout(timer);clearTimeout(grace);clearInterval(watch);resolve({...r,checkStarted:!!child?.pid});};
+    const finish=r=>{
+      if(done)return;done=true;clearTimeout(timer);clearTimeout(grace);clearInterval(watch);
+      // Node's close event only proves direct process/pipe closure, not that a
+      // detached descendant cannot still write the workspace. Only an ordinary
+      // exit (the trusted checker contract) or proven non-launch is replayable.
+      const started=!!child?.pid;
+      const abnormal=started&&!r.ok&&!r.checkRejected;
+      resolve({...r,checkStarted:started,...(abnormal?{terminationUnconfirmed:true}:{})});
+    };
     try{child=spawn(exe,args,{cwd:dir,stdio:['ignore','pipe','pipe'],shell:false,detached:unix,windowsHide:true});}
-    catch(e){finish({ok:false,reason:String(e.message).slice(-400)});return;}
+    catch(e){finish({ok:false,reason:String(e.message).slice(-400),checkDisposition:'check-error'});return;}
     const stop=why=>{
       if(stopping||done)return;stopping=true;reason=why;
       if(child.pid) {
         if(unix){try{process.kill(-child.pid,'SIGKILL');}catch{try{child.kill('SIGKILL');}catch{}}}
         else{try{const k=spawn('taskkill.exe',['/PID',String(child.pid),'/T','/F'],{stdio:'ignore',windowsHide:true});k.on('error',()=>{try{child.kill('SIGKILL');}catch{}});k.unref();}catch{try{child.kill('SIGKILL');}catch{}}}
       }
-      grace=setTimeout(()=>{child.stdout?.destroy();child.stderr?.destroy();child.unref();finish({ok:false,reason:why+' (termination unconfirmed)'});},750);
+      grace=setTimeout(()=>{child.stdout?.destroy();child.stderr?.destroy();child.unref();finish({ok:false,reason:why+' (termination unconfirmed)',checkDisposition:why==='check timeout'?'check-timeout':'check-error',terminationUnconfirmed:true});},750);
     };
     const collect=b=>{size+=b.length;if(size>256*1024){stop('verification output limit');return;}output=(output+b.toString()).slice(-800);};
     child.stdout.on('data',b=>{
       if(ancestorWitness){stdoutSize+=b.length;if(stdoutSize<=4096)stdout.push(b);else stdout=[];}
       collect(b);
     });child.stderr.on('data',collect);
-    child.once('error',e=>finish({ok:false,reason:String(e.message).slice(-400)}));
+    child.once('error',e=>finish({ok:false,reason:String(e.message).slice(-400),checkDisposition:stopping&&reason==='check timeout'?'check-timeout':'check-error',...(stopping?{terminationUnconfirmed:true}:{})}));
     child.once('close',(code,signal)=>{
-      if(!stopping&&code===0&&!signal)return finish({ok:true});
+      if(!stopping&&code===0&&!signal)return finish({ok:true,checkDisposition:'check-pass'});
       const result={ok:false,reason:reason||output.trim().slice(-400)||'check ended: '+String(signal||code)};
       // A normal nonzero process exit may inform repair guidance. A transport
       // error, signal or limit is not the same observation. Never infer it from prose.
-      if(!stopping&&!signal&&Number.isInteger(code)&&code>0)result.checkRejected=true;
-      // Internal, confirmed interruption only. A normal nonzero exit, a text
-      // diagnostic saying "timeout", and unconfirmed termination are never
-      // authority to preserve a previously accepted terminal result.
+      if(!stopping&&!signal&&Number.isInteger(code)&&code>0){result.checkRejected=true;result.checkDisposition='check-fail';}
+      else result.checkDisposition=reason==='check timeout'?'check-timeout':reason==='operator stop'?'check-interrupted':'check-error';
+      // Preserve the interruption category, not a writer-termination claim.
       if(stopping&&signal&&code===null){
         if(reason==='operator stop')result.interruption='operator-stop';
-        else if(reason==='check timeout'&&remainingMs<=120000)result.interruption='deadline';
+        else if(reason==='check timeout'&&remainingMs<=timeoutMs)result.interruption='deadline';
       }
       // Never parse adapter output, stderr, timeout, cancellation, an ordinary
       // failed check, or an oversized/unparseable diagnostic as authority.
@@ -105,7 +121,7 @@ export async function boundedCheck(dir,criterion,remainingMs,stopped=()=>false,{
       finish(result);
     });
     watch=setInterval(()=>{if(stopped())stop('operator stop');},50);
-    timer=setTimeout(()=>stop('check timeout'),Math.max(1,Math.min(120000,Math.floor(remainingMs))));
+    timer=setTimeout(()=>stop('check timeout'),Math.max(1,Math.min(timeoutMs,Math.floor(remainingMs))));
   });
 }
 export function externalDigest(paths) {

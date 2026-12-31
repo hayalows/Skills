@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import {validateLimitAmendments} from './limit-amendment-chain.mjs';
 
 export class StateCorruptError extends Error {
   constructor(msg) { super(msg); this.name = 'StateCorruptError'; this.code = 'STATE_CORRUPT'; }
@@ -166,6 +167,7 @@ export function loadCheckpoint(projectDir){return loadWithSource(projectDir).sta
 // launch records or restore previously consumed resource authorization.
 function validateForRun(projectDir,{state,source}){
   if(state.schema!==3)return state; // legacy accounting remains explicitly separate
+  try{validateLimitAmendments(state);}catch(e){throw new StateCorruptError(e.message);}
   // Older low-level checkpoint-only consumers need not have a graph. Real
   // strict jobs do, and cannot safely spend an unaccounted dispatch slot.
   if(state.nodes){

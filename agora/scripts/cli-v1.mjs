@@ -11,10 +11,11 @@ Start in a trusted project. The selected platform runs its own sessions; no othe
   agora init "Fix the importer" --platform codex --artifact src/importer.js --protect test/importer.test.js --max-sessions 6 --check node --test test/importer.test.js
   agora start [directory] [--json] [--budget USD] [--max-cycles N] [--profile NAME] [--platform HOST]
   agora resume [directory] [--json] (saved limits only; put . before options for this directory)
+  agora amend DIRECTORY --window-sec N | --session-timeout-sec N | --max-attempts-per-node N --reason TEXT (records amendment only)
 Use run instead of init + start for immediate execution. init is always offline.
   agora status | inspect | report | pause | resume | stop | archive [directory]
   agora native --help              opt-in private native-owner research (Node 24+)
-  agora assess-plan PLAN_JSON [--require-execution]  inspect native JSON predicates without running them
+  agora assess-plan PLAN_JSON [--require-execution]  inspect native or serial plan without running checks
   agora skill [--path]              read this installation's agent guidance or print its path
   agora info --json                 machine-readable contract
   agora models [platform]           executable discovery, not a live model catalogue
@@ -24,20 +25,20 @@ Use run instead of init + start for immediate execution. init is always offline.
   agora verify-install [manifest-sha256]  verify installed package and optional trusted digest
 
 Before --check: --platform HOST (required), --model ID, --effort LEVEL, --artifact FILE (repeat), --protect FILE (repeat),
---protect-external ABS_FILE (repeat), --host-journal ABS_PRIVATE_DIR (POSIX single-output external handoff), --interrupt-policy stop-on-unknown|retry-repeatable,\n--review-protocol scoped-v2|rc1-compat (default scoped-v2), --inline-review-text true|false,\n--max-sessions N, --profile standard|deep|persistent|ultra|research, --budget USD (default $1 estimated reservation; not a billing cap).
+--protect-external ABS_FILE (repeat), --host-journal ABS_PRIVATE_DIR (POSIX single-output external handoff), --interrupt-policy stop-on-unknown|retry-repeatable,\n--review-protocol scoped-v2|rc1-compat (default scoped-v2), --inline-review-text true|false,\n--max-sessions N, --session-timeout-sec SECONDS, --window-sec SECONDS, --check-timeout-sec SECONDS, --est-cost-per-agent USD, --profile standard|deep|persistent|ultra|research, --budget USD (default $1 estimated reservation; not a billing cap).
 Everything after --check is the exact executable and its arguments. Choose trusted, deterministic checks.
 Use a disposable worktree or real sandbox. A file integrity check is not an OS permission boundary.`;
 const info = {schemaVersion:1,name:pkg.name,version:pkg.version,node:pkg.engines.node,
   hosts,requiresOtherHosts:false,quickGoalMode:'independent',freshVerifier:true,reviewProtocolDefault:'scoped-v2',
   skillCommand:'agora skill',
-  commands:['skill','init','run','start','status','inspect','report','pause','resume','stop','archive','doctor','providers','models','info','legacy','verify-install','host-launch','host-return','native','assess-plan'],
+  commands:['skill','init','run','start','status','inspect','report','pause','resume','amend','stop','archive','doctor','providers','models','info','legacy','verify-install','host-launch','host-return','native','assess-plan'],
   extractions:{success:'status === "complete" and verification.mode === "independent" for strict goals',financial:'budgetUsd is a reservation estimate, not an enforceable provider spending cap'},
   protocol:{external:'AGORA_WORKER: absolute trusted executable, stdin JSON request, stdout JSON result; diagnostics go to stderr'}};
 function relPath(v){
   if (!v||/[\x00-\x1f:]/u.test(v)||path.isAbsolute(v)||path.win32.isAbsolute(v)||v.split(/[\\/]/).some(x=>x==='..'||x===''||x==='.')||v.split(/[\\/]/).some(x=>x==='.agora'||x==='.agora-history'||x==='.git')||v==='agora.json') throw Error('Expected a workspace-relative file, not a runtime or parent path: '+v);
   return v.replaceAll('\\','/');
 }
-function quick(goal,tail) {
+async function quick(goal,tail,base) {
   if(!goal?.trim()||goal.startsWith('--')) throw Error('Give a quoted objective first.');
   const i=tail.indexOf('--check');
   if (i<0||!(tail[i+1]??'').trim()) throw Error('Supply --check followed by a trusted verification command.');
@@ -50,7 +51,7 @@ function quick(goal,tail) {
       protectedExternalFiles.push(value);continue;
     }
     if(flag==='--artifact'||flag==='--protect'){const a=flag==='--artifact'?artifacts:protectedFiles;const p=relPath(value);if(a.includes(p)) throw Error('Duplicate file: '+p);a.push(p);continue;}
-    if(!['--platform','--profile','--budget','--model','--effort','--interrupt-policy','--review-protocol','--inline-review-text','--host-journal','--max-sessions'].includes(flag)||Object.hasOwn(opts,flag)) throw Error('Unknown or repeated option: '+flag);
+    if(!['--platform','--profile','--budget','--model','--effort','--interrupt-policy','--review-protocol','--inline-review-text','--host-journal','--max-sessions','--session-timeout-sec','--window-sec','--check-timeout-sec','--est-cost-per-agent'].includes(flag)||Object.hasOwn(opts,flag)) throw Error('Unknown or repeated option: '+flag);
     opts[flag]=value;
   }
   if(!hosts.includes(opts['--platform'])) throw Error('Choose one --platform: '+hosts.join(', '));
@@ -61,6 +62,11 @@ function quick(goal,tail) {
   const maxSessions=Number(opts['--max-sessions']??6);
   if(!Number.isSafeInteger(maxSessions)||maxSessions<2) throw Error('Independent verification needs --max-sessions of at least 2.');
   const limits={profile,maxSessions,maxCycles:maxSessions,maxAttemptsPerNode:maxSessions,budgetUsd:1};
+  for(const [flag,key] of [['--session-timeout-sec','sessionTimeoutSec'],['--window-sec','windowSec']]){
+    if(opts[flag]!==undefined){const v=Number(opts[flag]);const {validateTimeLimit}=await import(new URL('time-limits.mjs',base));validateTimeLimit(key,v);limits[key]=v;}
+  }
+  if(opts['--check-timeout-sec']!==undefined){const v=Number(opts['--check-timeout-sec']);if(!Number.isSafeInteger(v)||v<1||v>3600)throw Error('Provide --check-timeout-sec in whole seconds (1..3600).');limits.checkTimeoutSec=v;}
+  if(opts['--est-cost-per-agent']!==undefined){const v=Number(opts['--est-cost-per-agent']);if(!Number.isFinite(v)||v<0.000001)throw Error('Provide a finite --est-cost-per-agent of at least 0.000001 USD.');limits.estCostPerAgent=v;}
   if(opts['--budget']!==undefined){const b=Number(opts['--budget']);if(!Number.isFinite(b)||b<=0) throw Error('Enter a positive finite USD estimate.');limits.budgetUsd=b;}
   const hostJournal=opts['--host-journal'];
   if(hostJournal!==undefined&&(opts['--platform']!=='external'||!path.isAbsolute(hostJournal)||opts['--interrupt-policy']==='retry-repeatable'||opts['--review-protocol']==='rc1-compat'))throw Error('Host journal needs strict scoped external stop-on-unknown');
@@ -120,7 +126,7 @@ function assertionSources(expr) {
   visit(expr);
   return Object.fromEntries(Object.entries(found).map(([k,v])=>[k,[...v].sort()]));
 }
-async function assessPlan(args) {
+async function assessPlan(args,base) {
   const usage='Usage: agora assess-plan PLAN_JSON [--require-execution] [--json]';
   // Explicit file only; no run root, ledger, network, sessions or worker data.
   const [file,...opts]=args;
@@ -129,20 +135,42 @@ async function assessPlan(args) {
   const {MAX_PLAN,strict,sha}=await import('./native-owner/protocol.mjs');
   const {validateNativePlan,isOwnerPlan}=await import('./native-owner/native-app-state.mjs');
   const before=fs.lstatSync(file,{bigint:true});
-  if(!before.isFile()||before.size<=0n||before.size>BigInt(MAX_PLAN))throw Error('Expected a bounded regular native owner plan file');
+  if(!before.isFile()||before.size<=0n||before.size>BigInt(MAX_PLAN))throw Error('Expected a bounded regular plan file');
   const fd=fs.openSync(file,fs.constants.O_RDONLY|(process.platform==='win32'?0:((fs.constants.O_NONBLOCK??0)|(fs.constants.O_NOFOLLOW??0))));
   let raw;
   try{
     const st=fs.fstatSync(fd,{bigint:true});
-    if(!st.isFile()||st.size!==before.size||st.dev!==before.dev||st.ino!==before.ino)throw Error('Native plan file changed while opening');
+    if(!st.isFile()||st.size!==before.size||st.dev!==before.dev||st.ino!==before.ino)throw Error('Plan file changed while opening');
     const buf=Buffer.alloc(Number(st.size)+1);let used=0;
     while(used<buf.length){const n=fs.readSync(fd,buf,used,buf.length-used,null);if(!n)break;used+=n;}
     const after=fs.fstatSync(fd,{bigint:true});
-    if(used!==Number(st.size)||after.size!==st.size||after.mtimeNs!==st.mtimeNs||after.ctimeNs!==st.ctimeNs)throw Error('Native plan file changed during read');
+    if(used!==Number(st.size)||after.size!==st.size||after.mtimeNs!==st.mtimeNs||after.ctimeNs!==st.ctimeNs)throw Error('Plan file changed during read');
     raw=buf.subarray(0,used);
   }finally{fs.closeSync(fd);}
+  // Serial plans use JSON numeric values (e.g. fractional cost/time). Native
+  // plans still use their original duplicate-rejecting, integer-only parser.
+  const ordinary=JSON.parse(new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(raw));
+  if(!isOwnerPlan(ordinary)&&ordinary?.sourceScope===undefined&&!String(ordinary?.schema??'').startsWith('agora-native-')){
+    if(ordinary?.verification!=null&&ordinary.verification.mode!=='independent')throw Error('Unknown verification mode');
+    const {validate,PROFILES}=await import(new URL('controller.mjs',base));
+    const {serialPlanFeasibility}=await import(new URL('plan-feasibility.mjs',base));
+    const limits=ordinary?.limits??{};
+    validate(ordinary,limits);
+    const independent=ordinary.verification?.mode==='independent';
+    if(independent){
+      if(!Number.isSafeInteger(limits.maxSessions??16)||(limits.maxSessions??16)<1)throw Error('Invalid maxSessions');
+      for(const c of ordinary.criteria)if(!c.check?.length||!((Array.isArray(c.artifacts)&&c.artifacts.length)||c.deliverable?.file))throw Error('Independent criterion requires a trusted check and declared outputs: '+c.id);
+    }
+    const requireExecution=opts.includes('--require-execution');
+    console.log(JSON.stringify({schema:'agora-plan-assurance-inspection-v1',status:requireExecution?'EXECUTION_REQUIREMENT_UNMET':independent?'SERIAL_EXECUTABLE_CHECKS_DECLARED':'LEGACY_PLAN_ONLY',
+      planFileSha256:sha(raw),checker:independent?'operator-executable-argv':'legacy',runsDeliveredCode:false,artifactExecutionVerified:false,requireExecution,
+      feasibility:serialPlanFeasibility(ordinary,limits,PROFILES),
+      nextStep:'Static assessment cannot prove check quality, artifact binding, or execution. Run the original independently verified goal with trusted protected inputs and inspect executable results.'},null,2));
+    if(requireExecution)process.exitCode=2;
+    return;
+  }
   const plan=strict(raw,{kind:'control',maxBytes:MAX_PLAN,canonical:false});
-  if(!isOwnerPlan(plan))throw Error('Expected a native owner plan. Serial executable plans use a different contract.');
+  if(!isOwnerPlan(plan))throw Error('Expected a native owner plan or serial executable plan.');
   validateNativePlan(plan);
   const requireExecution=opts.includes('--require-execution');
   const criteria=plan.criteria.map(c=>({id:c.id,assertions:c.assertions.map(a=>({id:a.id,...assertionSources(a.expr)}))}));
@@ -157,10 +185,10 @@ async function assessPlan(args) {
 function validHost(host) { if (!hosts.includes(host)) throw Error('Unknown platform: '+host);return host; }
 export async function main(args,base) {
   const [cmd,...rest]=args;
-  if(process.env.AGORA_WORKER_CONTEXT==='1' && ['init','run','start','resume','stop','pause','archive','legacy','host-launch','host-return','native'].includes(cmd)) throw Error('Nested AGORA orchestration is disabled inside worker sessions.');
+  if(process.env.AGORA_WORKER_CONTEXT==='1' && ['init','run','start','resume','amend','stop','pause','archive','legacy','host-launch','host-return','native'].includes(cmd)) throw Error('Nested AGORA orchestration is disabled inside worker sessions.');
   if(!cmd||['help','-h','--help'].includes(cmd)) {console.log(help);return;}
 
-  if(cmd==='assess-plan'){await assessPlan(rest);return;}
+  if(cmd==='assess-plan'){await assessPlan(rest,base);return;}
   if(cmd==='native'){
     const hold=(reason)=>{console.log(JSON.stringify({status:'HOLD',reason,controllerAuthority:false,nativeHostVerified:false}));process.exitCode=2};
     if(rest.length===0||rest.length===1&&['--help','help','-h'].includes(rest[0])){console.log('Experimental owner-recorded native helper (Node 24+; no automatic role dispatch or server). Commands: init|status|adopt|intent|observe|check|verify|stop|resume ROOT EXACT_APP_PARENT [args]. Native checks only test JSON assertions; use agora assess-plan PLAN_JSON --require-execution to screen an executable goal. Unknown original: HOLD, never replay.');return;}
@@ -234,10 +262,15 @@ export async function main(args,base) {
   }
   if(cmd==='start'||cmd==='resume')validateLifecycleOptions(cmd,rest);
   if(cmd==='run'||cmd==='init'){
-    const spec=quick(rest[0],rest.slice(1));
+    const spec=await quick(rest[0],rest.slice(1),base);
     if(fs.existsSync('.agora')) throw Error('Existing AGORA state. Use status/resume, not a second job.');
     fs.writeFileSync('agora.json',JSON.stringify(spec,null,2)+'\n',{flag:'wx',mode:0o600});
-    if(cmd==='init'){console.log(JSON.stringify({schemaVersion:1,status:'planned',plan:'agora.json',platform:spec.platform,verification:'independent',reviewProtocol:spec.verification.reviewProtocol,maxSessions:spec.limits.maxSessions}));return;}
+    if(cmd==='init'){
+      const {PROFILES}=await import(new URL('controller.mjs',base));
+      const {serialPlanFeasibility}=await import(new URL('plan-feasibility.mjs',base));
+      const feasibility=serialPlanFeasibility(spec,spec.limits,PROFILES);
+      console.log(JSON.stringify({schemaVersion:1,status:'planned',plan:'agora.json',platform:spec.platform,verification:'independent',reviewProtocol:spec.verification.reviewProtocol,maxSessions:spec.limits.maxSessions,feasibility}));return;
+    }
     // Delegate signal handling/status and error codes to the exact installed engine.
     process.argv=[process.argv[0],process.argv[1],'start','.'];
   } else if(cmd==='legacy') {

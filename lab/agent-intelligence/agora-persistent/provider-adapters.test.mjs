@@ -81,6 +81,15 @@ test('Scoped STOP cancels only its owner; timeout waits for closure',{skip:proce
   assert.equal(cancelAllActive('test stop','a'),1);
   const [a,b]=await Promise.all([p,q]);assert.equal(a.cancelled,true);assert.equal(a.outcomeUnknown,true);assert.equal(b.cancelled,false);assert.equal(b.timedOut,true);assert.equal(b.outcomeUnknown,true);assert.equal(activeCount(),0);
 });
+test('Goal deadline pulse is a timeout, never an operator-requested replay',{skip:process.platform==='win32'},async t=>{
+  const base=setup(t,"process.stdin.resume();setInterval(()=>{},100);");
+  const p=adapters.external.run({...base,owner:'deadline-owner',timeoutMs:5000});
+  assert.equal(cancelAllActive('goal-deadline','deadline-owner'),1);
+  const r=await p;
+  assert.equal(r.ok,false);assert.equal(r.timedOut,true);assert.equal(r.cancelled,false);
+  assert.equal(r.outcomeUnknown,true);assert.equal(r.timeoutTransport.writerFence,'unproven');
+  assert.equal(activeCount(),0);
+});
 test('External subprocess receives literal task, complete separated receipt, and recursion marker',{skip:process.platform==='win32'},async t=>{
   const base=setup(t,"const fs=require('fs'),r=JSON.parse(fs.readFileSync(0,'utf8'));console.log(JSON.stringify({ok:true,sessionId:'h-real',text:JSON.stringify({r,mark:process.env.AGORA_WORKER_CONTEXT}),costUsd:null}));");
   const a=await adapters.external.run({...base,model:'x',effort:'ultra',role:'verifier'});assert.equal(a.ok,true);

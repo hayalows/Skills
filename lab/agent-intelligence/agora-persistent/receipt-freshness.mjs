@@ -73,7 +73,7 @@ export function compareReceipts(dir,spec,state) {
 // Only an already finalized, explicitly scoped job gets this read-only view.
 // Never turn an unfinished graph into a completion or renew its saved time.
 export function expiredFinalizedWindow(spec,state,profiles) {
-  if(state?.schema!==3||state.status!=='complete'||state.reviewProtocol!=='scoped-v2')return false;
+  if(state?.schema!==3||state.status!=='complete'||state.activeCheck||state.checkWriterFence||state.reviewProtocol!=='scoped-v2')return false;
   const limits=state.limits??spec?.limits??{};
   const window=limits.windowSec??profiles[limits.profile||'standard']??900;
   return Number.isFinite(state.startedAtMs)&&state.startedAtMs>0&&Number.isFinite(window)&&window>0&&
@@ -117,7 +117,7 @@ export function expiredFinalizedProof(dir,spec,diagnostic) {
   const fail=(reason,planMatches=!!spec&&hash(JSON.stringify(spec))===state.signature,affected=stale)=>({reason,planMatches,stale:affected});
   if(source!=='primary'||!executionSafe)return fail('Expired terminal snapshot lacks a current primary accounting record.');
   if(state.stopReason!=='all declared artifacts reviewed and checks passed'||state.inFlight||state.reservedUsd!==0||
-     state.uncertainCost||state.uncertainEffect||state.ancestorContradictions?.some(e=>e.status==='pending')||
+     state.uncertainCost||state.uncertainEffect||state.activeCheck||state.checkWriterFence||state.ancestorContradictions?.some(e=>e.status==='pending')||
      !cost(state.spentUsd)||!cost(state.reportedUsd)||!cost(state.estimatedUsd)||
      state.spentUsd<sumUsd([state.reportedUsd,state.estimatedUsd])||
      !Array.isArray(state.ledger)||state.ledger.length!==state.sessionCount||

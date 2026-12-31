@@ -80,7 +80,7 @@ test('operator stop interrupts a running check without waiting for the project d
  const run=runController(d);
  const deadline=Date.now()+4000;while(!fs.existsSync(marker)&&Date.now()<deadline)await new Promise(r=>setTimeout(r,10));
  assert.ok(fs.existsSync(marker));const after=Date.now();fs.writeFileSync(path.join(d,'.agora','STOP'),'1');
- const r=await run;assert.equal(r.status,'cancelled');assert.ok(Date.now()-after<2000);assert.equal(r.sessionCount,1);
+ const r=await run;assert.equal(r.status,'incomplete');assert.match(r.stopReason,/writer termination unconfirmed/);assert.ok(Date.now()-after<2000);assert.equal(r.sessionCount,1);
 });
 test('a clean resume will not replay an interrupted producer with unknown external effects',async t=>{
  const d=pdir(t);spec(d);mock(t,(ctx)=>{if(ctx.role!=='verifier')fs.writeFileSync(path.join(d,'answer.txt'),'42');});

@@ -43,7 +43,7 @@ async function killedReview(t,{maxSessions=3,repeatable=false,verdict='bound'}={
   const child=fork(p('producer.mjs'),[],{cwd:dir,silent:true,execArgv:[]}),exit=once(child,'exit');
   t.after(()=>{if(child.exitCode===null&&child.signalCode===null)child.kill('SIGKILL');});
   await exists(p('review-checking'));const atDeath=loadCheckpoint(dir);
-  assert.equal(atDeath.inFlight.role,'verifier');assert.equal(atDeath.ledger[1].returnEvidence.sessionId,'reviewer-1');
+  assert.equal(atDeath.activeCheck.node,'post');assert.equal(atDeath.ledger[1].role,'verifier');assert.equal(atDeath.ledger[1].costUsd,.007);assert.equal(atDeath.ledger[1].returnEvidence.sessionId,'reviewer-1');
   child.kill('SIGKILL');await exit;
   fs.writeFileSync(p('release-old-check'),'1');await exists(p('old-check-finished'));
   const roles=[];
@@ -56,12 +56,15 @@ async function killedReview(t,{maxSessions=3,repeatable=false,verdict='bound'}={
   return {p,dir,roles,atDeath,run:()=>runController(dir),posts:()=>fs.readFileSync(p('posts'),'utf8').trim().split('\n').length};
 }
 function completed(x,r){
-  assert.equal(r.status,'complete',r.stopReason);assert.equal(x.posts(),1);assert.deepEqual(x.roles,[]);assert.equal(r.nodes.post.receipt.workerSession,'producer-1');assert.equal(r.nodes.post.receipt.reviewerSession,'reviewer-1');assert.equal(r.spentUsd,.02);assert.equal(r.sessionCount,2);
+  assert.equal(r.status,'incomplete',r.stopReason);assert.match(r.stopReason,/writer termination unconfirmed/);
+  assert.equal(x.posts(),1);assert.deepEqual(x.roles,[]);assert.equal(r.nodes.post.receipt,null);
+  assert.equal(r.spentUsd,.02);assert.equal(r.sessionCount,2);
+  assert.equal(loadCheckpoint(x.dir).nodes.post.proposal.workerSession,'producer-1');
 }
-test('A bound returned reviewer can recover at the original two-session cap after a hard kill',async t=>{
+test('A bound returned reviewer remains historical at the original cap after checker hard kill',async t=>{
   const x=await killedReview(t,{maxSessions:2});completed(x,await x.run());assert.equal((await x.run()).sessionCount,2);
 });
-for(const change of ['output edited','output removed','protected check edited'])test('hard-review return: '+change+' stops without a new producer; exact restoration retains the actual reviewer',async t=>{
+for(const change of ['output edited','output removed','protected check edited'])test('hard-review return: '+change+' stops without a new producer; exact restoration does not clear unknown writer fence',async t=>{
   const x=await killedReview(t);const file=x.p(change==='protected check edited'?'accept.cjs':'receipt.txt'),original=fs.readFileSync(file);
   if(change==='output removed')fs.unlinkSync(file);else fs.appendFileSync(file,' // newer bytes');
   const blocked=await x.run();assert.notEqual(blocked.status,'complete');assert.equal(blocked.sessionCount,2);assert.equal(x.posts(),1);assert.equal(x.roles.length,0);
@@ -71,12 +74,12 @@ for(const verdict of ['unbound','negative','edited copy'])test('hard-review retu
   const x=await killedReview(t,{verdict,maxSessions:2});
   const blocked=await x.run();assert.notEqual(blocked.status,'complete');assert.equal(blocked.nodes.post.receipt,null);assert.equal(blocked.sessionCount,2);assert.equal(x.roles.length,0);assert.equal(x.posts(),1);
 });
-test('A legacy return envelope without durable verdict still needs a new reviewer',async t=>{
+test('A legacy return envelope cannot waive an active checker writer fence',async t=>{
   const x=await killedReview(t,{maxSessions:3});const old=loadCheckpoint(x.dir);
   delete old.ledger[1].returnEvidence.scopedReviewPass;delete old.ledger[1].reviewInputDigest;saveCheckpoint(x.dir,old);
-  const r=await x.run();assert.equal(r.status,'complete',r.stopReason);assert.equal(r.nodes.post.receipt.reviewerSession,'new-1');assert.deepEqual(x.roles,['verifier']);assert.equal(x.posts(),1);
+  const r=await x.run();assert.equal(r.status,'incomplete',r.stopReason);assert.equal(r.nodes.post.receipt,null);assert.deepEqual(x.roles,[]);assert.equal(x.posts(),1);
 });
-test('explicit repeatable policy still permits repair after interrupted reviewer artifact drift',async t=>{
+test('explicit repeatable policy never waives a checker writer fence',async t=>{
   const x=await killedReview(t,{maxSessions:4,repeatable:true});fs.writeFileSync(x.p('receipt.txt'),'changed');
-  const r=await x.run();assert.equal(r.status,'complete',r.stopReason);assert.equal(x.posts(),2);assert.deepEqual(x.roles,['repair','verifier']);
+  const r=await x.run();assert.equal(r.status,'incomplete',r.stopReason);assert.equal(x.posts(),1);assert.deepEqual(x.roles,[]);assert.equal(r.nodes.post.receipt,null);
 });

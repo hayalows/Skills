@@ -53,19 +53,19 @@ async function fixture(t,{two=false,previousCli=null,sec=7}={}){
     near:async()=>{await wait(Math.max(0,deadline-Date.now()-2500));assert.ok(Date.now()<deadline,'timing fixture entered before deadline');}};
 }
 function verifiedPrior(x,r){
-  assert.equal(r.status,'complete',r.stopReason);assert.equal(r.terminalSnapshot.recheck.outcome,'deadline');
-  assert.equal(r.terminalSnapshot.checksRerun,false);assert.deepEqual(r.nodes,JSON.parse(JSON.stringify(x.initial.nodes)));
-  assert.deepEqual(snap(x.dir),x.before);assert.equal(x.calls(),0);
-  assert.equal(loadSummary(x.dir).status,'complete');
+  assert.equal(r.status,'incomplete',r.stopReason);assert.match(r.stopReason,/writer termination unconfirmed/);
+  assert.equal(r.terminalSnapshot,undefined);assert.equal(r.nodes.a.receipt,null);
+  assert.deepEqual(r.nodes.a.historicalReceipt,JSON.parse(JSON.stringify(x.initial.nodes.a.receipt)));
+  assert.notDeepEqual(snap(x.dir),x.before);assert.equal(x.calls(),0);
+  assert.equal(loadSummary(x.dir).status,'incomplete');
   assert.ok(Date.now()>=x.deadline,'test genuinely crossed original expiry');
 }
 test('A larger explicit override does not extend a finalized recheck across original deadline',async t=>{
   const x=await fixture(t);await x.near();x.write('mode','slow');
   const r=await x.run({limits:{windowSec:60,maxSessions:10}});verifiedPrior(x,r);
-  assert.deepEqual(r.terminalSnapshot.recheck,{outcome:'deadline',attempted:1,passed:0});
   assert.deepEqual(x.events().map(e=>e.event),['start']);assert.ok(x.events()[0].t<x.deadline);
   assert.equal(loadCheckpoint(x.dir).limits.windowSec,7);
-  const again=await x.run({limits:{windowSec:60}});assert.equal(again.status,'complete');assert.deepEqual(snap(x.dir),x.before);
+  const again=await x.run();assert.equal(again.status,'incomplete');assert.equal(again.nodes.a.receipt,null);assert.equal(x.calls(),0);
 });
 test('An ordinary negative containing timeout text is not a confirmed deadline interruption',async t=>{
   const x=await fixture(t,{two:true});await x.near();x.write('mode','negative');
@@ -81,18 +81,18 @@ test('An actual STOP during optional revalidation is cancelled, not a deadline c
   while(!x.events().length&&Date.now()<until)await wait(10);
   touchFlag(x.dir,'STOP');
   const r=await active;assert.ok(x.events().length,'checker entered before STOP');
-  assert.equal(r.status,'cancelled');assert.equal(r.stopReason,'operator stop');assert.equal(x.calls(),0);assert.equal(r.terminalSnapshot,undefined);
+  assert.equal(r.status,'incomplete');assert.match(r.stopReason,/writer termination unconfirmed/);assert.equal(x.calls(),0);assert.equal(r.terminalSnapshot,undefined);
   clearFlag(x.dir,'STOP');
 });
-test('Late plan drift during a deadline-limited recheck is historical; exact restoration recovers the undisputed proof',async t=>{
+test('Late plan drift during deadline-limited recheck stays historical even after restoration',async t=>{
   const x=await fixture(t);await x.near();x.write('mode','slow');const original=x.read('agora.json'),active=x.run(),until=Date.now()+1500;
   while(!x.events().length&&Date.now()<until)await wait(10);
   assert.ok(x.events().length,'checker entered before editing fixture');x.write('agora.json',original.replace('Write two synthetic numeric values','Write something unrelated'));
-  const r=await active;assert.equal(r.status,'incomplete');assert.equal(r.evidence.status,'stale');assert.equal(r.evidence.planMatches,false);assert.equal(r.nodes.a.receipt,null);
-  assert.deepEqual(snap(x.dir),x.before);assert.equal(x.calls(),0);
-  x.write('agora.json',original);const restored=await x.run();assert.equal(restored.status,'complete');assert.deepEqual(restored.nodes,JSON.parse(JSON.stringify(x.initial.nodes)));assert.deepEqual(snap(x.dir),x.before);
+  const r=await active;assert.equal(r.status,'incomplete');assert.equal(r.nodes.a.receipt,null);assert.match(r.stopReason,/writer termination unconfirmed/);
+  assert.notDeepEqual(snap(x.dir),x.before);assert.equal(x.calls(),0);
+  x.write('agora.json',original);const restored=await x.run();assert.equal(restored.status,'incomplete');assert.equal(restored.nodes.a.receipt,null);
 });
 test('A finalized earlier package can be revalidated across its original lifetime', {skip:!process.env.AGORA_PREVIOUS_CLI},async t=>{
   const x=await fixture(t,{previousCli:process.env.AGORA_PREVIOUS_CLI});await x.near();x.write('mode','slow');
-  const r=await x.run();verifiedPrior(x,r);assert.deepEqual(r.terminalSnapshot.recheck,{outcome:'deadline',attempted:1,passed:0});
+  const r=await x.run();verifiedPrior(x,r);
 });

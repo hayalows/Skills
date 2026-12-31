@@ -96,7 +96,7 @@ test('Adapter returned ID/model/cost survive a crash during local verification w
  spec.criteria[0].check[2]=hook+spec.criteria[0].check[2];fs.writeFileSync(path.join(dir,'agora.json'),JSON.stringify(spec));fs.writeFileSync(path.join(dir,'simulate-crash'),'1');
  t.mock.method(adapters.external,'run',async ctx=>({...good(ctx,ctx.role),providerReportedModel:'fixture-model'}));
  assert.equal((await runController(dir)).status,'complete');
- const saved=JSON.parse(fs.readFileSync(path.join(dir,'captured/state.json')));assert.equal(saved.inFlight.role,'worker');assert.equal(saved.ledger[0].returnEvidence.sessionId,'worker');
+ const saved=JSON.parse(fs.readFileSync(path.join(dir,'captured/state.json')));assert.equal(saved.activeCheck.node,'answer');assert.equal(saved.ledger[0].role,'worker');assert.equal(saved.ledger[0].returnEvidence.sessionId,'worker');
  const restored=project(t);for(const f of ['agora.json','answer.txt'])fs.copyFileSync(path.join(dir,f),path.join(restored,f));
  fs.cpSync(path.join(dir,'captured'),path.join(restored,'.agora'),{recursive:true});
  // Reconstruct the older return-envelope-only checkpoint to retain its
@@ -157,7 +157,7 @@ test('Integrated native-shaped OpenCode subprocess: full stream readback, interr
 test('Settled zero-cost verifier cannot be replayed using backup from the returned-but-unchecked boundary',async t=>{
  const dir=project(t),spec=JSON.parse(fs.readFileSync(path.join(dir,'agora.json')));
  // Capture the primary while the final reviewer result is being checked.
- spec.criteria[0].check[2]="const fs=require('fs'),st=JSON.parse(fs.readFileSync('.agora/state.json'));if(st.inFlight?.role==='verifier'&&st.ledger.at(-1).returnEvidence&&!fs.existsSync('before')){fs.copyFileSync('.agora/state.json','before');fs.copyFileSync('.agora/state.json.sha256','before-hash');};"+spec.criteria[0].check[2];fs.writeFileSync(path.join(dir,'agora.json'),JSON.stringify(spec));
+ spec.criteria[0].check[2]="const fs=require('fs'),st=JSON.parse(fs.readFileSync('.agora/state.json'));if(st.activeCheck&&st.ledger.at(-1).role==='verifier'&&st.ledger.at(-1).returnEvidence&&!fs.existsSync('before')){fs.copyFileSync('.agora/state.json','before');fs.copyFileSync('.agora/state.json.sha256','before-hash');};"+spec.criteria[0].check[2];fs.writeFileSync(path.join(dir,'agora.json'),JSON.stringify(spec));
  let calls=0;t.mock.method(adapters.external,'run',async ctx=>{calls++;return {...good(ctx,ctx.role),costUsd:0};});assert.equal((await runController(dir)).status,'complete');
  const f=path.join(dir,'.agora','state.json');fs.copyFileSync(path.join(dir,'before'),f+'.bak');fs.copyFileSync(path.join(dir,'before-hash'),f+'.bak.sha256');fs.writeFileSync(f,'{torn');
  const diagnostic=loadCheckpointDiagnostic(dir);assert.equal(diagnostic.source,'backup');assert.equal(diagnostic.executionSafe,false);assert.equal(diagnostic.state.spentUsd,0);

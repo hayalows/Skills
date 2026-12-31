@@ -43,17 +43,17 @@ async function stopped(x,when){
     const observed=fs.existsSync(x.p('first-accept'));touchFlag(x.dir,'STOP');
     assert.ok(observed,'first acceptance command started');
   }
-  const mid=await active;assert.equal(mid.status,'cancelled');assert.equal(mid.sessionCount,1);assert.equal(mid.nodes.answer.receipt,null);assert.equal(x.posts(),1);
+  const mid=await active;assert.equal(mid.status,when==='during'?'incomplete':'cancelled');assert.equal(mid.sessionCount,1);assert.equal(mid.nodes.answer.receipt,null);assert.equal(x.posts(),1);
   clearFlag(x.dir,'STOP');return mid;
 }
 for(const when of ['before','during'])test('STOP '+when+' the first local acceptance does not repeat a returned producer',async t=>{
   const x=fixture(t,{stop:when});await stopped(x,when);const after=await x.run();
-  assert.equal(after.status,'complete',after.stopReason);assert.equal(x.posts(),1);assert.deepEqual(x.roles,['worker','verifier']);assert.equal(after.nodes.answer.receipt.workerSession,'fixture-1');
+  assert.equal(after.status,when==='during'?'incomplete':'complete',after.stopReason);assert.equal(x.posts(),1);assert.deepEqual(x.roles,when==='during'?['worker']:['worker','verifier']);if(when==='before')assert.equal(after.nodes.answer.receipt.workerSession,'fixture-1');else assert.equal(after.nodes.answer.receipt,null);
 });
-test('Changed bytes after interrupted acceptance block non-repeatable production; restoration resumes original',async t=>{
+test('Changed bytes after interrupted acceptance block production even after exact restoration',async t=>{
   const x=fixture(t,{stop:'during'});await stopped(x,'during');fs.writeFileSync(x.p('out.txt'),'edited by operator');
   const blocked=await x.run();assert.equal(blocked.status,'incomplete');assert.equal(blocked.sessionCount,1);assert.equal(x.posts(),1);
-  fs.writeFileSync(x.p('out.txt'),'42');const done=await x.run();assert.equal(done.status,'complete',done.stopReason);assert.equal(x.posts(),1);assert.equal(done.nodes.answer.receipt.workerSession,'fixture-1');
+  fs.writeFileSync(x.p('out.txt'),'42');const done=await x.run();assert.equal(done.status,'incomplete',done.stopReason);assert.equal(x.posts(),1);assert.equal(done.nodes.answer.receipt,null);
 });
 test('An interrupted check that changed its output never acquires a new matching fingerprint',async t=>{
   const x=fixture(t,{stop:'during',mutateDuring:true});await stopped(x,'during');

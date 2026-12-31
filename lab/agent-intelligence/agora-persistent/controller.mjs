@@ -9,9 +9,12 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { decideAllocation } from '../agora/engine.mjs';
 import { classifyFailure, recoveryFor } from '../agora/failure.mjs';
-import { saveCheckpoint, loadCheckpoint, loadCheckpointDiagnostic, hasFlag, clearFlag, ownerPath, writeOwner, readOwner, clearOwner, pidAlive, controlDirectoryAbsent, observeController } from './checkpoint.mjs';
+import { touchFlag, saveCheckpoint, loadCheckpoint, loadCheckpointDiagnostic, hasFlag, clearFlag, ownerPath, writeOwner, readOwner, clearOwner, pidAlive, controlDirectoryAbsent, observeController } from './checkpoint.mjs';
 import { deliverableState, runCheck, liveSignals } from './signals.mjs';
+import { validateCheckTimeoutSec } from './evidence-v1.mjs';
 import { getAdapter, cancelAllActive, activeCount } from './adapters.mjs';
+import { serialPlanFeasibility } from './plan-feasibility.mjs';
+import { validateTimeLimits } from './time-limits.mjs';
 
 export const PROFILES = { standard: 900, deep: 3600, persistent: 21600, ultra: 86400, research: 259200, custom: null };
 
@@ -54,7 +57,7 @@ export function buildPrompt(spec, criterion, node, memory, role) {
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-function validate(spec, limits) {
+export function validate(spec, limits) {
   if (!spec.objective?.trim() || !Array.isArray(spec.criteria) || !spec.criteria.length) throw Error('Missing objective or criteria');
   const ids = new Map();
   for (const c of spec.criteria) {
@@ -79,8 +82,9 @@ function validate(spec, limits) {
     if (v !== undefined && (!Number.isFinite(v) || v < (key==='budgetUsd'?0:0.000001) ||
         (['maxCycles','maxAttemptsPerNode','concurrency'].includes(key) && !Number.isSafeInteger(v)))) throw Error('Invalid '+key);
   }
+  if (limits.checkTimeoutSec!==undefined) validateCheckTimeoutSec(limits.checkTimeoutSec);
   if (limits.profile && !Object.hasOwn(PROFILES,limits.profile)) throw Error('Unknown profile');
-  if (limits.sessionTimeoutsSec && !limits.sessionTimeoutsSec.every(x=>Number.isFinite(x)&&x>0)) throw Error('Invalid timeouts');
+  validateTimeLimits(limits);
 }
 
 function acquireOwnership(dir) {
@@ -132,7 +136,12 @@ export async function runController(projectDir, opts = {}) {
     const draft=loadSpec(projectDir),limits={...draft.limits,...opts.limits};
     if(draft.verification!=null&&draft.verification.mode!=='independent')throw Error('Unknown verification mode');
     validate(draft,limits);
-    if(draft.verification!=null)validateStrictCold(path.resolve(projectDir),draft,limits);
+    if(draft.verification!=null){
+      validateStrictCold(path.resolve(projectDir),draft,limits);
+      // Advisory before ownership/dispatch; never change or reserve limits.
+      for(const issue of serialPlanFeasibility(draft,limits,PROFILES).issues)
+        console.error('AGORA plan warning ['+issue.code+'] '+issue.message);
+    }
   }
   return withControllerOwnership(projectDir,async controllerId=>{
     const spec=loadSpec(projectDir);
@@ -178,7 +187,9 @@ async function execute(projectDir, spec, opts, controllerId) {
     state.spentUsd = +(state.spentUsd + (n.reservation ?? estCost)).toFixed(6);
     state.ledger.push({ cycle: state.cycles, node: nid, role: 'worker', platform: null, attempt: n.attempts, sessionId: null, costUsd: n.reservation ?? estCost, costKnown: false, outcome: 'fail', failureCategory: 'tool_failure', recoveryStrategy: recoveryFor('tool_failure'), error: 'interrupted by controller restart; charged reservation' });
   }
+  if(hasFlag(projectDir,'CHECK-WRITER-INTENT'))state.uncertainCheck='Operator check writer termination unconfirmed; reconcile before continuing';
   state.status = 'running';
+  delete state.checkHoldReason;
   state.reservedUsd = 0;
   const save = () => {
     if (readOwner(projectDir)?.controllerId !== controllerId) throw Error('Controller ownership lost');
@@ -187,13 +198,35 @@ async function execute(projectDir, spec, opts, controllerId) {
   save();
   const remaining = () => state.startedAtMs + windowSec * 1000 - Date.now();
   // A previously passing node can be invalidated by later writes or an interruption.
-  function recheck() {
+  const checkOptions=()=>({checkTimeoutSec:limits.checkTimeoutSec,remainingMs:remaining(),stopped:()=>hasFlag(projectDir,'STOP')});
+  async function fencedLegacyCheck(criterion){
+    if(!criterion.check)return runCheck(projectDir,criterion,checkOptions());
+    // Legacy checkpoints do not have a strict dispatch watermark. Keep a
+    // separate durable intent through an abnormal check exit or controller
+    // death; backup recovery must not silently discard a possible writer.
+    touchFlag(projectDir,'CHECK-WRITER-INTENT');
+    const result=await runCheck(projectDir,criterion,checkOptions());
+    if(!result.terminationUnconfirmed)clearFlag(projectDir,'CHECK-WRITER-INTENT');
+    return result;
+  }
+  let checkHold=false;
+  function noteCheckHold(node,check){
+    checkHold=true;node.checkDisposition=check.checkDisposition;node.lastError=check.checkDisposition+'; no producer defect established';state.checkHoldReason=node.lastError;
+    if(check.terminationUnconfirmed)state.uncertainCheck='Operator check writer termination unconfirmed; reconcile before continuing';
+  }
+  async function recheck() {
     const dirty = new Set();
     for (const c of spec.criteria) {
       const n = state.nodes[c.id];
-      if (n.state !== 'done') continue;
+      if (!['done','check-pending'].includes(n.state)) continue;
       const ds = deliverableState(projectDir,c);
-      const check = ds.valid ? runCheck(projectDir,c) : {pass:false,output:ds.detail};
+      const check = ds.valid ? await fencedLegacyCheck(c) : {pass:false,output:ds.detail};
+      if(check.checkDisposition&&check.pass===null){noteCheckHold(n,check);save();break;}
+      if(check.pass===true||check.pass===null&&!c.check){
+        if(n.checkDisposition)n.lastError=null;
+        if(n.state==='check-pending'){n.state='done';n.lastCheckPass=true;n.lastError=null;state.ledger.push({type:'check-revalidated',node:c.id,outcome:null,checkDisposition:'check-pass'});save();}
+        delete n.checkDisposition;
+      }
       if (check.pass === false) {
         n.lastError = check.output || 'Final check failed'; n.lastCheckPass = false;
         dirty.add(c.id);
@@ -208,11 +241,11 @@ async function execute(projectDir, spec, opts, controllerId) {
     } while (changed);
     for (const id of dirty) {
       const n = state.nodes[id];
-      if (n.state === 'done') n.state = 'failed';
+      if (['done','check-pending'].includes(n.state)) n.state = 'failed';
       for (const m of state.memory || []) if (m.subject === id) m.invalidated = true;
     }
     if (dirty.size) { state.ledger.push({type:'invalidated',nodes:[...dirty]}); save(); }
-    return spec.criteria.every(c=>state.nodes[c.id].state==='done');
+    return !checkHold&&spec.criteria.every(c=>state.nodes[c.id].state==='done');
   }
 
   const finish = status => {
@@ -242,8 +275,9 @@ async function execute(projectDir, spec, opts, controllerId) {
   };
 
   try {
-    if(state.uncertainCost)return finish('incomplete');
-    if (!hasFlag(projectDir,'STOP') && recheck()) return finish('complete');
+    if(state.uncertainCost||state.uncertainCheck)return finish('incomplete');
+    if (!hasFlag(projectDir,'STOP') && await recheck()) return finish('complete');
+    if(checkHold)return finish(hasFlag(projectDir,'STOP')?'cancelled':'incomplete');
     while (state.cycles < maxCycles) {
       if (hasFlag(projectDir, 'STOP')) return finish('cancelled');
       if (hasFlag(projectDir, 'PAUSE')) {
@@ -352,13 +386,15 @@ async function execute(projectDir, spec, opts, controllerId) {
 
           state.spentUsd = +(state.spentUsd + charged).toFixed(6);
           const ds = deliverableState(projectDir, criterion);
-          const check = result.ok && ds.valid ? runCheck(projectDir, criterion) : {pass:false,output:ds.detail};
-          const pass = !discrepancy && result.ok && ds.valid && check.pass !== false;
+          const check = result.ok && ds.valid ? (checkHold?{pass:null,checkDisposition:'check-interrupted',output:'another local check is unresolved'}:await fencedLegacyCheck(criterion)) : {pass:false,output:ds.detail};
+          const held=!!check.checkDisposition&&check.pass===null;
+          const pass = !discrepancy && result.ok && ds.valid && !held && check.pass !== false;
           if(discrepancy)state.uncertainCost='provider cost evidence discrepancy; reconcile before a fresh job';
           const entry = {
             cycle: state.cycles + 1, node: criterion.id, role, platform, model, attempt: node.attempts,
             sessionId: result.sessionId, costUsd: charged, costKnown, observedCostLowerBoundUsd:observedLowerBound,costEvidence:result.costEvidence??null,costDiscrepancy:discrepancy??null,
-            outcome: pass ? 'pass' : 'fail',
+            outcome: held&&!discrepancy?'hold':pass ? 'pass' : 'fail',
+            ...(check.checkDisposition?{checkDisposition:check.checkDisposition}:{}),
             signals: { failedTests: signals.failedTests, expectedGain: +decision.expectedGain.toFixed(4) },
             decisionRoles: decision.roles,
             error: (discrepancy?'provider cost discrepancy: '+discrepancy:null) || result.error || (pass ? null : (check.output || 'check failed').slice(0, 300)),
@@ -367,6 +403,10 @@ async function execute(projectDir, spec, opts, controllerId) {
           if (pass) {
             node.state = 'done'; node.lastCheckPass = true; node.lastError = null; cycleProgress = true;
             state.memory.push({ subject: criterion.id, value: 'done', tier: criterion.check ? 'deterministic' : 'single', provenance: { sessionId: result.sessionId, node: criterion.id, platform } });
+          } else if(held&&!discrepancy){
+            // Record billed worker, but hold on missing local acceptance. On
+            // resume run its check, not a fresh producer.
+            node.state='check-pending';node.lastCheckPass=null;noteCheckHold(node,check);entry.error=node.lastError;
           } else {
             const category = result.cancelled ? 'tool_failure' : classifyFailure({
               toolError: !result.ok, deliverableMissing: !ds.exists,
@@ -383,9 +423,10 @@ async function execute(projectDir, spec, opts, controllerId) {
           save();
         }
         if (stopSeen || hasFlag(projectDir, 'STOP')) return finish('cancelled');
-        if (state.uncertainCost||settled.some(s => s.value.result.terminal)) return finish('incomplete');
+        if (checkHold||state.uncertainCheck||state.uncertainCost||settled.some(s => s.value.result.terminal)) return finish('incomplete');
         if (state.spentUsd > budget) return finish('budget-stop');
-        if (spec.criteria.every(c=>state.nodes[c.id].state==='done') && recheck()) return finish('complete');
+        if (spec.criteria.every(c=>state.nodes[c.id].state==='done') && await recheck()) return finish('complete');
+        if(checkHold)return finish(hasFlag(projectDir,'STOP')?'cancelled':'incomplete');
         if (state.spentUsd + state.reservedUsd >= budget && state.spentUsd > 0) {
           // only stop if nothing else can be afforded
           if (+(state.spentUsd + estCost).toFixed(6) > budget) return finish('budget-stop');
@@ -416,9 +457,10 @@ async function execute(projectDir, spec, opts, controllerId) {
 export function summary(projectDir, spec, state) {
   if (state.schema === 3) return strictSummary(state);
   return {
-    status: state.status, cycles: state.cycles, spentUsd: state.spentUsd, reservedUsd: state.reservedUsd || 0,
+    status: hasFlag(projectDir,'CHECK-WRITER-INTENT')?'incomplete':state.status, cycles: state.cycles, spentUsd: state.spentUsd, reservedUsd: state.reservedUsd || 0,
+    ...(state.checkHoldReason||state.uncertainCheck||hasFlag(projectDir,'CHECK-WRITER-INTENT')?{stopReason:state.uncertainCheck??state.checkHoldReason??'Operator check writer termination unconfirmed; reconcile before continuing'}:{}),
     heartbeatAt: state.heartbeatAt || null,
-    nodes: Object.fromEntries(Object.entries(state.nodes).map(([k, v]) => [k, { state: v.state, attempts: v.attempts }])),
+    nodes: Object.fromEntries(Object.entries(state.nodes).map(([k, v]) => [k, { state: v.state, attempts: v.attempts,...(v.checkDisposition?{checkDisposition:v.checkDisposition}:{}) }])),
     estimatedCharges: state.ledger.filter(l=>l.costKnown===false).length,
     sessions: state.ledger.filter(l => l.sessionId).map(l => l.sessionId),
     failures: state.ledger.filter(l => l.outcome === 'fail').length,
@@ -435,7 +477,11 @@ export function diagnosticSummary(projectDir, spec, diagnostic) {
   if(!diagnostic.executionSafe){
     s.status='incomplete';s.stopReason=diagnostic.reason;
     s.verification={...s.verification,verified:false,historicalSnapshot:true};
-    s.nodes=Object.fromEntries(Object.entries(s.nodes).map(([id,n])=>[id,{...n,receipt:null,historicalReceipt:n.receipt??null}]));
+    s.nodes=Object.fromEntries(Object.entries(s.nodes).map(([id,n])=>[id,{...n,receipt:null,historicalReceipt:n.historicalReceipt??n.receipt??null}]));
+    return s;
+  }
+  if(diagnostic.state.activeCheck||diagnostic.state.checkWriterFence){
+    s.evidence={mode:'read-only-fingerprints',status:'writer-termination-unconfirmed',checksRerun:false,reason:s.stopReason};
     return s;
   }
   if(expiredFinalizedWindow(spec,diagnostic.state,PROFILES))
