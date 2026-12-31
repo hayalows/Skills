@@ -44,6 +44,8 @@ function prepare() {
   }
   try {
     copy('agora-persistent/agora.mjs');
+    // Inactive diagnostic CLI dynamically loads this explicit entry.
+    copy('agora-persistent/recovery-inspection.mjs');
     fs.writeFileSync(marker, JSON.stringify({format:1,files:records},null,2)+'\n',{flag:'wx'});
     fs.writeFileSync(packageMarker,manifestContent(),{flag:'wx'});packageManifestWritten=true;
   } catch(e) {

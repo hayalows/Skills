@@ -16,6 +16,7 @@ Use run instead of init + start for immediate execution. init is always offline.
   agora status | inspect | report | pause | resume | stop | archive [directory]
   agora native --help              opt-in private native-owner research (Node 24+)
   agora assess-plan PLAN_JSON [--require-execution]  inspect native or serial plan without running checks
+  agora inspect-recovery DIRECTORY [--json]  inactive local v1 recovery diagnostics (always HOLD)
   agora skill [--path]              read this installation's agent guidance or print its path
   agora info --json                 machine-readable contract
   agora models [platform]           executable discovery, not a live model catalogue
@@ -31,7 +32,7 @@ Use a disposable worktree or real sandbox. A file integrity check is not an OS p
 const info = {schemaVersion:1,name:pkg.name,version:pkg.version,node:pkg.engines.node,
   hosts,requiresOtherHosts:false,quickGoalMode:'independent',freshVerifier:true,reviewProtocolDefault:'scoped-v2',
   skillCommand:'agora skill',
-  commands:['skill','init','run','start','status','inspect','report','pause','resume','amend','stop','archive','doctor','providers','models','info','legacy','verify-install','host-launch','host-return','native','assess-plan'],
+  commands:['skill','init','run','start','status','inspect','report','pause','resume','amend','stop','archive','doctor','providers','models','info','legacy','verify-install','host-launch','host-return','native','assess-plan','inspect-recovery'],
   extractions:{success:'status === "complete" and verification.mode === "independent" for strict goals',financial:'budgetUsd is a reservation estimate, not an enforceable provider spending cap'},
   protocol:{external:'AGORA_WORKER: absolute trusted executable, stdin JSON request, stdout JSON result; diagnostics go to stderr'}};
 function relPath(v){
@@ -185,9 +186,15 @@ async function assessPlan(args,base) {
 function validHost(host) { if (!hosts.includes(host)) throw Error('Unknown platform: '+host);return host; }
 export async function main(args,base) {
   const [cmd,...rest]=args;
-  if(process.env.AGORA_WORKER_CONTEXT==='1' && ['init','run','start','resume','amend','stop','pause','archive','legacy','host-launch','host-return','native'].includes(cmd)) throw Error('Nested AGORA orchestration is disabled inside worker sessions.');
+  if(process.env.AGORA_WORKER_CONTEXT==='1' && ['init','run','start','resume','amend','stop','pause','archive','legacy','host-launch','host-return','native','inspect-recovery'].includes(cmd)) throw Error('Nested AGORA orchestration is disabled inside worker sessions.');
   if(!cmd||['help','-h','--help'].includes(cmd)) {console.log(help);return;}
 
+  if(cmd==='inspect-recovery'){
+    if(rest.length<1||rest.length>2||!rest[0]||rest[0].startsWith('-')||rest.length===2&&rest[1]!=='--json')throw Error('Usage: agora inspect-recovery DIRECTORY [--json]');
+    const {inspectRecovery}=await import(new URL('recovery-inspection.mjs',base));
+    console.log(JSON.stringify(inspectRecovery(rest[0]),null,2));
+    process.exitCode=2;return;
+  }
   if(cmd==='assess-plan'){await assessPlan(rest,base);return;}
   if(cmd==='native'){
     const hold=(reason)=>{console.log(JSON.stringify({status:'HOLD',reason,controllerAuthority:false,nativeHostVerified:false}));process.exitCode=2};

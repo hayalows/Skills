@@ -1,6 +1,6 @@
-# Agora 1.2.0-lab.1 — recovery foundations (experimental)
+# Agora 1.2.0-lab.2 — recovery foundations and evidence inspection (experimental)
 
-**Research label only.** The current stable installed Agora remains 1.1.2. This branch does not register a controller command, change the shipping package, launch a provider, authorize a live probe, or claim real provider/OS writer fencing. These experiments are source-only and prospective.
+**Research label only.** The current stable installed Agora remains 1.1.2. This branch offers only an inactive read-only recovery diagnostic in a prerelease package. It does not change stable main, launch a provider, authorize a live probe, or claim real provider/OS writer fencing. These experiments are source-only and prospective.
 
 ## Three bounded mechanisms
 
@@ -29,3 +29,11 @@ The next implementation target is a prospective, opt-in, externally fenced exact
 ## Qualified laboratory evidence
 
 On the frozen integrated lab tree, all 75 executable tests passed on Node20.20.0 and Node24.24.0 separately (0 failures, 0 skips: reconciliation 38, isolation 18, estimator/probe 19). Independently rerun suites passed on both versions; 13 supplemental independent controls passed. The exact source manifests and previous rejected variants are preserved. Experimental PASS is not a gate for production promotion: authenticated broker, actual writer-fence enforcement and integrated check/receipt/crash-atomic state remain required.
+
+## Lab.2 additions
+
+The broker-signature fixture tests distinct Ed25519 signers, canonical bound current-head/original-result statements and contradictory evidence. Signatures authenticate statements, not the underlying writer-termination facts; replay/head custody must be external and actually qualified. The experimental CLI `agora inspect-recovery DIRECTORY --json` reads the exact existing local v1 journal and primary checkpoint, displays only bounded locally bound source identity/cost/evidence, and remains HOLD/exit 2 even when a terminal record is visible. It cannot mutate state or journal, run checks, launch roles, clear unknown effects, or activate recovery. A real separate-owner broker and host isolation remain prerequisites to any active integration. Actual Linux Landlock probe in the test executor returned ENOSYS; no OS isolation claim.
+
+Run additional pure broker tests with `node --test lab/agora-nextgen/broker/attestation.test.mjs` and CLI diagnostic fixture with `node --test agora/tests/recovery-inspection.test.mjs`.
+
+Exact lab.2 combined source + research suite: 594 tests on each Node20.20.0 and Node24.24.0, 593 passed, zero failed, one inherited skip each. Independent additional inspection and broker controls 3/3 and 6/6 on their frozen source, respectively; both are scoped experimental PASS. The locally consistent v1 journal may still be forged by an adversarial same-UID writer, so the inspector explicitly reports local evidence, not authenticated origin or deadline proof. An external broker's signed nonce must be consumed transactionally under a real externally trusted head to resist replay; this lab does not do that. No active recovery or production promotion.

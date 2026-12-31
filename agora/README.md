@@ -1,4 +1,6 @@
-# Agora · standalone goal runner (1.1.2)
+# Agora · standalone goal runner (1.2.0-lab.2)
+
+**Experimental branch only.** Stable main is 1.1.2. The new `agora inspect-recovery DIRECTORY --json` is a read-only local original-journal diagnosis and always returns HOLD/exit 2, never starts a worker, imports a late result, clears a fence or authorizes recovery. The standalone broker-attestation lab authenticates synthetic statements under distinct pinned keys, not their actual truth or provider/OS writer termination. Do not upgrade an active stable run to this research build.
 
 [Agora 1.1.2 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.1.2.md) · [Agora 1.1.1 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.1.1.md) · [Agora 1.1.0 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.1.0.md) · [Agora 1.0.11 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.11.md) · [Agora 1.0.10 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.10.md) · [Agora 1.0.9 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.9.md) · [Agora 1.0.8 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.8.md) · [Agora 1.0.7 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.7.md) · [Agora 1.0.6 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.6.md) · [Agora 1.0.5 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.5.md) · [Agora 1.0.4 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.4.md) · [Agora 1.0.3 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.3.md) · [Agora 1.0.2 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.2.md) · [Agora 1.0.1 release notes](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.1.md) · [Agora 1.0 release evidence](https://github.com/hayalows/Skills/blob/main/agora/RELEASE-1.0.md) · [Earlier RC2 evidence and its limits](https://github.com/hayalows/Skills/blob/7d44686818c4bb202da33320bb2cb2d7d626f6d4/agora/RELEASE-RC2.md)
 
@@ -39,7 +41,7 @@ npm run pack:repro
 This creates a self-contained canonical `.tgz` with a fixed archive format and UTF-8 LF text, independent of checkout folder, file mode and ordinary CRLF conversion. It prints the archive and installed-manifest SHA-256. Conventional `npm pack` also works but archive metadata can vary. Compare the canonical archive hash or use the trusted manifest digest. Copy that file to the target machine if needed. Install **that tarball**, not an unrelated npm-registry package named “agora”:
 
 ```sh
-npm install --global --offline --ignore-scripts --no-audit --no-fund ./hayalows-agora-local-1.1.2.tgz
+npm install --global --offline --ignore-scripts --no-audit --no-fund ./hayalows-agora-local-1.2.0-lab.2.tgz
 agora --version
 agora verify-install
 # Optionally pin the trusted release manifest SHA-256 printed when the archive was built:

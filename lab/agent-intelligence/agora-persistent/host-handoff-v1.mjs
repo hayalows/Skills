@@ -145,3 +145,47 @@ export function sealAdmission(dir,root,row,ctx){
  check(first(root,row.hostTicket.id+'.decision',record)===canonical(record),'conflict before sealing');
  validateAdmission(dir,root,row,{...ctx,requireSeal:true});
 }
+
+// Read-only diagnostic on an exact existing v1 ticket. No new authority,
+// callback, expiry exception, witness admission, or controller mutation.
+// A bound record is local trusted-operator evidence, not external attestation.
+export function inspectOriginalJournal(dir,root,row,{c,spec,signature,pinned,pinnedPaths}){
+ const t=row.hostTicket;
+ verifyTicket(dir,t,root,{readOnly:true});
+ const rawTicket=txt(path.join(root,t.id+'.ticket'));
+ check(Number.isSafeInteger(t.expiresAt)&&t.expiresAt>0&&canonical(t)===rawTicket&&t.specDigest===signature&&t.protectedDigest===pinned&&t.index===row.index&&t.attempt===row.attempt&&t.role===row.role&&t.node===c.id&&row.node===c.id&&row.role==='worker'&&row.platform==='external'&&row.attempt===1&&row.index===1&&spec.criteria.length===1&&!(c.dependsOn||[]).length&&same(t.outputs,outputs(c))&&(row.model??null)===t.model&&(row.effort??null)===t.effort,'mismatched diagnostic lineage');
+ function read(suffix){try{return txt(path.join(root,t.id+suffix));}catch(e){if(e.code==='ENOENT')return null;throw e;}}
+ const closure=decision(root,t.id);
+ const diagnostic={ticketId:t.id,ticketDigest:hash(rawTicket),admissionCutoffMs:t.expiresAt,authority:'local-operator-journal-v1',launchStatus:'missing',terminalStatus:'missing'};
+ const launch=read('.launch'),final=read('.final');
+ if(closure?.state==='ambiguous'){
+  diagnostic.launchStatus=launch?'disputed':'missing';
+  diagnostic.terminalStatus='disputed';
+  return diagnostic;
+ }
+ if(!launch){
+  diagnostic.terminalStatus=final?'unbound':'missing';
+  return diagnostic;
+ }
+ const s=session(JSON.parse(launch),t);
+ check(canonical(s)===launch,'noncanonical launch record');
+ const recordedIds=[row.sessionId,row.observation?.sessionId,row.returnEvidence?.sessionId].filter(x=>x!=null);
+ if(row.observation?.status==='ambiguous'||recordedIds.some(x=>x!==s.sessionId)){
+  diagnostic.launchStatus='disputed';diagnostic.terminalStatus=final?'disputed':'missing';return diagnostic;
+ }
+ diagnostic.launchStatus='locally-bound';
+ diagnostic.launchSessionId=s.sessionId;
+ diagnostic.launchDigest=s.launchDigest;
+ diagnostic.launchRecordDigest=hash(launch);
+ if(!final)return diagnostic;
+ // Existing exact return validator, explicitly read-only; it never creates
+ // a decision/record. It also checks observed source and current snapshot.
+ const w=durableReturn(dir,root,t,{row,c,spec,signature,pinned,pinnedPaths,readOnly:true});
+ if(w.costDiscrepancy){diagnostic.terminalStatus='disputed';return diagnostic;}
+ diagnostic.terminalStatus='locally-bound';
+ diagnostic.terminalRecordDigest=w.hostRecordDigest;
+ diagnostic.terminalObservedCostUsd=w.costUsd;
+ diagnostic.currentArtifactMatches=!!w.preCheckSnapshot;
+ if(w.preCheckSnapshot)diagnostic.artifactDigest=w.preCheckSnapshot.digest;
+ return diagnostic;
+}
